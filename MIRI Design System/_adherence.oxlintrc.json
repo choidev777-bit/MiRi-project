@@ -1,0 +1,482 @@
+{
+  "plugins": [
+    "react",
+    "import"
+  ],
+  "rules": {
+    "react/forbid-elements": [
+      "warn",
+      {
+        "forbid": []
+      }
+    ],
+    "no-restricted-imports": [
+      "warn",
+      {
+        "patterns": [
+          {
+            "group": [
+              "care-data.js",
+              "components/core/**",
+              "components/customer/**",
+              "components/forms/**",
+              "components/staff/**",
+              "intervention.app.js",
+              "prep.app.js",
+              "recommend.js",
+              "record.app.js",
+              "region-maps.js",
+              "report.app.js",
+              "staff-care.app.js",
+              "ui_kits/customer-app/**",
+              "ui_kits/staff-dashboard/**",
+              "verification.app.js"
+            ],
+            "message": "Import design-system components from 'index.js', not component internals."
+          }
+        ]
+      }
+    ],
+    "no-restricted-syntax": [
+      "warn",
+      {
+        "selector": "Literal[value=/#[0-9a-fA-F]{3,8}\\b/]",
+        "message": "Raw hex color — use a design-system color token via var()."
+      },
+      {
+        "selector": "Literal[value=/\\b\\d+px\\b/]",
+        "message": "Raw px value — use a design-system spacing token via var()."
+      },
+      {
+        "selector": "Literal[value=/font-family\\s*:\\s*(?!['\\\"]?(?:Pretendard))/i]",
+        "message": "Font not provided by the design system. Available: Pretendard."
+      },
+      {
+        "selector": "JSXOpeningElement[name.name='ApprovalStatus'] > JSXAttribute > JSXIdentifier[name!=/^(?:status|variant|assignee|style|key|ref|className|style|children)$/]",
+        "message": "<ApprovalStatus> doesn't accept that prop. Declared props: status, variant, assignee, style."
+      },
+      {
+        "selector": "JSXOpeningElement[name.name='ApprovalStatus'] > JSXAttribute[name.name='status'] > Literal[value!=/^(?:draft|pending|needs-review|approved|rejected|auto-blocked|held|sent)$/]",
+        "message": "<ApprovalStatus> status must be one of 'draft' | 'pending' | 'needs-review' | 'approved' | 'rejected' | 'auto-blocked' | 'held' | 'sent'."
+      },
+      {
+        "selector": "JSXOpeningElement[name.name='ApprovalStatus'] > JSXAttribute[name.name='variant'] > Literal[value!=/^(?:plain|outline)$/]",
+        "message": "<ApprovalStatus> variant must be one of 'plain' | 'outline'."
+      },
+      {
+        "selector": "JSXOpeningElement[name.name='BottomSheet'] > JSXAttribute > JSXIdentifier[name!=/^(?:open|onClose|title|description|children|footer|closeOnScrim|style|key|ref|className|style|children)$/]",
+        "message": "<BottomSheet> doesn't accept that prop. Declared props: open, onClose, title, description, children, footer, closeOnScrim, style."
+      },
+      {
+        "selector": "JSXOpeningElement[name.name='Button'] > JSXAttribute > JSXIdentifier[name!=/^(?:children|variant|size|fullWidth|disabled|loading|iconLeft|iconRight|onClick|style|key|ref|className|style|children)$/]",
+        "message": "<Button> doesn't accept that prop. Declared props: children, variant, size, fullWidth, disabled, loading, iconLeft, iconRight, onClick, style."
+      },
+      {
+        "selector": "JSXOpeningElement[name.name='Button'] > JSXAttribute[name.name='variant'] > Literal[value!=/^(?:primary|strong|secondary|ghost|dashboard)$/]",
+        "message": "<Button> variant must be one of 'primary' | 'strong' | 'secondary' | 'ghost' | 'dashboard'."
+      },
+      {
+        "selector": "JSXOpeningElement[name.name='Button'] > JSXAttribute[name.name='size'] > Literal[value!=/^(?:lg|md|sm)$/]",
+        "message": "<Button> size must be one of 'lg' | 'md' | 'sm'."
+      },
+      {
+        "selector": "JSXOpeningElement[name.name='DataTableColumn'] > JSXAttribute > JSXIdentifier[name!=/^(?:key|label|align|sortable|width|render|key|ref|className|style|children)$/]",
+        "message": "<DataTableColumn> doesn't accept that prop. Declared props: key, label, align, sortable, width, render."
+      },
+      {
+        "selector": "JSXOpeningElement[name.name='DataTableColumn'] > JSXAttribute[name.name='align'] > Literal[value!=/^(?:left|center|right)$/]",
+        "message": "<DataTableColumn> align must be one of 'left' | 'center' | 'right'."
+      },
+      {
+        "selector": "JSXOpeningElement[name.name='EvidenceChip'] > JSXAttribute > JSXIdentifier[name!=/^(?:kind|children|style|key|ref|className|style|children)$/]",
+        "message": "<EvidenceChip> doesn't accept that prop. Declared props: kind, children, style."
+      },
+      {
+        "selector": "JSXOpeningElement[name.name='EvidenceChip'] > JSXAttribute[name.name='kind'] > Literal[value!=/^(?:source|consent|evidence|updated|approval|review)$/]",
+        "message": "<EvidenceChip> kind must be one of 'source' | 'consent' | 'evidence' | 'updated' | 'approval' | 'review'."
+      },
+      {
+        "selector": "JSXOpeningElement[name.name='FormField'] > JSXAttribute > JSXIdentifier[name!=/^(?:label|htmlFor|required|hint|helper|error|disabled|children|style|key|ref|className|style|children)$/]",
+        "message": "<FormField> doesn't accept that prop. Declared props: label, htmlFor, required, hint, helper, error, disabled, children, style."
+      },
+      {
+        "selector": "JSXOpeningElement[name.name='KpiCard'] > JSXAttribute > JSXIdentifier[name!=/^(?:label|value|unit|delta|deltaTone|meta|accent|style|key|ref|className|style|children)$/]",
+        "message": "<KpiCard> doesn't accept that prop. Declared props: label, value, unit, delta, deltaTone, meta, accent, style."
+      },
+      {
+        "selector": "JSXOpeningElement[name.name='KpiCard'] > JSXAttribute[name.name='deltaTone'] > Literal[value!=/^(?:up|down|neutral)$/]",
+        "message": "<KpiCard> deltaTone must be one of 'up' | 'down' | 'neutral'."
+      },
+      {
+        "selector": "JSXOpeningElement[name.name='Modal'] > JSXAttribute > JSXIdentifier[name!=/^(?:open|onClose|title|description|children|footer|size|closeOnScrim|style|key|ref|className|style|children)$/]",
+        "message": "<Modal> doesn't accept that prop. Declared props: open, onClose, title, description, children, footer, size, closeOnScrim, style."
+      },
+      {
+        "selector": "JSXOpeningElement[name.name='Modal'] > JSXAttribute[name.name='size'] > Literal[value!=/^(?:sm|md|lg)$/]",
+        "message": "<Modal> size must be one of 'sm' | 'md' | 'lg'."
+      },
+      {
+        "selector": "JSXOpeningElement[name.name='QueueRow'] > JSXAttribute > JSXIdentifier[name!=/^(?:name|segment|state|stateLabel|reason|score|scoreDelta|assignee|approval|lastContact|selected|unread|disabled|onClick|style|key|ref|className|style|children)$/]",
+        "message": "<QueueRow> doesn't accept that prop. Declared props: name, segment, state, stateLabel, reason, score, scoreDelta, assignee, approval, lastContact, selected, unread, disabled, onClick, style."
+      },
+      {
+        "selector": "JSXOpeningElement[name.name='QueueRow'] > JSXAttribute[name.name='state'] > Literal[value!=/^(?:safe|watch|caution|risk)$/]",
+        "message": "<QueueRow> state must be one of 'safe' | 'watch' | 'caution' | 'risk'."
+      },
+      {
+        "selector": "JSXOpeningElement[name.name='QueueRow'] > JSXAttribute[name.name='approval'] > Literal[value!=/^(?:draft|pending|needs-review|approved|rejected|auto-blocked|held|sent)$/]",
+        "message": "<QueueRow> approval must be one of 'draft' | 'pending' | 'needs-review' | 'approved' | 'rejected' | 'auto-blocked' | 'held' | 'sent'."
+      },
+      {
+        "selector": "JSXOpeningElement[name.name='SearchInput'] > JSXAttribute > JSXIdentifier[name!=/^(?:value|onChange|onSubmit|onClear|placeholder|disabled|size|id|style|key|ref|className|style|children)$/]",
+        "message": "<SearchInput> doesn't accept that prop. Declared props: value, onChange, onSubmit, onClear, placeholder, disabled, size, id, style."
+      },
+      {
+        "selector": "JSXOpeningElement[name.name='SearchInput'] > JSXAttribute[name.name='size'] > Literal[value!=/^(?:sm|md)$/]",
+        "message": "<SearchInput> size must be one of 'sm' | 'md'."
+      },
+      {
+        "selector": "JSXOpeningElement[name.name='SelectOption'] > JSXAttribute > JSXIdentifier[name!=/^(?:value|label|key|ref|className|style|children)$/]",
+        "message": "<SelectOption> doesn't accept that prop. Declared props: value, label."
+      },
+      {
+        "selector": "JSXOpeningElement[name.name='SignalBadge'] > JSXAttribute > JSXIdentifier[name!=/^(?:state|audience|label|size|style|key|ref|className|style|children)$/]",
+        "message": "<SignalBadge> doesn't accept that prop. Declared props: state, audience, label, size, style."
+      },
+      {
+        "selector": "JSXOpeningElement[name.name='SignalBadge'] > JSXAttribute[name.name='state'] > Literal[value!=/^(?:safe|watch|caution|risk)$/]",
+        "message": "<SignalBadge> state must be one of 'safe' | 'watch' | 'caution' | 'risk'."
+      },
+      {
+        "selector": "JSXOpeningElement[name.name='SignalBadge'] > JSXAttribute[name.name='audience'] > Literal[value!=/^(?:customer|staff)$/]",
+        "message": "<SignalBadge> audience must be one of 'customer' | 'staff'."
+      },
+      {
+        "selector": "JSXOpeningElement[name.name='SignalBadge'] > JSXAttribute[name.name='size'] > Literal[value!=/^(?:sm|md)$/]",
+        "message": "<SignalBadge> size must be one of 'sm' | 'md'."
+      },
+      {
+        "selector": "JSXOpeningElement[name.name='SignalCard'] > JSXAttribute > JSXIdentifier[name!=/^(?:state|title|reasons|evidence|ctaLabel|onCta|secondaryLabel|onSecondary|variant|empty|emptyText|emptySub|stale|staleNote|consentMissing|consentText|approvalPending|style|key|ref|className|style|children)$/]",
+        "message": "<SignalCard> doesn't accept that prop. Declared props: state, title, reasons, evidence, ctaLabel, onCta, secondaryLabel, onSecondary, variant, empty, emptyText, emptySub, stale, staleNote, consentMissing, consentText, approvalPending, style."
+      },
+      {
+        "selector": "JSXOpeningElement[name.name='SignalCard'] > JSXAttribute[name.name='state'] > Literal[value!=/^(?:safe|watch|caution|risk)$/]",
+        "message": "<SignalCard> state must be one of 'safe' | 'watch' | 'caution' | 'risk'."
+      },
+      {
+        "selector": "JSXOpeningElement[name.name='SignalCard'] > JSXAttribute[name.name='variant'] > Literal[value!=/^(?:default|compact)$/]",
+        "message": "<SignalCard> variant must be one of 'default' | 'compact'."
+      },
+      {
+        "selector": "JSXOpeningElement[name.name='Textarea'] > JSXAttribute > JSXIdentifier[name!=/^(?:value|onChange|placeholder|rows|maxLength|showCount|disabled|invalid|id|style|key|ref|className|style|children)$/]",
+        "message": "<Textarea> doesn't accept that prop. Declared props: value, onChange, placeholder, rows, maxLength, showCount, disabled, invalid, id, style."
+      },
+      {
+        "selector": "JSXOpeningElement[name.name='TextInput'] > JSXAttribute > JSXIdentifier[name!=/^(?:value|onChange|placeholder|type|disabled|invalid|iconLeft|rightSlot|size|id|style|key|ref|className|style|children)$/]",
+        "message": "<TextInput> doesn't accept that prop. Declared props: value, onChange, placeholder, type, disabled, invalid, iconLeft, rightSlot, size, id, style."
+      },
+      {
+        "selector": "JSXOpeningElement[name.name='TextInput'] > JSXAttribute[name.name='size'] > Literal[value!=/^(?:sm|md)$/]",
+        "message": "<TextInput> size must be one of 'sm' | 'md'."
+      }
+    ]
+  },
+  "overrides": [
+    {
+      "files": [
+        "**/index.js"
+      ],
+      "rules": {
+        "no-restricted-imports": "off"
+      }
+    }
+  ],
+  "x-omelette": {
+    "components": {
+      "ApprovalStatus": {
+        "replaces": []
+      },
+      "BottomSheet": {
+        "replaces": []
+      },
+      "Button": {
+        "replaces": []
+      },
+      "DataTableColumn": {
+        "replaces": []
+      },
+      "EvidenceChip": {
+        "replaces": []
+      },
+      "FormField": {
+        "replaces": []
+      },
+      "KpiCard": {
+        "replaces": []
+      },
+      "Modal": {
+        "replaces": []
+      },
+      "QueueRow": {
+        "replaces": []
+      },
+      "SearchInput": {
+        "replaces": []
+      },
+      "SelectOption": {
+        "replaces": []
+      },
+      "SignalBadge": {
+        "replaces": []
+      },
+      "SignalCard": {
+        "replaces": []
+      },
+      "Textarea": {
+        "replaces": []
+      },
+      "TextInput": {
+        "replaces": []
+      }
+    },
+    "tokens": [
+      "--action-primary",
+      "--action-primary-hover",
+      "--border-hairline",
+      "--brand-official",
+      "--brand-official-strong",
+      "--focus-ring",
+      "--focus-ring-offset",
+      "--focus-ring-width",
+      "--font-number",
+      "--font-ui",
+      "--layout-btn-desktop",
+      "--layout-content-max",
+      "--layout-cta-height",
+      "--layout-detail-panel",
+      "--layout-sidebar-w",
+      "--layout-table-row",
+      "--miri-accent-mint",
+      "--miri-accent-sky",
+      "--miri-caution",
+      "--miri-caution-bg",
+      "--miri-caution-text",
+      "--miri-consult",
+      "--miri-consult-bg",
+      "--miri-consult-text",
+      "--miri-dashboard-navy",
+      "--miri-focus",
+      "--miri-hairline",
+      "--miri-hairline-strong",
+      "--miri-ink",
+      "--miri-ink-soft",
+      "--miri-muted",
+      "--miri-on-dark",
+      "--miri-on-dark-soft",
+      "--miri-primary",
+      "--miri-primary-action",
+      "--miri-primary-bank",
+      "--miri-primary-strong",
+      "--miri-risk",
+      "--miri-risk-bg",
+      "--miri-risk-text",
+      "--miri-safe",
+      "--miri-safe-bg",
+      "--miri-safe-text",
+      "--miri-soft",
+      "--miri-surface",
+      "--miri-surface-cool",
+      "--miri-surface-staff",
+      "--miri-surface-warm",
+      "--miri-watch",
+      "--miri-watch-bg",
+      "--miri-watch-text",
+      "--radius-lg",
+      "--radius-md",
+      "--radius-pill",
+      "--radius-sm",
+      "--radius-xl",
+      "--shadow-action",
+      "--shadow-card",
+      "--shadow-float",
+      "--shadow-panel",
+      "--space-dashboard-gap",
+      "--space-lg",
+      "--space-md",
+      "--space-mobile-gap",
+      "--space-mobile-page",
+      "--space-sm",
+      "--space-xl",
+      "--space-xs",
+      "--space-xxl",
+      "--surface-card",
+      "--surface-page",
+      "--surface-panel",
+      "--surface-staff-ground",
+      "--text-muted",
+      "--text-primary",
+      "--text-secondary",
+      "--type-body-line",
+      "--type-body-size",
+      "--type-body-sm-line",
+      "--type-body-sm-size",
+      "--type-body-sm-tracking",
+      "--type-body-sm-weight",
+      "--type-body-tracking",
+      "--type-body-weight",
+      "--type-caption-line",
+      "--type-caption-size",
+      "--type-caption-tracking",
+      "--type-caption-weight",
+      "--type-display-line",
+      "--type-display-size",
+      "--type-display-tracking",
+      "--type-display-weight",
+      "--type-h1-line",
+      "--type-h1-size",
+      "--type-h1-tracking",
+      "--type-h1-weight",
+      "--type-h2-line",
+      "--type-h2-size",
+      "--type-h2-tracking",
+      "--type-h2-weight",
+      "--type-kpi-line",
+      "--type-kpi-size",
+      "--type-kpi-tracking",
+      "--type-kpi-weight",
+      "--type-label-line",
+      "--type-label-size",
+      "--type-label-tracking",
+      "--type-label-weight",
+      "--type-number-lg-line",
+      "--type-number-lg-size",
+      "--type-number-lg-tracking",
+      "--type-number-lg-weight",
+      "--type-table-line",
+      "--type-table-size",
+      "--type-table-tracking",
+      "--type-table-weight"
+    ],
+    "tokenKinds": {
+      "--miri-primary": "color",
+      "--miri-primary-strong": "color",
+      "--miri-primary-bank": "color",
+      "--miri-primary-action": "color",
+      "--miri-accent-sky": "color",
+      "--miri-accent-mint": "color",
+      "--miri-surface": "color",
+      "--miri-surface-warm": "color",
+      "--miri-surface-staff": "color",
+      "--miri-surface-cool": "color",
+      "--miri-soft": "color",
+      "--miri-dashboard-navy": "color",
+      "--miri-ink": "color",
+      "--miri-ink-soft": "color",
+      "--miri-muted": "color",
+      "--miri-on-dark": "color",
+      "--miri-on-dark-soft": "color",
+      "--miri-hairline": "color",
+      "--miri-hairline-strong": "color",
+      "--miri-safe": "color",
+      "--miri-safe-text": "font",
+      "--miri-safe-bg": "color",
+      "--miri-watch": "color",
+      "--miri-watch-text": "font",
+      "--miri-watch-bg": "color",
+      "--miri-caution": "color",
+      "--miri-caution-text": "font",
+      "--miri-caution-bg": "color",
+      "--miri-risk": "color",
+      "--miri-risk-text": "font",
+      "--miri-risk-bg": "color",
+      "--miri-consult": "color",
+      "--miri-consult-text": "font",
+      "--miri-consult-bg": "color",
+      "--miri-focus": "color",
+      "--focus-ring-width": "spacing",
+      "--focus-ring-offset": "spacing",
+      "--text-primary": "font",
+      "--text-secondary": "font",
+      "--text-muted": "font",
+      "--surface-page": "color",
+      "--surface-staff-ground": "color",
+      "--surface-card": "color",
+      "--surface-panel": "color",
+      "--border-hairline": "color",
+      "--focus-ring": "color",
+      "--brand-official": "color",
+      "--brand-official-strong": "color",
+      "--action-primary": "color",
+      "--action-primary-hover": "color",
+      "--font-ui": "font",
+      "--font-number": "font",
+      "--type-display-size": "font",
+      "--type-display-line": "font",
+      "--type-display-weight": "font",
+      "--type-display-tracking": "font",
+      "--type-h1-size": "font",
+      "--type-h1-line": "font",
+      "--type-h1-weight": "font",
+      "--type-h1-tracking": "font",
+      "--type-h2-size": "font",
+      "--type-h2-line": "font",
+      "--type-h2-weight": "font",
+      "--type-h2-tracking": "font",
+      "--type-body-size": "font",
+      "--type-body-line": "font",
+      "--type-body-weight": "font",
+      "--type-body-tracking": "font",
+      "--type-body-sm-size": "font",
+      "--type-body-sm-line": "font",
+      "--type-body-sm-weight": "font",
+      "--type-body-sm-tracking": "font",
+      "--type-caption-size": "font",
+      "--type-caption-line": "font",
+      "--type-caption-weight": "font",
+      "--type-caption-tracking": "font",
+      "--type-label-size": "font",
+      "--type-label-line": "font",
+      "--type-label-weight": "font",
+      "--type-label-tracking": "font",
+      "--type-table-size": "font",
+      "--type-table-line": "font",
+      "--type-table-weight": "font",
+      "--type-table-tracking": "font",
+      "--type-number-lg-size": "font",
+      "--type-number-lg-line": "font",
+      "--type-number-lg-weight": "font",
+      "--type-number-lg-tracking": "font",
+      "--type-kpi-size": "font",
+      "--type-kpi-line": "font",
+      "--type-kpi-weight": "font",
+      "--type-kpi-tracking": "font",
+      "--space-xs": "spacing",
+      "--space-sm": "spacing",
+      "--space-md": "spacing",
+      "--space-lg": "spacing",
+      "--space-xl": "spacing",
+      "--space-xxl": "spacing",
+      "--space-mobile-page": "spacing",
+      "--space-mobile-gap": "spacing",
+      "--space-dashboard-gap": "spacing",
+      "--radius-sm": "radius",
+      "--radius-md": "radius",
+      "--radius-lg": "radius",
+      "--radius-xl": "radius",
+      "--radius-pill": "radius",
+      "--shadow-card": "shadow",
+      "--shadow-panel": "shadow",
+      "--shadow-float": "shadow",
+      "--shadow-action": "shadow",
+      "--layout-sidebar-w": "spacing",
+      "--layout-content-max": "spacing",
+      "--layout-detail-panel": "spacing",
+      "--layout-table-row": "spacing",
+      "--layout-cta-height": "spacing",
+      "--layout-btn-desktop": "spacing"
+    },
+    "fontFamilies": [
+      "Pretendard"
+    ]
+  }
+}

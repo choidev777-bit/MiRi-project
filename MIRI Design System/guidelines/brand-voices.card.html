@@ -1,0 +1,43 @@
+<!-- @dsCard group="Brand" viewport="700x200" name="Two voices" subtitle="가게 코치 (customer) vs 관계금융 관제실 (staff)" -->
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="utf-8" />
+<link rel="stylesheet" href="../styles.css" />
+<style>
+  body { margin: 0; font-family: var(--font-ui); background: var(--miri-surface); }
+  .wrap { padding: 20px; display: grid; grid-template-columns: 1fr 1fr; gap: 16px; }
+  .col { border: 1px solid var(--miri-hairline); border-radius: var(--radius-lg); padding: 18px; }
+  .cust { background: var(--miri-surface-warm); }
+  .staff { background: var(--miri-dashboard-navy); border-color: #2a3a5c; }
+  .tag { font-size: 11px; font-weight: 600; letter-spacing: 0.04em; text-transform: uppercase; }
+  .cust .tag { color: var(--miri-primary); }
+  .staff .tag { color: var(--miri-accent-sky); }
+  .ttl { font-size: 17px; font-weight: 700; margin: 8px 0 10px; }
+  .cust .ttl { color: var(--miri-ink); }
+  .staff .ttl { color: #fff; }
+  .line { font-size: 13px; line-height: 20px; }
+  .cust .line { color: var(--miri-ink-soft); }
+  .staff .line { color: var(--miri-on-dark-soft); }
+  .ex { font-size: 12px; margin-top: 10px; padding: 8px 12px; border-radius: 10px; }
+  .cust .ex { background: #fff; color: var(--miri-ink); border: 1px solid var(--miri-hairline); }
+  .staff .ex { background: rgba(255,255,255,0.06); color: #cfd8e8; }
+</style>
+</head>
+<body>
+  <div class="wrap">
+    <div class="col cust">
+      <div class="tag">고객 · 가게 코치</div>
+      <div class="ttl">안심시키는 톤</div>
+      <div class="line">짧은 문장, 쉬운 말. 불안을 키우지 않습니다.</div>
+      <div class="ex">"이번 주는 저녁 주문이 조금 줄었어요. 같이 확인해 볼까요?"</div>
+    </div>
+    <div class="col staff">
+      <div class="tag">직원 · 관계금융 관제실</div>
+      <div class="ttl">근거 기반 톤</div>
+      <div class="line">관찰 · 주의 · 선제 연락. 출처와 승인 상태를 함께.</div>
+      <div class="ex">"6/14 자금 공백 예상. 리뷰 부정 키워드 2주 연속 증가."</div>
+    </div>
+  </div>
+</body>
+</html>

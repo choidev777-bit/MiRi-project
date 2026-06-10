@@ -1,0 +1,1838 @@
+<!-- @startingPoint section="Customer App" subtitle="고객앱 모바일 PWA 데모 — 홈·진단·상담·완료 클릭 플로우" viewport="412x892" -->
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="utf-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover, maximum-scale=1" />
+<meta name="theme-color" content="#005EB0" />
+<meta name="apple-mobile-web-app-capable" content="yes" />
+<meta name="apple-mobile-web-app-status-bar-style" content="default" />
+<title>미리 · 전북은행 소상공인 지원</title>
+<link rel="preconnect" href="https://cdn.jsdelivr.net" crossorigin />
+<link rel="stylesheet" href="styles.css" />
+<style>
+  @font-face {
+    font-family: 'Pretendard';
+    src: url('https://cdn.jsdelivr.net/gh/orioncactus/pretendard@v1.3.9/dist/web/variable/woff2/PretendardVariable.woff2') format('woff2-variations');
+    font-weight: 45 920; font-style: normal; font-display: swap;
+  }
+
+  :root {
+    /* Tokens now flow from the design system (styles.css → tokens/colors.css).
+       Short app names alias the canonical --miri-* tokens so brand/signal changes
+       are made ONCE in the DS. Only values tuned for THIS app (white mobile ground)
+       stay local. */
+    --primary: var(--miri-primary);
+    --primary-strong: var(--miri-primary-strong);
+    --primary-bank: var(--miri-primary);     /* customer unifies bank blue to the CTA blue */
+    --primary-action: var(--miri-primary);
+    /* Surfaces */
+    --surface: var(--miri-surface);
+    --surface-warm: var(--miri-surface-warm);
+    --surface-cool: #F6F7F9;   /* app-specific: very light neutral (DS cool is staff gray) */
+    --soft: var(--miri-soft);
+    --navy: var(--miri-dashboard-navy);
+    /* Text */
+    --ink: var(--miri-ink);
+    --ink-soft: var(--miri-ink-soft);
+    --muted: #6B7280;          /* app-specific muted (slightly cooler than DS) */
+    /* Lines */
+    --hairline: #E8E8E6;       /* app-specific hairline on white ground */
+    --hairline-strong: var(--miri-hairline-strong);
+    /* Signals (customer 완화 톤) — from the DS signal palette */
+    --safe: var(--miri-safe);          --safe-text: var(--miri-safe-text);          --safe-bg: var(--miri-safe-bg);
+    --watch: var(--miri-watch);        --watch-text: var(--miri-watch-text);        --watch-bg: var(--miri-watch-bg);
+    --caution: var(--miri-caution);    --caution-text: var(--miri-caution-text);    --caution-bg: var(--miri-caution-bg);
+    --consult: var(--miri-consult);    --consult-text: var(--miri-consult-text);    --consult-bg: var(--miri-consult-bg);
+    /* Radius — from the DS scale */
+    --r-sm: var(--radius-sm); --r-md: var(--radius-md); --r-lg: var(--radius-lg); --r-xl: var(--radius-xl); --r-pill: var(--radius-pill);
+    /* Elevation — flat: borders carry separation, not shadows */
+    --sh-card: none;
+    --sh-action: none;
+    --sh-float: 0 -6px 20px rgba(23,35,60,.08);
+    --font-ui: 'Pretendard', -apple-system, BlinkMacSystemFont, 'Noto Sans KR', 'Segoe UI', sans-serif;
+    --font-num: 'Pretendard', -apple-system, BlinkMacSystemFont, 'Noto Sans KR', sans-serif;
+  }
+
+  * { box-sizing: border-box; -webkit-tap-highlight-color: transparent; }
+  html, body { margin: 0; height: 100%; }
+  body {
+    font-family: var(--font-ui); color: var(--ink);
+    background: #DDE1E7; display: block; position: relative;
+    -webkit-font-smoothing: antialiased; padding: 0;
+    height: 100vh; overflow: hidden;
+  }
+
+  /* ===== Accessibility: visible keyboard focus (mouse/touch stays quiet) ===== */
+  :focus { outline: none; }
+  :focus-visible { outline: 2px solid var(--primary); outline-offset: 2px; border-radius: 6px; }
+  .tab:focus-visible, .selcard:focus-visible, .seg:focus-visible, .tchip:focus-visible,
+  .check:focus-visible, .agree-row:focus-visible, .agree-all:focus-visible, .hlink:focus-visible { outline-offset: -2px; }
+
+  /* ---------- Phone shell ---------- */
+  .device {
+    position: absolute; top: 18px; left: 50%;
+    /* Fixed iPhone-class logical size (402×874). Anchored to the TOP-center and
+       scaled to fit the viewport via JS (see #device fit script) so the phone
+       sits high and its bottom CTA lands at a consistent position. */
+    width: 402px; height: 874px;
+    background: var(--surface); overflow: hidden; border-radius: 30px;
+    display: flex; flex-direction: column;
+    transform-origin: top center;
+    transform: translateX(-50%);
+    box-shadow: 0 0 0 1px var(--hairline);
+  }
+  /* #app fills the space between status bar and tab bar; the inner .scroll scrolls */
+  #app { flex: 1 1 auto; min-height: 0; display: flex; flex-direction: column; }
+  @media (min-width: 460px) {
+    /* device is a fixed-size canvas scaled to fit via JS — no extra sizing here */
+    .device { border-radius: 38px; }
+  }
+  .statusbar {
+    flex: none; height: 44px; display: flex; align-items: center; justify-content: space-between;
+    padding: 0 26px 0 30px; font-size: 15px; font-weight: 700; color: var(--ink);
+    background: var(--surface-warm); position: relative; z-index: 5;
+    letter-spacing: -.01em;
+  }
+  .statusbar .time { font-variant-numeric: tabular-nums; }
+  .statusbar .ind { display: flex; align-items: center; gap: 7px; color: var(--ink); }
+  .statusbar .ind svg { display: block; }
+
+  /* App bar (official strip + title) */
+  .appbar { flex: none; background: var(--surface-warm); padding: 6px 22px 12px; }
+  .appbar .bankrow { display: flex; align-items: center; gap: 7px; }
+  .appbar .bankmark { width: 18px; height: 18px; border-radius: 5px; background: var(--primary-bank);
+    display: grid; place-items: center; }
+  .appbar .bankmark i { width: 7px; height: 7px; border-radius: 999px; background: #fff; display: grid; place-items: center; }
+  .appbar .bankmark i b { width: 3px; height: 3px; border-radius: 999px; background: var(--primary-bank); display: block; }
+  .appbar .bankname { font-size: 12px; font-weight: 700; color: var(--primary-bank); letter-spacing: -.01em; }
+  .appbar .bankname span { color: var(--muted); font-weight: 500; }
+  .appbar .titlerow { display: flex; align-items: center; gap: 8px; margin-top: 9px; }
+  .appbar .titlerow > div { flex: 1 1 auto; min-width: 0; }
+  .appbar .back { background: none; border: none; padding: 0 4px 0 0; font-size: 22px; color: var(--ink); cursor: pointer; line-height: 1; }
+  .appbar h1 { margin: 0; font-size: 21px; font-weight: 700; letter-spacing: -.02em; color: var(--ink); }
+  .appbar .greet { font-size: 13.5px; font-weight: 600; color: var(--primary); margin-bottom: 3px; }
+  .appbar .appbar-actions { margin-left: auto; display: flex; align-items: center; gap: 4px; }
+  .appbar .tourlink { display: inline-flex; align-items: center; gap: 4px; height: 34px; padding: 0 8px; border: 0;
+    background: none; color: var(--ink-soft); font-family: var(--font-ui); font-size: 12.5px; font-weight: 600;
+    cursor: pointer; border-radius: 8px; white-space: nowrap; }
+  .appbar .tourlink:active { background: var(--surface-cool); }
+  .appbar .tourlink svg { display: block; color: var(--primary); }
+  .appbar .sub { font-size: 13px; color: var(--muted); margin-top: 2px; }
+  .appbar .bell { margin-left: auto; width: 36px; height: 36px; border-radius: 999px; background: var(--surface-cool);
+    border: 0; display: grid; place-items: center; cursor: pointer; color: var(--ink-soft); }
+  .appbar .bell svg { display: block; width: 18px; height: 18px; }
+
+  /* Scroll region */
+  .scroll { flex: 1 1 auto; min-height: 0; overflow-y: auto; overflow-x: hidden; padding: 6px 22px 112px; -webkit-overflow-scrolling: touch; }
+  .scroll::-webkit-scrollbar { width: 0; }
+  .stack { display: flex; flex-direction: column; gap: 16px; }
+
+  /* ---------- Primitives ---------- */
+  .card { background: var(--surface); border: 1px solid var(--hairline); border-radius: var(--r-lg);
+    box-shadow: none; padding: 18px; }
+  .card.tight { padding: 16px; }
+  .card.soft { background: transparent; border: 0; padding: 0; box-shadow: none; }
+
+  .eyebrow { font-size: 11px; font-weight: 700; letter-spacing: .04em; text-transform: uppercase; color: var(--muted); white-space: nowrap; }
+  .lead { font-size: 19px; font-weight: 700; line-height: 27px; letter-spacing: -.01em; color: var(--ink); text-wrap: pretty; }
+  .para { font-size: 14.5px; line-height: 22px; color: var(--ink-soft); text-wrap: pretty; }
+  .meta { font-size: 12.5px; color: var(--muted); }
+  .hr { height: 1px; background: var(--hairline); border: 0; margin: 2px 0; }
+
+  /* Status — signal dot + text label (macOS Wi-Fi style, no pill bg/border) */
+  .badge { display: inline-flex; align-items: center; gap: 9px; background: transparent;
+    border: 0; padding: 0; color: var(--tx, var(--safe-text));
+    font-size: 13.5px; font-weight: 600; letter-spacing: .01em; white-space: nowrap; }
+  .badge i { width: 11px; height: 11px; border-radius: 999px; background: var(--bd, var(--safe)); flex: none; }
+  .badge.sm { gap: 7px; font-size: 12px; }
+  .badge.sm i { width: 9px; height: 9px; }
+  .b-safe    { --bd: var(--safe);    --tx: var(--safe-text); }
+  .b-watch   { --bd: var(--watch);   --tx: var(--watch-text); }
+  .b-caution { --bd: var(--caution); --tx: var(--caution-text); }
+  .b-consult { --bd: var(--consult); --tx: var(--consult-text); }
+
+  /* Evidence chip — quiet, label-led, no fill/sparkle */
+  .chips { display: flex; flex-wrap: wrap; gap: 6px; }
+  .chip { display: inline-flex; align-items: center; gap: 7px; background: transparent;
+    border: 1px solid var(--hairline-strong); color: var(--muted); padding: 6px 12px; border-radius: var(--r-pill);
+    font-size: 13px; line-height: 1.4; }
+  .chip i { width: 5px; height: 5px; border-radius: 999px; background: var(--hairline-strong); }
+  .chip b { font-weight: 600; color: var(--ink-soft); }
+
+  /* Buttons */
+  .btn { font-family: var(--font-ui); display: inline-flex; align-items: center; justify-content: center; gap: 8px;
+    height: 52px; padding: 0 20px; border-radius: var(--r-lg); font-size: 16px; font-weight: 600; letter-spacing: -.01em;
+    cursor: pointer; border: 1px solid transparent; transition: filter .12s ease, transform .06s ease; width: 100%; }
+  .btn:active { transform: scale(.99); }
+  .btn--primary { background: var(--primary); color: #fff; box-shadow: var(--sh-action); }
+  .btn--primary:active { filter: brightness(.96); }
+  .btn--secondary { background: var(--surface); color: var(--ink); border-color: var(--hairline-strong); box-shadow: none; }
+  .btn--ghost { background: transparent; color: var(--primary-action); box-shadow: none; height: 44px; font-size: 14px; }
+  .btn--text { background: transparent; color: var(--primary-action); box-shadow: none; height: 44px; font-size: 14.5px; font-weight: 600; border: 0; }
+  .btn--text:active { background: var(--surface-cool); }
+  .btn[disabled] { opacity: .42; cursor: not-allowed; box-shadow: none; }
+  .btn.sm { height: 40px; font-size: 14px; border-radius: var(--r-md); padding: 0 14px; width: auto; }
+  .btnrow { display: flex; gap: 8px; }
+
+  /* KPI rows */
+  .kpis { display: flex; flex-direction: column; gap: 0; }
+  .kpi { display: flex; align-items: center; justify-content: space-between; padding: 14px 0; border-bottom: 1px solid var(--hairline); }
+  .kpi:last-child { border-bottom: 0; }
+  .kpi { display: flex; align-items: center; justify-content: space-between; padding: 10px 0; border-bottom: 1px solid var(--hairline); }
+  .kpi:last-child { border-bottom: 0; }
+  .kpi .k { font-size: 14px; color: var(--ink-soft); }
+  .kpi .v { display: flex; align-items: baseline; gap: 8px; }
+  .kpi .num { font-family: var(--font-num); font-size: 16px; font-weight: 700; color: var(--ink); font-variant-numeric: tabular-nums; letter-spacing: -.01em; }
+  .kpi .delta { font-size: 12px; font-weight: 600; color: var(--muted); font-variant-numeric: tabular-nums; }
+
+  /* ---------- Home summary dashboard ---------- */
+  .hcard { background: var(--surface); border: 1px solid var(--hairline); border-radius: var(--r-lg); padding: 15px 16px; }
+  .hcard-top { display: flex; align-items: center; justify-content: space-between; gap: 10px; margin-bottom: 11px; }
+  .hcard-top .hmeta { font-size: 11.5px; color: var(--muted); white-space: nowrap; }
+  .hcard .htitle { font-size: 18px; font-weight: 700; letter-spacing: -.01em; color: var(--ink); line-height: 25px; }
+  .hcard .hdesc { font-size: 14px; color: var(--ink-soft); margin-top: 4px; }
+
+  /* Enlarged owner name on home (사장님 입장 환영감) */
+  .home-appbar h1 { font-size: 32px; font-weight: 800; letter-spacing: -.04em; line-height: 1.04; }
+  .home-appbar .greet { font-size: 14px; font-weight: 700; margin-bottom: 7px; }
+  .home-appbar .sub { font-size: 13.5px; margin-top: 8px; color: var(--muted); }
+
+  /* 1) 오늘의 매출 hero */
+  .todaysale { background: var(--surface); border: 1px solid var(--hairline); border-radius: var(--r-lg); padding: 17px 18px 15px; cursor: pointer; }
+  .todaysale:active { background: var(--surface-cool); }
+  .todaysale .ts-head { display: flex; align-items: center; justify-content: space-between; }
+  .todaysale .ts-label { font-size: 13.5px; font-weight: 700; color: var(--ink-soft); }
+  .todaysale .live { display: inline-flex; align-items: center; gap: 6px; font-size: 12.5px; font-weight: 700; color: var(--safe-text); }
+  .todaysale .live i { width: 7px; height: 7px; border-radius: 999px; background: var(--safe); animation: livedot 1.6s ease-in-out infinite; }
+  @keyframes livedot { 0%, 100% { opacity: 1; transform: scale(1); } 50% { opacity: .35; transform: scale(.7); } }
+  .todaysale .ts-num { font-size: 33px; font-weight: 800; letter-spacing: -.035em; color: var(--ink); margin-top: 9px; font-variant-numeric: tabular-nums; line-height: 1; }
+  .todaysale .ts-num span { font-size: 18px; font-weight: 700; margin-left: 1px; }
+  .todaysale .ts-sub { display: flex; align-items: center; gap: 9px; margin-top: 12px; flex-wrap: wrap; }
+  .todaysale .ts-up { display: inline-flex; align-items: center; gap: 4px; font-size: 14px; font-weight: 800; color: var(--safe-text); letter-spacing: -.01em; }
+  .todaysale .ts-meta { font-size: 12.5px; color: var(--muted); }
+  .todaysale .ts-spark { margin-top: 15px; }
+  .sk { display: flex; align-items: flex-end; gap: 6px; height: 38px; }
+  .sk-bar { flex: 1; background: var(--soft); border-radius: 3px 3px 0 0; min-height: 4px; }
+  .sk-bar.on { background: var(--primary); }
+  .sk-x { font-size: 11px; color: var(--muted); margin-top: 6px; }
+
+  /* 2) 실시간 결제 피드 */
+  .payfeed { background: var(--surface); border: 1px solid var(--hairline); border-radius: var(--r-lg); padding: 4px 16px 10px; }
+  .pf-head { display: flex; align-items: center; justify-content: space-between; padding: 15px 2px 10px; }
+  .pf-title { font-size: 15px; font-weight: 700; color: var(--ink); letter-spacing: -.01em; }
+  .pf-all { background: none; border: 0; font-family: var(--font-ui); font-size: 12.5px; font-weight: 600; color: var(--muted); cursor: pointer; display: inline-flex; align-items: center; gap: 1px; }
+  .pf-all .hc { font-size: 15px; }
+  .payrow { display: flex; align-items: center; gap: 13px; padding: 12px 2px; border-top: 1px solid var(--hairline); }
+  .pr-brand { width: 40px; height: 40px; border-radius: 12px; display: grid; place-items: center; font-size: 12.5px; font-weight: 700; color: #fff; flex: none; letter-spacing: -.02em; box-shadow: inset 0 -2px 3px rgba(0,0,0,.14); }
+  .pr-mid { flex: 1; min-width: 0; display: flex; flex-direction: column; gap: 2px; }
+  .pr-card { font-size: 15px; font-weight: 700; color: var(--ink); letter-spacing: -.01em; }
+  .pr-time { font-size: 12px; color: var(--muted); font-variant-numeric: tabular-nums; }
+  .pr-amt { font-size: 16px; font-weight: 800; color: var(--ink); font-variant-numeric: tabular-nums; letter-spacing: -.02em; white-space: nowrap; }
+  .pr-amt .won { font-size: 12.5px; font-weight: 600; color: var(--muted); margin-left: 2px; }
+  .payrow.fresh .pr-time { color: var(--primary); font-weight: 600; }
+
+  /* 3) 이번 주 좋은 소식 */
+  .goodnews { background: var(--surface); border: 1px solid var(--hairline); border-radius: var(--r-lg); padding: 15px 16px 8px; }
+  .gn-head { display: flex; align-items: center; gap: 9px; margin-bottom: 6px; }
+  .gn-ic { color: var(--safe-text); display: inline-flex; align-items: center; flex: none; }
+  .gn-title { font-size: 14.5px; font-weight: 700; color: var(--ink); }
+  .goodrow { display: flex; align-items: center; gap: 11px; padding: 11px 0; border-bottom: 1px solid var(--hairline); }
+  .goodrow:last-child { border-bottom: 0; }
+  .gr-check { color: var(--safe-text); display: inline-flex; align-items: center; justify-content: center; flex: none; }
+  .gr-mid { flex: 1; min-width: 0; display: flex; flex-direction: column; gap: 1px; }
+  .gr-label { font-size: 14px; font-weight: 600; color: var(--ink); }
+  .gr-note { font-size: 12px; color: var(--muted); }
+  .gr-val { font-size: 15px; font-weight: 800; color: var(--safe-text); letter-spacing: -.01em; }
+
+  /* 4) 미리 챙기면 좋은 점 — 차분한 헤즈업 */
+  .headsup { background: var(--tint); border: 1px solid #CFE0F5; border-radius: var(--r-lg); padding: 15px 16px; cursor: pointer; }
+  .headsup:active { filter: brightness(.99); }
+  .hu-top { display: flex; align-items: center; gap: 8px; margin-bottom: 9px; }
+  .hu-ic { width: 24px; height: 24px; border-radius: 999px; background: #fff; color: var(--primary); display: grid; place-items: center; flex: none; }
+  .hu-label { font-size: 13px; font-weight: 700; color: var(--primary-bank); }
+  .hu-meta { margin-left: auto; font-size: 11.5px; color: var(--muted); }
+  .hu-title { font-size: 16px; font-weight: 700; letter-spacing: -.01em; color: var(--ink); line-height: 23px; }
+  .hu-desc { font-size: 13.5px; color: var(--ink-soft); margin-top: 5px; line-height: 20px; }
+  .hu-actions { display: flex; align-items: center; gap: 8px; margin-top: 14px; }
+  .hu-actions .btn.sm { width: auto; flex: 1; height: 44px; }
+  .hu-link { background: none; border: 0; font-family: var(--font-ui); font-size: 14px; font-weight: 700; color: var(--primary); cursor: pointer; padding: 0 12px; flex: none; white-space: nowrap; }
+
+  .tiles { display: grid; grid-template-columns: repeat(3, 1fr); gap: 10px; }
+  .tile { background: var(--surface); border: 1px solid var(--hairline); border-radius: var(--r-md); padding: 13px 13px 14px; min-width: 0; }
+  .tile .tl { font-size: 12px; color: var(--muted); display: flex; align-items: center; gap: 5px; }
+  .tile .tl i { width: 7px; height: 7px; border-radius: 999px; flex: none; }
+  .tile .tl i.safe { background: var(--safe); }
+  .tile .tl i.watch { background: var(--watch); }
+  .tile .tl i.caution { background: var(--caution); }
+  .tile .ts { font-size: 14.5px; font-weight: 700; color: var(--ink); margin-top: 8px; line-height: 19px; letter-spacing: -.02em; word-break: keep-all; white-space: nowrap; }
+  .hlink { display: flex; align-items: center; justify-content: space-between; width: 100%; background: var(--surface);
+    border: 1px solid var(--hairline); border-radius: var(--r-md); padding: 13px 15px; cursor: pointer; font-family: var(--font-ui);
+    font-size: 14px; font-weight: 600; color: var(--ink); }
+  .hlink .hc { color: var(--hairline-strong); font-size: 18px; line-height: 1; }
+  .hlink:active { background: var(--surface-cool); }
+
+  /* Score bar */
+  .score { display: flex; flex-direction: column; gap: 9px; }
+  .score .top { display: flex; align-items: baseline; justify-content: space-between; }
+  .score .big { font-family: var(--font-num); font-size: 30px; font-weight: 700; letter-spacing: -.02em; color: var(--ink); font-variant-numeric: tabular-nums; }
+  .score .big span { font-size: 15px; font-weight: 600; color: var(--ink-soft); margin-left: 2px; }
+  .track { height: 8px; border-radius: 999px; background: var(--surface-cool); overflow: hidden; }
+  .track > i { display: block; height: 100%; border-radius: 999px; background: var(--fill, var(--safe)); transition: width .5s cubic-bezier(.4,0,.2,1); }
+
+  /* Assessment item */
+  .assess { display: flex; flex-direction: column; gap: 7px; padding: 14px 0; border-bottom: 1px solid var(--hairline); }
+  .assess:last-child { border-bottom: 0; padding-bottom: 0; }
+  .assess .row1 { display: flex; align-items: center; justify-content: space-between; gap: 10px; }
+  .assess .name { font-size: 15px; font-weight: 700; color: var(--ink); }
+  .assess .desc { font-size: 13px; line-height: 19px; color: var(--ink-soft); }
+
+  /* Mini bar chart */
+  .chart { display: flex; align-items: flex-end; gap: 7px; height: 116px; padding-top: 6px; }
+  .chart .col { flex: 1; display: flex; flex-direction: column; align-items: center; gap: 6px; }
+  .chart .bar { width: 100%; border-radius: 5px 5px 3px 3px; background: var(--soft); }
+
+  /* C3 상권 비교 (내 매장 vs 주변 평균) */
+  .cmp-head { display: grid; grid-template-columns: 1fr 64px 64px; align-items: center; gap: 8px;
+    padding-bottom: 8px; border-bottom: 1px solid var(--hairline); }
+  .cmp-head span { font-size: 12px; font-weight: 600; color: var(--muted); text-align: right; }
+  .cmp-head .cmp-mine { color: var(--primary-strong); }
+  .cmp-row { display: grid; grid-template-columns: 1fr 64px 64px; align-items: baseline; gap: 8px;
+    padding: 11px 0 4px; }
+  .cmp-row .cmp-k { font-size: 14.5px; font-weight: 600; color: var(--ink); }
+  .cmp-row .cmp-v { font-family: var(--font-num); font-size: 16px; font-weight: 700; color: var(--ink-soft);
+    text-align: right; font-variant-numeric: tabular-nums; }
+  .cmp-row .cmp-v.mine { color: var(--primary-strong); }
+  .cmp-row .cmp-note { grid-column: 1 / -1; font-size: 12.5px; color: var(--muted); padding-bottom: 7px;
+    border-bottom: 1px solid var(--hairline); }
+  .cmp-row:last-of-type .cmp-note { border-bottom: 0; padding-bottom: 0; }
+  .chart .col.on .bar { background: var(--primary-bank); }
+  .chart .mlabel { font-size: 11px; color: var(--muted); }
+  .chart .col.on .mlabel { color: var(--ink); font-weight: 600; }
+
+  /* Banner */
+  .banner { background: var(--surface); border: 1px solid var(--hairline); border-radius: var(--r-lg); padding: 16px; display: flex; flex-direction: column; gap: 10px; }
+  .banner .t { font-size: 14px; font-weight: 700; color: var(--ink); display: flex; align-items: center; gap: 7px; }
+
+  /* Guidance section (다음 단계 등) — plain, hierarchy not color */
+  .infobox { background: var(--surface); border: 1px solid var(--hairline); border-radius: var(--r-lg); padding: 16px; box-shadow: none; }
+  .infobox .seclabel { color: var(--muted); }
+
+  /* Selectable cards / chips (consult) */
+  .selectgrid { display: flex; flex-direction: column; gap: 10px; }
+  .selcard { text-align: left; width: 100%; background: var(--surface); border: 1.5px solid var(--hairline); border-radius: var(--r-lg);
+    padding: 15px 16px; cursor: pointer; display: flex; align-items: center; justify-content: space-between; gap: 12px; transition: border-color .14s, background .14s; }
+  .selcard .st { font-size: 15px; font-weight: 700; color: var(--ink); display: block; }
+  .selcard .sd { font-size: 12.5px; color: var(--muted); margin-top: 3px; display: block; line-height: 17px; }
+  .selcard .mark { width: 22px; height: 22px; border-radius: 999px; border: 1.5px solid var(--hairline-strong); flex: none; display: grid; place-items: center; color: #fff; font-size: 12px; }
+  .selcard[aria-pressed="true"] { border-color: var(--primary); background: var(--soft); }
+  .selcard[aria-pressed="true"] .mark { background: var(--primary); border-color: var(--primary); }
+
+  .segs { display: flex; gap: 8px; }
+  .seg { flex: 1; background: var(--surface); border: 1.5px solid var(--hairline); border-radius: var(--r-md); padding: 12px 8px; cursor: pointer;
+    font-size: 13.5px; font-weight: 600; color: var(--ink-soft); text-align: center; transition: border-color .14s, background .14s, color .14s; }
+  .seg[aria-pressed="true"] { border-color: var(--primary); background: var(--soft); color: var(--primary-strong); }
+
+  .timechips { display: grid; grid-template-columns: 1fr 1fr; gap: 8px; }
+  .tchip { background: var(--surface); border: 1.5px solid var(--hairline); border-radius: var(--r-md); padding: 12px 14px; cursor: pointer; text-align: center;
+    font-size: 13.5px; font-weight: 600; color: var(--ink-soft); transition: border-color .14s, background .14s, color .14s; }
+  .tchip[aria-pressed="true"] { border-color: var(--primary); background: var(--soft); color: var(--primary-strong); }
+
+  .field label { font-size: 13px; font-weight: 700; color: var(--ink); display: block; margin-bottom: 8px; }
+  textarea.memo { width: 100%; min-height: 78px; resize: none; font-family: var(--font-ui); font-size: 14px; line-height: 21px; color: var(--ink);
+    padding: 12px 14px; border: 1.5px solid var(--hairline-strong); border-radius: var(--r-lg); outline: none; background: var(--surface); }
+  textarea.memo:focus { border-color: var(--primary); }
+
+  .summary { background: var(--surface-cool); border-radius: var(--r-lg); padding: 14px 16px; display: flex; flex-direction: column; gap: 9px; }
+  .summary .srow { display: flex; justify-content: space-between; gap: 12px; font-size: 13.5px; }
+  .summary .srow .sk { color: var(--muted); flex: none; }
+  .summary .srow .sv { color: var(--ink); font-weight: 600; text-align: right; }
+
+  /* Section label */
+  .seclabel { font-size: 13px; font-weight: 700; color: var(--ink); margin: 2px 2px -2px; }
+
+  /* 내정보 — 장기고객 로열티 히어로 */
+  .loyal { border-radius: var(--r-lg); padding: 18px 18px 16px; color: #fff;
+    background: linear-gradient(135deg, #1769E0 0%, #0F4FB0 100%);
+    box-shadow: 0 10px 24px rgba(23,105,224,.22); }
+  .loyal-top { display: flex; align-items: center; gap: 9px; margin-bottom: 14px; }
+  .loyal-emblem { display: inline-flex; align-items: center; color: #fff; flex: none; }
+  .loyal-since { font-size: 12.5px; font-weight: 600; color: rgba(255,255,255,.9); }
+  .loyal-headline { font-size: 20px; font-weight: 700; letter-spacing: -.02em; line-height: 28px; }
+  .loyal-headline b { font-weight: 800; }
+  .loyal-sub { font-size: 13.5px; line-height: 20px; color: rgba(255,255,255,.88); margin-top: 7px; text-wrap: pretty; word-break: keep-all; }
+  .loyal-perks { display: flex; flex-wrap: wrap; gap: 8px 18px; margin-top: 15px; }
+  .loyal-perks .perk { display: inline-flex; align-items: center; gap: 7px; font-size: 13px; font-weight: 600;
+    color: #fff; }
+  .loyal-perks .perk i { display: inline-flex; align-items: center; justify-content: center; color: #fff; }
+
+  /* 내정보 — 하위 페이지로 들어가는 링크 카드 */
+  .linkcard { display: flex; align-items: center; gap: 12px; width: 100%; text-align: left; cursor: pointer;
+    font-family: var(--font-ui); border: 1px solid var(--hairline); }
+  .linkcard .lc-main { flex: 1; min-width: 0; }
+  .linkcard .lc-title { font-size: 14.5px; font-weight: 700; color: var(--ink); letter-spacing: -.01em; }
+  .linkcard .lc-sub { font-size: 12.5px; color: var(--muted); margin-top: 3px; }
+  .linkcard .lc-go { font-size: 22px; color: var(--hairline-strong); line-height: 1; flex: none; }
+  .linkcard:active { background: var(--surface-cool); }
+
+  /* "왜 이렇게 봤는지" — varied hierarchy, no pills/dots */
+  .whylist { display: flex; flex-direction: column; }
+  .why { display: flex; gap: 12px; align-items: baseline; padding: 12px 0; border-top: 1px solid var(--hairline); }
+  .why:first-child { border-top: 0; padding-top: 0; }
+  .why-tag { flex: none; width: 52px; font-size: 12px; font-weight: 700; color: var(--primary); letter-spacing: -.01em; }
+  .why-body { min-width: 0; }
+  .why-lead { font-size: 15px; font-weight: 700; color: var(--ink); letter-spacing: -.02em; line-height: 21px; }
+  .why-detail { font-size: 13px; color: var(--muted); line-height: 19px; margin-top: 3px; text-wrap: pretty; }
+  .whyfoot { display: flex; flex-wrap: wrap; gap: 18px; margin-top: 14px; padding-top: 13px; border-top: 1px solid var(--hairline); }
+  .whyfoot span { font-size: 12px; color: var(--muted); }
+  .whyfoot b { font-weight: 700; color: var(--ink-soft); margin-right: 6px; font-size: 11.5px; }
+
+  /* Completion */
+  .done-hero { display: flex; flex-direction: column; align-items: center; text-align: center; gap: 14px; padding: 18px 0 6px; }
+  .done-check { width: 64px; height: 64px; border-radius: 999px; background: var(--soft); display: grid; place-items: center; }
+  .done-check svg { width: 30px; height: 30px; }
+  .done-title { font-size: 22px; font-weight: 700; letter-spacing: -.015em; color: var(--ink); }
+  .steps { display: flex; flex-direction: column; gap: 12px; }
+  .step { display: flex; gap: 12px; align-items: flex-start; }
+  .step .n { width: 22px; height: 22px; border-radius: 999px; background: var(--surface-cool); color: var(--ink-soft); font-size: 12px; font-weight: 700;
+    display: grid; place-items: center; flex: none; font-variant-numeric: tabular-nums; }
+  .step .stt { font-size: 14px; font-weight: 600; color: var(--ink); }
+  .step .std { font-size: 12.5px; color: var(--muted); margin-top: 1px; }
+  .docs { display: flex; flex-wrap: wrap; gap: 6px; }
+  .doc { font-size: 12.5px; color: var(--ink-soft); background: var(--surface-cool); border-radius: var(--r-md); padding: 7px 11px; }
+
+  /* History */
+  .hitem { background: var(--surface); border: 1px solid var(--hairline); border-radius: var(--r-xl); box-shadow: var(--sh-card); padding: 15px 16px; display: flex; flex-direction: column; gap: 8px; }
+  .hitem .h1 { display: flex; align-items: center; justify-content: space-between; gap: 10px; }
+  .hitem .hp { font-size: 15px; font-weight: 700; color: var(--ink); }
+  .hitem .hm { font-size: 12.5px; color: var(--muted); }
+  .empty { text-align: center; color: var(--muted); font-size: 13.5px; padding: 40px 20px; }
+
+  /* ---------- Onboarding ---------- */
+  .ob-head { flex: none; padding: 8px 20px 6px; background: var(--surface-warm); }
+  .ob-top { display: flex; align-items: center; gap: 10px; }
+  .ob-back { background: none; border: 0; font-size: 20px; color: var(--ink); cursor: pointer; line-height: 1; padding: 0 2px 0 0; }
+  .ob-steps { display: flex; gap: 6px; margin-left: auto; align-items: center; }
+  .ob-steps i { width: 7px; height: 7px; border-radius: 999px; background: var(--hairline-strong); transition: width .2s, background .2s; }
+  .ob-steps i.on { background: var(--primary-bank); width: 18px; }
+  /* Step stepper shown directly above the onboarding CTA */
+  .ob-dots { display: flex; justify-content: center; align-items: center; gap: 7px; padding-bottom: 2px; }
+  .ob-dots i { width: 7px; height: 7px; border-radius: 999px; background: var(--hairline-strong); transition: width .2s, background .2s; }
+  .ob-dots i.on { background: var(--primary-bank); width: 20px; }
+  .ob-logo { display: flex; align-items: center; gap: 9px; margin-top: 12px; }
+  .ob-logo .m { width: 30px; height: 30px; border-radius: 8px; background: var(--primary-bank); display: grid; place-items: center; }
+  .ob-logo .m i { width: 12px; height: 12px; border-radius: 999px; background: #fff; display: grid; place-items: center; }
+  .ob-logo .m i b { width: 5px; height: 5px; border-radius: 999px; background: var(--primary-bank); }
+  .ob-logo .nm { font-size: 14px; font-weight: 700; color: var(--primary-bank); letter-spacing: -.01em; white-space: nowrap; }
+  .ob-logo .nm span { color: var(--muted); font-weight: 500; }
+  .scroll.onb { padding-bottom: 132px; }
+  .onbcta { position: absolute; left: 0; right: 0; bottom: 0; z-index: 30;
+    padding: 12px 20px calc(16px + env(safe-area-inset-bottom, 0));
+    background: linear-gradient(rgba(255,255,255,0), var(--surface) 32%); display: flex; flex-direction: column; gap: 10px; }
+  .onbcta .skip { background: none; border: 0; font-size: 13px; color: var(--muted); cursor: pointer; padding: 4px; align-self: center; }
+
+  /* Onboarding progress (above CTA — option B) */
+  .ob-prog { display: flex; flex-direction: column; gap: 7px; }
+  .ob-prog-top { display: flex; align-items: center; justify-content: space-between; font-size: 12px; gap: 10px; white-space: nowrap; }
+  .ob-prog-top span:first-child { font-weight: 700; color: var(--ink); }
+  .ob-prog-top span:last-child { color: var(--muted); }
+  .ob-prog-bar { height: 4px; border-radius: 999px; background: var(--hairline); overflow: hidden; }
+  .ob-prog-bar i { display: block; height: 100%; border-radius: 999px; background: var(--primary); }
+
+  /* Grouped consent (bank-style, compact) */
+  .agree-all { display: flex; align-items: center; gap: 11px; width: 100%; text-align: left; cursor: pointer;
+    font-family: var(--font-ui); background: var(--surface); border: 1px solid var(--hairline-strong); border-radius: var(--r-lg);
+    padding: 14px 16px; }
+  .agree-all .abox { width: 22px; height: 22px; border-radius: 999px; border: 1.5px solid var(--hairline-strong); flex: none;
+    display: grid; place-items: center; color: #fff; font-size: 12px; background: var(--surface); }
+  .agree-all[aria-checked="true"] { border-color: var(--primary); }
+  .agree-all[aria-checked="true"] .abox { background: var(--primary); border-color: var(--primary); }
+  .agree-all .at { font-size: 16px; font-weight: 700; color: var(--ink); }
+
+  .agree-list { display: flex; flex-direction: column; border: 1px solid var(--hairline); border-radius: var(--r-lg); overflow: hidden; }
+  .agree-group + .agree-group { border-top: 1px solid var(--hairline); }
+  .agree-group.opt { background: #FCFCFD; }
+  .agree-row { display: flex; align-items: center; gap: 11px; padding: 0 14px; min-height: 60px; }
+  .abox-btn { background: none; border: 0; cursor: pointer; padding: 8px 0; flex: none; display: grid; place-items: center; }
+  .abox-btn .abox { width: 20px; height: 20px; border-radius: 999px; border: 1.5px solid var(--hairline-strong);
+    display: grid; place-items: center; color: var(--hairline-strong); font-size: 11px; background: var(--surface); }
+  .abox-btn[aria-checked="true"] .abox { background: var(--primary); border-color: var(--primary); color: #fff; }
+  .agree-row .arc { flex: 1; min-width: 0; background: none; border: 0; cursor: pointer; text-align: left;
+    font-family: var(--font-ui); padding: 12px 0; display: flex; flex-direction: column; gap: 2px; }
+  .agree-row .an { font-size: 15px; font-weight: 600; color: var(--ink); display: flex; align-items: center; gap: 7px; }
+  .agree-group.opt .an { color: var(--ink-soft); }
+  .agree-row .areq { font-size: 11px; font-weight: 700; color: var(--primary-strong); }
+  .agree-row .aopt { font-size: 11px; font-weight: 700; color: var(--muted); }
+  .agree-row .ad { font-size: 12.5px; color: var(--muted); }
+  .agree-row .achev { flex: none; background: none; border: 0; cursor: pointer; color: var(--hairline-strong);
+    font-size: 20px; line-height: 1; padding: 10px 2px 10px 8px; transition: transform .15s; }
+  .agree-row .achev.up { transform: rotate(90deg); color: var(--muted); }
+  .agree-detail { padding: 2px 16px 12px 45px; display: flex; flex-direction: column; gap: 9px; }
+  .agree-sub .src { display: flex; flex-direction: column; gap: 1px; }
+  .agree-sub .sn { font-size: 13px; font-weight: 600; color: var(--ink-soft); }
+  .agree-sub .ss { font-size: 12px; color: var(--muted); }
+
+  .hero-title { font-size: 22px; font-weight: 700; line-height: 30px; letter-spacing: -.02em; color: var(--ink); text-wrap: pretty; }
+  .hero-sub { font-size: 14px; line-height: 22px; color: var(--ink-soft); text-wrap: pretty; }
+  .feat { display: flex; align-items: center; gap: 13px; background: var(--surface); border: 1px solid var(--hairline); border-radius: var(--r-xl); padding: 15px 16px; box-shadow: var(--sh-card); }
+  .feat .fi { width: 38px; height: 38px; border-radius: 10px; background: var(--soft); display: grid; place-items: center; flex: none; }
+  .feat .fi svg { width: 20px; height: 20px; color: var(--primary-bank); }
+  .feat .ft { font-size: 15px; font-weight: 700; color: var(--ink); }
+  .feat .fd { font-size: 12.5px; color: var(--muted); margin-top: 2px; }
+
+  /* store info rows */
+  .inforow { display: flex; justify-content: space-between; gap: 14px; padding: 11px 0; border-bottom: 1px solid var(--hairline); font-size: 14px; }
+  .inforow:last-child { border-bottom: 0; }
+  .inforow .ik { color: var(--muted); flex: none; }
+  .inforow .iv { color: var(--ink); font-weight: 600; text-align: right; }
+
+  /* checkbox rows */
+  .check { display: flex; align-items: flex-start; gap: 11px; cursor: pointer; padding: 11px 0; width: 100%; text-align: left; background: none; border: 0; font-family: var(--font-ui); }
+  .check .box { width: 22px; height: 22px; border-radius: 7px; border: 1.5px solid var(--hairline-strong); flex: none; display: grid; place-items: center; color: #fff; font-size: 12px; background: var(--surface); transition: .12s; margin-top: 1px; }
+  .check[aria-checked="true"] .box { background: var(--primary); border-color: var(--primary); }
+  .check .ct { font-size: 14px; color: var(--ink); line-height: 20px; }
+  .check .cd { font-size: 12px; color: var(--muted); margin-top: 2px; line-height: 16px; }
+  .consent-all { background: var(--surface-cool); border-radius: var(--r-lg); padding: 3px 14px; margin-bottom: 6px; }
+  .consent-all .ct { font-weight: 700; }
+  .cgroup-label { font-size: 12px; font-weight: 700; letter-spacing: .03em; color: var(--muted); margin: 10px 2px 0; }
+  .cdetail-toggle { background: none; border: 0; cursor: pointer; font-family: var(--font-ui); font-size: 12.5px; font-weight: 600; color: var(--primary-action); padding: 6px 4px 9px; display: flex; align-items: center; gap: 5px; }
+  .cdetail-toggle .chev { font-size: 9px; }
+  .cdetail { border-top: 1px solid var(--hairline); padding-top: 2px; margin-top: 2px; }
+  .selcard .mark.go { border: 0; color: var(--muted); font-size: 22px; line-height: 1; background: none; place-items: center; }
+  .selcard.link:active { border-color: var(--primary); background: var(--soft); }
+
+  /* data connection (compact rows) */
+  .conn { display: flex; align-items: center; gap: 11px; padding: 11px 0; border-bottom: 1px solid var(--hairline); min-height: 58px; }
+  .conn:last-child { border-bottom: 0; }
+  .conn .cdot { width: 8px; height: 8px; border-radius: 999px; flex: none; }
+  .conn .ci { flex: 1; min-width: 0; display: flex; flex-direction: column; gap: 2px; }
+  .conn .cn { font-size: 14.5px; font-weight: 600; color: var(--ink); }
+  .conn .cs { font-size: 12px; color: var(--muted); line-height: 16px; }
+  .conn .cstate { margin-left: auto; flex: none; }
+  .cdone { display: inline-flex; align-items: center; gap: 6px; font-size: 12.5px; font-weight: 600; color: var(--safe-text); white-space: nowrap; }
+  .cref { font-size: 12.5px; font-weight: 600; color: var(--muted); white-space: nowrap; }
+
+  /* C0 compact connection bar */
+  .connbar { background: var(--surface); border: 1px solid var(--hairline); border-radius: var(--r-md); padding: 12px 14px; }
+  .connbar .cb-row { display: flex; align-items: baseline; justify-content: space-between; gap: 10px; margin-bottom: 9px; }
+  .connbar .cb-label { font-size: 13.5px; font-weight: 700; color: var(--ink); white-space: nowrap; flex: none; }
+  .connbar .cb-note { font-size: 12px; color: var(--muted); white-space: nowrap; overflow: hidden; text-overflow: ellipsis; text-align: right; }
+  .connbar.ok .cb-note { color: var(--safe-text); }
+  .connbar .cb-track { height: 5px; border-radius: 999px; background: var(--hairline); overflow: hidden; }
+  .connbar .cb-track i { display: block; height: 100%; border-radius: 999px; background: var(--primary); transition: width .3s ease; }
+  .connbar.ok .cb-track i { background: var(--safe); }
+  .cdone i { width: 17px; height: 17px; border-radius: 999px; background: var(--safe); display: grid; place-items: center; color: #fff; font-size: 10px; }
+  .cnone { font-size: 12.5px; color: var(--muted); }
+  .cbtn { height: 34px; padding: 0 15px; border-radius: var(--r-pill); border: 1.5px solid var(--primary); background: var(--surface); color: var(--primary); font-family: var(--font-ui); font-size: 13px; font-weight: 700; cursor: pointer; white-space: nowrap; }
+
+  /* analyzing */
+  .analyzing { display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 18px; text-align: center; padding: 40px 24px; height: 100%; }
+  .spin { width: 44px; height: 44px; border-radius: 999px; border: 3px solid var(--soft); border-top-color: var(--primary-bank); animation: spin 1s linear infinite; }
+  @keyframes spin { to { transform: rotate(360deg); } }
+  .an-title { font-size: 19px; font-weight: 700; color: var(--ink); letter-spacing: -.01em; }
+  .an-steps { display: flex; flex-direction: column; gap: 7px; }
+  .an-steps span { font-size: 13.5px; color: var(--ink-soft); }
+
+  /* Bank-style consent list (약관 동의 리스트) — white rows + hairlines, no gray box */
+  .agree { border-top: 1px solid var(--hairline); }
+  .agree-all { display: flex; align-items: center; gap: 12px; padding: 16px 2px; cursor: pointer; background: none; border: 0; width: 100%; text-align: left; font-family: var(--font-ui); }
+  .agree-all .abox { width: 24px; height: 24px; border-radius: 999px; border: 1.5px solid var(--hairline-strong); flex: none; display: grid; place-items: center; color: #fff; font-size: 13px; background: var(--surface); }
+  .agree-all[aria-checked="true"] .abox { background: var(--primary); border-color: var(--primary); }
+  .agree-all .at { font-size: 16px; font-weight: 700; color: var(--ink); display: block; }
+  .agree-all .ad { font-size: 12.5px; color: var(--muted); margin-top: 2px; display: block; }
+  .agree-all > span:last-child { flex: 1; min-width: 0; }
+  .agree-row { display: flex; align-items: center; gap: 12px; padding: 14px 2px; border-top: 1px solid var(--hairline); cursor: pointer; background: none; border-left: 0; border-right: 0; border-bottom: 0; width: 100%; text-align: left; font-family: var(--font-ui); }
+  .agree-row .abox { width: 22px; height: 22px; border-radius: 999px; border: 1.5px solid var(--hairline-strong); flex: none; display: grid; place-items: center; color: var(--hairline-strong); font-size: 12px; background: var(--surface); }
+  .agree-row[aria-checked="true"] .abox { background: var(--primary); border-color: var(--primary); color: #fff; }
+  .agree-row .arc { flex: 1; min-width: 0; }
+  .agree-row .an { font-size: 14.5px; font-weight: 600; color: var(--ink); display: flex; align-items: center; gap: 6px; }
+  .agree-row .areq { font-size: 11px; font-weight: 700; color: var(--primary-strong); }
+  .agree-row .aopt { font-size: 11px; font-weight: 700; color: var(--muted); }
+  .agree-row .ad { font-size: 12.5px; color: var(--muted); margin-top: 2px; line-height: 17px; }
+  .agree-row .achev { flex: none; color: var(--hairline-strong); font-size: 19px; line-height: 1; }
+  .relscore { display: inline-flex; align-items: baseline; gap: 5px; background: var(--surface-cool); border-radius: var(--r-pill); padding: 4px 12px; }
+  .relscore .n { font-family: var(--font-num); font-size: 17px; font-weight: 700; color: var(--primary-strong); font-variant-numeric: tabular-nums; letter-spacing: -.01em; }
+  .relscore .u { font-size: 11px; color: var(--muted); }
+
+  .tabbar[hidden] { display: none; }
+
+  /* ---------- Tab bar ---------- */
+  .tabbar { position: absolute; left: 0; right: 0; bottom: 0; display: flex; background: var(--surface);
+    border-top: 1px solid var(--hairline); padding-bottom: env(safe-area-inset-bottom, 0); z-index: 30; }
+  .tab { flex: 1; background: none; border: 0; cursor: pointer; padding: 10px 0 9px; display: flex; flex-direction: column; align-items: center; gap: 4px; }
+  .tab svg { width: 25px; height: 25px; }
+  .tab .tl { font-size: 12px; font-weight: 500; color: var(--muted); }
+  .tab[aria-selected="true"] .tl { color: var(--primary); font-weight: 700; }
+  .tab[aria-selected="true"] svg { color: var(--primary); }
+  .tab svg { color: var(--muted); }
+
+  /* ---------- Floating AI button + sheet ---------- */
+  .fab { position: absolute; right: 18px; bottom: 84px; z-index: 35; width: 56px; height: 56px; padding: 0; border-radius: 999px;
+    background: var(--navy); color: #fff; border: 0; cursor: pointer; display: grid; place-items: center;
+    box-shadow: 0 6px 18px rgba(23,35,60,.24); }
+  .fab .av { width: 32px; height: 32px; border-radius: 999px; background: var(--primary-bank); display: grid; place-items: center; flex: none; }
+  .fab .av i { width: 12px; height: 12px; border-radius: 999px; background: #fff; }
+  .fab[hidden] { display: none; }
+
+  .scrim { position: absolute; inset: 0; background: rgba(17,24,39,.34); opacity: 0; pointer-events: none; transition: opacity .2s; z-index: 40; }
+  .scrim.on { opacity: 1; pointer-events: auto; }
+  .sheet { position: absolute; left: 0; right: 0; bottom: 0; z-index: 41; background: var(--surface);
+    border-radius: 18px 18px 0 0; box-shadow: var(--sh-float); transform: translateY(102%); transition: transform .26s cubic-bezier(.4,0,.2,1);
+    max-height: 84%; display: flex; flex-direction: column; }
+  .sheet.on { transform: translateY(0); }
+  .sheet .grab { width: 38px; height: 4px; border-radius: 999px; background: var(--hairline-strong); margin: 10px auto 4px; flex: none; }
+  .sheet .shead { display: flex; align-items: center; gap: 10px; padding: 6px 18px 12px; border-bottom: 1px solid var(--hairline); flex: none; }
+  .sheet .shead .av { width: 30px; height: 30px; border-radius: 999px; background: var(--primary-bank); display: grid; place-items: center; }
+  .sheet .shead .av i { width: 11px; height: 11px; border-radius: 999px; background: #fff; }
+  .sheet .shead .st { font-size: 15px; font-weight: 700; color: var(--ink); }
+  .sheet .shead .ss { font-size: 12px; color: var(--muted); }
+  .sheet .shead .x { margin-left: auto; background: none; border: 0; font-size: 19px; color: var(--muted); cursor: pointer; }
+  .sheet .sbody { overflow-y: auto; padding: 14px 18px 20px; display: flex; flex-direction: column; gap: 12px; }
+  .qbtn { text-align: left; background: var(--surface-cool); border: 1px solid var(--hairline); border-radius: var(--r-lg); padding: 12px 14px;
+    font-family: var(--font-ui); font-size: 14px; font-weight: 600; color: var(--ink); cursor: pointer; }
+  /* 신호 자세히 시트 (BottomSheet 디자인) */
+  .hcard[data-action] { cursor: pointer; }
+  .hcard-more { display: flex; align-items: center; gap: 3px; margin-top: 10px; font-size: 13px; font-weight: 600; color: var(--primary); }
+  .sigrow { display: flex; justify-content: space-between; gap: 12px; padding: 9px 0; border-top: 1px solid var(--hairline); font-size: 14px; }
+  .sigrows .sigrow:first-child { border-top: 0; }
+  .sigrow .sk { color: var(--ink); font-weight: 600; }
+  .sigrow .sv { color: var(--ink-soft); }
+  .sigchips { display: flex; flex-wrap: wrap; gap: 6px; }
+  .sigchip { display: inline-flex; align-items: center; gap: 6px; border: 1px solid var(--hairline-strong); border-radius: 999px; padding: 4px 10px; font-size: 12px; color: var(--muted); white-space: nowrap; }
+  .sigchip b { font-weight: 600; color: var(--ink-soft); }
+  .signote { display: flex; align-items: center; gap: 7px; font-size: 12px; color: var(--muted); }
+  .signote i { width: 5px; height: 5px; border-radius: 999px; background: var(--hairline-strong); flex: none; }
+  .ans { background: var(--soft); border-radius: var(--r-lg); padding: 14px; display: flex; flex-direction: column; gap: 10px; }
+  .ans .at { font-size: 14px; line-height: 21px; color: var(--ink); text-wrap: pretty; }
+  .ans .src { font-size: 12px; color: var(--muted); }
+  .ans .src b { color: var(--ink-soft); font-weight: 600; }
+
+  /* Toast */
+  .toast { position: absolute; left: 50%; bottom: 92px; transform: translate(-50%, 16px); z-index: 50;
+    background: var(--navy); color: #fff; font-size: 13px; font-weight: 600; padding: 11px 18px; border-radius: var(--r-pill);
+    box-shadow: 0 8px 22px rgba(23,35,60,.3); opacity: 0; pointer-events: none; transition: opacity .2s, transform .2s; white-space: nowrap; }
+  .toast.on { opacity: 1; transform: translate(-50%, 0); }
+
+  .enter { }
+  @keyframes rise { from { opacity: 0; transform: translateY(8px); } to { opacity: 1; transform: none; } }
+  @media (prefers-reduced-motion: reduce) { .enter { animation: none; } .track > i { transition: none; } }
+
+  /* ============================================================
+     Onboarding review fixes (2026-06-08) — 은행앱 톤, 불투명 CTA
+     ============================================================ */
+  /* 1. Primary CTA: solid blue, never transparent. Disabled = neutral gray
+        (NOT pale blue), so contrast never collapses. */
+  .onbcta { background: linear-gradient(rgba(255,255,255,0), var(--surface) 26%); padding-top: 16px; }
+  .onbcta .btn--primary { background: var(--primary); color: #fff; opacity: 1; box-shadow: none; border-radius: var(--r-xl); }
+  .onbcta .btn--primary:active { filter: brightness(.96); }
+  /* Split CTA: 이전(1/3, quiet) · 다음(2/3, primary blue) */
+  .onbcta .ctarow { display: flex; gap: 10px; align-items: stretch; }
+  .onbcta .ctarow .btn--primary { flex: 1 1 auto; }
+  .btn--back { flex: 0 0 32%; background: var(--surface); color: var(--muted); border: 1px solid var(--hairline-strong); box-shadow: none; border-radius: var(--r-xl); font-weight: 600; }
+  .btn--back:active { filter: brightness(.97); }
+  .btn[disabled], .btn--primary[disabled] {
+    background: #E5E7EB; color: #9AA1AB; border: 1px solid transparent;
+    opacity: 1; box-shadow: none; cursor: not-allowed; filter: none;
+  }
+  .btn[disabled]:active { transform: none; filter: none; }
+
+  /* 2. Progress bar: light-gray track + solid-blue active, clear gap from CTA. */
+  .ob-prog { gap: 9px; margin-bottom: 8px; }
+  .ob-prog-bar { height: 6px; background: #E5E7EB; border-radius: 999px; }
+  .ob-prog-bar i { background: var(--primary); border-radius: 999px; }
+  .ob-prog-top span:first-child { color: var(--ink); font-weight: 700; }
+  .ob-prog-top span:last-child { color: var(--muted); }
+
+  /* 3. Store-info card: even rows, label/value centered on one baseline,
+        tighter vertical rhythm so the card doesn't run long. */
+  .scroll.onb .card:has(.inforow) { padding: 8px 18px; border-radius: var(--r-xl); }
+  .card .inforow { padding: 12px 0; align-items: center; gap: 16px; font-size: 14px; }
+  .card .inforow .ik { color: var(--muted); white-space: nowrap; flex: none; }
+  .card .inforow .iv { font-weight: 700; color: var(--ink); white-space: nowrap; }
+
+  /* 4 + 6. Consent list: clear 3-zone rows (check / content / chevron),
+        all items white (no gray fill on 선택), content-inset dividers. */
+  .agree-list { border: 1px solid var(--hairline); border-radius: var(--r-lg); overflow: hidden; background: var(--surface); }
+  .agree-list .agree-group, .agree-list .agree-group.opt { background: var(--surface); position: relative; }
+  .agree-list .agree-group + .agree-group::before {
+    content: ""; position: absolute; left: 46px; right: 0; top: 0; height: 1px; background: var(--hairline);
+  }
+  .agree-list .agree-row {
+    display: grid; grid-template-columns: 46px 1fr 36px; align-items: center;
+    gap: 0; min-height: 66px; padding: 0; border-top: 0;
+  }
+  .agree-list .abox-btn { width: 46px; height: 100%; padding: 0; display: grid; place-items: center; }
+  .agree-list .arc { padding: 11px 4px 11px 0; gap: 5px; }
+  .agree-list .arc .an { font-size: 15px; font-weight: 700; }
+  .agree-list .arc .ad { font-size: 12.5px; color: var(--muted); line-height: 17px; }
+  .agree-list .achev { width: 36px; height: 100%; display: grid; place-items: center; padding: 0; }
+  .agree-list .agree-detail { padding: 0 16px 14px 46px; }
+
+  /* 5. Check icon — clear bank style. Unchecked = outline circle, white fill,
+        no faint gray check. Checked = solid blue circle + white check. Unified
+        across 전체 동의 + individual rows. */
+  .abox-btn .abox, .agree-all .abox {
+    width: 22px; height: 22px; border: 1.5px solid #D1D5DB; background: var(--surface);
+    color: transparent; font-size: 12px; font-weight: 800;
+  }
+  .abox-btn[aria-checked="true"] .abox, .agree-all[aria-checked="true"] .abox {
+    background: var(--primary); border-color: var(--primary); color: #fff;
+  }
+  /* Store-confirm checkbox (screen 1) — same clarity rules. */
+  .check .box { border: 1.5px solid #D1D5DB; background: var(--surface); color: transparent; }
+  .check[aria-checked="true"] .box { background: var(--primary); border-color: var(--primary); color: #fff; }
+
+  /* 7. Floating help button on main screens — quiet bank style (white +
+        hairline + soft shadow), 도움/상담 tone, clears the tab bar. */
+  .fab {
+    width: 56px; height: 56px; right: 20px; bottom: 88px; padding: 0;
+    background: var(--primary); color: #fff;
+    border: 0; border-radius: 999px;
+    box-shadow: 0 6px 16px rgba(23,105,224,.34);
+  }
+  .fab:active { filter: brightness(.96); }
+  .fab .av { display: none; }
+  .fab svg { display: block; }
+
+  /* ===== Loading / analyzing screen (brand + sequential steps) ===== */
+  .loading { display: flex; flex-direction: column; align-items: center; justify-content: center; height: 100%; padding: 36px 30px; text-align: center; }
+  .load-brand { position: relative; width: 78px; height: 78px; display: grid; place-items: center; margin-bottom: 24px; }
+  .load-ring { position: absolute; inset: 0; border-radius: 999px; border: 2.5px solid var(--soft); border-top-color: var(--primary); animation: spin .9s linear infinite; }
+  .load-mark { display: grid; place-items: center; animation: loadPulse 1.7s ease-in-out infinite; }
+  .load-mark svg { display: block; border-radius: 10px; box-shadow: 0 4px 12px rgba(23,105,224,.22); }
+  @keyframes loadPulse { 0%,100% { transform: scale(1); } 50% { transform: scale(1.05); } }
+  .load-title { font-size: 19px; font-weight: 700; color: var(--ink); letter-spacing: -.01em; }
+  .load-sub { font-size: 12.5px; color: var(--muted); margin-top: 8px; }
+  .load-steps { width: 100%; max-width: 272px; margin: 26px 0 16px; display: flex; flex-direction: column; gap: 8px; }
+  .load-step { display: flex; align-items: center; gap: 12px; padding: 12px 14px; border-radius: var(--r-md); border: 1px solid var(--hairline); background: var(--surface); text-align: left;
+    opacity: 1; transform: translateY(4px); animation: loadStepIn .45s ease forwards; animation-delay: var(--in); }
+  .load-step .lsi { position: relative; width: 18px; height: 18px; flex: none; }
+  .load-step .lsi .lsp { position: absolute; inset: 0; border-radius: 999px; border: 2px solid var(--soft); border-top-color: var(--primary);
+    animation: spin .8s linear infinite, loadFade .25s ease var(--d) forwards; }
+  .load-step .lsi .lsc { position: absolute; inset: 0; display: grid; place-items: center; border-radius: 999px; background: var(--primary); color: #fff;
+    opacity: 0; transform: scale(.5); animation: loadPop .3s cubic-bezier(.2,.7,.3,1.3) var(--d) forwards; }
+  .load-step .lsl { font-size: 13.5px; font-weight: 600; color: var(--muted); white-space: nowrap; animation: loadInk .25s ease var(--d) forwards; }
+  .load-wait { font-size: 12.5px; color: var(--muted); margin-top: 4px; }
+  @keyframes loadStepIn { to { transform: none; } }
+  @keyframes loadFade { to { opacity: 0; } }
+  @keyframes loadPop { to { opacity: 1; transform: none; } }
+  @keyframes loadInk { to { color: var(--ink); } }
+  @media (prefers-reduced-motion: reduce) {
+    .load-ring, .load-mark, .load-step .lsi .lsp { animation: none; }
+    .load-step { opacity: 1; transform: none; animation: none; }
+    .load-step .lsi .lsp { display: none; }
+    .load-step .lsi .lsc { opacity: 1; transform: none; animation: none; }
+    .load-step .lsl { color: var(--ink); animation: none; }
+  }
+
+</style>
+</head>
+<body>
+  <div class="device" id="device">
+    <div class="statusbar">
+      <span class="time">9:41</span>
+      <span class="ind">
+        <svg width="18" height="11" viewBox="0 0 18 11" fill="currentColor" aria-hidden="true"><rect x="0" y="7" width="3" height="4" rx="1"/><rect x="5" y="5" width="3" height="6" rx="1"/><rect x="10" y="2.5" width="3" height="8.5" rx="1"/><rect x="15" y="0" width="3" height="11" rx="1"/></svg>
+        <svg width="16" height="12" viewBox="0 0 16 12" fill="currentColor" aria-hidden="true"><path d="M8 12 .8 4.9a10.2 10.2 0 0 1 14.4 0L8 12Zm0-9.3a7.3 7.3 0 0 0-4.9 1.9l1.5 1.5A5.1 5.1 0 0 1 8 4.8c1.3 0 2.5.5 3.4 1.3l1.5-1.5A7.3 7.3 0 0 0 8 2.7Z"/></svg>
+        <svg width="26" height="13" viewBox="0 0 26 13" aria-hidden="true"><rect x="1" y="1" width="21" height="11" rx="3" fill="none" stroke="currentColor" stroke-opacity=".4" stroke-width="1"/><rect x="3" y="3" width="17" height="7" rx="1.5" fill="currentColor"/><rect x="23.5" y="4.5" width="1.6" height="4" rx="0.8" fill="currentColor" fill-opacity=".5"/></svg>
+      </span>
+    </div>
+    <div id="app"></div>
+    <button class="fab" id="fab" data-action="ai-open" aria-label="도움 · 미리와 함께 확인" hidden>
+      <svg width="34" height="34" viewBox="0 0 56 56" fill="none" aria-hidden="true"><circle cx="28" cy="28" r="15" fill="#FFFFFF"></circle><circle cx="28" cy="28" r="6.5" fill="#1769E0"></circle></svg>
+    </button>
+    <nav class="tabbar" id="tabbar" role="tablist"></nav>
+    <div class="scrim" id="scrim" data-action="ai-close"></div>
+    <section class="sheet" id="sheet" aria-hidden="true"></section>
+    <div class="toast" id="toast"></div>
+    <div class="atour" id="atour" hidden>
+      <div class="atour-hl" id="atour-hl"></div>
+      <div class="atour-card" id="atour-card" role="dialog" aria-modal="true" aria-labelledby="atour-title">
+        <button class="atour-x" type="button" aria-label="닫기">×</button>
+        <div class="atour-title" id="atour-title"></div>
+        <div class="atour-desc"></div>
+        <div class="atour-foot">
+          <span class="atour-count"></span>
+          <div class="atour-btns">
+            <button class="atour-skip" type="button">건너뛰기</button>
+            <button class="atour-back" type="button">이전</button>
+            <button class="atour-next" type="button">다음</button>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+<script>
+(function () {
+  "use strict";
+
+  /* ============ Mock data ============ */
+  var store = { name: "정읍 한식당", owner: "박진철", biz: "한식", region: "전북 정읍시", since: "2019.03" };
+  // 상태: 안정 / 관찰 / 주의 / 집중지원 (데모는 '주의')
+  var STATUS = "주의";
+
+  var statusMap = {
+    "안정":      { cls: "b-safe",    line: "가게 흐름이 안정적이에요" },
+    "관찰":      { cls: "b-watch",   line: "매출 흐름을 조금 더 살펴볼 시점이에요" },
+    "주의":      { cls: "b-caution", line: "부담이 커지기 전에 점검해볼 시점이에요" },
+    "집중지원":  { cls: "b-consult", line: "지금은 도움을 받아볼 시점이에요" }
+  };
+
+  var assess = [
+    { name: "매출 흐름", state: "살펴볼 점", cls: "b-watch",   fill: "var(--watch)",   score: 64, desc: "최근 3개월 매출이 완만히 줄었어요." },
+    { name: "거래 지속성", state: "안정", cls: "b-safe",    fill: "var(--safe)",    score: 88, desc: "전북은행과 5년째 거래를 이어오고 있어요." },
+    { name: "상환 성실도", state: "안정", cls: "b-safe",    fill: "var(--safe)",    score: 95, desc: "대출 상환을 한 번도 늦춘 적이 없어요." },
+    { name: "현금흐름",   state: "주의", cls: "b-caution", fill: "var(--caution)", score: 56, desc: "고정비 부담이 늘어 여유가 조금 줄었어요." }
+  ];
+
+  var sales6 = [ {m:"1월",v:1520},{m:"2월",v:1480},{m:"3월",v:1510},{m:"4월",v:1390},{m:"5월",v:1350},{m:"6월",v:1280} ];
+
+  // C3 상권 비교 — 내 매장 vs 주변 같은 업종(한식) 평균. 우열 판정이 아니라 '맥락' 제공.
+  var areaCompare = [
+    { k: "월매출 흐름", mine: "-8%", area: "-5%", note: "주변도 함께 둔화되는 흐름" },
+    { k: "고정비 비중", mine: "38%", area: "31%", note: "내 매장이 조금 높은 편" },
+    { k: "단골 재방문", mine: "41%", area: "36%", note: "단골이 탄탄한 편이에요" }
+  ];
+
+  var purposes = [
+    { id: "상환조정", t: "상환 일정 조정", d: "이번 달 상환 부담을 낮출 수 있는지 확인해요" },
+    { id: "정책자금", t: "정책자금·지원 확인", d: "업종·지역 기준으로 신청 가능한 지원을 살펴봐요" },
+    { id: "비용점검", t: "비용 구조 점검", d: "임대료·재료비 부담 변화를 함께 정리해요" },
+    { id: "운영자금", t: "운영자금 마련", d: "재료비·인건비 등 단기 운영자금" },
+    { id: "기타",     t: "기타 상담",   d: "위에 없는 내용을 함께 상담하고 싶어요" }
+  ];
+  // 상담 전, 은행이 먼저 제안하는 도움 옵션 (비심사·비판정 톤)
+  var supportCards = [
+    { purpose: "상환조정", t: "상환 일정 조정 상담", d: "이번 달 상환 부담을 낮출 수 있는지 확인해요" },
+    { purpose: "정책자금", t: "정책자금 가능성 확인", d: "업종·지역 기준으로 신청 가능한 지원을 살펴봐요" },
+    { purpose: "비용점검", t: "비용 구조 점검", d: "임대료·재료비 부담 변화를 함께 정리해요" }
+  ];
+  var methods = [ { id: "전화", t: "전화 상담" }, { id: "지점", t: "지점 방문" }, { id: "비대면", t: "비대면 상담" } ];
+  var times = [ "오늘 오후", "내일 오전", "내일 오후", "이번 주 중" ];
+  var contactBy = { "오늘 오후": "오늘 오후 6시 이전", "내일 오전": "내일 오전 중", "내일 오후": "내일 오후 중", "이번 주 중": "이번 주 안에" };
+
+  /* consult form + history */
+  var form = { purpose: null, method: null, time: null, memo: "" };
+  var history = [
+    { purpose: "비용절감 컨설팅", method: "지점 방문", date: "2026.04.12", status: "상담 완료", done: true }
+  ];
+
+  /* ============ helpers ============ */
+  function el(id) { return document.getElementById(id); }
+  function esc(s) { return String(s).replace(/[&<>"]/g, function (c) { return ({ "&":"&amp;","<":"&lt;",">":"&gt;","\"":"&quot;" })[c]; }); }
+  function fmt(n) { return n.toLocaleString("ko-KR"); }
+  function badge(state) {
+    var m = statusMap[state] || statusMap["관찰"];
+    return '<span class="badge ' + m.cls + '"><i></i>' + (state === "집중지원" ? "집중지원 필요" : state) + '</span>';
+  }
+  // Clean straight-line check (SVG) — replaces the ✓ glyph; inherits currentColor
+  // so it stays transparent when unchecked and white/blue when checked.
+  function checkSVG(s) { s = s || 13; return '<svg viewBox="0 0 24 24" width="' + s + '" height="' + s + '" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12.5l4.4 4.4L19 7"/></svg>'; }
+  // MIRI brand mark (watchful dot) — blue rounded square + concentric dot.
+  function miriMark(s) { s = s || 32; return '<svg width="' + s + '" height="' + s + '" viewBox="0 0 56 56" fill="none" aria-hidden="true"><rect x="2" y="2" width="52" height="52" rx="16" fill="#1769E0"/><circle cx="28" cy="28" r="11" fill="#FFFFFF"/><circle cx="28" cy="28" r="4.8" fill="#0A31A8"/></svg>'; }
+  // A loading step row whose spinner resolves to a check at a staggered time.
+  function loadStep(i, label) {
+    var inD = (0.08 + i * 0.12).toFixed(2) + 's';
+    var d = (0.5 + i * 0.42).toFixed(2) + 's';
+    return '<div class="load-step" style="--in:' + inD + ';--d:' + d + '">' +
+      '<span class="lsi"><span class="lsp"></span><span class="lsc">' + checkSVG(12) + '</span></span>' +
+      '<span class="lsl">' + label + '</span></div>';
+  }
+  function chip(label, val) { return '<span class="chip"><i></i><b>' + label + '</b>' + esc(val) + '</span>'; }
+
+  /* ============ Screens ============ */
+  function appbar(opts) {
+    // opts: {title, sub, back, bell}
+    var back = opts.back ? '<button class="back" data-action="back" aria-label="뒤로">‹</button>' : '';
+    var bell = opts.bell ? '<button class="bell" aria-label="알림"><svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M18 8a6 6 0 0 0-12 0c0 7-3 9-3 9h18s-3-2-3-9"/><path d="M13.7 21a2 2 0 0 1-3.4 0"/></svg></button>' : '';
+    return '<div class="appbar">' +
+      '<div class="bankrow">' + brandMark("bar") +
+      '<span class="bankname">전북은행 <span>· 소상공인 지원</span></span></div>' +
+      '<div class="titlerow">' + back + '<div><h1>' + esc(opts.title) + '</h1>' +
+      (opts.sub ? '<div class="sub">' + esc(opts.sub) + '</div>' : '') + '</div>' + bell + '</div>' +
+      '</div>';
+  }
+
+  function screenHome() {
+    var head =
+      '<div class="appbar home-appbar"><div class="bankrow">' + brandMark("bar") +
+      '<span class="bankname">전북은행 <span>· 소상공인 지원</span></span>' +
+      '<div class="appbar-actions">' +
+        '<button class="tourlink" id="app-tour-start" type="button" aria-label="앱 둘러보기"><svg viewBox="0 0 24 24" width="15" height="15" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M2 12s3.6-7 10-7 10 7 10 7-3.6 7-10 7-10-7-10-7Z"/><circle cx="12" cy="12" r="3"/></svg>둘러보기</button>' +
+        '<button class="bell" aria-label="알림"><svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M18 8a6 6 0 0 0-12 0c0 7-3 9-3 9h18s-3-2-3-9"/><path d="M13.7 21a2 2 0 0 1-3.4 0"/></svg></button>' +
+      '</div></div>' +
+      '<div class="titlerow"><div><div class="greet">' + greeting() + '</div><h1>' + esc(store.owner) + ' 사장님</h1>' +
+      '<div class="sub">오늘 가게 흐름, 미리가 함께 보고 있어요</div></div></div></div>';
+
+    // 1) 오늘의 매출 — 사장님이 가장 먼저 보고 싶은 긍정 정보 (hero)
+    var sales =
+      '<div class="todaysale enter" data-action="go" data-arg="diagnosis" role="button" tabindex="0">' +
+        '<div class="ts-head"><span class="ts-label">오늘 매출</span>' +
+          '<span class="live"><i></i>실시간</span></div>' +
+        '<div class="ts-num">' + fmt(874000) + '<span>원</span></div>' +
+        '<div class="ts-sub"><span class="ts-up"><svg viewBox="0 0 24 24" width="14" height="14" fill="none" stroke="currentColor" stroke-width="2.8" stroke-linecap="round" stroke-linejoin="round"><path d="M6 14l6-6 6 6"/></svg>어제 이맘때보다 12%</span>' +
+          '<span class="ts-meta">결제 23건 · 객단가 3.8만원</span></div>' +
+        '<div class="ts-spark">' + spark([42, 55, 48, 61, 52, 67, 71]) + '</div>' +
+      '</div>';
+
+    // 2) 실시간 결제 내역 — 몇 시·어떤 카드·얼마 (방금 들어온 결제)
+    var pays =
+      '<div class="payfeed enter">' +
+        '<div class="pf-head"><span class="pf-title">방금 들어온 결제</span>' +
+          '<button class="pf-all" data-action="go" data-arg="diagnosis">전체 내역<span class="hc">›</span></button></div>' +
+        payRow("오후 8:42", "방금 전", "신한", "신한카드", "#1B4D9B", "23,000", true) +
+        payRow("오후 8:30", "12분 전", "삼성", "삼성카드", "#1428A0", "41,500", false) +
+        payRow("오후 8:04", "38분 전", "KB", "KB국민", "#9A7B12", "11,000", false) +
+        payRow("오후 7:42", "1시간 전", "현금", "현금 결제", "#5B6472", "9,000", false) +
+      '</div>';
+
+    // 3) 이번 주 좋은 소식 — 강점을 칭찬하듯 (긍정)
+    var good =
+      '<div class="goodnews enter">' +
+        '<div class="gn-head"><span class="gn-ic"><svg viewBox="0 0 24 24" width="15" height="15" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M3 17l6-6 4 4 8-8"/><path d="M21 7v5M21 7h-5"/></svg></span><span class="gn-title">이번 주, 잘하고 계세요</span></div>' +
+        goodRow("단골 재방문", "64%", "동네 한식당 평균(52%)보다 높아요") +
+        goodRow("이번 주 손님", "312명", "지난주보다 18명 늘었어요") +
+        goodRow("점심 매출", "꾸준", "최근 2주 안정적으로 유지돼요") +
+      '</div>';
+
+    // 4) 미리 챙기면 좋은 점 — 위험을 '도움 신호'로 차분하게 재구성
+    var headsup =
+      '<div class="headsup enter" data-action="sig-open" role="button" tabindex="0">' +
+        '<div class="hu-top"><span class="hu-ic"><svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 8v5"/><circle cx="12" cy="16.5" r=".4" fill="currentColor"/><path d="M3.5 12a8.5 8.5 0 1 1 17 0 8.5 8.5 0 0 1-17 0Z"/></svg></span>' +
+          '<span class="hu-label">미리 챙기면 좋은 점</span><span class="hu-meta">오늘 09:20</span></div>' +
+        '<div class="hu-title">6월 넷째 주에 결제가 몰려 있어요</div>' +
+        '<div class="hu-desc">식자재·인건비·상환일이 같은 주에 겹쳐요. 미리 보면 부담을 줄일 수 있어요.</div>' +
+        '<div class="hu-actions"><button class="btn btn--primary sm" data-action="go" data-arg="support">부담 줄이는 방법 보기</button>' +
+          '<button class="hu-link" data-action="go" data-arg="consult">상담 연결</button></div>' +
+      '</div>';
+
+    return head + '<div class="scroll"><div class="stack" style="gap:13px">' +
+      sales + pays + good + headsup +
+      '<div class="meta" style="text-align:center;padding:2px 0 2px">전북은행 직원 검토를 거쳐 도움을 안내해요</div>' +
+      '</div></div>';
+  }
+
+  // 작은 막대 스파크라인 (오늘 매출 hero 하단)
+  function spark(vals) {
+    var max = Math.max.apply(null, vals);
+    var bars = vals.map(function (v, i) {
+      var on = i === vals.length - 1 ? ' on' : '';
+      return '<span class="sk-bar' + on + '" style="height:' + Math.round(v / max * 100) + '%"></span>';
+    }).join("");
+    return '<div class="sk">' + bars + '</div><div class="sk-x">최근 7일</div>';
+  }
+
+  // 결제 내역 한 줄
+  function payRow(clock, rel, brandShort, brandName, color, amount, fresh) {
+    return '<div class="payrow' + (fresh ? ' fresh' : '') + '">' +
+      '<span class="pr-brand" style="background:' + color + '">' + brandShort + '</span>' +
+      '<span class="pr-mid"><span class="pr-card">' + brandName + '</span>' +
+        '<span class="pr-time">' + clock + ' · ' + rel + '</span></span>' +
+      '<span class="pr-amt">+' + amount + '<span class="won">원</span></span>' +
+      '</div>';
+  }
+
+  // 좋은 소식 한 줄
+  function goodRow(label, val, note) {
+    return '<div class="goodrow">' +
+      '<span class="gr-check">' + checkSVG(13) + '</span>' +
+      '<span class="gr-mid"><span class="gr-label">' + label + '</span><span class="gr-note">' + note + '</span></span>' +
+      '<span class="gr-val">' + val + '</span>' +
+      '</div>';
+  }
+
+  function greeting() {
+    var h = new Date().getHours();
+    if (h < 6) return "편안한 밤 보내세요";
+    if (h < 11) return "좋은 아침이에요";
+    if (h < 17) return "안녕하세요";
+    if (h < 21) return "오늘도 고생 많으셨어요";
+    return "편안한 저녁 보내세요";
+  }
+
+  function tile(label, status, state) {
+    return '<div class="tile"><div class="tl"><i class="' + state + '"></i>' + label + '</div>' +
+      '<div class="ts">' + status + '</div></div>';
+  }
+
+  function kpiRow(k, num, delta) {
+    return '<div class="kpi"><span class="k">' + k + '</span><span class="v">' +
+      '<span class="num">' + num + '</span><span class="delta">' + delta + '</span></span></div>';
+  }
+
+  function screenSupport() {
+    var cards = supportCards.map(function (s) {
+      return '<button class="selcard link" data-action="support-pick" data-arg="' + s.purpose + '">' +
+        '<span><span class="st">' + s.t + '</span><span class="sd">' + s.d + '</span></span>' +
+        '<span class="mark go">›</span></button>';
+    }).join("");
+    return appbar({ title: "부담 줄이는 방법", sub: "상담 전에 함께 살펴봐요", back: true }) +
+      '<div class="scroll"><div class="stack">' +
+        '<div class="card soft enter">' +
+          '<div class="lead">상담 전에, 도움이 될 만한 방법을 먼저 모아봤어요</div>' +
+          '<div class="para" style="margin-top:8px">심사나 판정이 아니라, 사장님 상황에서 부담을 낮출 수 있는 방향을 함께 살펴보는 단계예요.</div>' +
+        '</div>' +
+        '<div class="field"><label>이런 방법이 있어요</label><div class="selectgrid">' + cards + '</div></div>' +
+        '<div class="card soft">' +
+          '<div class="para" style="color:var(--ink-soft)">원하는 방법을 고르면 전북은행 담당자와 상담으로 이어져요. 고르기 어려우면 전체 상담으로 시작해도 괜찮아요.</div>' +
+        '</div>' +
+        '<button class="btn btn--secondary" data-action="go" data-arg="consult">전체 상담으로 시작하기</button>' +
+        '<div class="meta" style="text-align:center;padding:2px 0">제안은 참고용이에요. 실제 도움은 상담에서 함께 정해요</div>' +
+      '</div></div>';
+  }
+
+  function screenDiagnosis() {
+    var maxv = Math.max.apply(null, sales6.map(function (d) { return d.v; }));
+    var bars = sales6.map(function (d, i) {
+      var on = i === sales6.length - 1;
+      var h = Math.round((d.v / maxv) * 86) + 6;
+      return '<div class="col' + (on ? ' on' : '') + '"><div class="bar" style="height:' + h + 'px"></div><div class="mlabel">' + d.m + '</div></div>';
+    }).join("");
+
+    var items = assess.map(function (a) {
+      return '<div class="assess">' +
+        '<div class="row1"><span class="name">' + a.name + '</span>' +
+        '<span class="badge ' + a.cls + ' sm"><i></i>' + a.state + '</span></div>' +
+        '<div class="track"><i style="width:' + a.score + '%;--fill:' + a.fill + '"></i></div>' +
+        '<div class="desc">' + a.desc + '</div>' +
+      '</div>';
+    }).join("");
+
+    return appbar({ title: "가게 흐름 점검", sub: store.name + " · 이번 달 가게 흐름 정리", bell: true }) +
+      '<div class="scroll"><div class="stack">' +
+        '<div class="card soft enter">' +
+          '<div style="display:flex;align-items:center;gap:8px;margin-bottom:8px">' + badge(STATUS) + '</div>' +
+          '<div class="lead">매출과 비용 흐름을 함께 점검해볼 시점이에요</div>' +
+          '<div class="para" style="margin-top:8px">지난달보다 매출은 낮아지고 고정비 부담은 조금 커졌어요. 다만 거래·상환 관계는 탄탄해서, 지금 점검하면 충분히 대비할 수 있어요.</div>' +
+        '</div>' +
+
+        '<div class="card">' +
+          '<div class="seclabel" style="margin:0 0 4px">함께 살펴본 항목</div>' + items +
+        '</div>' +
+
+        '<div class="card">' +
+          '<div style="display:flex;align-items:center;justify-content:space-between;margin-bottom:2px">' +
+            '<div class="seclabel" style="margin:0">최근 6개월 매출</div>' +
+            '<span class="meta">단위 · 만원</span>' +
+          '</div>' +
+          '<div class="chart">' + bars + '</div>' +
+        '</div>' +
+
+        '<div class="card">' +
+          '<div style="display:flex;align-items:center;justify-content:space-between;margin-bottom:10px">' +
+            '<div class="seclabel" style="margin:0">주변 상권 비교</div>' +
+            '<span class="meta">정읍 · 한식 기준</span>' +
+          '</div>' +
+          '<div class="cmp-head"><span></span><span class="cmp-mine">내 매장</span><span class="cmp-area">주변 평균</span></div>' +
+          areaCompare.map(function (c) {
+            return '<div class="cmp-row">' +
+              '<span class="cmp-k">' + c.k + '</span>' +
+              '<span class="cmp-v mine">' + c.mine + '</span>' +
+              '<span class="cmp-v">' + c.area + '</span>' +
+              '<span class="cmp-note">' + c.note + '</span>' +
+            '</div>';
+          }).join("") +
+          '<div class="meta" style="margin-top:10px">잘잘못을 따지는 게 아니라, 주변 흐름과 함께 보기 위한 참고예요.</div>' +
+        '</div>' +
+
+        '<div class="card">' +
+          '<div class="seclabel" style="margin:0 0 12px">왜 이렇게 봤는지</div>' +
+          '<div class="whylist">' +
+            whyItem("매출", "최근 6개월 완만히 감소", "월 평균 약 3%씩 줄어들었어요.") +
+            whyItem("고정비", "비중이 늘어났어요", "임대료·재료비 등이 매출 대비 높아졌어요.") +
+            whyItem("상권", "주변도 함께 둔화", "인근 한식 상권이 전반적으로 완만한 흐름이에요.") +
+          '</div>' +
+          '<div class="whyfoot">' +
+            '<span><b>근거</b> 카드매출·정산·상권</span>' +
+            '<span><b>분석 범위</b> 매출·상권</span>' +
+          '</div>' +
+        '</div>' +
+
+        '<div class="infobox">' +
+          '<div class="seclabel" style="margin:0 0 6px;color:var(--primary-strong)">다음 단계</div>' +
+          '<div class="para" style="color:var(--ink-soft)">대출보다 먼저 부담을 줄이는 방법을 함께 확인해요. 전북은행 담당자와 사장님 상황에 맞춰 상담할 수 있어요.</div>' +
+        '</div>' +
+
+        '<button class="btn btn--primary" data-action="go" data-arg="support">부담 줄이는 방법 보기</button>' +
+        '<div class="meta" style="text-align:center;padding:2px 0">실제 지원 가능 여부는 상담을 통해 함께 확인해요</div>' +
+      '</div></div>';
+  }
+
+  function whyItem(tag, lead, detail) {
+    return '<div class="why">' +
+      '<span class="why-tag">' + tag + '</span>' +
+      '<div class="why-body"><div class="why-lead">' + lead + '</div>' +
+      '<div class="why-detail">' + detail + '</div></div></div>';
+  }
+
+  function reason(t) {
+    return '<li style="display:flex;gap:9px;font-size:14px;line-height:21px;color:var(--ink-soft)">' +
+      '<span style="color:var(--primary-action);margin-top:1px">·</span><span style="text-wrap:pretty">' + t + '</span></li>';
+  }
+
+  function screenConsult() {
+    var pCards = purposes.map(function (p) {
+      var on = form.purpose === p.id;
+      return '<button class="selcard" aria-pressed="' + on + '" data-action="pick-purpose" data-arg="' + p.id + '">' +
+        '<span><span class="st">' + p.t + '</span><span class="sd">' + p.d + '</span></span>' +
+        '<span class="mark">' + (on ? checkSVG(13) : "") + '</span></button>';
+    }).join("");
+
+    var mSegs = methods.map(function (m) {
+      return '<button class="seg" aria-pressed="' + (form.method === m.id) + '" data-action="pick-method" data-arg="' + m.id + '">' + m.t + '</button>';
+    }).join("");
+
+    var tChips = times.map(function (t) {
+      return '<button class="tchip" aria-pressed="' + (form.time === t) + '" data-action="pick-time" data-arg="' + t + '">' + t + '</button>';
+    }).join("");
+
+    var ready = form.purpose && form.method && form.time;
+    var pName = form.purpose ? purposes.filter(function (p) { return p.id === form.purpose; })[0].t : "선택 전";
+
+    var summary =
+      '<div class="summary">' +
+        srow("상담 목적", form.purpose ? pName : "—") +
+        srow("상담 방식", form.method ? (methods.filter(function(m){return m.id===form.method;})[0].t) : "—") +
+        srow("희망 시간", form.time || "—") +
+      '</div>';
+
+    return appbar({ title: "상담 신청", sub: "필요한 도움을 선택해 주세요", back: true }) +
+      '<div class="scroll"><div class="stack">' +
+        '<div class="field"><label>어떤 도움이 필요하세요?</label><div class="selectgrid">' + pCards + '</div></div>' +
+        '<div class="field"><label>상담 방식</label><div class="segs">' + mSegs + '</div></div>' +
+        '<div class="field"><label>희망 상담 시간</label><div class="timechips">' + tChips + '</div></div>' +
+        '<div class="field"><label>요청 메모 <span style="color:var(--muted);font-weight:500">(선택)</span></label>' +
+          '<textarea class="memo" id="memo" placeholder="상담 시 함께 보고 싶은 내용을 적어주세요" data-action="memo">' + esc(form.memo) + '</textarea></div>' +
+        '<div class="seclabel" style="margin-top:4px">신청 요약</div>' + summary +
+        '<button class="btn btn--primary" data-action="submit" ' + (ready ? "" : "disabled") + '>상담 신청하기</button>' +
+        '<div class="meta" style="text-align:center;padding:2px 0">신청 전 전북은행 담당자가 내용을 먼저 확인해요</div>' +
+      '</div></div>';
+  }
+  function srow(k, v) { return '<div class="srow"><span class="sk">' + k + '</span><span class="sv">' + esc(v) + '</span></div>'; }
+
+  function screenComplete() {
+    var last = history[0] || { purpose: "—", method: "—", time: "—" };
+    var pName = last.purpose;
+    return '<div class="scroll" style="padding-top:14px"><div class="stack">' +
+      '<div class="done-hero enter">' +
+        '<div class="done-check"><svg viewBox="0 0 24 24" fill="none"><path d="M5 12.5l4.2 4.2L19 7" stroke="#005EB0" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/></svg></div>' +
+        '<div><div class="done-title">상담 신청이 접수됐어요</div>' +
+        '<div class="para" style="margin-top:6px">전북은행 담당자가 사장님 상황을 확인한 뒤 연락드릴 예정이에요.</div></div>' +
+      '</div>' +
+
+      '<div class="card">' +
+        '<div class="seclabel" style="margin:0 0 8px">신청 내용</div>' +
+        '<div class="summary" style="background:transparent;padding:0">' +
+          srow("상담 목적", pName) + srow("상담 방식", last.method) + srow("희망 시간", last.time) +
+          (form.memo ? srow("요청 메모", form.memo) : "") +
+        '</div>' +
+      '</div>' +
+
+      '<div class="card">' +
+        '<div class="seclabel" style="margin:0 0 10px">다음 단계</div>' +
+        '<div class="steps">' +
+          stepRow("1", "담당자 배정", "전북은행 정읍지점 관계금융 담당이 배정돼요") +
+          stepRow("2", "연락", (contactBy[last.time] || "이번 주 안에") + " 연락드릴 예정이에요") +
+          stepRow("3", "조건 확인", "사장님 상황에 맞는 지원 방법을 함께 확인해요") +
+        '</div>' +
+      '</div>' +
+
+      '<div class="card soft">' +
+        '<div class="seclabel" style="margin:0 0 8px;color:var(--primary-strong)">준비하면 좋은 자료</div>' +
+        '<div class="docs">' +
+          '<span class="doc">사업자등록증</span><span class="doc">최근 매출자료</span>' +
+          '<span class="doc">입출금 내역</span><span class="doc">기존 대출 자료</span>' +
+        '</div>' +
+      '</div>' +
+
+      '<button class="btn btn--primary" data-action="go" data-arg="home">홈으로 돌아가기</button>' +
+      '<button class="btn btn--secondary" data-action="go" data-arg="info">상담 내역 보기</button>' +
+      '<div style="height:8px"></div>' +
+    '</div></div>';
+  }
+  function stepRow(n, t, d) {
+    return '<div class="step"><span class="n">' + n + '</span><span><span class="stt">' + t + '</span><div class="std">' + d + '</div></span></div>';
+  }
+
+  function screenInfo() {
+    var hist = history.length ? history.map(function (h) {
+      var st = h.done ? '<span class="badge b-safe sm"><i></i>상담 완료</span>' : '<span class="badge b-consult sm"><i></i>접수됨</span>';
+      return '<div class="hitem">' +
+        '<div class="h1"><span class="hp">' + esc(h.purpose) + '</span>' + st + '</div>' +
+        '<div class="hm">' + esc(h.method) + ' · ' + esc(h.date) + (h.time ? ' · 희망 ' + esc(h.time) : "") + '</div>' +
+      '</div>';
+    }).join("") : '<div class="empty" style="padding:20px">아직 신청한 상담이 없어요.</div>';
+
+    var connView = [
+      ["전북은행 대출·계좌 정보", "대출·계좌·상환 정보", "done"],
+      ["운영·매출 데이터", "월매출·원가·순익 흐름", "done"],
+      ["상권·공공 데이터", "상권·인구 변화", "done"],
+      ["리뷰·채용 등 공개 운영 신호", "공개된 정보가 있을 때만 참고", "none"]
+    ].map(function (c) {
+      var dotc = c[2] === "done" ? "var(--safe)" : "var(--hairline-strong)";
+      var right = c[2] === "done" ? '<span class="cdone"><i>' + checkSVG(10) + '</i>연결 완료</span>' : '<span class="cnone">선택 · 미연결</span>';
+      return '<div class="conn"><span class="cdot" style="background:' + dotc + '"></span>' +
+        '<span><span class="cn">' + c[0] + '</span><div class="cs">' + c[1] + '</div></span>' +
+        '<span class="cstate">' + right + '</span></div>';
+    }).join("");
+
+    return appbar({ title: "내 정보", sub: store.name, bell: true }) +
+      '<div class="scroll"><div class="stack">' +
+        loyaltyHero() +
+        '<div class="card">' +
+          '<div class="seclabel" style="margin:0 0 10px">상담 내역</div>' +
+          '<div class="stack">' + hist + '</div>' +
+        '</div>' +
+        '<div class="card">' +
+          '<div class="seclabel" style="margin:0 0 4px">매장 정보</div>' +
+          '<div class="inforow"><span class="ik">대표자</span><span class="iv">' + store.owner + ' 사장님</span></div>' +
+          '<div class="inforow"><span class="ik">업종 · 지역</span><span class="iv">' + store.biz + ' · ' + store.region + '</span></div>' +
+          '<div class="inforow"><span class="ik">사업자번호</span><span class="iv">123-**-****</span></div>' +
+        '</div>' +
+        '<div class="card">' +
+          '<div class="seclabel" style="margin:0 0 2px">데이터 연동 상태</div>' + connView +
+        '</div>' +
+        '<button class="card linkcard" data-action="go" data-arg="consentDetail" type="button">' +
+          '<div class="lc-main"><div class="lc-title">동의 범위</div>' +
+            '<div class="lc-sub">필수 6개 항목 동의 · 선택 항목은 미동의</div></div>' +
+          '<span class="lc-go">›</span>' +
+        '</button>' +
+        '<button class="btn btn--ghost" data-action="restart">서비스 소개 다시 보기</button>' +
+        '<div style="height:4px"></div>' +
+      '</div></div>';
+  }
+
+  // 전북은행과의 거래 연차 — 오래된 고객일수록 특별하게 느껴지도록
+  function loyaltyYears() { return 5; }
+  function loyaltyHero() {
+    var yrs = loyaltyYears();
+    return '<div class="loyal">' +
+      '<div class="loyal-top">' +
+        '<span class="loyal-emblem">' +
+          '<svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="9" r="5.2"/><path d="M8.5 13.5 7 22l5-2.6L17 22l-1.5-8.5"/></svg>' +
+        '</span>' +
+        '<span class="loyal-since">' + store.since.split(".")[0] + '년부터 함께</span>' +
+      '</div>' +
+      '<div class="loyal-headline">전북은행과 <b>' + yrs + '년째</b> 함께하고 있어요</div>' +
+      '<div class="loyal-sub">' + store.owner + ' 사장님, 오래 믿고 거래해 주셔서 고맙습니다. 더 가까이에서 챙겨드릴게요.</div>' +
+      '<div class="loyal-perks">' +
+        '<span class="perk"><i>' + checkSVG(9) + '</i>관계금융 우대 상담</span>' +
+        '<span class="perk"><i>' + checkSVG(9) + '</i>전담 담당자 연결</span>' +
+      '</div>' +
+    '</div>';
+  }
+
+  function screenConsentDetail() {
+    var consentView = consentReq.map(function (c) {
+      return '<div class="conn" style="padding:11px 0"><span class="cdot" style="background:var(--safe)"></span>' +
+        '<span><span class="cn" style="font-weight:600;font-size:14px">' + c[0] + '</span><div class="cs">' + c[1] + '</div></span>' +
+        '<span class="cstate"><span class="cdone"><i>' + checkSVG(10) + '</i>동의</span></span></div>';
+    }).join("") +
+    '<div class="conn" style="padding:11px 0"><span class="cdot" style="background:var(--hairline-strong)"></span>' +
+      '<span><span class="cn" style="font-weight:600;font-size:14px;color:var(--ink-soft)">리뷰·채용 등 공개 운영 신호</span><div class="cs">선택 · 공개된 정보가 있을 때만</div></span>' +
+      '<span class="cstate"><span class="cnone">미연결</span></span></div>' +
+    '<div class="conn" style="padding:11px 0"><span class="cdot" style="background:var(--hairline-strong)"></span>' +
+      '<span><span class="cn" style="font-weight:600;font-size:14px;color:var(--ink-soft)">혜택·마케팅 알림</span><div class="cs">선택</div></span>' +
+      '<span class="cstate"><span class="cnone">미동의</span></span></div>';
+
+    return appbar({ title: "동의 범위", sub: "동의한 항목을 모아 보여드려요", back: true }) +
+      '<div class="scroll"><div class="stack">' +
+        '<div class="card soft">' +
+          '<div class="lead" style="font-size:16px">동의한 목적 안에서만 살펴봐요</div>' +
+          '<div class="para" style="margin-top:8px">미리는 아래 동의 범위를 벗어난 데이터는 보지 않아요. 동의는 언제든 상담을 통해 바꿀 수 있어요.</div>' +
+        '</div>' +
+        '<div class="card">' +
+          '<div class="seclabel" style="margin:0 0 2px">필수 동의 · 6개</div>' + consentView +
+        '</div>' +
+        '<div class="meta" style="text-align:center;padding:2px 0">동의 변경·철회는 전북은행 상담으로 도와드려요</div>' +
+        '<div style="height:4px"></div>' +
+      '</div></div>';
+  }
+
+  /* ============ Onboarding (C0-1 ~ C0-4) ============ */
+  var storeInfo = [
+    ["매장명", store.name], ["대표자", store.owner], ["업종", store.biz], ["지역", store.region],
+    ["주소", "전북 정읍시 수성동 ***"], ["사업자번호", "123-**-****"], ["개업일", store.since], ["전북은행 대출", "보유 확인됨"]
+  ];
+  var consentReq = [
+    ["서비스 이용약관", "미리 서비스 이용 기본 약관"],
+    ["개인정보 수집·이용", "본인·사업자 식별"],
+    ["신용정보·여신정보 활용", "대출 보유·상환 부담 확인"],
+    ["사업자·매장정보 활용", "매장명·업종·주소·개업일"],
+    ["운영·매출 데이터 활용", "월매출·원가·순익 흐름 확인"],
+    ["상권·공공 데이터 확인", "업종 밀집도·인구·상권 변화"]
+  ];
+  // 그룹형 동의 — 메인 row 3개(필수·데이터 연결·선택), 세부는 chevron으로 펼침
+  var consentGroups = [
+    { id: "req",  label: "필수 동의",      req: true,  sum: "서비스 이용약관 · 개인정보 · 신용정보", items: [
+      ["서비스 이용약관", "미리 서비스 이용 기본 약관"],
+      ["개인정보 수집·이용", "본인·사업자 식별"],
+      ["신용정보·사업자정보 활용", "대출 보유·상환·매장 정보"]
+    ]},
+    { id: "data", label: "데이터 연결 동의", req: true,  sum: "매출·정산 · 상권·공공 데이터", items: [
+      ["매출·정산 데이터", "월매출·원가·순익 흐름"],
+      ["상권·공공 데이터", "업종 밀집도·인구·상권 변화"]
+    ]},
+    { id: "opt",  label: "선택 동의",      req: false, sum: "공개 운영 신호 · 혜택 알림", items: [
+      ["공개 운영 신호 참고", "공개된 정보가 있을 때만 참고"],
+      ["혜택·마케팅 알림", "지원사업·혜택·이벤트 안내"]
+    ]}
+  ];
+  var consentExt = ["리뷰·채용 등 공개 운영 신호", "공개된 정보가 있을 때만 참고해요"];
+  var dataConns = [
+    { id: "bank", n: "전북은행 대출·계좌 정보", s: "대출·계좌·상환 정보" },
+    { id: "sales", n: "운영·매출 데이터", s: "월매출·원가·순익 흐름" },
+    { id: "area", n: "상권·공공 데이터", s: "상권·폐업률·인구 변화" },
+    { id: "ext", n: "리뷰·채용 등 공개 운영 신호", s: "공개된 정보가 있을 때만 참고 · 선택 연결" }
+  ];
+  var ob = {
+    storeOk: false,
+    cg: { req: false, data: false, opt: false },     // 그룹별 동의 (전체 항목 일괄)
+    cgOpen: { req: false, data: false, opt: false },  // 그룹별 세부 펼침
+    conns: { bank: "done", sales: "connect", area: "connect", ext: "none" },
+    analyzing: false
+  };
+  function obAllReq() { return ob.cg.req && ob.cg.data; }            // CTA 활성 = 필수 두 그룹
+  function obAllChecked() { return ob.cg.req && ob.cg.data && ob.cg.opt; } // 전체 동의 상태
+  function obConnReady() { return ob.conns.bank === "done" && ob.conns.sales === "done" && ob.conns.area === "done"; }
+
+  /* ===== BRAND LOGO SLOT =====================================================
+     실제 로고는 나중에 추가. 교체 지점은 여기 한 곳뿐 — brandMark() 내부의
+     '<i><b></b></i>' 를 실제 마크로 바꾸면 헤더 3곳에 한 번에 반영됨. 예:
+       return '<span class="' + cls + '" data-logo-slot>'
+         + '<img src="assets/miri-mark.svg" alt="" style="width:100%;height:100%">'
+         + '</span>';
+     variant: 'bar' = 앱바 18px(.bankmark) · 'logo' = 온보딩 30px(.ob-logo .m).
+     CSS/크기는 기존 클래스를 그대로 쓰므로 현재 모양 변화 없음. ======= */
+  function brandMark(variant) {
+    var cls = variant === "logo" ? "m" : "bankmark";
+    return '<span class="' + cls + '" data-logo-slot><i><b></b></i></span>';
+  }
+
+  function obHead(step, back) {
+    // Back is now a split bottom button (see obBack); the header shows only the brand.
+    return '<div class="ob-head"><div class="ob-top">' +
+      '<div class="ob-logo" style="margin-top:0">' + brandMark("logo") +
+      '<span class="nm">전북은행 소상공인 지원</span></div></div></div>';
+  }
+
+  /* Less-prominent 이전 button, paired with the primary CTA as a 1/3 · 2/3 split row. */
+  function obBack() {
+    return '<button class="btn btn--back" data-action="back" aria-label="이전 단계">이전</button>';
+  }
+
+  /* 4-step stepper, rendered directly above the onboarding CTA button. */
+  function stepDots(step) {
+    var d = '';
+    for (var i = 1; i <= 4; i++) d += '<i class="' + (i === step ? "on" : "") + '"></i>';
+    return '<div class="ob-dots" role="img" aria-label="' + step + '단계 / 4단계">' + d + '</div>';
+  }
+
+  function screenOnboard1() {
+    var s1 = '<svg viewBox="0 0 24 24" fill="none"><path d="M4 19V5m5 14V9m5 10v-6m5 6V7" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"/></svg>';
+    var s2 = '<svg viewBox="0 0 24 24" fill="none"><path d="M20 10c0 4.4-5.2 9.1-7.3 11a1 1 0 0 1-1.4 0C9.2 19.1 4 14.4 4 10a8 8 0 1 1 16 0Z" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round"/><circle cx="12" cy="10" r="2.6" stroke="currentColor" stroke-width="1.8"/></svg>';
+    var s3 = '<svg viewBox="0 0 24 24" fill="none"><circle cx="12" cy="12" r="9" stroke="currentColor" stroke-width="1.8"/><circle cx="12" cy="12" r="3.4" stroke="currentColor" stroke-width="1.8"/><path d="m5.7 5.7 3 3M15.3 15.3l3 3M18.3 5.7l-3 3M8.7 15.3l-3 3" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"/></svg>';
+    function feat(svg, t, d) { return '<div class="feat"><span class="fi">' + svg + '</span><span><span class="ft">' + t + '</span><div class="fd">' + d + '</div></span></div>'; }
+    return obHead(1, false) +
+      '<div class="scroll onb"><div class="stack" style="gap:16px">' +
+        '<div style="margin-top:8px">' +
+          '<div class="hero-title">사장님 가게 상황을<br>미리 알려드려요</div>' +
+          '<div class="hero-sub" style="margin-top:10px">매출·상권·운영 변화를 함께 보고, 부담이 커지기 전에 필요한 지원을 연결해 드려요.</div>' +
+        '</div>' +
+        feat(s1, "매출 흐름 확인", "이번 달 매출·원가·순익을 쉽게") +
+        feat(s2, "상권 변화 확인", "주변 같은 업종과 비교해서") +
+        feat(s3, "맞춤 지원 연결", "받을 수 있는 지원·상담을 먼저") +
+      '</div></div>' +
+      '<div class="onbcta">' +
+        stepDots(1) +
+        '<button class="btn btn--primary" data-action="go" data-arg="onboard2">시작하기</button>' +
+        '<button class="skip" data-action="ob-skip">먼저 둘러볼게요</button>' +
+      '</div>';
+  }
+
+  function screenOnboard2() {
+    var rows = storeInfo.map(function (r) { return '<div class="inforow"><span class="ik">' + r[0] + '</span><span class="iv">' + r[1] + '</span></div>'; }).join("");
+    return obHead(2, true) +
+      '<div class="scroll onb"><div class="stack">' +
+        '<div style="margin-top:6px"><div class="hero-title" style="font-size:22px;line-height:30px">함께 살펴볼 매장을<br>확인해 주세요</div>' +
+        '<div class="hero-sub" style="margin-top:8px;font-size:14px">전북은행에 등록된 사업자 정보를 불러왔어요.</div></div>' +
+        '<div class="card">' + rows + '</div>' +
+        '<button class="check" aria-checked="' + ob.storeOk + '" data-action="ob-storeok">' +
+          '<span class="box">' + checkSVG(13) + '</span><span class="ct" style="font-weight:600">이 매장 정보가 맞습니다</span></button>' +
+        '<button class="btn btn--ghost" data-action="ob-storebad">정보가 달라요</button>' +
+      '</div></div>' +
+      '<div class="onbcta">' +
+        stepDots(2) +
+        '<div class="ctarow">' + obBack() +
+        '<button class="btn btn--primary" data-action="go" data-arg="onboard3" ' + (ob.storeOk ? "" : "disabled") + '>이 매장으로 시작하기</button></div>' +
+      '</div>';
+  }
+
+  function screenOnboard3() {
+    var reqDone = obAllReq();
+    var allChecked = obAllChecked();
+    var groups = consentGroups.map(function (g) {
+      var on = ob.cg[g.id];
+      var open = ob.cgOpen[g.id];
+      var tag = g.req ? '<span class="areq">필수</span>' : '<span class="aopt">선택</span>';
+      var sub = g.items.map(function (it) {
+        return '<div class="agree-sub"><span class="src"><span class="sn">' + it[0] + '</span><span class="ss">' + it[1] + '</span></span></div>';
+      }).join("");
+      return '<div class="agree-group' + (g.req ? "" : " opt") + '">' +
+        '<div class="agree-row">' +
+          '<button class="abox-btn" aria-checked="' + on + '" data-action="ob-cg" data-arg="' + g.id + '" aria-label="' + g.label + ' 동의"><span class="abox">' + checkSVG(13) + '</span></button>' +
+          '<button class="arc" data-action="ob-cg-open" data-arg="' + g.id + '" aria-expanded="' + open + '">' +
+            '<span class="an">' + g.label + ' ' + tag + '</span>' +
+            '<span class="ad">' + g.sum + '</span></button>' +
+          '<button class="achev' + (open ? " up" : "") + '" data-action="ob-cg-open" data-arg="' + g.id + '" aria-label="세부 항목">›</button>' +
+        '</div>' +
+        (open ? '<div class="agree-detail">' + sub + '</div>' : '') +
+      '</div>';
+    }).join("");
+
+    var progress =
+      '<div class="ob-prog"><div class="ob-prog-top"><span>3/4 정보 동의</span><span>다음 · 데이터 연결</span></div>' +
+      '<div class="ob-prog-bar"><i style="width:75%"></i></div></div>';
+
+    return obHead(3, true) +
+      '<div class="scroll onb"><div class="stack" style="gap:12px">' +
+        '<div style="margin-top:4px"><div class="hero-title" style="font-size:21px;line-height:29px">정보 이용에 동의해 주세요</div>' +
+        '<div class="hero-sub" style="margin-top:6px;font-size:13.5px">서비스 이용에 필요한 최소한의 동의예요. 동의한 목적 안에서만 사용해요.</div></div>' +
+
+        '<button class="agree-all" aria-checked="' + allChecked + '" data-action="ob-consent-all">' +
+          '<span class="abox">' + checkSVG(13) + '</span><span class="at">전체 동의</span></button>' +
+
+        '<div class="agree-list">' + groups + '</div>' +
+        '<div class="meta" style="margin:0 2px">선택 항목은 동의하지 않아도 서비스를 이용할 수 있어요.</div>' +
+      '</div></div>' +
+      '<div class="onbcta">' +
+        progress +
+        '<div class="ctarow">' + obBack() +
+        '<button class="btn btn--primary" data-action="go" data-arg="onboard4" ' + (reqDone ? "" : "disabled") + '>동의하고 연결하기</button></div>' +
+      '</div>';
+  }
+
+  function screenOnboard4() {
+    if (ob.analyzing) {
+      return '<div class="loading">' +
+        '<div class="load-brand"><span class="load-ring"></span><span class="load-mark">' + miriMark(34) + '</span></div>' +
+        '<div class="load-title">가게 상황을 함께 살펴보고 있어요</div>' +
+        '<div class="load-sub">동의한 데이터만 안전하게 확인해요</div>' +
+        '<div class="load-steps">' +
+          loadStep(0, '매출 흐름 확인') +
+          loadStep(1, '주변 상권 비교') +
+          loadStep(2, '도움될 만한 지원 찾기') +
+        '</div>' +
+        '<div class="load-wait">잠시만 기다려 주세요</div>' +
+      '</div>';
+    }
+    var rows = dataConns.map(function (c) {
+      var st = ob.conns[c.id];
+      var dotc, right;
+      if (c.id === "ext") { dotc = "var(--hairline-strong)"; right = '<span class="cref">선택 참고</span>'; }
+      else if (st === "done") { dotc = "var(--safe)"; right = '<span class="cdone"><i>' + checkSVG(10) + '</i>연결됨</span>'; }
+      else { dotc = "var(--watch)"; right = '<button class="cbtn" data-action="ob-connect" data-arg="' + c.id + '">연결</button>'; }
+      return '<div class="conn"><span class="cdot" style="background:' + dotc + '"></span>' +
+        '<span class="ci"><span class="cn">' + c.n + '</span><span class="cs">' + c.s + '</span></span>' +
+        '<span class="cstate">' + right + '</span></div>';
+    }).join("");
+    var reqIds = ["bank", "sales", "area"];
+    var nDone = reqIds.filter(function (id) { return ob.conns[id] === "done"; }).length;
+    var allDone = nDone === reqIds.length;
+    var progPct = Math.round((nDone / reqIds.length) * 100);
+    var progress =
+      '<div class="connbar' + (allDone ? " ok" : "") + '">' +
+        '<div class="cb-row"><span class="cb-label">필수 데이터 ' + nDone + '/' + reqIds.length + (allDone ? ' 연결 완료' : ' 연결') + '</span>' +
+        '<span class="cb-note">' + (allDone ? "함께 살펴볼 준비가 됐어요" : "남은 항목을 연결해 주세요") + '</span></div>' +
+        '<div class="cb-track"><i style="width:' + progPct + '%"></i></div>' +
+      '</div>';
+    return obHead(4, true) +
+      '<div class="scroll onb"><div class="stack" style="gap:12px">' +
+        '<div style="margin-top:4px"><div class="hero-title" style="font-size:21px;line-height:29px">데이터를 연결해요</div>' +
+        '<div class="hero-sub" style="margin-top:6px;font-size:13.5px">필요한 정보만 연결하고,<br>공개 정보는 선택적으로 참고해요.</div></div>' +
+        progress +
+        '<div class="card" style="padding:2px 16px">' + rows + '</div>' +
+      '</div></div>' +
+      '<div class="onbcta">' +
+        '<div class="meta" style="text-align:center;margin-bottom:2px">동의한 데이터만 함께 살펴볼 때 사용해요</div>' +
+        '<div class="ctarow">' + obBack() +
+        '<button class="btn btn--primary" data-action="ob-analyze" ' + (obConnReady() ? "" : "disabled") + '>함께 살펴보기 시작</button></div>' +
+      '</div>';
+  }
+
+  /* ============ Tab bar ============ */
+  var TABS = [
+    { id: "home",      label: "홈",   icon: '<path d="M3 9.8 12 3l9 6.8V20a1 1 0 0 1-1 1H4a1 1 0 0 1-1-1z" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round" fill="none"/><path d="M9.5 21v-6h5v6" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round" fill="none"/>' },
+    { id: "diagnosis", label: "진단", icon: '<path d="M22 12h-4l-3 9L9 3l-3 9H2" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" fill="none"/>' },
+    { id: "consult",   label: "상담", icon: '<path d="M21 11.5a8.5 8.5 0 0 1-12.4 7.55L3 21l1.95-5.6A8.5 8.5 0 1 1 21 11.5Z" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round" fill="none"/>' },
+    { id: "info",      label: "내정보", icon: '<circle cx="12" cy="8" r="3.6" stroke="currentColor" stroke-width="1.8" fill="none"/><path d="M5.5 20a6.5 6.5 0 0 1 13 0" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" fill="none"/>' }
+  ];
+  function tabFor(screen) {
+    if (screen === "complete" || screen === "support") return "consult";
+    return screen;
+  }
+  function renderTabs(screen) {
+    var active = tabFor(screen);
+    el("tabbar").innerHTML = TABS.map(function (t) {
+      return '<button class="tab" role="tab" aria-selected="' + (t.id === active) + '" data-action="go" data-arg="' + t.id + '">' +
+        '<svg viewBox="0 0 24 24">' + t.icon + '</svg><span class="tl">' + t.label + '</span></button>';
+    }).join("");
+  }
+
+  /* ============ AI sheet ============ */
+  var aiQuestions = {
+    home: [
+      { q: "이번 주 챙길 게 있어요?", a: "이번 주는 부가세 납부일과 식자재 대금 결제일이 겹쳐요. 잠시 잔액 부담이 커질 수 있어, 상담 예약을 도와드릴게요.", src: "결제 일정 · 현금흐름", go: "consult", goLabel: "상담 예약 도와줘" },
+      { q: "오늘 상태가 무슨 뜻이에요?", a: "매출이 지난달보다 조금 낮아지고 고정비 부담이 커진 시점이에요. 걱정보다는 '미리 점검' 안내로 봐주세요.", src: "월매출 · 고정비", go: "diagnosis", goLabel: "가게 흐름 보기" },
+      { q: "받을 수 있는 지원이 있어요?", a: "새 대출보다 상환 부담을 줄이는 방법(만기연장·상환방식 조정)을 먼저 확인하면 좋아요. 상담으로 가능 여부를 봐드려요.", src: "상환 부담 · 지원 매칭", go: "consult", goLabel: "상담 신청하기" }
+    ],
+    diagnosis: [
+      { q: "이번 달 매출이 왜 줄었어요?", a: "최근 6개월간 매출이 완만히 줄었고, 주변 한식 상권도 함께 둔화되는 흐름이에요. 우리 가게만의 문제라기보다 상권 흐름이 함께 반영된 부분이 있어요.", src: "월매출 흐름 · 상권 비교", go: "consult", goLabel: "맞춤 상담 신청" },
+      { q: "지금 가장 먼저 뭘 해야 해요?", a: "대출을 늘리기보다, 고정비 부담을 점검하고 상환 일정을 조정할 수 있는지 먼저 확인해보면 좋아요. 상담에서 함께 정리할 수 있어요.", src: "현금흐름 · 상환 부담", go: "consult", goLabel: "상담 신청하기" }
+    ],
+    info: [
+      { q: "내 데이터는 어디에 쓰여요?", a: "동의하신 매출·상권·전북은행 거래 정보를 살펴볼 때만 사용해요. 동의 범위 밖의 데이터는 쓰지 않아요.", src: "데이터 사용 안내", go: "home", goLabel: "홈으로" }
+    ],
+    complete: [
+      { q: "이제 뭐를 준비하면 돼요?", a: "사업자등록증·최근 매출자료·입출금 내역을 미리 챙겨두시면 상담이 한결 빨라져요. 필수는 아니에요.", src: "상담 준비 안내", go: "info", goLabel: "상담 내역 보기" },
+      { q: "연락은 언제 와요?", a: "희망하신 시간에 맞춰 정읍지점 담당자가 연락드려요. 일정이 바뀌면 알림으로 먼저 안내해 드려요.", src: "상담 일정 안내", go: "home", goLabel: "홈으로" }
+    ]
+  };
+
+  function openAI() {
+    var ctx = current;
+    if (!aiQuestions[ctx] || !aiQuestions[ctx].length) ctx = "home";
+    var qs = aiQuestions[ctx] || aiQuestions.home;
+    el("sheet").innerHTML =
+      '<div class="grab"></div>' +
+      '<div class="shead"><span class="av"><i></i></span>' +
+        '<div><div class="st">미리 도우미</div><div class="ss">사장님 상황을 함께 보고 답해요</div></div>' +
+        '<button class="x" data-action="ai-close" aria-label="닫기">✕</button></div>' +
+      '<div class="sbody" id="sbody">' +
+        '<div class="meta">이런 걸 물어볼 수 있어요</div>' +
+        qs.map(function (item, i) { return '<button class="qbtn" data-action="ai-ask" data-arg="' + i + '">' + item.q + '</button>'; }).join("") +
+      '</div>';
+    el("sheet").__qs = qs;
+    el("sheet").setAttribute("aria-hidden", "false");
+    el("sheet").classList.add("on");
+    el("scrim").classList.add("on");
+  }
+  function closeAI() {
+    el("sheet").classList.remove("on");
+    el("scrim").classList.remove("on");
+    el("sheet").setAttribute("aria-hidden", "true");
+  }
+  function sigRow(k, v) { return '<div class="sigrow"><span class="sk">' + k + '</span><span class="sv">' + v + '</span></div>'; }
+  function sigChip(k, v) { return '<span class="sigchip"><b>' + k + '</b>' + v + '</span>'; }
+  function openSignalSheet() {
+    el("sheet").innerHTML =
+      '<div class="grab"></div>' +
+      '<div class="shead"><div><div class="st">이번 주 살펴볼 점</div><div class="ss">연결된 데이터를 기준으로 살펴봤어요</div></div>' +
+        '<button class="x" data-action="ai-close" aria-label="닫기">✕</button></div>' +
+      '<div class="sbody">' +
+        '<div class="para" style="color:var(--ink-soft)">고정비와 결제일이 겹쳐 이번 주 현금흐름이 빡빡해질 수 있어요. 부담이 커지기 전에 함께 살펴보면 좋아요.</div>' +
+        '<div class="sigrows">' +
+          sigRow("카드매출", "지난달 대비 -8%") +
+          sigRow("고정비", "부담 증가 · 6월 넷째 주 집중") +
+          sigRow("거래 신뢰", "5년 · 정산 지연 없음") +
+        '</div>' +
+        '<div class="sigchips">' + sigChip("출처", "카드매출·정산") + sigChip("동의 범위", "운영·매출 분석") + sigChip("최근 업데이트", "오늘 09:20") + '</div>' +
+        '<div class="signote"><i></i>신청 전 전북은행 직원이 함께 확인해 드려요.</div>' +
+        '<button class="btn btn--primary" data-action="ai-go" data-arg="consult">상담으로 같이 확인</button>' +
+      '</div>';
+    el("sheet").setAttribute("aria-hidden", "false");
+    el("sheet").classList.add("on");
+    el("scrim").classList.add("on");
+  }
+  function aiAsk(i) {
+    var qs = el("sheet").__qs || [];
+    var item = qs[i]; if (!item) return;
+    var body = el("sbody");
+    // remove suggestion buttons after first ask, keep conversation tidy
+    var ans = document.createElement("div");
+    ans.className = "ans enter";
+    ans.innerHTML = '<div class="at"><b style="font-weight:700">' + esc(item.q) + '</b></div>' +
+      '<div class="at">' + esc(item.a) + '</div>' +
+      '<div class="src">확인한 근거 · <b>' + esc(item.src) + '</b></div>' +
+      '<button class="btn btn--primary sm" style="width:100%" data-action="ai-go" data-arg="' + item.go + '">' + item.goLabel + '</button>';
+    body.appendChild(ans);
+    body.scrollTop = body.scrollHeight;
+  }
+
+  /* ============ Toast ============ */
+  var toastT;
+  function toast(msg) {
+    var t = el("toast"); t.textContent = msg; t.classList.add("on");
+    clearTimeout(toastT); toastT = setTimeout(function () { t.classList.remove("on"); }, 2200);
+  }
+
+  /* ============ Router ============ */
+  var current = "home";
+  var screens = {
+    onboard1: screenOnboard1, onboard2: screenOnboard2, onboard3: screenOnboard3, onboard4: screenOnboard4,
+    home: screenHome, diagnosis: screenDiagnosis, support: screenSupport, consult: screenConsult, complete: screenComplete, info: screenInfo, consentDetail: screenConsentDetail
+  };
+
+  var lastScreen = null;
+  function render() {
+    // Preserve scroll position across in-screen re-renders (e.g. consent
+    // toggles); only jump to top when the screen itself changes.
+    var prevSc = el("app").querySelector(".scroll");
+    var prevScroll = prevSc ? prevSc.scrollTop : 0;
+    var fn = screens[current] || screenHome;
+    el("app").innerHTML = fn();
+    var isOb = current.indexOf("onboard") === 0;
+    el("tabbar").hidden = isOb;
+    if (!isOb) renderTabs(current);
+    el("fab").hidden = isOb;
+    var sc = el("app").querySelector(".scroll");
+    if (sc) sc.scrollTop = (current === lastScreen) ? prevScroll : 0;
+    lastScreen = current;
+  }
+  function go(screen) {
+    if (!screens[screen]) screen = "home";
+    current = screen;
+    if (location.hash !== "#" + screen) { history_push(screen); } else { render(); }
+  }
+  function history_push(screen) { location.hash = screen; } // triggers hashchange -> render
+
+  window.addEventListener("hashchange", function () {
+    var s = location.hash.replace("#", "") || "home";
+    if (!screens[s]) s = "home";
+    current = s; render();
+  });
+
+  /* ============ Events ============ */
+  el("device").addEventListener("click", function (e) {
+    var t = e.target.closest("[data-action]"); if (!t) return;
+    var action = t.getAttribute("data-action");
+    var arg = t.getAttribute("data-arg");
+
+    if (action === "go") { closeAI(); go(arg); return; }
+    if (action === "back") { closeAI(); historyBack(); return; }
+    if (action === "ai-open") { openAI(); return; }
+    if (action === "sig-open") { openSignalSheet(); return; }
+    if (action === "ai-close") { closeAI(); return; }
+    if (action === "ai-ask") { aiAsk(parseInt(arg, 10)); return; }
+    if (action === "ai-go") { closeAI(); go(arg); return; }
+
+    if (action === "pick-purpose") { form.purpose = (form.purpose === arg ? null : arg); render(); return; }
+    if (action === "support-pick") { form.purpose = arg; go("consult"); return; }
+    if (action === "pick-method") { form.method = (form.method === arg ? null : arg); render(); return; }
+    if (action === "pick-time") { form.time = (form.time === arg ? null : arg); render(); return; }
+    if (action === "submit") { submitConsult(); return; }
+
+    if (action === "ob-skip") { closeAI(); go("home"); return; }
+    if (action === "ob-storeok") { ob.storeOk = !ob.storeOk; render(); return; }
+    if (action === "ob-storebad") { toast("등록된 사업자 정보를 먼저 확인해 주세요"); return; }
+    if (action === "ob-consent-all") { var nv = !obAllChecked(); ob.cg.req = nv; ob.cg.data = nv; ob.cg.opt = nv; render(); return; }
+    if (action === "ob-cg") { ob.cg[arg] = !ob.cg[arg]; render(); return; }
+    if (action === "ob-cg-open") { ob.cgOpen[arg] = !ob.cgOpen[arg]; render(); return; }
+    if (action === "ob-connect") { ob.conns[arg] = "done"; render(); return; }
+    if (action === "ob-analyze") { if (!obConnReady()) return; ob.analyzing = true; render(); setTimeout(function () { ob.analyzing = false; go("home"); }, 2000); return; }
+    if (action === "restart") { closeAI(); ob.analyzing = false; go("onboard1"); return; }
+  });
+
+  // keep memo text without full re-render
+  el("device").addEventListener("input", function (e) {
+    var t = e.target.closest("[data-action='memo']"); if (!t) return;
+    form.memo = t.value;
+  });
+
+  function historyBack() {
+    var map = { onboard2: "onboard1", onboard3: "onboard2", onboard4: "onboard3", support: "home", consult: "support", diagnosis: "home", info: "home", complete: "home" };
+    go(map[current] || "home");
+  }
+
+  function submitConsult() {
+    if (!(form.purpose && form.method && form.time)) return;
+    var pName = purposes.filter(function (p) { return p.id === form.purpose; })[0].t;
+    var mName = methods.filter(function (m) { return m.id === form.method; })[0].t;
+    var d = new Date();
+    var date = d.getFullYear() + "." + String(d.getMonth() + 1).padStart(2, "0") + "." + String(d.getDate()).padStart(2, "0");
+    history.unshift({ purpose: pName, method: mName, time: form.time, date: date, status: "접수됨", done: false });
+    go("complete");
+  }
+
+  /* ============ boot ============ */
+  var start = location.hash.replace("#", "");
+  current = screens[start] ? start : "onboard1";
+  render();
+})();
+</script>
+
+<!-- ============ In-app guided tour (centered card + spotlight) ============ -->
+<style>
+  .apptour { display: inline-flex; align-items: center; gap: 4px; height: 28px; padding: 0 10px; border-radius: 999px;
+    border: 1px solid var(--hairline-strong); background: var(--surface); color: var(--ink-soft);
+    font-family: var(--font-ui); font-size: 12px; font-weight: 600; cursor: pointer; flex: none; white-space: nowrap; }
+  .apptour svg { display: block; }
+
+  #atour[hidden] { display: none; }
+  #atour { position: absolute; inset: 0; z-index: 60; }
+  #atour-hl { position: absolute; border-radius: 14px; pointer-events: none;
+    background: rgba(23,105,224,.10); border: 2.5px solid var(--primary);
+    box-shadow: 0 0 0 9999px rgba(15,23,42,.58), 0 0 0 5px rgba(23,105,224,.22);
+    transition: top .28s cubic-bezier(.4,0,.2,1), left .28s cubic-bezier(.4,0,.2,1), width .28s cubic-bezier(.4,0,.2,1), height .28s cubic-bezier(.4,0,.2,1); }
+  #atour-card { position: absolute; left: 18px; right: 18px; z-index: 61;
+    background: var(--surface); border-radius: 18px; box-shadow: 0 20px 50px rgba(15,23,42,.34);
+    padding: 22px 20px 18px; transition: top .28s cubic-bezier(.4,0,.2,1), bottom .28s cubic-bezier(.4,0,.2,1); }
+  #atour-card .atour-x { position: absolute; top: 13px; right: 13px; width: 28px; height: 28px; display: grid; place-items: center;
+    border: 0; background: none; color: var(--muted); font-size: 20px; line-height: 1; cursor: pointer; border-radius: 8px; }
+  #atour-card .atour-x:hover { background: var(--surface-cool); color: var(--ink); }
+  #atour-card .atour-title { font-size: 19px; font-weight: 700; letter-spacing: -.01em; color: var(--ink); padding-right: 26px; line-height: 26px; word-break: keep-all; }
+  #atour-card .atour-desc { font-size: 14.5px; line-height: 22px; color: var(--ink-soft); margin-top: 9px; text-wrap: pretty; word-break: keep-all; }
+  #atour-card .atour-foot { display: flex; align-items: center; justify-content: space-between; gap: 12px; margin-top: 20px; }
+  #atour-card .atour-count { font-size: 12.5px; font-weight: 600; color: var(--muted); font-variant-numeric: tabular-nums; }
+  #atour-card .atour-btns { display: flex; align-items: center; gap: 8px; }
+  #atour-card .atour-btns button { font-family: var(--font-ui); cursor: pointer; border-radius: 9px; font-weight: 600; white-space: nowrap; }
+  #atour-card .atour-skip { background: none; border: 0; color: var(--muted); font-size: 13px; padding: 8px 6px; }
+  #atour-card .atour-back { background: var(--surface); border: 1px solid var(--hairline-strong); color: var(--ink-soft); font-size: 14px; padding: 9px 14px; }
+  #atour-card .atour-next { background: var(--primary); border: 1px solid transparent; color: #fff; font-size: 14px; padding: 9px 18px; }
+  #atour-card .atour-next:active { filter: brightness(.96); }
+  #atour-card .atour-back[hidden] { display: none; }
+</style>
+<script>
+  (function () {
+    var STEPS = [
+      { sel: '#app .todaysale', title: '오늘 매출, 바로 확인', desc: '가게 문 열면 오늘 매출과 어제 비교를 실시간으로 보여드려요.' },
+      { sel: '#app .payfeed', title: '방금 들어온 결제', desc: '몇 시에 어떤 카드로 얼마가 결제됐는지 바로바로 확인할 수 있어요.' },
+      { sel: '#tabbar', title: '아래 메뉴로 이동', desc: '홈·진단·상담·내정보를 여기서 오갑니다. 지금 보는 화면이 파랗게 표시돼요.' },
+      { sel: '#fab', title: '미리 도우미', desc: '궁금한 게 있으면 눌러 바로 물어보세요. 동의한 데이터만 안전하게 함께 살펴봐요.' }
+    ];
+    var DONE_KEY = 'miri_app_tour_done_v1';
+    var i = 0, autoShown = false;
+    var atour = document.getElementById('atour');
+    var hl = document.getElementById('atour-hl');
+    var card = document.getElementById('atour-card');
+    var elTitle = card.querySelector('.atour-title');
+    var elDesc = card.querySelector('.atour-desc');
+    var elCount = card.querySelector('.atour-count');
+    var bBack = card.querySelector('.atour-back');
+    var bNext = card.querySelector('.atour-next');
+    var bSkip = card.querySelector('.atour-skip');
+    var bX = card.querySelector('.atour-x');
+    var device = document.getElementById('device');
+
+    function isHome() { return !!document.querySelector('#app .todaysale'); }
+    function target(step) { try { return document.querySelector(step.sel); } catch (e) { return null; } }
+
+    function place(step) {
+      var t = target(step);
+      if (!t) { next(); return; }
+      var dr = device.getBoundingClientRect();
+      var scale = (dr.width / 402) || 1;
+      var r = t.getBoundingClientRect();
+      var pad = 7;
+      var top = (r.top - dr.top) / scale - pad;
+      var left = (r.left - dr.left) / scale - pad;
+      var w = r.width / scale + pad * 2;
+      var h = r.height / scale + pad * 2;
+      if (left < 6) { w += left - 6; left = 6; }
+      if (left + w > 396) w = 396 - left;
+      hl.style.top = top + 'px'; hl.style.left = left + 'px';
+      hl.style.width = w + 'px'; hl.style.height = h + 'px';
+      // Anchor the card NEAR the highlight: just above a bottom-half target,
+      // just below a top-half target — clamped so it never leaves the phone.
+      var hlTop = top, hlBottom = top + h;          // logical px within device
+      var ch = card.offsetHeight || 168;
+      var gap = 16, topSafe = 70, botSafe = 88;     // keep clear of status bar / tab bar
+      var cy = hlTop + h / 2;
+      var cardTop;
+      if (cy >= 437) {
+        // target in bottom half → card above it
+        cardTop = hlTop - gap - ch;
+        if (cardTop < topSafe) cardTop = topSafe;
+      } else {
+        // target in top half → card below it
+        cardTop = hlBottom + gap;
+        var maxTop = 874 - botSafe - ch;
+        if (cardTop > maxTop) cardTop = maxTop;
+      }
+      card.style.top = cardTop + 'px';
+      card.style.bottom = 'auto';
+    }
+
+    function render() {
+      var step = STEPS[i];
+      elTitle.textContent = step.title;
+      elDesc.textContent = step.desc;
+      elCount.textContent = (i + 1) + ' / ' + STEPS.length;
+      bBack.hidden = i === 0;
+      bNext.textContent = i === STEPS.length - 1 ? '완료' : '다음';
+      bSkip.style.visibility = i === STEPS.length - 1 ? 'hidden' : 'visible';
+      place(step);
+    }
+    function open() { if (!isHome()) return; i = 0; atour.hidden = false; render(); setTimeout(function () { place(STEPS[i]); }, 40); }
+    function close() { atour.hidden = true; try { localStorage.setItem(DONE_KEY, '1'); } catch (e) {} }
+    function next() { if (i < STEPS.length - 1) { i++; render(); } else close(); }
+    function back() { if (i > 0) { i--; render(); } }
+
+    bNext.addEventListener('click', next);
+    bBack.addEventListener('click', back);
+    bSkip.addEventListener('click', close);
+    bX.addEventListener('click', close);
+    document.addEventListener('click', function (e) {
+      if (e.target.closest && e.target.closest('#app-tour-start')) { e.preventDefault(); e.stopPropagation(); open(); }
+    });
+    document.addEventListener('keydown', function (e) {
+      if (atour.hidden) return;
+      if (e.key === 'Escape') close();
+      else if (e.key === 'ArrowRight') next();
+      else if (e.key === 'ArrowLeft') back();
+    });
+    window.addEventListener('resize', function () { if (!atour.hidden) place(STEPS[i]); });
+
+    // Auto-start once the home screen first appears, if the tour hasn't run.
+    var seen = false; try { seen = localStorage.getItem(DONE_KEY) === '1'; } catch (e) {}
+    if (!seen) {
+      var obs = new MutationObserver(function () {
+        if (!autoShown && atour.hidden && isHome()) { autoShown = true; setTimeout(open, 450); }
+      });
+      obs.observe(document.getElementById('app'), { childList: true, subtree: true });
+      if (isHome()) { autoShown = true; setTimeout(open, 600); }
+    }
+  })();
+</script>
+<script>
+  /* Scale the fixed-size phone (#device, 402×874) to fit any viewport while
+     keeping the iPhone ratio + real text proportions. Shrinks only; never enlarges. */
+  (function () {
+    function fit() {
+      var d = document.getElementById('device');
+      if (!d) return;
+      var vv = window.visualViewport;
+      var vw = Math.min(
+        document.documentElement.clientWidth || 1e9,
+        window.innerWidth || 1e9,
+        vv && vv.width ? vv.width : 1e9
+      );
+      var vh = Math.min(
+        document.documentElement.clientHeight || 1e9,
+        window.innerHeight || 1e9,
+        vv && vv.height ? vv.height : 1e9
+      );
+      if (vw > 5000 || vh > 5000) return; // no reliable measure yet
+      // Leave a small top + bottom gap so the whole phone (incl. bottom CTA)
+      // always fits; anchored to top-center so it sits high and consistently.
+      var s = Math.min((vw - 24) / 402, (vh - 32) / 874, 1);
+      if (s > 0) d.style.transform = 'translateX(-50%) scale(' + s + ')';
+    }
+    window.addEventListener('resize', fit);
+    window.addEventListener('load', fit);
+    if (window.visualViewport) {
+      window.visualViewport.addEventListener('resize', fit);
+      window.visualViewport.addEventListener('scroll', fit);
+    }
+    if (window.ResizeObserver) {
+      try { new ResizeObserver(fit).observe(document.documentElement); } catch (e) {}
+    }
+    fit();
+    // Keep re-fitting briefly: the preview iframe can settle to its final size
+    // after first paint.
+    var n = 0, iv = setInterval(function () { fit(); if (++n > 25) clearInterval(iv); }, 150);
+  })();
+</script>
+</body>
+</html>

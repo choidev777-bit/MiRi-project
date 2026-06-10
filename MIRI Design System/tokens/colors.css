@@ -1,0 +1,91 @@
+/* MIRI — Color tokens
+   "은행 안의 AI, AI처럼 튀는 은행이 아님."
+   Calm, trustworthy financial blues. Signal colors are an ASSISTIVE layer —
+   never communicate state by color alone; always pair with a text badge. */
+
+:root {
+  /* ---- Brand blues ---- */
+  --miri-primary: #1769E0;        /* core action blue — customer CTA, active states */
+  --miri-primary-strong: #0A31A8; /* JB trust blue — dashboard headers, emphasis */
+  --miri-primary-bank: #005EB0;   /* Jeonbuk bank blue — financial / official areas */
+  --miri-primary-action: #118CCF; /* links, secondary CTA, small desktop buttons */
+  --miri-accent-sky: #00B2FF;     /* chart selection / limited highlight only */
+  --miri-accent-mint: #18A058;    /* positive accent */
+
+  /* ---- Surfaces ----
+     SOURCE OF TRUTH for surface values. The customer app sits on WHITE; the
+     staff console sits on a light-gray work surface (#F1F2F4) carrying white
+     cards — the JB-group back-office look. (Original brief uploads/miri_design.md
+     proposed a warm #F4F6FA ground; that is now legacy — see readme.md.) */
+  --miri-surface: #FFFFFF;        /* customer cards, dashboard panels */
+  --miri-surface-warm: #FFFFFF;   /* customer app ground — white; sections separated by hierarchy + hairlines, not color */
+  --miri-surface-staff: #F1F2F4;  /* employee console work surface (back-office gray) */
+  --miri-surface-cool: #F1F2F4;   /* = staff ground; also source/consent chip fill */
+  --miri-soft: #EAF4FF;           /* soft blue fill — selected / coach surfaces */
+  --miri-dashboard-navy: #17233C; /* employee sidebar / dark chrome */
+
+  /* ---- Text ---- */
+  --miri-ink: #1F2933;            /* titles & body */
+  --miri-ink-soft: #4B5563;       /* secondary copy */
+  --miri-muted: #666666;          /* meta, captions */
+  --miri-on-dark: #FFFFFF;        /* text on navy / primary */
+  --miri-on-dark-soft: #AEB9CC;   /* muted text on navy */
+
+  /* ---- Lines ---- */
+  --miri-hairline: #E5E5E5;       /* card borders, table dividers */
+  --miri-hairline-strong: #D4D9E0;
+
+  /* ---- Signal: safe (좋아요 / 정상) ---- */
+  --miri-safe: #18A058;
+  --miri-safe-text: #0B6B3A;
+  --miri-safe-bg: #EAF8F0;
+
+  /* ---- Signal: watch (살펴볼 점 / 관찰) ---- */
+  --miri-watch: #ECA400;       /* vivid golden amber — brightened to sit with brand blue */
+  --miri-watch-text: #8A5A00;
+  --miri-watch-bg: #FFF7DB;
+
+  /* ---- Signal: caution (이번 주 확인 / 주의) ---- */
+  --miri-caution: #F4731E;     /* vivid orange — brightened to sit with brand blue */
+  --miri-caution-text: #B04A00;
+  --miri-caution-bg: #FFF0E5;
+
+  /* ---- Signal: risk (도움 필요 신호 / 우선 개입) ---- */
+  /* On customer screens, never expose "risk" directly — soften the copy. */
+  --miri-risk: #D93025;
+  --miri-risk-text: #A32018;
+  --miri-risk-bg: #FDECEC;
+
+  /* ---- Customer-side calm "let's talk" tone ----
+     On customer screens the most-severe state is NEVER red. It is reframed as
+     a calm, official bank-blue invitation ("도움 필요 신호 → 상담으로 확인"),
+     so it reads as support, not a 위험/경고/부실/연체 alarm. */
+  --miri-consult: #005EB0;        /* = primary-bank */
+  --miri-consult-text: #0A31A8;   /* = primary-strong, readable on white */
+  --miri-consult-bg: #E4EEF8;     /* calm blue tint — customer "상담으로 확인" surfaces */
+
+  /* ---- Focus ring (accessibility) ----
+     Every interactive element (button, clickable row, filter, checkbox) shows a
+     visible focus ring on keyboard focus. Use the .miri-focusable utility from
+     tokens/interaction.css, or apply these tokens directly in :focus-visible. */
+  --miri-focus: var(--miri-primary);     /* ring color — official action blue */
+  --focus-ring-width: 2px;
+  --focus-ring-offset: 2px;
+
+  /* ---- Semantic aliases ---- */
+  --text-primary: var(--miri-ink);
+  --text-secondary: var(--miri-ink-soft);
+  --text-muted: var(--miri-muted);
+  --surface-page: var(--miri-surface-warm);       /* customer ground (white) */
+  --surface-staff-ground: var(--miri-surface-staff); /* staff console ground (#F1F2F4) */
+  --surface-card: var(--miri-surface);
+  --surface-panel: var(--miri-surface-cool);
+  --border-hairline: var(--miri-hairline);
+  --focus-ring: var(--miri-focus);
+  /* Official JB / Jeonbuk bank brand areas (chrome, headers, sidebar, KPI emphasis) */
+  --brand-official: var(--miri-primary-bank);
+  --brand-official-strong: var(--miri-primary-strong);
+  /* primary blue is reserved for CTAs and active states only */
+  --action-primary: var(--miri-primary);
+  --action-primary-hover: var(--miri-primary-strong);
+}

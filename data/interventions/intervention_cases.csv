@@ -1,0 +1,6 @@
+﻿intervention_id,borrower_id,intervention_type,recommended_product_id,intervention_at,approved_by_rm,rm_id,rm_name,outcome_status,next_action,score_merge_status,before_score_12m,after_score_12m,delta_score_12m,score_note
+INT-001,B-HERO-001,부담완화 상담,loan119_private_business_2026,2025-11-15,true,RM-001,최연준,partial_recovery,4주 후 현금흐름 재점검,merged,0.8267,0.4564,-0.3703,before=2026-02(개입직전달) after=2026-06(최신달) · build_scores 실점수
+INT-002,B-HERO-002,창업초기 컨설팅,jeonbuk_marketing_delivery_support_2026,2025-11-20,true,RM-002,김설빈,improving,마케팅 지원 신청 확인,merged,0.7458,0.4304,-0.3154,before=2026-02(개입직전달) after=2026-06(최신달) · build_scores 실점수
+INT-003,B-HERO-004,대환·채무조정 검토,kamco_new_start_fund_2026,2025-11-25,true,RM-002,김설빈,monitoring,상환부담 완화안 추가 검토,merged,0.7483,0.6459,-0.1024,before=2026-02(개입직전달) after=2026-06(최신달) · build_scores 실점수
+INT-004,B-HERO-003,경쟁심화 모니터링,jeonbuk_marketing_delivery_support_2026,2025-12-05,true,RM-001,최연준,stable,월별 매출 둔화 여부 확인,merged,0.138,0.1281,-0.0099,before=2026-03(개입직전달) after=2026-06(최신달) · build_scores 실점수
+INT-005,B-HERO-005,우량고객 성장지원 안내,semas_growth_base_2026,2025-12-10,true,RM-001,최연준,growth_candidate,시설개선 수요 확인,merged,0.108,0.1072,-0.0008,before=2026-03(개입직전달) after=2026-06(최신달) · build_scores 실점수

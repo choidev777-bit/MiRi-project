@@ -1,0 +1,85 @@
+<!-- @dsCard group="Forms" viewport="860x640" name="DataTable — sort, select & states" subtitle="Sortable, selectable staff table with loading / empty / error / stale states" -->
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="utf-8" />
+<link rel="stylesheet" href="../../styles.css" />
+<style>
+  body { margin: 0; font-family: var(--font-ui); background: var(--surface-staff-ground); }
+  .wrap { padding: 24px; display: flex; flex-direction: column; gap: 16px; }
+  .gl { font-size: 11px; font-weight: 700; letter-spacing: 0.04em; text-transform: uppercase; color: var(--miri-muted); margin: 0 0 12px; }
+  .seg { display: flex; gap: 6px; flex-wrap: wrap; }
+  .seg button { font-family: var(--font-ui); height: 32px; padding: 0 12px; border-radius: var(--radius-sm); border: 1px solid var(--miri-hairline-strong); background: #fff; color: var(--miri-ink-soft); font-size: 13px; font-weight: 600; cursor: pointer; }
+  .seg button.on { background: var(--miri-primary); border-color: var(--miri-primary); color: #fff; }
+  .meta { font-size: 12.5px; color: var(--miri-muted); }
+</style>
+</head>
+<body>
+  <div id="root" class="wrap"></div>
+  <script src="https://unpkg.com/react@18.3.1/umd/react.development.js" integrity="sha384-hD6/rw4ppMLGNu3tX5cjIb+uRZ7UkRJ6BPkLpg4hAu/6onKUg4lLsHAs9EBPT82L" crossorigin="anonymous"></script>
+  <script src="https://unpkg.com/react-dom@18.3.1/umd/react-dom.development.js" integrity="sha384-u6aeetuaXnQ38mYT8rp6sbXaQe3NL9t+IBXmnYxwkUI2Hw4bsp2Wvmx4yRQF1uAm" crossorigin="anonymous"></script>
+  <script src="https://unpkg.com/@babel/standalone@7.29.0/babel.min.js" integrity="sha384-m08KidiNqLdpJqLq95G/LEi8Qvjl/xUYll3QILypMoQ65QorJ9Lvtp2RXYGBFj1y" crossorigin="anonymous"></script>
+  <script src="../../_ds_bundle.js"></script>
+  <script type="text/babel">
+    const { DataTable, SignalBadge, ApprovalStatus } = window.MIRIDesignSystem_eb0ed5;
+
+    const ROWS = [
+      { id: 'a', name: '행복분식', seg: '외식업 · 전주 덕진', state: 'caution', label: '주의', score: 64, delta: 9, approval: 'pending', contact: '5/28' },
+      { id: 'b', name: '우리수퍼', seg: '소매업 · 익산 영등', state: 'watch', label: '관찰', score: 48, delta: 4, approval: 'draft', contact: '6/01' },
+      { id: 'c', name: '민들레꽃집', seg: '서비스 · 군산 수송', state: 'risk', label: '우선 개입', score: 81, delta: 14, approval: 'approved', contact: '6/05' },
+      { id: 'd', name: '한빛세탁', seg: '서비스 · 정읍', state: 'safe', label: '정상', score: 39, delta: -2, approval: 'sent', contact: '6/02' },
+    ];
+
+    function Demo() {
+      const [state, setState] = React.useState('default');
+      const [sort, setSort] = React.useState({ key: 'score', dir: 'desc' });
+      const [sel, setSel] = React.useState(['a']);
+
+      const sorted = [...ROWS].sort((x, y) => {
+        const d = x[sort.key] > y[sort.key] ? 1 : x[sort.key] < y[sort.key] ? -1 : 0;
+        return sort.dir === 'asc' ? d : -d;
+      });
+      const onSort = (key) => setSort((s) => ({ key, dir: s.key === key && s.dir === 'desc' ? 'asc' : 'desc' }));
+
+      const columns = [
+        { key: 'name', label: '차주', sortable: true, render: (r) => (
+          <div><div style={{ fontWeight: 700 }}>{r.name}</div><div style={{ fontSize: '12px', color: 'var(--miri-muted)', marginTop: '2px' }}>{r.seg}</div></div>
+        ) },
+        { key: 'state', label: '상태', render: (r) => <SignalBadge state={r.state} audience="staff" label={r.label} size="sm" /> },
+        { key: 'score', label: '관찰 점수', align: 'right', sortable: true, render: (r) => (
+          <span><b style={{ fontWeight: 700 }}>{r.score}</b> <span style={{ fontSize: '12px', color: r.delta > 0 ? 'var(--miri-risk-text)' : 'var(--miri-safe-text)' }}>{r.delta > 0 ? '▲' : '▼'}{Math.abs(r.delta)}</span></span>
+        ) },
+        { key: 'approval', label: '승인', render: (r) => <ApprovalStatus status={r.approval} /> },
+        { key: 'contact', label: '최근 접촉', align: 'right' },
+      ];
+
+      const states = ['default', 'loading', 'empty', 'error', 'stale'];
+      return (
+        <>
+          <div>
+            <div className="gl">상태</div>
+            <div className="seg">
+              {states.map((s) => <button key={s} className={state === s ? 'on' : ''} onClick={() => setState(s)}>{s}</button>)}
+            </div>
+          </div>
+          <DataTable
+            columns={columns}
+            rows={state === 'empty' ? [] : sorted}
+            state={state}
+            sort={sort}
+            onSort={onSort}
+            selectable
+            selectedIds={sel}
+            onSelectionChange={setSel}
+            onRowClick={() => {}}
+            staleNote="표시는 09:20 기준"
+            onRetry={() => setState('default')}
+          />
+          <div className="meta">선택 {sel.length}건 · 정렬 {sort.key} {sort.dir} · 행 클릭/Enter 가능 · 선택은 좌측 rail + tint(pill 아님)</div>
+        </>
+      );
+    }
+    ReactDOM.createRoot(document.getElementById('root')).render(<Demo />);
+  </script>
+</body>
+</html>

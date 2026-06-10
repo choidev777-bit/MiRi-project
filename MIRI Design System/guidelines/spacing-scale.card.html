@@ -1,0 +1,27 @@
+<!-- @dsCard group="Spacing" viewport="700x140" name="Spacing scale" subtitle="4 → 48px. Mobile page pad 20, card gap 16, dashboard gap 24" -->
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="utf-8" />
+<link rel="stylesheet" href="../styles.css" />
+<style>
+  body { margin: 0; font-family: var(--font-ui); background: var(--miri-surface); }
+  .wrap { padding: 22px; display: flex; gap: 18px; align-items: flex-end; }
+  .item { display: flex; flex-direction: column; align-items: center; gap: 8px; }
+  .bar { background: var(--miri-primary); border-radius: 3px; width: 100%; }
+  .box { width: 56px; display: flex; align-items: flex-end; height: 56px; }
+  .nm { font-size: 11px; color: var(--miri-ink); font-weight: 600; }
+  .px { font-size: 11px; color: var(--miri-muted); font-variant-numeric: tabular-nums; }
+</style>
+</head>
+<body>
+  <div class="wrap">
+    <div class="item"><div class="box"><div class="bar" style="height:4px"></div></div><div class="nm">xs</div><div class="px">4</div></div>
+    <div class="item"><div class="box"><div class="bar" style="height:8px"></div></div><div class="nm">sm</div><div class="px">8</div></div>
+    <div class="item"><div class="box"><div class="bar" style="height:16px"></div></div><div class="nm">md</div><div class="px">16</div></div>
+    <div class="item"><div class="box"><div class="bar" style="height:24px"></div></div><div class="nm">lg</div><div class="px">24</div></div>
+    <div class="item"><div class="box"><div class="bar" style="height:32px"></div></div><div class="nm">xl</div><div class="px">32</div></div>
+    <div class="item"><div class="box"><div class="bar" style="height:48px"></div></div><div class="nm">xxl</div><div class="px">48</div></div>
+  </div>
+</body>
+</html>

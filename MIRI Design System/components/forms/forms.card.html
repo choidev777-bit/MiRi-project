@@ -1,0 +1,98 @@
+<!-- @dsCard group="Forms" viewport="820x720" name="Forms — inputs, fields & modal" subtitle="FormField · TextInput · Select · SearchInput · Textarea + staff approval modal" -->
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="utf-8" />
+<link rel="stylesheet" href="../../styles.css" />
+<style>
+  body { margin: 0; font-family: var(--font-ui); background: var(--surface-staff-ground); }
+  .wrap { padding: 24px; display: flex; flex-direction: column; gap: 18px; }
+  .panel { background: #fff; border: 1px solid var(--miri-hairline); border-radius: var(--radius-md); padding: 20px; }
+  .gl { font-size: 11px; font-weight: 700; letter-spacing: 0.04em; text-transform: uppercase; color: var(--miri-muted); margin: 0 0 16px; }
+  .grid2 { display: grid; grid-template-columns: 1fr 1fr; gap: 16px 18px; align-items: start; }
+  .row { display: flex; gap: 12px; align-items: flex-end; flex-wrap: wrap; }
+  .ev { padding: 10px 0; border-top: 1px solid var(--miri-hairline); display: flex; justify-content: space-between; gap: 12px; }
+  .ev:first-child { border-top: 0; }
+  .ek { font-size: 13px; color: var(--miri-ink); font-weight: 600; }
+  .ev .evv { font-size: 13px; color: var(--miri-ink-soft); font-variant-numeric: tabular-nums; }
+  .es { font-size: 12px; color: var(--miri-muted); margin-top: 2px; }
+</style>
+</head>
+<body>
+  <div id="root" class="wrap"></div>
+  <script src="https://unpkg.com/react@18.3.1/umd/react.development.js" integrity="sha384-hD6/rw4ppMLGNu3tX5cjIb+uRZ7UkRJ6BPkLpg4hAu/6onKUg4lLsHAs9EBPT82L" crossorigin="anonymous"></script>
+  <script src="https://unpkg.com/react-dom@18.3.1/umd/react-dom.development.js" integrity="sha384-u6aeetuaXnQ38mYT8rp6sbXaQe3NL9t+IBXmnYxwkUI2Hw4bsp2Wvmx4yRQF1uAm" crossorigin="anonymous"></script>
+  <script src="https://unpkg.com/@babel/standalone@7.29.0/babel.min.js" integrity="sha384-m08KidiNqLdpJqLq95G/LEi8Qvjl/xUYll3QILypMoQ65QorJ9Lvtp2RXYGBFj1y" crossorigin="anonymous"></script>
+  <script src="../../_ds_bundle.js"></script>
+  <script type="text/babel">
+    const { FormField, TextInput, Select, SearchInput, Textarea, Modal, Button, ApprovalStatus } = window.MIRIDesignSystem_eb0ed5;
+
+    function Demo() {
+      const [name, setName] = React.useState('박진설');
+      const [biz, setBiz] = React.useState('food');
+      const [q, setQ] = React.useState('덕진');
+      const [memo, setMemo] = React.useState('6월 결제 집중 구간 확인 필요. 상환일 조정안 우선 제시.');
+      const [open, setOpen] = React.useState(false);
+      const [comment, setComment] = React.useState('');
+
+      return (
+        <>
+          <div className="panel">
+            <div className="gl">Form inputs — label · helper · error · disabled</div>
+            <div className="grid2">
+              <FormField label="차주명" required helper="등록된 사업자명과 동일하게">
+                <TextInput value={name} onChange={(e) => setName(e.target.value)} placeholder="이름" />
+              </FormField>
+              <FormField label="업종" required>
+                <Select value={biz} onChange={(e) => setBiz(e.target.value)} placeholder="선택"
+                  options={[{ value: 'food', label: '외식업' }, { value: 'retail', label: '소매업' }, { value: 'service', label: '서비스업' }]} />
+              </FormField>
+              <FormField label="연락처" error="숫자 11자리를 입력해 주세요">
+                <TextInput value="010-12" onChange={() => {}} />
+              </FormField>
+              <FormField label="담당자" hint="자동 배정" disabled>
+                <TextInput value="김상담 주임" onChange={() => {}} />
+              </FormField>
+              <FormField label="차주 검색" htmlFor="q">
+                <SearchInput value={q} onChange={(e) => setQ(e.target.value)} onClear={() => setQ('')} placeholder="이름·지점 검색" />
+              </FormField>
+              <FormField label="상담 메모" hint="선택">
+                <Textarea value={memo} onChange={(e) => setMemo(e.target.value)} maxLength={120} rows={3} />
+              </FormField>
+            </div>
+          </div>
+
+          <div className="panel">
+            <div className="gl">Modal — 근거 + 코멘트 동반 승인</div>
+            <div className="row">
+              <Button variant="dashboard" size="md" onClick={() => setOpen(true)}>선제 연락 검토</Button>
+              <span style={{ fontSize: '13px', color: 'var(--miri-muted)', alignSelf: 'center' }}>근거를 보고, 코멘트를 남긴 뒤 승인/보류합니다.</span>
+            </div>
+          </div>
+
+          <Modal open={open} onClose={() => setOpen(false)}
+            title="행복분식 · 선제 연락 검토"
+            description="외식업 · 전주 덕진 · 관찰 점수 64 (▲9)"
+            footer={<>
+              <Button variant="secondary" size="md" onClick={() => setOpen(false)}>보류</Button>
+              <Button variant="primary" size="md" onClick={() => setOpen(false)}>승인 후 연락 진행</Button>
+            </>}>
+            <div style={{ fontSize: '12px', fontWeight: 700, color: 'var(--miri-ink)', marginBottom: '10px' }}>근거 확인</div>
+            <div className="ev"><div><div className="ek">매출 변화</div><div className="es">카드매출 데이터 기준</div></div><div className="evv">전월 −8%</div></div>
+            <div className="ev"><div><div className="ek">자금 공백</div><div className="es">결제·상환 일정 겹침</div></div><div className="evv">6/14 예상</div></div>
+            <div className="ev"><div><div className="ek">리뷰 신호</div><div className="es">부정 키워드 2주 연속</div></div><div className="evv">증가</div></div>
+            <div style={{ display: 'flex', alignItems: 'center', gap: '8px', margin: '14px 0 16px' }}>
+              <ApprovalStatus status="pending" assignee="김상담" variant="outline" />
+              <span style={{ fontSize: '12px', color: 'var(--miri-muted)' }}>승인 전 고객에게 자동 발송되지 않습니다.</span>
+            </div>
+            <FormField label="검토 코멘트" hint="승인 기록에 남습니다">
+              <Textarea value={comment} onChange={(e) => setComment(e.target.value)} maxLength={200} rows={3} placeholder="연락 사유·확인 사항을 적어주세요" />
+            </FormField>
+          </Modal>
+        </>
+      );
+    }
+    ReactDOM.createRoot(document.getElementById('root')).render(<Demo />);
+  </script>
+</body>
+</html>

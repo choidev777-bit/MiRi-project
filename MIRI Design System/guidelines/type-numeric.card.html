@@ -1,0 +1,21 @@
+<!-- @dsCard group="Type" viewport="700x160" name="Numerics & KPI" subtitle="Pretendard with tabular figures for money & scores" -->
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="utf-8" />
+<link rel="stylesheet" href="../styles.css" />
+<style>
+  body { margin: 0; font-family: var(--font-ui); background: var(--miri-surface); }
+  .wrap { padding: 22px; display: flex; gap: 40px; align-items: flex-end; }
+  .item .meta { font-size: 11px; color: var(--miri-muted); margin-top: 6px; font-variant-numeric: tabular-nums; }
+  .unit { font-size: 16px; color: var(--miri-ink-soft); font-weight: 500; margin-left: 2px; }
+</style>
+</head>
+<body>
+  <div class="wrap">
+    <div class="item"><span class="miri-number-lg">3,240,000<span class="unit">원</span></span><div class="meta">number-large · 32/38 · 700</div></div>
+    <div class="item"><span class="miri-kpi" style="color:var(--miri-primary-strong)">72</span><div class="meta">kpi · 30/36 · 700</div></div>
+    <div class="item"><span class="miri-kpi" style="color:var(--miri-safe-text)">+8.4%</span><div class="meta">kpi · change</div></div>
+  </div>
+</body>
+</html>

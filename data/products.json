@@ -1,0 +1,2031 @@
+[
+  {
+    "product_id": "semas_general_management_2026",
+    "name": "소상공인 일반경영안정자금",
+    "source": "소진공",
+    "product_type": "정책융자",
+    "debt_category": "conditional_debt",
+    "fund_purpose": [
+      "운전자금"
+    ],
+    "target_business": [
+      "소상공인(개인)",
+      "소상공인(법인)"
+    ],
+    "eligibility": {
+      "industry_allow": "요식업포함",
+      "region_allow": [
+        "전국"
+      ],
+      "max_annual_sales_10k": "TODO: 확인 필요",
+      "min_biz_age_months": 0,
+      "max_biz_age_months": null,
+      "requires_no_current_overdue": true,
+      "credit_target": "일반",
+      "requires_affordability_check": true,
+      "requires_rm_review": false
+    },
+    "triage_policy": {
+      "recommended_triage": [
+        "A",
+        "B",
+        "C"
+      ],
+      "blocked_triage": [
+        "D"
+      ],
+      "customer_visible_triage": [
+        "A",
+        "B",
+        "C"
+      ],
+      "employee_only_triage": [],
+      "d_grade_rule": "D등급은 일반 신규대출성 정책융자 자동권유 금지. 채무조정·재기지원·상담을 우선한다."
+    },
+    "limit_max_10k": "TODO: 확인 필요",
+    "interest_rate_pct": "TODO: 확인 필요",
+    "guarantee_ratio": null,
+    "keywords": [
+      "소상공인",
+      "경영안정",
+      "운전자금"
+    ],
+    "eligibility_text_raw": "소상공인 경영안정 목적의 운전자금 지원. 세부 자격, 한도, 금리, 신청기간은 최신 소진공 공고 확인 필요. 2026년 중기부 소상공인 정책자금은 경영안정·성장지원·취약계층 접근성 강화 목적의 정책자금 체계로 공고됨. 개별 자금의 접수기간·금리·한도는 소상공인정책자금 사이트의 월별/자금별 공고 확인 필요. 2026년 중기부 소상공인 정책자금은 경영안정·성장지원·취약계층 접근성 강화 목적의 정책자금 체계로 공고됨. 개별 자금의 접수기간·금리·한도는 소상공인정책자금 사이트의 월별/자금별 공고 확인 필요.",
+    "apply_url": "https://ols.semas.or.kr/ols/man/SMAN010M/page.do",
+    "apply_period": "월별·자금별 공고에 따름",
+    "collected_at": "2026-06-07",
+    "last_verified_at": "2026-06-07",
+    "source_url": "https://ols.semas.or.kr/ols/man/SMAN010M/page.do",
+    "source_checked_at": "2026-06-07",
+    "verification_status": "verified_program_family_needs_product_notice",
+    "quality_flags": [
+      "latest_notice_required_for_limit_rate_period"
+    ],
+    "recommendation_guardrail": "금융성 상품은 최신 공고와 취급기관 심사 기준 확인 전 확정 추천 금지. D등급은 일반 신규대출 자동권유 금지.",
+    "support_type_label": "정책자금",
+    "customer_summary": "업종, 지역, 업력을 기준으로 정책자금 상담 가능 여부를 확인해볼 수 있어요.",
+    "customer_reason_templates": [
+      "최근 매출 흐름과 비용 부담을 함께 보면, 상담을 통해 조건을 확인해볼 시점이에요.",
+      "사장님이 동의한 데이터와 확인 가능한 조건을 바탕으로 안내됩니다."
+    ],
+    "expected_help": [
+      "운영자금 부담 완화 가능성 확인",
+      "정책자금 조건 점검",
+      "상담 후 실제 가능 여부 확인"
+    ],
+    "required_documents": [
+      "사업자등록증",
+      "신분증",
+      "최근 매출자료",
+      "최근 입출금 내역",
+      "부가세 신고자료",
+      "기존 대출 관련 자료"
+    ],
+    "process_steps": [
+      "상담 신청",
+      "담당자 확인",
+      "조건 검토",
+      "결과 안내"
+    ],
+    "customer_display_policy": {
+      "must_use_soft_language": true,
+      "avoid_confirming_eligibility": true,
+      "cta": "자세히 보기",
+      "notice": "실제 신청 가능 여부는 세부 조건 확인 또는 상담 후 결정됩니다."
+    }
+  },
+  {
+    "product_id": "semas_special_management_2026",
+    "name": "소상공인 특별경영안정자금",
+    "source": "소진공",
+    "product_type": "정책융자",
+    "debt_category": "conditional_debt",
+    "fund_purpose": [
+      "운전자금"
+    ],
+    "target_business": [
+      "소상공인(개인)",
+      "소상공인(법인)"
+    ],
+    "eligibility": {
+      "industry_allow": "요식업포함",
+      "region_allow": [
+        "전국"
+      ],
+      "max_annual_sales_10k": "TODO: 확인 필요",
+      "min_biz_age_months": 0,
+      "max_biz_age_months": null,
+      "requires_no_current_overdue": true,
+      "credit_target": "위기대응",
+      "requires_affordability_check": true,
+      "requires_rm_review": true
+    },
+    "triage_policy": {
+      "recommended_triage": [
+        "B",
+        "C"
+      ],
+      "blocked_triage": [
+        "D"
+      ],
+      "customer_visible_triage": [
+        "B",
+        "C"
+      ],
+      "employee_only_triage": [],
+      "d_grade_rule": "D등급은 신규 정책융자 자동권유 금지. 상환부담 완화·재기지원 우선."
+    },
+    "limit_max_10k": "TODO: 확인 필요",
+    "interest_rate_pct": "TODO: 확인 필요",
+    "guarantee_ratio": null,
+    "keywords": [
+      "특별경영안정",
+      "긴급",
+      "운전자금"
+    ],
+    "eligibility_text_raw": "재해, 경기악화 등 위기 상황의 소상공인 경영안정을 위한 자금. 세부 대상과 조건은 최신 공고 확인 필요. 2026년 중기부 소상공인 정책자금은 경영안정·성장지원·취약계층 접근성 강화 목적의 정책자금 체계로 공고됨. 개별 자금의 접수기간·금리·한도는 소상공인정책자금 사이트의 월별/자금별 공고 확인 필요. 2026년 중기부 소상공인 정책자금은 경영안정·성장지원·취약계층 접근성 강화 목적의 정책자금 체계로 공고됨. 개별 자금의 접수기간·금리·한도는 소상공인정책자금 사이트의 월별/자금별 공고 확인 필요.",
+    "apply_url": "https://ols.semas.or.kr/ols/man/SMAN010M/page.do",
+    "apply_period": "월별·자금별 공고에 따름",
+    "collected_at": "2026-06-07",
+    "last_verified_at": "2026-06-07",
+    "source_url": "https://ols.semas.or.kr/ols/man/SMAN010M/page.do",
+    "source_checked_at": "2026-06-07",
+    "verification_status": "verified_program_family_needs_product_notice",
+    "quality_flags": [
+      "latest_notice_required_for_limit_rate_period"
+    ],
+    "recommendation_guardrail": "금융성 상품은 최신 공고와 취급기관 심사 기준 확인 전 확정 추천 금지. D등급은 일반 신규대출 자동권유 금지.",
+    "support_type_label": "정책자금",
+    "customer_summary": "업종, 지역, 업력을 기준으로 정책자금 상담 가능 여부를 확인해볼 수 있어요.",
+    "customer_reason_templates": [
+      "최근 매출 흐름과 비용 부담을 함께 보면, 상담을 통해 조건을 확인해볼 시점이에요.",
+      "사장님이 동의한 데이터와 확인 가능한 조건을 바탕으로 안내됩니다."
+    ],
+    "expected_help": [
+      "운영자금 부담 완화 가능성 확인",
+      "정책자금 조건 점검",
+      "상담 후 실제 가능 여부 확인"
+    ],
+    "required_documents": [
+      "사업자등록증",
+      "신분증",
+      "최근 매출자료",
+      "최근 입출금 내역",
+      "부가세 신고자료",
+      "기존 대출 관련 자료"
+    ],
+    "process_steps": [
+      "상담 신청",
+      "담당자 확인",
+      "조건 검토",
+      "결과 안내"
+    ],
+    "customer_display_policy": {
+      "must_use_soft_language": true,
+      "avoid_confirming_eligibility": true,
+      "cta": "자세히 보기",
+      "notice": "실제 신청 가능 여부는 세부 조건 확인 또는 상담 후 결정됩니다."
+    }
+  },
+  {
+    "product_id": "semas_growth_base_2026",
+    "name": "소상공인 성장기반자금",
+    "source": "소진공",
+    "product_type": "정책융자",
+    "debt_category": "new_debt",
+    "fund_purpose": [
+      "시설",
+      "성장"
+    ],
+    "target_business": [
+      "소상공인(개인)",
+      "소상공인(법인)"
+    ],
+    "eligibility": {
+      "industry_allow": "요식업포함",
+      "region_allow": [
+        "전국"
+      ],
+      "max_annual_sales_10k": "TODO: 확인 필요",
+      "min_biz_age_months": "TODO: 확인 필요",
+      "max_biz_age_months": null,
+      "requires_no_current_overdue": true,
+      "credit_target": "성장",
+      "requires_affordability_check": true,
+      "requires_rm_review": false
+    },
+    "triage_policy": {
+      "recommended_triage": [
+        "A",
+        "B"
+      ],
+      "blocked_triage": [
+        "C",
+        "D"
+      ],
+      "customer_visible_triage": [
+        "A",
+        "B"
+      ],
+      "employee_only_triage": [],
+      "d_grade_rule": "D등급 일반 신규대출·성장자금 자동권유 금지."
+    },
+    "limit_max_10k": "TODO: 확인 필요",
+    "interest_rate_pct": "TODO: 확인 필요",
+    "guarantee_ratio": null,
+    "keywords": [
+      "성장",
+      "시설",
+      "투자"
+    ],
+    "eligibility_text_raw": "성장 가능성이 있는 소상공인의 시설투자와 성장 기반 마련을 위한 자금. 세부 조건은 최신 공고 확인 필요. 2026년 중기부 소상공인 정책자금은 경영안정·성장지원·취약계층 접근성 강화 목적의 정책자금 체계로 공고됨. 개별 자금의 접수기간·금리·한도는 소상공인정책자금 사이트의 월별/자금별 공고 확인 필요. 2026년 중기부 소상공인 정책자금은 경영안정·성장지원·취약계층 접근성 강화 목적의 정책자금 체계로 공고됨. 개별 자금의 접수기간·금리·한도는 소상공인정책자금 사이트의 월별/자금별 공고 확인 필요.",
+    "apply_url": "https://ols.semas.or.kr/ols/man/SMAN010M/page.do",
+    "apply_period": "월별·자금별 공고에 따름",
+    "collected_at": "2026-06-07",
+    "last_verified_at": "2026-06-07",
+    "source_url": "https://ols.semas.or.kr/ols/man/SMAN010M/page.do",
+    "source_checked_at": "2026-06-07",
+    "verification_status": "verified_program_family_needs_product_notice",
+    "quality_flags": [
+      "latest_notice_required_for_limit_rate_period"
+    ],
+    "recommendation_guardrail": "금융성 상품은 최신 공고와 취급기관 심사 기준 확인 전 확정 추천 금지. D등급은 일반 신규대출 자동권유 금지.",
+    "support_type_label": "정책자금",
+    "customer_summary": "업종, 지역, 업력을 기준으로 정책자금 상담 가능 여부를 확인해볼 수 있어요.",
+    "customer_reason_templates": [
+      "최근 매출 흐름과 비용 부담을 함께 보면, 상담을 통해 조건을 확인해볼 시점이에요.",
+      "사장님이 동의한 데이터와 확인 가능한 조건을 바탕으로 안내됩니다."
+    ],
+    "expected_help": [
+      "운영자금 부담 완화 가능성 확인",
+      "정책자금 조건 점검",
+      "상담 후 실제 가능 여부 확인"
+    ],
+    "required_documents": [
+      "사업자등록증",
+      "신분증",
+      "최근 매출자료",
+      "최근 입출금 내역",
+      "부가세 신고자료",
+      "기존 대출 관련 자료"
+    ],
+    "process_steps": [
+      "상담 신청",
+      "담당자 확인",
+      "조건 검토",
+      "결과 안내"
+    ],
+    "customer_display_policy": {
+      "must_use_soft_language": true,
+      "avoid_confirming_eligibility": true,
+      "cta": "자세히 보기",
+      "notice": "실제 신청 가능 여부는 세부 조건 확인 또는 상담 후 결정됩니다."
+    }
+  },
+  {
+    "product_id": "semas_startup_base_2026",
+    "name": "소상공인 창업기반자금",
+    "source": "소진공",
+    "product_type": "정책융자",
+    "debt_category": "conditional_debt",
+    "fund_purpose": [
+      "창업",
+      "시설"
+    ],
+    "target_business": [
+      "예비창업",
+      "소상공인(개인)",
+      "소상공인(법인)"
+    ],
+    "eligibility": {
+      "industry_allow": "요식업포함",
+      "region_allow": [
+        "전국"
+      ],
+      "max_annual_sales_10k": "TODO: 확인 필요",
+      "min_biz_age_months": 0,
+      "max_biz_age_months": "TODO: 확인 필요",
+      "requires_no_current_overdue": true,
+      "credit_target": "창업초기",
+      "requires_affordability_check": true,
+      "requires_rm_review": true
+    },
+    "triage_policy": {
+      "recommended_triage": [
+        "A",
+        "B",
+        "C"
+      ],
+      "blocked_triage": [
+        "D"
+      ],
+      "customer_visible_triage": [
+        "A",
+        "B",
+        "C"
+      ],
+      "employee_only_triage": [],
+      "d_grade_rule": "D등급 창업자금 자동권유 금지. 상담·재기지원 우선."
+    },
+    "limit_max_10k": "TODO: 확인 필요",
+    "interest_rate_pct": "TODO: 확인 필요",
+    "guarantee_ratio": null,
+    "keywords": [
+      "창업",
+      "초기",
+      "시설"
+    ],
+    "eligibility_text_raw": "창업 초기 또는 예비창업 소상공인 대상 자금. 업력 요건과 지원 조건은 최신 공고 확인 필요. 2026년 중기부 소상공인 정책자금은 경영안정·성장지원·취약계층 접근성 강화 목적의 정책자금 체계로 공고됨. 개별 자금의 접수기간·금리·한도는 소상공인정책자금 사이트의 월별/자금별 공고 확인 필요. 2026년 중기부 소상공인 정책자금은 경영안정·성장지원·취약계층 접근성 강화 목적의 정책자금 체계로 공고됨. 개별 자금의 접수기간·금리·한도는 소상공인정책자금 사이트의 월별/자금별 공고 확인 필요.",
+    "apply_url": "https://ols.semas.or.kr/ols/man/SMAN010M/page.do",
+    "apply_period": "월별·자금별 공고에 따름",
+    "collected_at": "2026-06-07",
+    "last_verified_at": "2026-06-07",
+    "source_url": "https://ols.semas.or.kr/ols/man/SMAN010M/page.do",
+    "source_checked_at": "2026-06-07",
+    "verification_status": "verified_program_family_needs_product_notice",
+    "quality_flags": [
+      "latest_notice_required_for_limit_rate_period"
+    ],
+    "recommendation_guardrail": "금융성 상품은 최신 공고와 취급기관 심사 기준 확인 전 확정 추천 금지. D등급은 일반 신규대출 자동권유 금지.",
+    "support_type_label": "정책자금",
+    "customer_summary": "업종, 지역, 업력을 기준으로 정책자금 상담 가능 여부를 확인해볼 수 있어요.",
+    "customer_reason_templates": [
+      "최근 매출 흐름과 비용 부담을 함께 보면, 상담을 통해 조건을 확인해볼 시점이에요.",
+      "사장님이 동의한 데이터와 확인 가능한 조건을 바탕으로 안내됩니다."
+    ],
+    "expected_help": [
+      "운영자금 부담 완화 가능성 확인",
+      "정책자금 조건 점검",
+      "상담 후 실제 가능 여부 확인"
+    ],
+    "required_documents": [
+      "사업자등록증",
+      "신분증",
+      "최근 매출자료",
+      "최근 입출금 내역",
+      "부가세 신고자료",
+      "기존 대출 관련 자료"
+    ],
+    "process_steps": [
+      "상담 신청",
+      "담당자 확인",
+      "조건 검토",
+      "결과 안내"
+    ],
+    "customer_display_policy": {
+      "must_use_soft_language": true,
+      "avoid_confirming_eligibility": true,
+      "cta": "자세히 보기",
+      "notice": "실제 신청 가능 여부는 세부 조건 확인 또는 상담 후 결정됩니다."
+    }
+  },
+  {
+    "product_id": "semas_retry_special_2026",
+    "name": "재도전 특별자금",
+    "source": "소진공",
+    "product_type": "재기지원",
+    "debt_category": "relief",
+    "fund_purpose": [
+      "재기",
+      "사업전환"
+    ],
+    "target_business": [
+      "소상공인(개인)",
+      "소상공인(법인)",
+      "재창업자"
+    ],
+    "eligibility": {
+      "industry_allow": "요식업포함",
+      "region_allow": [
+        "전국"
+      ],
+      "max_annual_sales_10k": "TODO: 확인 필요",
+      "min_biz_age_months": 0,
+      "max_biz_age_months": null,
+      "requires_no_current_overdue": false,
+      "credit_target": "재도전",
+      "requires_affordability_check": true,
+      "requires_rm_review": true,
+      "employee_limit_food_service": 5,
+      "requires_no_policy_loan_restriction": true
+    },
+    "triage_policy": {
+      "recommended_triage": [
+        "C",
+        "D"
+      ],
+      "blocked_triage": [
+        "A"
+      ],
+      "customer_visible_triage": [
+        "C",
+        "D"
+      ],
+      "employee_only_triage": [],
+      "d_grade_rule": "D등급은 재도전·재기지원 우선 노출 가능."
+    },
+    "limit_max_10k": 20000,
+    "interest_rate_pct": "정책자금 기준금리 + 0.4~1.6%p(유형별 상이)",
+    "guarantee_ratio": null,
+    "keywords": [
+      "재도전",
+      "재기",
+      "사업전환"
+    ],
+    "eligibility_text_raw": "재도전특별자금은 소상공인 기준을 충족하는 개인·법인사업자 대상. 음식점업 등 일반 업종은 상시근로자 5인 미만 기준. 대출한도는 일반형 7천만원, 희망형 1억원, 도약형 2억원 이내이며, 금리는 정책자금 기준금리 + 유형별 가산금리로 안내됨.",
+    "apply_url": "https://ols.semas.or.kr/ols/man/SMAN010M/page.do",
+    "apply_period": "월별 직접대출 공고에 따름",
+    "collected_at": "2026-06-07",
+    "last_verified_at": "2026-06-07",
+    "source_url": "https://m.jbbank.co.kr/img/etc/down_semas_info.pdf",
+    "source_checked_at": "2026-06-07",
+    "verification_status": "verified_detail_from_policy_guide_pdf",
+    "quality_flags": [
+      "type_specific_limit_rate"
+    ],
+    "recommendation_guardrail": "금융성 상품은 최신 공고와 취급기관 심사 기준 확인 전 확정 추천 금지. D등급은 일반 신규대출 자동권유 금지.",
+    "support_type_label": "재기지원",
+    "customer_summary": "사업 정리나 재도전이 필요할 때 다음 단계를 상담해볼 수 있어요.",
+    "customer_reason_templates": [
+      "새로운 대출보다 먼저 부담을 줄이는 방법을 확인해보는 것이 좋아요.",
+      "최근 매출 흐름과 상환 부담을 함께 보면 담당자 상담이 도움이 될 수 있어요.",
+      "최근 매출 흐름과 비용 부담을 함께 보면, 상담을 통해 조건을 확인해볼 시점이에요.",
+      "사장님이 동의한 데이터와 확인 가능한 조건을 바탕으로 안내됩니다."
+    ],
+    "expected_help": [
+      "재기지원 제도 확인",
+      "사업전환 또는 폐업 지원 상담",
+      "회복을 위한 다음 단계 정리"
+    ],
+    "required_documents": [
+      "사업자등록증",
+      "신분증",
+      "최근 매출자료",
+      "최근 입출금 내역",
+      "폐업 또는 재창업 관련 확인 자료",
+      "사업계획 또는 재기 계획 자료"
+    ],
+    "process_steps": [
+      "상담 신청",
+      "담당자 확인",
+      "조건 검토",
+      "결과 안내"
+    ],
+    "customer_display_policy": {
+      "must_use_soft_language": true,
+      "avoid_confirming_eligibility": true,
+      "cta": "상담 신청하기",
+      "notice": "실제 신청 가능 여부는 세부 조건 확인 또는 상담 후 결정됩니다."
+    }
+  },
+  {
+    "product_id": "sfwf_refinance_2026",
+    "name": "소상공인 대환대출",
+    "source": "소상공인시장진흥공단",
+    "product_type": "정책융자",
+    "debt_category": "relief",
+    "fund_purpose": [
+      "대환",
+      "저금리"
+    ],
+    "target_business": [
+      "소상공인(개인)",
+      "소상공인(법인)"
+    ],
+    "eligibility": {
+      "industry_allow": "요식업포함",
+      "region_allow": [
+        "전국"
+      ],
+      "max_annual_sales_10k": "TODO: 확인 필요",
+      "min_biz_age_months": "TODO: 확인 필요",
+      "max_biz_age_months": null,
+      "requires_no_current_overdue": "TODO: 확인 필요",
+      "credit_target": "고금리부담",
+      "requires_affordability_check": true,
+      "requires_rm_review": true
+    },
+    "triage_policy": {
+      "recommended_triage": [
+        "B",
+        "C"
+      ],
+      "blocked_triage": [
+        "D"
+      ],
+      "customer_visible_triage": [
+        "B",
+        "C"
+      ],
+      "employee_only_triage": [],
+      "d_grade_rule": "D등급은 대환대출 자동권유 금지. 채무조정 가능성 우선 검토."
+    },
+    "limit_max_10k": "TODO: 확인 필요",
+    "interest_rate_pct": "TODO: 확인 필요",
+    "guarantee_ratio": null,
+    "keywords": [
+      "대환",
+      "고금리",
+      "저금리"
+    ],
+    "eligibility_text_raw": "소상공인정책자금 사이트에서 2026년 소상공인 대환대출 접수중으로 확인. 신청기간은 2026-01-05부터 자금소진시까지로 표시됨. 대상 채무, 신용요건, 세부 한도·금리는 자금별 공고 확인 필요.",
+    "apply_url": "https://ols.semas.or.kr/ols/man/SMAN010M/page.do",
+    "apply_period": "2026-01-05 ~ 자금소진시까지",
+    "collected_at": "2026-06-07",
+    "last_verified_at": "2026-06-07",
+    "source_url": "https://ols.semas.or.kr/ols/man/SMAN010M/page.do",
+    "source_checked_at": "2026-06-07",
+    "verification_status": "verified_application_period_needs_detail_notice",
+    "quality_flags": [
+      "target_debt_and_credit_condition_must_be_checked"
+    ],
+    "recommendation_guardrail": "금융성 상품은 최신 공고와 취급기관 심사 기준 확인 전 확정 추천 금지. D등급은 일반 신규대출 자동권유 금지.",
+    "support_type_label": "정책자금",
+    "customer_summary": "업종, 지역, 업력을 기준으로 정책자금 상담 가능 여부를 확인해볼 수 있어요.",
+    "customer_reason_templates": [
+      "최근 매출 흐름과 비용 부담을 함께 보면, 상담을 통해 조건을 확인해볼 시점이에요.",
+      "사장님이 동의한 데이터와 확인 가능한 조건을 바탕으로 안내됩니다."
+    ],
+    "expected_help": [
+      "운영자금 부담 완화 가능성 확인",
+      "정책자금 조건 점검",
+      "상담 후 실제 가능 여부 확인"
+    ],
+    "required_documents": [
+      "사업자등록증",
+      "신분증",
+      "최근 매출자료",
+      "최근 입출금 내역",
+      "부가세 신고자료",
+      "기존 대출 관련 자료"
+    ],
+    "process_steps": [
+      "상담 신청",
+      "담당자 확인",
+      "조건 검토",
+      "결과 안내"
+    ],
+    "customer_display_policy": {
+      "must_use_soft_language": true,
+      "avoid_confirming_eligibility": true,
+      "cta": "자세히 보기",
+      "notice": "실제 신청 가능 여부는 세부 조건 확인 또는 상담 후 결정됩니다."
+    }
+  },
+  {
+    "product_id": "sfwf_sunshine_loan_2026",
+    "name": "소상공인 햇살론",
+    "source": "서민금융진흥원",
+    "product_type": "보증부대출",
+    "debt_category": "conditional_debt",
+    "fund_purpose": [
+      "운전자금",
+      "대환"
+    ],
+    "target_business": [
+      "소상공인(개인)"
+    ],
+    "eligibility": {
+      "industry_allow": "요식업포함",
+      "region_allow": [
+        "전국"
+      ],
+      "max_annual_sales_10k": "TODO: 확인 필요",
+      "min_biz_age_months": "TODO: 확인 필요",
+      "max_biz_age_months": null,
+      "requires_no_current_overdue": "TODO: 확인 필요",
+      "credit_target": "저신용전용",
+      "requires_affordability_check": true,
+      "requires_rm_review": true
+    },
+    "triage_policy": {
+      "recommended_triage": [
+        "B",
+        "C"
+      ],
+      "blocked_triage": [
+        "D"
+      ],
+      "customer_visible_triage": [
+        "B",
+        "C"
+      ],
+      "employee_only_triage": [],
+      "d_grade_rule": "D등급은 일반 보증부 신규대출 자동권유 금지. 햇살론119 등 부담완화형 우선."
+    },
+    "limit_max_10k": "TODO: 확인 필요",
+    "interest_rate_pct": "TODO: 확인 필요",
+    "guarantee_ratio": "TODO: 확인 필요",
+    "keywords": [
+      "햇살론",
+      "저신용",
+      "보증부"
+    ],
+    "eligibility_text_raw": "저신용 또는 금융취약 소상공인 대상 보증부 금융지원. 세부 자격과 금리, 보증조건은 최신 공고 확인 필요.",
+    "apply_url": "TODO: 확인 필요",
+    "apply_period": "TODO: 확인 필요",
+    "collected_at": "2026-06-07",
+    "last_verified_at": "TODO: 확인 필요",
+    "source_url": "TODO: 공식 출처 URL 확인 필요",
+    "source_checked_at": "2026-06-07",
+    "verification_status": "needs_official_detail_check",
+    "quality_flags": [],
+    "recommendation_guardrail": "금융성 상품은 최신 공고와 취급기관 심사 기준 확인 전 확정 추천 금지. D등급은 일반 신규대출 자동권유 금지.",
+    "support_type_label": "보증부 지원",
+    "customer_summary": "보증을 통해 운영자금 상담 가능 여부를 확인해볼 수 있어요.",
+    "customer_reason_templates": [
+      "최근 매출 흐름과 비용 부담을 함께 보면, 상담을 통해 조건을 확인해볼 시점이에요.",
+      "사장님이 동의한 데이터와 확인 가능한 조건을 바탕으로 안내됩니다."
+    ],
+    "expected_help": [
+      "보증 기반 운영자금 상담",
+      "정책자금 조건 확인",
+      "상환능력 확인 후 검토"
+    ],
+    "required_documents": [
+      "사업자등록증",
+      "신분증",
+      "최근 매출자료",
+      "최근 입출금 내역",
+      "부가세 신고자료",
+      "기존 대출 관련 자료"
+    ],
+    "process_steps": [
+      "상담 신청",
+      "담당자 확인",
+      "조건 검토",
+      "결과 안내"
+    ],
+    "customer_display_policy": {
+      "must_use_soft_language": true,
+      "avoid_confirming_eligibility": true,
+      "cta": "자세히 보기",
+      "notice": "실제 신청 가능 여부는 세부 조건 확인 또는 상담 후 결정됩니다."
+    }
+  },
+  {
+    "product_id": "kamco_new_start_fund_2026",
+    "name": "새출발기금",
+    "source": "한국자산관리공사",
+    "product_type": "채무조정",
+    "debt_category": "relief",
+    "fund_purpose": [
+      "채무조정",
+      "대환",
+      "재기"
+    ],
+    "target_business": [
+      "소상공인(개인)",
+      "소상공인(법인)"
+    ],
+    "eligibility": {
+      "industry_allow": "요식업포함",
+      "region_allow": [
+        "전국"
+      ],
+      "max_annual_sales_10k": "TODO: 확인 필요",
+      "min_biz_age_months": "TODO: 확인 필요",
+      "max_biz_age_months": null,
+      "requires_no_current_overdue": false,
+      "credit_target": "채무조정대상",
+      "requires_affordability_check": true,
+      "requires_rm_review": true
+    },
+    "triage_policy": {
+      "recommended_triage": [
+        "D"
+      ],
+      "blocked_triage": [
+        "A",
+        "B"
+      ],
+      "customer_visible_triage": [
+        "D"
+      ],
+      "employee_only_triage": [],
+      "d_grade_rule": "D등급 차주는 일반 신규대출보다 채무조정·재기지원 우선."
+    },
+    "limit_max_10k": null,
+    "interest_rate_pct": null,
+    "guarantee_ratio": null,
+    "keywords": [
+      "새출발기금",
+      "채무조정",
+      "재기"
+    ],
+    "eligibility_text_raw": "소상공인·자영업자 새출발기금은 채무조정 프로그램이다. 부실 또는 부실우려 차주의 채무조정 지원내용은 한국자산관리공사/새출발기금 공식 안내에서 최신 대상채무와 감면조건 확인 필요.",
+    "apply_url": "https://www.kamco.or.kr/portal/contents.do?mId=0203030000",
+    "apply_period": "공식 홈페이지 최신 접수 안내 확인 필요",
+    "collected_at": "2026-06-07",
+    "last_verified_at": "2026-06-07",
+    "source_url": "https://www.kamco.or.kr/portal/contents.do?mId=0203030000",
+    "source_checked_at": "2026-06-07",
+    "verification_status": "verified_official_program_page_needs_latest_application_terms",
+    "quality_flags": [
+      "debt_adjustment_not_new_loan",
+      "latest_debt_scope_must_be_checked"
+    ],
+    "recommendation_guardrail": "금융성 상품은 최신 공고와 취급기관 심사 기준 확인 전 확정 추천 금지. D등급은 일반 신규대출 자동권유 금지.",
+    "support_type_label": "채무조정",
+    "customer_summary": "상환 부담을 혼자 감당하지 않도록 조정 제도를 확인해볼 수 있어요.",
+    "customer_reason_templates": [
+      "새로운 대출보다 먼저 부담을 줄이는 방법을 확인해보는 것이 좋아요.",
+      "최근 매출 흐름과 상환 부담을 함께 보면 담당자 상담이 도움이 될 수 있어요.",
+      "최근 매출 흐름과 비용 부담을 함께 보면, 상담을 통해 조건을 확인해볼 시점이에요.",
+      "사장님이 동의한 데이터와 확인 가능한 조건을 바탕으로 안내됩니다."
+    ],
+    "expected_help": [
+      "채무조정 제도 확인",
+      "상환 부담 완화 가능성 점검",
+      "재상담 또는 대면상담 연결"
+    ],
+    "required_documents": [
+      "사업자등록증",
+      "신분증",
+      "최근 매출자료",
+      "최근 입출금 내역",
+      "기존 대출 관련 자료",
+      "상환 일정 관련 자료"
+    ],
+    "process_steps": [
+      "상담 신청",
+      "담당자 확인",
+      "조건 검토",
+      "결과 안내"
+    ],
+    "customer_display_policy": {
+      "must_use_soft_language": true,
+      "avoid_confirming_eligibility": true,
+      "cta": "상담 신청하기",
+      "notice": "실제 신청 가능 여부는 세부 조건 확인 또는 상담 후 결정됩니다."
+    }
+  },
+  {
+    "product_id": "jb_credit_guarantee_general_2026",
+    "name": "전북신보 일반 보증부대출",
+    "source": "전북신용보증재단",
+    "product_type": "보증부대출",
+    "debt_category": "conditional_debt",
+    "fund_purpose": [
+      "운전자금"
+    ],
+    "target_business": [
+      "소상공인(개인)",
+      "소상공인(법인)"
+    ],
+    "eligibility": {
+      "industry_allow": "요식업포함",
+      "region_allow": [
+        "전북"
+      ],
+      "max_annual_sales_10k": "TODO: 확인 필요",
+      "min_biz_age_months": 0,
+      "max_biz_age_months": null,
+      "requires_no_current_overdue": true,
+      "credit_target": "일반",
+      "requires_affordability_check": true,
+      "requires_rm_review": true
+    },
+    "triage_policy": {
+      "recommended_triage": [
+        "A",
+        "B",
+        "C"
+      ],
+      "blocked_triage": [
+        "D"
+      ],
+      "customer_visible_triage": [
+        "A",
+        "B",
+        "C"
+      ],
+      "employee_only_triage": [],
+      "d_grade_rule": "D등급은 보증부 신규대출 자동권유 금지. 채무조정·재기지원 우선."
+    },
+    "limit_max_10k": "TODO: 확인 필요",
+    "interest_rate_pct": "TODO: 확인 필요",
+    "guarantee_ratio": "TODO: 확인 필요",
+    "keywords": [
+      "전북신보",
+      "보증",
+      "운전자금"
+    ],
+    "eligibility_text_raw": "전북 지역 소상공인 대상 신용보증 기반 운전자금 지원. 세부 보증조건, 한도, 금리는 최신 재단 공고 확인 필요.",
+    "apply_url": "TODO: 확인 필요",
+    "apply_period": "TODO: 확인 필요",
+    "collected_at": "2026-06-07",
+    "last_verified_at": "TODO: 확인 필요",
+    "source_url": "TODO: 공식 출처 URL 확인 필요",
+    "source_checked_at": "2026-06-07",
+    "verification_status": "needs_official_detail_check",
+    "quality_flags": [],
+    "recommendation_guardrail": "금융성 상품은 최신 공고와 취급기관 심사 기준 확인 전 확정 추천 금지. D등급은 일반 신규대출 자동권유 금지.",
+    "support_type_label": "보증부 지원",
+    "customer_summary": "보증을 통해 운영자금 상담 가능 여부를 확인해볼 수 있어요.",
+    "customer_reason_templates": [
+      "최근 매출 흐름과 비용 부담을 함께 보면, 상담을 통해 조건을 확인해볼 시점이에요.",
+      "사장님이 동의한 데이터와 확인 가능한 조건을 바탕으로 안내됩니다."
+    ],
+    "expected_help": [
+      "보증 기반 운영자금 상담",
+      "정책자금 조건 확인",
+      "상환능력 확인 후 검토"
+    ],
+    "required_documents": [
+      "사업자등록증",
+      "신분증",
+      "최근 매출자료",
+      "최근 입출금 내역",
+      "부가세 신고자료",
+      "기존 대출 관련 자료"
+    ],
+    "process_steps": [
+      "상담 신청",
+      "담당자 확인",
+      "조건 검토",
+      "결과 안내"
+    ],
+    "customer_display_policy": {
+      "must_use_soft_language": true,
+      "avoid_confirming_eligibility": true,
+      "cta": "자세히 보기",
+      "notice": "실제 신청 가능 여부는 세부 조건 확인 또는 상담 후 결정됩니다."
+    }
+  },
+  {
+    "product_id": "jb_credit_guarantee_special_2026",
+    "name": "전북신보 희망채움 특례보증",
+    "source": "전북신용보증재단",
+    "product_type": "보증부대출",
+    "debt_category": "conditional_debt",
+    "fund_purpose": [
+      "운전자금",
+      "대환",
+      "위기대응"
+    ],
+    "target_business": [
+      "소상공인(개인)",
+      "소상공인(법인)"
+    ],
+    "eligibility": {
+      "industry_allow": "요식업포함",
+      "region_allow": [
+        "전북"
+      ],
+      "max_annual_sales_10k": "TODO: 확인 필요",
+      "min_biz_age_months": 0,
+      "max_biz_age_months": null,
+      "requires_no_current_overdue": true,
+      "credit_target": "위기대응",
+      "requires_affordability_check": true,
+      "requires_rm_review": true,
+      "min_credit_score": 595,
+      "credit_score_provider_note": "대표자 또는 실제경영자 개인신용평점 기준",
+      "use_case": [
+        "기존 고금리 카드론/현금서비스 대환",
+        "긴급 소액 보증"
+      ]
+    },
+    "triage_policy": {
+      "recommended_triage": [
+        "B",
+        "C"
+      ],
+      "blocked_triage": [
+        "D"
+      ],
+      "customer_visible_triage": [
+        "B",
+        "C"
+      ],
+      "employee_only_triage": [],
+      "d_grade_rule": "D등급 특례보증 자동권유 금지. 고위험 승인 플로우 또는 채무조정 상담 우선."
+    },
+    "limit_max_10k": 2000,
+    "interest_rate_pct": "TODO: 확인 필요",
+    "guarantee_ratio": "TODO: 확인 필요",
+    "keywords": [
+      "전북신보",
+      "특례보증",
+      "위기대응"
+    ],
+    "eligibility_text_raw": "전북신용보증재단 희망채움 특례보증은 소상공인의 자금난 해소를 위해 기존 고금리 카드론·현금서비스 대환 또는 긴급 소액 보증을 지원하는 상품. 지원한도는 최대 2천만원 이내, 대표자 개인신용평점 595점 이상 등으로 안내됨.",
+    "apply_url": "https://www.jbcredit.or.kr/site/main.do",
+    "apply_period": "재단 상담·공고에 따름",
+    "collected_at": "2026-06-07",
+    "last_verified_at": "2026-06-07",
+    "source_url": "https://www.jbcredit.or.kr/site/main.do",
+    "source_checked_at": "2026-06-07",
+    "verification_status": "verified_core_terms_from_jbcredit_main",
+    "quality_flags": [],
+    "recommendation_guardrail": "금융성 상품은 최신 공고와 취급기관 심사 기준 확인 전 확정 추천 금지. D등급은 일반 신규대출 자동권유 금지.",
+    "support_type_label": "보증부 지원",
+    "customer_summary": "보증을 통해 운영자금 상담 가능 여부를 확인해볼 수 있어요.",
+    "customer_reason_templates": [
+      "최근 매출 흐름과 비용 부담을 함께 보면, 상담을 통해 조건을 확인해볼 시점이에요.",
+      "사장님이 동의한 데이터와 확인 가능한 조건을 바탕으로 안내됩니다."
+    ],
+    "expected_help": [
+      "보증 기반 운영자금 상담",
+      "정책자금 조건 확인",
+      "상환능력 확인 후 검토"
+    ],
+    "required_documents": [
+      "사업자등록증",
+      "신분증",
+      "최근 매출자료",
+      "최근 입출금 내역",
+      "부가세 신고자료",
+      "기존 대출 관련 자료"
+    ],
+    "process_steps": [
+      "상담 신청",
+      "담당자 확인",
+      "조건 검토",
+      "결과 안내"
+    ],
+    "customer_display_policy": {
+      "must_use_soft_language": true,
+      "avoid_confirming_eligibility": true,
+      "cta": "자세히 보기",
+      "notice": "실제 신청 가능 여부는 세부 조건 확인 또는 상담 후 결정됩니다."
+    }
+  },
+  {
+    "product_id": "jeonbuk_smallbiz_interest_support_2026",
+    "name": "전북 시군 소상공인 특례보증·이차보전(예: 무주군)",
+    "source": "기업마당/전북도",
+    "product_type": "정책지원금",
+    "debt_category": "non_debt",
+    "fund_purpose": [
+      "운전자금",
+      "이차보전"
+    ],
+    "target_business": [
+      "소상공인(개인)",
+      "소상공인(법인)"
+    ],
+    "eligibility": {
+      "industry_allow": "요식업포함",
+      "region_allow": [
+        "전북",
+        "무주군"
+      ],
+      "max_annual_sales_10k": "TODO: 확인 필요",
+      "min_biz_age_months": 3,
+      "max_biz_age_months": null,
+      "requires_no_current_overdue": true,
+      "credit_target": "일반",
+      "requires_affordability_check": true,
+      "requires_rm_review": true,
+      "requires_no_recent_overdue_months": 5,
+      "employee_limit_food_service": 5
+    },
+    "triage_policy": {
+      "recommended_triage": [
+        "A",
+        "B",
+        "C"
+      ],
+      "blocked_triage": [],
+      "customer_visible_triage": [
+        "A",
+        "B",
+        "C"
+      ],
+      "employee_only_triage": [
+        "D"
+      ],
+      "d_grade_rule": "D등급은 직원 검토 후 부담완화 성격으로만 안내. 일반 신규대출 마케팅으로 표시 금지."
+    },
+    "limit_max_10k": 3000,
+    "interest_rate_pct": "이차보전 연 5%(무주군 예시, 5년 이내)",
+    "guarantee_ratio": null,
+    "keywords": [
+      "전북",
+      "이차보전",
+      "경영안정"
+    ],
+    "eligibility_text_raw": "기업마당의 2026년 무주군 소상공인 특례보증 및 이차보전금 지원사업 공고 기준 예시. 무주군 사업장, 3개월 이상 영위, 최근 5개월 이내 연체 대출금 보유사실 없음, 음식점업 등은 상시근로자 5인 미만 기준. 대출 최대 3천만원 및 이차보전 연 5%, 5년 이내 지원.",
+    "apply_url": "https://www.bizinfo.go.kr/sii/siia/selectSIIA200Detail.do?pblancId=PBLN_000000000117495",
+    "apply_period": "예산 소진시까지(무주군 예시)",
+    "collected_at": "2026-06-07",
+    "last_verified_at": "2026-06-07",
+    "source_url": "https://www.bizinfo.go.kr/sii/siia/selectSIIA200Detail.do?pblancId=PBLN_000000000117495",
+    "source_checked_at": "2026-06-07",
+    "verification_status": "verified_local_example_not_all_jeonbuk",
+    "quality_flags": [
+      "local_government_specific_example",
+      "not_available_to_all_jeonbuk_borrowers"
+    ],
+    "recommendation_guardrail": "금융성 상품은 최신 공고와 취급기관 심사 기준 확인 전 확정 추천 금지. D등급은 일반 신규대출 자동권유 금지.",
+    "support_type_label": "비부채 지원",
+    "customer_summary": "추가 대출 없이 비용이나 운영 부담을 낮추는 지원을 확인해볼 수 있어요.",
+    "customer_reason_templates": [
+      "추가 대출 없이 운영 부담을 낮출 수 있는 지원을 먼저 확인해볼 수 있어요.",
+      "원가 부담이나 판로 변화가 있을 때 비금융 지원이 도움이 될 수 있어요.",
+      "최근 매출 흐름과 비용 부담을 함께 보면, 상담을 통해 조건을 확인해볼 시점이에요.",
+      "사장님이 동의한 데이터와 확인 가능한 조건을 바탕으로 안내됩니다."
+    ],
+    "expected_help": [
+      "추가 대출 없이 비용 부담 완화",
+      "마케팅·고용·운영 지원 확인",
+      "경영 컨설팅 연결"
+    ],
+    "required_documents": [
+      "사업자등록증",
+      "신분증",
+      "최근 매출자료",
+      "최근 입출금 내역"
+    ],
+    "process_steps": [
+      "상담 신청",
+      "담당자 확인",
+      "조건 검토",
+      "결과 안내"
+    ],
+    "customer_display_policy": {
+      "must_use_soft_language": true,
+      "avoid_confirming_eligibility": true,
+      "cta": "자세히 보기",
+      "notice": "실제 신청 가능 여부는 세부 조건 확인 또는 상담 후 결정됩니다."
+    }
+  },
+  {
+    "product_id": "jeonbuk_marketing_delivery_support_2026",
+    "name": "전북 온라인 판로·상세페이지 제작 지원",
+    "source": "기업마당/전북도",
+    "product_type": "정책지원금",
+    "debt_category": "non_debt",
+    "fund_purpose": [
+      "비금융",
+      "마케팅",
+      "매출회복"
+    ],
+    "target_business": [
+      "소상공인(개인)",
+      "소상공인(법인)"
+    ],
+    "eligibility": {
+      "industry_allow": "요식업포함",
+      "region_allow": [
+        "전북"
+      ],
+      "max_annual_sales_10k": "TODO: 확인 필요",
+      "min_biz_age_months": 0,
+      "max_biz_age_months": null,
+      "requires_no_current_overdue": false,
+      "credit_target": "무관",
+      "requires_affordability_check": false,
+      "requires_rm_review": false,
+      "target_business": "전북지역 소상공인"
+    },
+    "triage_policy": {
+      "recommended_triage": [
+        "A",
+        "B",
+        "C",
+        "D"
+      ],
+      "blocked_triage": [],
+      "customer_visible_triage": [
+        "A",
+        "B",
+        "C",
+        "D"
+      ],
+      "employee_only_triage": [],
+      "d_grade_rule": "D등급에도 비부채 매출회복 지원은 노출 가능."
+    },
+    "limit_max_10k": null,
+    "interest_rate_pct": null,
+    "guarantee_ratio": null,
+    "keywords": [
+      "마케팅",
+      "배달",
+      "매출회복",
+      "비부채"
+    ],
+    "eligibility_text_raw": "2026년 전북 소상공인 온라인 판로지원을 위한 제품 상세페이지 제작 지원사업 공고 기준. 전북지역 소상공인을 대상으로 제품사진촬영 및 상세페이지 신규 제작을 지원.",
+    "apply_url": "https://www.bizinfo.go.kr/sii/siia/selectSIIA200Detail.do?pblancId=PBLN_000000000122385",
+    "apply_period": "2026-05-20 ~ 2026-06-30",
+    "collected_at": "2026-06-07",
+    "last_verified_at": "2026-06-07",
+    "source_url": "https://www.bizinfo.go.kr/sii/siia/selectSIIA200Detail.do?pblancId=PBLN_000000000122385",
+    "source_checked_at": "2026-06-07",
+    "verification_status": "verified_2026_online_sales_support_notice",
+    "quality_flags": [],
+    "recommendation_guardrail": "금융성 상품은 최신 공고와 취급기관 심사 기준 확인 전 확정 추천 금지. D등급은 일반 신규대출 자동권유 금지.",
+    "support_type_label": "비부채 지원",
+    "customer_summary": "추가 대출 없이 비용이나 운영 부담을 낮추는 지원을 확인해볼 수 있어요.",
+    "customer_reason_templates": [
+      "추가 대출 없이 운영 부담을 낮출 수 있는 지원을 먼저 확인해볼 수 있어요.",
+      "원가 부담이나 판로 변화가 있을 때 비금융 지원이 도움이 될 수 있어요.",
+      "최근 매출 흐름과 비용 부담을 함께 보면, 상담을 통해 조건을 확인해볼 시점이에요.",
+      "사장님이 동의한 데이터와 확인 가능한 조건을 바탕으로 안내됩니다."
+    ],
+    "expected_help": [
+      "추가 대출 없이 비용 부담 완화",
+      "마케팅·고용·운영 지원 확인",
+      "경영 컨설팅 연결"
+    ],
+    "required_documents": [
+      "사업자등록증",
+      "신분증",
+      "최근 매출자료",
+      "최근 입출금 내역"
+    ],
+    "process_steps": [
+      "상담 신청",
+      "담당자 확인",
+      "조건 검토",
+      "결과 안내"
+    ],
+    "customer_display_policy": {
+      "must_use_soft_language": true,
+      "avoid_confirming_eligibility": true,
+      "cta": "자세히 보기",
+      "notice": "실제 신청 가능 여부는 세부 조건 확인 또는 상담 후 결정됩니다."
+    }
+  },
+  {
+    "product_id": "duru_nuri_social_insurance_2026",
+    "name": "두루누리 사회보험료 지원",
+    "source": "두루누리 사회보험",
+    "product_type": "정책지원금",
+    "debt_category": "non_debt",
+    "fund_purpose": [
+      "고용",
+      "인건비"
+    ],
+    "target_business": [
+      "소상공인(개인)",
+      "소상공인(법인)"
+    ],
+    "eligibility": {
+      "industry_allow": "전체",
+      "region_allow": [
+        "전국"
+      ],
+      "max_annual_sales_10k": "TODO: 확인 필요",
+      "min_biz_age_months": 0,
+      "max_biz_age_months": null,
+      "requires_no_current_overdue": false,
+      "credit_target": "무관",
+      "requires_affordability_check": false,
+      "requires_rm_review": false,
+      "employee_count_lt": 10,
+      "monthly_wage_limit_10k": 270,
+      "support_rate_pct": 80,
+      "max_support_months": 36,
+      "requires_new_social_insurance_joiner": true
+    },
+    "triage_policy": {
+      "recommended_triage": [
+        "A",
+        "B",
+        "C",
+        "D"
+      ],
+      "blocked_triage": [],
+      "customer_visible_triage": [
+        "A",
+        "B",
+        "C",
+        "D"
+      ],
+      "employee_only_triage": [],
+      "d_grade_rule": "D등급에도 비부채 고용비용 완화 지원은 노출 가능."
+    },
+    "limit_max_10k": null,
+    "interest_rate_pct": null,
+    "guarantee_ratio": null,
+    "keywords": [
+      "사회보험료",
+      "고용",
+      "인건비",
+      "비부채"
+    ],
+    "eligibility_text_raw": "근로자 수 10명 미만 사업에 고용된 월평균보수 270만원 미만 신규가입 근로자와 그 사업주 대상. 고용보험·국민연금 보험료의 80%를 최대 36개월까지 지원. 재산·종합소득 기준에 따른 제외 대상 있음.",
+    "apply_url": "https://insurancesupport.or.kr/durunuri/intro.php",
+    "apply_period": "지원신청일이 속한 달부터 해당 보험연도 말까지 지원(요건 충족 시 계속 지원 가능)",
+    "collected_at": "2026-06-07",
+    "last_verified_at": "2026-06-07",
+    "source_url": "https://insurancesupport.or.kr/durunuri/intro.php",
+    "source_checked_at": "2026-06-07",
+    "verification_status": "verified_core_terms",
+    "quality_flags": [],
+    "recommendation_guardrail": "금융성 상품은 최신 공고와 취급기관 심사 기준 확인 전 확정 추천 금지. D등급은 일반 신규대출 자동권유 금지.",
+    "support_type_label": "비부채 지원",
+    "customer_summary": "추가 대출 없이 비용이나 운영 부담을 낮추는 지원을 확인해볼 수 있어요.",
+    "customer_reason_templates": [
+      "추가 대출 없이 운영 부담을 낮출 수 있는 지원을 먼저 확인해볼 수 있어요.",
+      "원가 부담이나 판로 변화가 있을 때 비금융 지원이 도움이 될 수 있어요.",
+      "최근 매출 흐름과 비용 부담을 함께 보면, 상담을 통해 조건을 확인해볼 시점이에요.",
+      "사장님이 동의한 데이터와 확인 가능한 조건을 바탕으로 안내됩니다."
+    ],
+    "expected_help": [
+      "추가 대출 없이 비용 부담 완화",
+      "마케팅·고용·운영 지원 확인",
+      "경영 컨설팅 연결"
+    ],
+    "required_documents": [
+      "사업자등록증",
+      "신분증",
+      "최근 매출자료",
+      "최근 입출금 내역"
+    ],
+    "process_steps": [
+      "상담 신청",
+      "담당자 확인",
+      "조건 검토",
+      "결과 안내"
+    ],
+    "customer_display_policy": {
+      "must_use_soft_language": true,
+      "avoid_confirming_eligibility": true,
+      "cta": "자세히 보기",
+      "notice": "실제 신청 가능 여부는 세부 조건 확인 또는 상담 후 결정됩니다."
+    }
+  },
+  {
+    "product_id": "job_stability_fund_2026",
+    "name": "일자리안정자금",
+    "source": "기업마당",
+    "product_type": "정책지원금",
+    "debt_category": "non_debt",
+    "fund_purpose": [
+      "고용",
+      "인건비"
+    ],
+    "target_business": [
+      "소상공인(개인)",
+      "소상공인(법인)"
+    ],
+    "eligibility": {
+      "industry_allow": "전체",
+      "region_allow": [
+        "전국"
+      ],
+      "max_annual_sales_10k": "TODO: 확인 필요",
+      "min_biz_age_months": 0,
+      "max_biz_age_months": null,
+      "requires_no_current_overdue": false,
+      "credit_target": "무관",
+      "requires_affordability_check": false,
+      "requires_rm_review": false
+    },
+    "triage_policy": {
+      "recommended_triage": [],
+      "blocked_triage": [],
+      "customer_visible_triage": [],
+      "employee_only_triage": [
+        "A",
+        "B",
+        "C",
+        "D"
+      ],
+      "d_grade_rule": "현재 시행 여부 확인 전 고객 자동권유 금지. 직원이 공식 공고 확인 후 수동 안내."
+    },
+    "limit_max_10k": "TODO: 확인 필요",
+    "interest_rate_pct": null,
+    "guarantee_ratio": null,
+    "keywords": [
+      "일자리",
+      "고용",
+      "인건비",
+      "비부채"
+    ],
+    "eligibility_text_raw": "일자리안정자금은 현재 2026년 공식 시행 여부를 확인하지 못했으므로 자동 추천 대상에서 제외. 팀 검수 또는 공식 공고 확인 후 유지/삭제 결정 필요.",
+    "apply_url": "TODO: 확인 필요",
+    "apply_period": "TODO: 확인 필요",
+    "collected_at": "2026-06-07",
+    "last_verified_at": "TODO: 확인 필요",
+    "source_url": "TODO: 2026년 공식 시행 공고 확인 필요",
+    "source_checked_at": "2026-06-07",
+    "verification_status": "inactive_or_current_operation_unverified",
+    "quality_flags": [
+      "do_not_customer_recommend_until_verified"
+    ],
+    "recommendation_guardrail": "금융성 상품은 최신 공고와 취급기관 심사 기준 확인 전 확정 추천 금지. D등급은 일반 신규대출 자동권유 금지.",
+    "support_type_label": "비부채 지원",
+    "customer_summary": "추가 대출 없이 비용이나 운영 부담을 낮추는 지원을 확인해볼 수 있어요.",
+    "customer_reason_templates": [
+      "추가 대출 없이 운영 부담을 낮출 수 있는 지원을 먼저 확인해볼 수 있어요.",
+      "원가 부담이나 판로 변화가 있을 때 비금융 지원이 도움이 될 수 있어요.",
+      "최근 매출 흐름과 비용 부담을 함께 보면, 상담을 통해 조건을 확인해볼 시점이에요.",
+      "사장님이 동의한 데이터와 확인 가능한 조건을 바탕으로 안내됩니다."
+    ],
+    "expected_help": [
+      "추가 대출 없이 비용 부담 완화",
+      "마케팅·고용·운영 지원 확인",
+      "경영 컨설팅 연결"
+    ],
+    "required_documents": [
+      "사업자등록증",
+      "신분증",
+      "최근 매출자료",
+      "최근 입출금 내역"
+    ],
+    "process_steps": [
+      "상담 신청",
+      "담당자 확인",
+      "조건 검토",
+      "결과 안내"
+    ],
+    "customer_display_policy": {
+      "must_use_soft_language": true,
+      "avoid_confirming_eligibility": true,
+      "cta": "자세히 보기",
+      "notice": "실제 신청 가능 여부는 세부 조건 확인 또는 상담 후 결정됩니다."
+    }
+  },
+  {
+    "product_id": "jbbank_policy_proxy_loan_2026",
+    "name": "전북은행 소상공인 정책 대리대출",
+    "source": "전북은행",
+    "product_type": "은행대출",
+    "debt_category": "new_debt",
+    "fund_purpose": [
+      "운전자금"
+    ],
+    "target_business": [
+      "소상공인(개인)",
+      "소상공인(법인)"
+    ],
+    "eligibility": {
+      "industry_allow": "요식업포함",
+      "region_allow": [
+        "전북",
+        "전남"
+      ],
+      "max_annual_sales_10k": "TODO: 확인 필요",
+      "min_biz_age_months": "TODO: 확인 필요",
+      "max_biz_age_months": null,
+      "requires_no_current_overdue": true,
+      "credit_target": "일반",
+      "requires_affordability_check": true,
+      "requires_rm_review": true
+    },
+    "triage_policy": {
+      "recommended_triage": [
+        "A",
+        "B"
+      ],
+      "blocked_triage": [
+        "D"
+      ],
+      "customer_visible_triage": [
+        "A",
+        "B"
+      ],
+      "employee_only_triage": [
+        "C"
+      ],
+      "d_grade_rule": "D등급 일반 신규대출 자동권유 금지. C등급은 RM 검토 후 조건부."
+    },
+    "limit_max_10k": "TODO: 확인 필요",
+    "interest_rate_pct": "TODO: 확인 필요",
+    "guarantee_ratio": null,
+    "keywords": [
+      "전북은행",
+      "정책대리대출",
+      "운전자금"
+    ],
+    "eligibility_text_raw": "전북은행 취급 여부는 소상공인정책자금/전북은행 채널에서 최신 확인 필요. 정책 대리대출은 금융성 상품이므로 A/B 중심, C는 RM 검토, D는 자동권유 금지.",
+    "apply_url": "TODO: 확인 필요",
+    "apply_period": "TODO: 확인 필요",
+    "collected_at": "2026-06-07",
+    "last_verified_at": "TODO: 확인 필요",
+    "source_url": "https://ols.semas.or.kr/ols/man/SMAN010M/page.do",
+    "source_checked_at": "2026-06-07",
+    "verification_status": "bank_handling_channel_needs_jbbank_product_notice",
+    "quality_flags": [
+      "needs_jbbank_current_product_notice"
+    ],
+    "recommendation_guardrail": "금융성 상품은 최신 공고와 취급기관 심사 기준 확인 전 확정 추천 금지. D등급은 일반 신규대출 자동권유 금지.",
+    "support_type_label": "상담",
+    "customer_summary": "담당자가 사장님 상황에 맞는 지원 방법을 함께 확인해요.",
+    "customer_reason_templates": [
+      "최근 매출 흐름과 비용 부담을 함께 보면, 상담을 통해 조건을 확인해볼 시점이에요.",
+      "사장님이 동의한 데이터와 확인 가능한 조건을 바탕으로 안내됩니다."
+    ],
+    "expected_help": [
+      "담당자 상담 연결",
+      "필요한 자료 안내",
+      "조건 확인 후 다음 단계 안내"
+    ],
+    "required_documents": [
+      "사업자등록증",
+      "신분증",
+      "최근 매출자료",
+      "최근 입출금 내역"
+    ],
+    "process_steps": [
+      "상담 신청",
+      "담당자 확인",
+      "조건 검토",
+      "결과 안내"
+    ],
+    "customer_display_policy": {
+      "must_use_soft_language": true,
+      "avoid_confirming_eligibility": true,
+      "cta": "상담 신청하기",
+      "notice": "실제 신청 가능 여부는 세부 조건 확인 또는 상담 후 결정됩니다."
+    }
+  },
+  {
+    "product_id": "jbbank_business_working_capital_2026",
+    "name": "전북은행 사업자 운전자금 대출",
+    "source": "전북은행",
+    "product_type": "은행대출",
+    "debt_category": "new_debt",
+    "fund_purpose": [
+      "운전자금"
+    ],
+    "target_business": [
+      "소상공인(개인)",
+      "소상공인(법인)"
+    ],
+    "eligibility": {
+      "industry_allow": "요식업포함",
+      "region_allow": [
+        "전북",
+        "전남"
+      ],
+      "max_annual_sales_10k": "TODO: 확인 필요",
+      "min_biz_age_months": "TODO: 확인 필요",
+      "max_biz_age_months": null,
+      "requires_no_current_overdue": true,
+      "credit_target": "일반",
+      "requires_affordability_check": true,
+      "requires_rm_review": true
+    },
+    "triage_policy": {
+      "recommended_triage": [
+        "A",
+        "B"
+      ],
+      "blocked_triage": [
+        "D"
+      ],
+      "customer_visible_triage": [
+        "A",
+        "B"
+      ],
+      "employee_only_triage": [
+        "C"
+      ],
+      "d_grade_rule": "D등급 일반 신규대출 자동권유 금지. C등급은 RM 검토 후 조건부."
+    },
+    "limit_max_10k": "TODO: 확인 필요",
+    "interest_rate_pct": "TODO: 확인 필요",
+    "guarantee_ratio": null,
+    "keywords": [
+      "전북은행",
+      "사업자대출",
+      "운전자금"
+    ],
+    "eligibility_text_raw": "전북은행 사업자 운전자금 대출. 대출성 상품이므로 A/B 중심으로 안내하고 C는 RM 검토, D는 자동권유 금지.",
+    "apply_url": "TODO: 확인 필요",
+    "apply_period": "TODO: 확인 필요",
+    "collected_at": "2026-06-07",
+    "last_verified_at": "TODO: 확인 필요",
+    "source_url": "TODO: 전북은행 공식 상품 URL 확인 필요",
+    "source_checked_at": "2026-06-07",
+    "verification_status": "needs_jbbank_current_product_notice",
+    "quality_flags": [
+      "do_not_use_as_policy_recommendation_until_verified"
+    ],
+    "recommendation_guardrail": "금융성 상품은 최신 공고와 취급기관 심사 기준 확인 전 확정 추천 금지. D등급은 일반 신규대출 자동권유 금지.",
+    "support_type_label": "상담",
+    "customer_summary": "담당자가 사장님 상황에 맞는 지원 방법을 함께 확인해요.",
+    "customer_reason_templates": [
+      "최근 매출 흐름과 비용 부담을 함께 보면, 상담을 통해 조건을 확인해볼 시점이에요.",
+      "사장님이 동의한 데이터와 확인 가능한 조건을 바탕으로 안내됩니다."
+    ],
+    "expected_help": [
+      "담당자 상담 연결",
+      "필요한 자료 안내",
+      "조건 확인 후 다음 단계 안내"
+    ],
+    "required_documents": [
+      "사업자등록증",
+      "신분증",
+      "최근 매출자료",
+      "최근 입출금 내역"
+    ],
+    "process_steps": [
+      "상담 신청",
+      "담당자 확인",
+      "조건 검토",
+      "결과 안내"
+    ],
+    "customer_display_policy": {
+      "must_use_soft_language": true,
+      "avoid_confirming_eligibility": true,
+      "cta": "상담 신청하기",
+      "notice": "실제 신청 가능 여부는 세부 조건 확인 또는 상담 후 결정됩니다."
+    }
+  },
+  {
+    "product_id": "jbbank_sunshine_loan_handling_2026",
+    "name": "전북은행 햇살론 취급",
+    "source": "전북은행",
+    "product_type": "보증부대출",
+    "debt_category": "conditional_debt",
+    "fund_purpose": [
+      "대환",
+      "운전자금"
+    ],
+    "target_business": [
+      "소상공인(개인)"
+    ],
+    "eligibility": {
+      "industry_allow": "요식업포함",
+      "region_allow": [
+        "전북",
+        "전남"
+      ],
+      "max_annual_sales_10k": "TODO: 확인 필요",
+      "min_biz_age_months": "TODO: 확인 필요",
+      "max_biz_age_months": null,
+      "requires_no_current_overdue": "TODO: 확인 필요",
+      "credit_target": "저신용전용",
+      "requires_affordability_check": true,
+      "requires_rm_review": true
+    },
+    "triage_policy": {
+      "recommended_triage": [
+        "B",
+        "C"
+      ],
+      "blocked_triage": [
+        "D"
+      ],
+      "customer_visible_triage": [
+        "B",
+        "C"
+      ],
+      "employee_only_triage": [],
+      "d_grade_rule": "D등급은 일반 보증부 신규대출 자동권유 금지. 햇살론119 등 부담완화형 검토."
+    },
+    "limit_max_10k": "TODO: 확인 필요",
+    "interest_rate_pct": "TODO: 확인 필요",
+    "guarantee_ratio": "TODO: 확인 필요",
+    "keywords": [
+      "전북은행",
+      "햇살론",
+      "저신용",
+      "보증부"
+    ],
+    "eligibility_text_raw": "전북은행이 취급하는 햇살론 계열 보증부 지원. 세부 조건은 최신 취급 기준 확인 필요.",
+    "apply_url": "TODO: 확인 필요",
+    "apply_period": "TODO: 확인 필요",
+    "collected_at": "2026-06-07",
+    "last_verified_at": "TODO: 확인 필요",
+    "source_url": "TODO: 전북은행 햇살론 취급 기준 URL 확인 필요",
+    "source_checked_at": "2026-06-07",
+    "verification_status": "needs_jbbank_current_product_notice",
+    "quality_flags": [
+      "needs_bank_handling_criteria"
+    ],
+    "recommendation_guardrail": "금융성 상품은 최신 공고와 취급기관 심사 기준 확인 전 확정 추천 금지. D등급은 일반 신규대출 자동권유 금지.",
+    "support_type_label": "보증부 지원",
+    "customer_summary": "보증을 통해 운영자금 상담 가능 여부를 확인해볼 수 있어요.",
+    "customer_reason_templates": [
+      "최근 매출 흐름과 비용 부담을 함께 보면, 상담을 통해 조건을 확인해볼 시점이에요.",
+      "사장님이 동의한 데이터와 확인 가능한 조건을 바탕으로 안내됩니다."
+    ],
+    "expected_help": [
+      "보증 기반 운영자금 상담",
+      "정책자금 조건 확인",
+      "상환능력 확인 후 검토"
+    ],
+    "required_documents": [
+      "사업자등록증",
+      "신분증",
+      "최근 매출자료",
+      "최근 입출금 내역",
+      "부가세 신고자료",
+      "기존 대출 관련 자료"
+    ],
+    "process_steps": [
+      "상담 신청",
+      "담당자 확인",
+      "조건 검토",
+      "결과 안내"
+    ],
+    "customer_display_policy": {
+      "must_use_soft_language": true,
+      "avoid_confirming_eligibility": true,
+      "cta": "자세히 보기",
+      "notice": "실제 신청 가능 여부는 세부 조건 확인 또는 상담 후 결정됩니다."
+    }
+  },
+  {
+    "product_id": "loan119_private_business_2026",
+    "name": "개인사업자대출119",
+    "source": "금융위원회/은행권",
+    "product_type": "부담완화",
+    "debt_category": "relief",
+    "fund_purpose": [
+      "상환부담완화",
+      "채무조정"
+    ],
+    "target_business": [
+      "소상공인(개인)"
+    ],
+    "eligibility": {
+      "industry_allow": "요식업포함",
+      "region_allow": [
+        "전국"
+      ],
+      "max_annual_sales_10k": "TODO: 확인 필요",
+      "min_biz_age_months": "TODO: 확인 필요",
+      "max_biz_age_months": null,
+      "requires_no_current_overdue": false,
+      "credit_target": "상환부담차주",
+      "requires_affordability_check": true,
+      "requires_rm_review": true,
+      "target_debt": "은행권 개인사업자대출"
+    },
+    "triage_policy": {
+      "recommended_triage": [
+        "C",
+        "D"
+      ],
+      "blocked_triage": [
+        "A"
+      ],
+      "customer_visible_triage": [
+        "C",
+        "D"
+      ],
+      "employee_only_triage": [],
+      "d_grade_rule": "D등급 차주에게 일반 신규대출 자동권유는 금지하고 상환부담 완화·채무조정·상담 연결을 우선한다."
+    },
+    "limit_max_10k": "TODO: 확인 필요",
+    "interest_rate_pct": "TODO: 확인 필요",
+    "guarantee_ratio": null,
+    "keywords": [
+      "개인사업자",
+      "대출119",
+      "상환부담완화",
+      "연체예방"
+    ],
+    "eligibility_text_raw": "개인사업자대출119는 은행권이 연체우려 차주 등에 대해 만기연장 등 채무조정을 지원해 온 기존 프로그램. 2025년 은행권 소상공인 금융지원 방안에서 119Plus로 강화되었으므로, 데모에서는 기존 제도 이력/상담 연결 용도로 사용.",
+    "apply_url": "거래은행 영업점 또는 고객센터 상담",
+    "apply_period": "기존 프로그램. 현재 적용은 거래은행의 119Plus/개인사업자대출119 운영 기준 확인 필요",
+    "collected_at": "2026-06-07",
+    "last_verified_at": "2026-06-07",
+    "source_url": "https://www.fsc.go.kr/no010101/83694?curPage=59&srchBeginDt=&srchCtgry=&srchEndDt=&srchKey=&srchText=",
+    "source_checked_at": "2026-06-07",
+    "verification_status": "legacy_program_reference",
+    "quality_flags": [
+      "legacy_program_strengthened_into_119plus"
+    ],
+    "recommendation_guardrail": "금융성 상품은 최신 공고와 취급기관 심사 기준 확인 전 확정 추천 금지. D등급은 일반 신규대출 자동권유 금지.",
+    "support_type_label": "부담완화",
+    "customer_summary": "월 상환 부담을 줄일 수 있는 방법을 상담해볼 수 있어요.",
+    "customer_reason_templates": [
+      "새로운 대출보다 먼저 부담을 줄이는 방법을 확인해보는 것이 좋아요.",
+      "최근 매출 흐름과 상환 부담을 함께 보면 담당자 상담이 도움이 될 수 있어요.",
+      "최근 매출 흐름과 비용 부담을 함께 보면, 상담을 통해 조건을 확인해볼 시점이에요.",
+      "사장님이 동의한 데이터와 확인 가능한 조건을 바탕으로 안내됩니다."
+    ],
+    "expected_help": [
+      "월 상환 부담 완화 상담",
+      "상환 일정 재조정 검토",
+      "담당자 상담 연결"
+    ],
+    "required_documents": [
+      "사업자등록증",
+      "신분증",
+      "최근 매출자료",
+      "최근 입출금 내역",
+      "기존 대출 관련 자료",
+      "상환 일정 관련 자료"
+    ],
+    "process_steps": [
+      "상담 신청",
+      "담당자 확인",
+      "조건 검토",
+      "결과 안내"
+    ],
+    "customer_display_policy": {
+      "must_use_soft_language": true,
+      "avoid_confirming_eligibility": true,
+      "cta": "상담 신청하기",
+      "notice": "실제 신청 가능 여부는 세부 조건 확인 또는 상담 후 결정됩니다."
+    }
+  },
+  {
+    "product_id": "smallbiz_119_plus_2026",
+    "name": "소상공인119Plus",
+    "source": "금융위원회/은행권",
+    "product_type": "부담완화",
+    "debt_category": "relief",
+    "fund_purpose": [
+      "상환부담완화",
+      "채무조정",
+      "재기"
+    ],
+    "target_business": [
+      "소상공인(개인)",
+      "소상공인(법인)"
+    ],
+    "eligibility": {
+      "industry_allow": "요식업포함",
+      "region_allow": [
+        "전국"
+      ],
+      "max_annual_sales_10k": 200000,
+      "min_biz_age_months": "TODO: 확인 필요",
+      "max_biz_age_months": null,
+      "requires_no_current_overdue": false,
+      "credit_target": "상환부담차주",
+      "requires_affordability_check": true,
+      "requires_rm_review": true,
+      "industry_exclude": [
+        "도박기계 및 사행성 불건전 오락기구 제조업",
+        "유흥주점 등"
+      ],
+      "max_total_assets_10k": 100000,
+      "max_bank_exposure_10k": 100000,
+      "target_debt": "은행권 사업자대출",
+      "arrears_risk_examples": [
+        "신용등급 6등급 이하",
+        "최근 6개월 이내 해당 은행 누적 연체일수 30일 이상",
+        "대표자 저소득 또는 저신용",
+        "휴업 등 재무적 곤란",
+        "연속 연체기간 90일 미만"
+      ]
+    },
+    "triage_policy": {
+      "recommended_triage": [
+        "C",
+        "D"
+      ],
+      "blocked_triage": [
+        "A"
+      ],
+      "customer_visible_triage": [
+        "C",
+        "D"
+      ],
+      "employee_only_triage": [],
+      "d_grade_rule": "D등급은 소상공인119Plus 등 부담완화·재기지원성 프로그램 우선."
+    },
+    "limit_max_10k": null,
+    "interest_rate_pct": "기존 금리를 초과하지 않는 수준으로 채무조정 가능(차주·은행별 심사)",
+    "guarantee_ratio": null,
+    "keywords": [
+      "소상공인119Plus",
+      "부담완화",
+      "재기지원",
+      "상담"
+    ],
+    "eligibility_text_raw": "연체 우려가 있거나 휴업 등 재무적 곤란에 처한 개인사업자 및 법인 소상공인이 보유한 은행권 사업자대출을 대상으로 장기분할상환, 만기연장, 상환일정 조정, 금리감면을 지원하는 프로그램. 규모 요건은 직전년도 매출액 20억원 미만, 총자산 10억원 미만, 해당 은행 여신 10억원 미만 기준.",
+    "apply_url": "거래은행 영업점 또는 고객센터 상담",
+    "apply_period": "2025-04-18 시행, 은행별 운영 여부 확인 필요",
+    "collected_at": "2026-06-07",
+    "last_verified_at": "2026-06-07",
+    "source_url": "https://www.korea.kr/news/policyNewsView.do?newsId=148941457",
+    "source_checked_at": "2026-06-07",
+    "verification_status": "verified_core_terms",
+    "quality_flags": [],
+    "recommendation_guardrail": "금융성 상품은 최신 공고와 취급기관 심사 기준 확인 전 확정 추천 금지. D등급은 일반 신규대출 자동권유 금지.",
+    "support_type_label": "부담완화",
+    "customer_summary": "월 상환 부담을 줄일 수 있는 방법을 상담해볼 수 있어요.",
+    "customer_reason_templates": [
+      "새로운 대출보다 먼저 부담을 줄이는 방법을 확인해보는 것이 좋아요.",
+      "최근 매출 흐름과 상환 부담을 함께 보면 담당자 상담이 도움이 될 수 있어요.",
+      "최근 매출 흐름과 비용 부담을 함께 보면, 상담을 통해 조건을 확인해볼 시점이에요.",
+      "사장님이 동의한 데이터와 확인 가능한 조건을 바탕으로 안내됩니다."
+    ],
+    "expected_help": [
+      "월 상환 부담 완화 상담",
+      "상환 일정 재조정 검토",
+      "담당자 상담 연결"
+    ],
+    "required_documents": [
+      "사업자등록증",
+      "신분증",
+      "최근 매출자료",
+      "최근 입출금 내역",
+      "기존 대출 관련 자료",
+      "상환 일정 관련 자료"
+    ],
+    "process_steps": [
+      "상담 신청",
+      "담당자 확인",
+      "조건 검토",
+      "결과 안내"
+    ],
+    "customer_display_policy": {
+      "must_use_soft_language": true,
+      "avoid_confirming_eligibility": true,
+      "cta": "상담 신청하기",
+      "notice": "실제 신청 가능 여부는 세부 조건 확인 또는 상담 후 결정됩니다."
+    }
+  },
+  {
+    "product_id": "sunshine119_2026",
+    "name": "햇살론119",
+    "source": "금융위원회/서민금융진흥원/은행권",
+    "product_type": "부담완화",
+    "debt_category": "relief",
+    "fund_purpose": [
+      "상환부담완화",
+      "대환",
+      "채무조정"
+    ],
+    "target_business": [
+      "소상공인(개인)"
+    ],
+    "eligibility": {
+      "industry_allow": "요식업포함",
+      "region_allow": [
+        "전국"
+      ],
+      "max_annual_sales_10k": 30000,
+      "min_biz_age_months": "TODO: 확인 필요",
+      "max_biz_age_months": null,
+      "requires_no_current_overdue": false,
+      "credit_target": "저신용/상환부담차주",
+      "requires_affordability_check": true,
+      "requires_rm_review": true,
+      "min_119plus_performance_months": 3,
+      "requires_119plus_good_repayment": true,
+      "target_business": "119Plus 또는 기존 개인사업자대출119 성실이행 영세 개인사업자"
+    },
+    "triage_policy": {
+      "recommended_triage": [
+        "C",
+        "D"
+      ],
+      "blocked_triage": [
+        "A"
+      ],
+      "customer_visible_triage": [
+        "C",
+        "D"
+      ],
+      "employee_only_triage": [],
+      "d_grade_rule": "D등급은 일반 햇살론 신규권유보다 햇살론119 등 부담완화형 지원 우선."
+    },
+    "limit_max_10k": 2000,
+    "interest_rate_pct": "연 6~7% 수준(보증료율 0.5% 포함, 차주별 은행 심사)",
+    "guarantee_ratio": 95,
+    "keywords": [
+      "햇살론119",
+      "상환부담완화",
+      "저신용",
+      "대환"
+    ],
+    "eligibility_text_raw": "은행권 소상공인119Plus 또는 기존 개인사업자대출119를 3개월 이상 성실히 이행 중인 연매출 3억원 이하 영세 개인사업자 대상. 최대 2천만원 신규 사업자금, 보증비율 95%, 5년 분할상환(1년 거치 포함) 조건으로 안내됨.",
+    "apply_url": "거래은행 영업점 또는 고객센터 상담",
+    "apply_period": "2025-04-30 시행, 은행별 운영 여부 확인 필요",
+    "collected_at": "2026-06-07",
+    "last_verified_at": "2026-06-07",
+    "source_url": "https://www.korea.kr/news/policyNewsView.do?newsId=148941457",
+    "source_checked_at": "2026-06-07",
+    "verification_status": "verified_core_terms",
+    "quality_flags": [],
+    "recommendation_guardrail": "금융성 상품은 최신 공고와 취급기관 심사 기준 확인 전 확정 추천 금지. D등급은 일반 신규대출 자동권유 금지.",
+    "support_type_label": "부담완화",
+    "customer_summary": "월 상환 부담을 줄일 수 있는 방법을 상담해볼 수 있어요.",
+    "customer_reason_templates": [
+      "새로운 대출보다 먼저 부담을 줄이는 방법을 확인해보는 것이 좋아요.",
+      "최근 매출 흐름과 상환 부담을 함께 보면 담당자 상담이 도움이 될 수 있어요.",
+      "최근 매출 흐름과 비용 부담을 함께 보면, 상담을 통해 조건을 확인해볼 시점이에요.",
+      "사장님이 동의한 데이터와 확인 가능한 조건을 바탕으로 안내됩니다."
+    ],
+    "expected_help": [
+      "월 상환 부담 완화 상담",
+      "상환 일정 재조정 검토",
+      "담당자 상담 연결"
+    ],
+    "required_documents": [
+      "사업자등록증",
+      "신분증",
+      "최근 매출자료",
+      "최근 입출금 내역",
+      "기존 대출 관련 자료",
+      "상환 일정 관련 자료"
+    ],
+    "process_steps": [
+      "상담 신청",
+      "담당자 확인",
+      "조건 검토",
+      "결과 안내"
+    ],
+    "customer_display_policy": {
+      "must_use_soft_language": true,
+      "avoid_confirming_eligibility": true,
+      "cta": "상담 신청하기",
+      "notice": "실제 신청 가능 여부는 세부 조건 확인 또는 상담 후 결정됩니다."
+    }
+  },
+  {
+    "product_id": "hope_return_package_2026",
+    "name": "폐업·재기지원(희망리턴패키지)",
+    "source": "소진공",
+    "product_type": "재기지원",
+    "debt_category": "non_debt",
+    "fund_purpose": [
+      "폐업",
+      "재기",
+      "사업전환"
+    ],
+    "target_business": [
+      "소상공인(개인)",
+      "소상공인(법인)",
+      "폐업예정자",
+      "폐업자"
+    ],
+    "eligibility": {
+      "industry_allow": "요식업포함",
+      "region_allow": [
+        "전국"
+      ],
+      "max_annual_sales_10k": "TODO: 확인 필요",
+      "min_biz_age_months": 0,
+      "max_biz_age_months": null,
+      "requires_no_current_overdue": false,
+      "credit_target": "재기지원",
+      "requires_affordability_check": false,
+      "requires_rm_review": true,
+      "target_business": "경영위기 또는 폐업(예정) 소상공인, 재창업 준비 소상공인"
+    },
+    "triage_policy": {
+      "recommended_triage": [
+        "D"
+      ],
+      "blocked_triage": [
+        "A"
+      ],
+      "customer_visible_triage": [
+        "D"
+      ],
+      "employee_only_triage": [],
+      "d_grade_rule": "D등급 차주는 신규대출보다 폐업·재기지원, 사업전환, 상담 연계를 우선한다."
+    },
+    "limit_max_10k": 2000,
+    "interest_rate_pct": null,
+    "guarantee_ratio": null,
+    "keywords": [
+      "희망리턴패키지",
+      "폐업",
+      "재기",
+      "사업전환",
+      "비부채"
+    ],
+    "eligibility_text_raw": "2026년 희망리턴패키지 재기사업화(재창업) 소상공인 모집 공고 기준. 희망리턴패키지는 경영위기·폐업·재창업 소상공인의 재기를 돕는 프로그램이며, 재기 사업화는 밀착 멘토링과 사업화 자금 최대 2천만원을 지원하는 것으로 안내됨.",
+    "apply_url": "https://www.sbiz.or.kr/nhrp/pblanc/pblancView.do?cMenuNo=101504&directCall=Y&pMenuNo=101500&pblancNo=BB00000516",
+    "apply_period": "2026-01-30 ~ 2026-02-27(재기사업화 재창업 공고 기준, 세부사업별 상이)",
+    "collected_at": "2026-06-07",
+    "last_verified_at": "2026-06-07",
+    "source_url": "https://www.sbiz.or.kr/nhrp/pblanc/pblancView.do?cMenuNo=101504&directCall=Y&pMenuNo=101500&pblancNo=BB00000516",
+    "source_checked_at": "2026-06-07",
+    "verification_status": "verified_2026_restartup_notice",
+    "quality_flags": [],
+    "recommendation_guardrail": "금융성 상품은 최신 공고와 취급기관 심사 기준 확인 전 확정 추천 금지. D등급은 일반 신규대출 자동권유 금지.",
+    "secondary_source_url": "https://www.sbiz.or.kr/nhrp/intro/bizIntroduce.do",
+    "support_type_label": "재기지원",
+    "customer_summary": "사업 정리나 재도전이 필요할 때 다음 단계를 상담해볼 수 있어요.",
+    "customer_reason_templates": [
+      "새로운 대출보다 먼저 부담을 줄이는 방법을 확인해보는 것이 좋아요.",
+      "최근 매출 흐름과 상환 부담을 함께 보면 담당자 상담이 도움이 될 수 있어요.",
+      "최근 매출 흐름과 비용 부담을 함께 보면, 상담을 통해 조건을 확인해볼 시점이에요.",
+      "사장님이 동의한 데이터와 확인 가능한 조건을 바탕으로 안내됩니다."
+    ],
+    "expected_help": [
+      "재기지원 제도 확인",
+      "사업전환 또는 폐업 지원 상담",
+      "회복을 위한 다음 단계 정리"
+    ],
+    "required_documents": [
+      "사업자등록증",
+      "신분증",
+      "최근 매출자료",
+      "최근 입출금 내역",
+      "폐업 또는 재창업 관련 확인 자료",
+      "사업계획 또는 재기 계획 자료"
+    ],
+    "process_steps": [
+      "상담 신청",
+      "담당자 확인",
+      "조건 검토",
+      "결과 안내"
+    ],
+    "customer_display_policy": {
+      "must_use_soft_language": true,
+      "avoid_confirming_eligibility": true,
+      "cta": "상담 신청하기",
+      "notice": "실제 신청 가능 여부는 세부 조건 확인 또는 상담 후 결정됩니다."
+    }
+  }
+]

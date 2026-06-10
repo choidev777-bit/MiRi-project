@@ -1,0 +1,52 @@
+<!-- @dsCard group="Colors" viewport="700x215" name="Signal colors" subtitle="외곽선 풋·점+라벨. 고객 화면의 risk는 빨강 대신 차분한 은행 블루로 표시." -->
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="utf-8" />
+<link rel="stylesheet" href="../styles.css" />
+<style>
+  body { margin: 0; font-family: var(--font-ui); background: var(--miri-surface); }
+  .wrap { padding: 18px 20px; display: flex; flex-direction: column; gap: 10px; }
+  .row { display: flex; align-items: center; gap: 14px; }
+  .badge {
+    display: inline-flex; align-items: center; gap: 7px;
+    background: var(--miri-surface);
+    padding: 5px 12px; border-radius: 999px;
+    font-size: 12px; font-weight: 600; letter-spacing: 0.01em;
+    border: 1.5px solid var(--line); color: var(--ink);
+    min-width: 92px; justify-content: center;
+  }
+  .dot { width: 7px; height: 7px; border-radius: 999px; background: var(--line); }
+  .hex { font-size: 11px; color: var(--miri-muted); font-variant-numeric: tabular-nums; width: 70px; }
+  .en { font-size: 13px; font-weight: 600; color: var(--miri-ink); width: 64px; }
+  .staff { font-size: 12px; color: var(--miri-muted); margin-left: auto; }
+  .staff b { color: var(--miri-ink-soft); font-weight: 600; }
+  .note { font-size: 11px; color: var(--miri-muted); line-height: 16px; padding-top: 6px; border-top: 1px solid var(--miri-hairline); margin-top: 2px; }
+</style>
+</head>
+<body>
+  <div class="wrap">
+    <div class="row">
+      <span class="badge" style="--line:var(--miri-safe);--ink:var(--miri-safe-text)"><span class="dot"></span>좋아요</span>
+      <span class="hex">#18A058</span><span class="en">safe</span>
+      <span class="staff">직원 · <b>정상</b></span>
+    </div>
+    <div class="row">
+      <span class="badge" style="--line:var(--miri-watch);--ink:var(--miri-watch-text)"><span class="dot"></span>살펴볼 점</span>
+      <span class="hex">#ECA400</span><span class="en">watch</span>
+      <span class="staff">직원 · <b>관찰</b></span>
+    </div>
+    <div class="row">
+      <span class="badge" style="--line:var(--miri-caution);--ink:var(--miri-caution-text)"><span class="dot"></span>이번 주 확인</span>
+      <span class="hex">#F4731E</span><span class="en">caution</span>
+      <span class="staff">직원 · <b>주의</b></span>
+    </div>
+    <div class="row">
+      <span class="badge" style="--line:var(--miri-risk);--ink:var(--miri-risk-text)"><span class="dot"></span>도움 필요 신호</span>
+      <span class="hex">#D93025</span><span class="en">risk</span>
+      <span class="staff">직원 · <b>우선 개입</b></span>
+    </div>
+    <div class="note">※ 이 팔레트는 <b>직원 화면 기준색</b>입니다. 고객 화면에서는 risk를 빨강으로 표시하지 않고 “도움 필요 신호”를 차분한 은행 블루(#005EB0)로 보여줍니다.</div>
+  </div>
+</body>
+</html>

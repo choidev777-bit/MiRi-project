@@ -1,0 +1,168 @@
+<!-- @dsCard group="Patterns" viewport="1040x1380" name="컴포넌트 조합 — 잠긴 화면 구조" subtitle="고객 STATUS→REASON→ACTION · 직원 QUEUE→EVIDENCE→APPROVAL. 재료를 정해진 순서로만 조립." -->
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="utf-8" />
+<link rel="stylesheet" href="../styles.css" />
+<style>
+  body { margin: 0; font-family: var(--font-ui); background: var(--miri-surface-cool); color: var(--miri-ink); }
+  .wrap { padding: 26px; display: flex; flex-direction: column; gap: 22px; align-items: stretch; }
+  .col { background: #fff; border: 1px solid var(--miri-hairline); border-radius: 14px; padding: 20px 22px 22px; }
+  .col.customer { max-width: 540px; }
+  .col.staff { background: var(--miri-surface-cool); }
+  .col.staff .panel { background: #fff; }
+  .chead { display: flex; align-items: baseline; gap: 9px; margin-bottom: 3px; }
+  .chead h2 { font-size: 16px; font-weight: 700; letter-spacing: -0.01em; margin: 0; }
+  .chead .who { font-size: 12px; color: var(--miri-muted); }
+  .flow { display: inline-flex; align-items: center; gap: 7px; margin: 10px 0 16px; font-size: 11px; font-weight: 700; letter-spacing: 0.04em; color: var(--miri-primary-bank); }
+  .flow .sep { color: var(--miri-hairline-strong); font-weight: 400; }
+  .recipe { display: flex; flex-direction: column; gap: 0; }
+  .ing { display: grid; grid-template-columns: 78px 1fr; gap: 12px; padding: 11px 0; border-top: 1px solid var(--miri-hairline); align-items: center; }
+  .ing:first-child { border-top: 0; }
+  .ing .step { font-size: 10px; font-weight: 700; letter-spacing: 0.05em; color: var(--miri-muted); line-height: 1.35; }
+  .ing .step b { display: block; color: var(--miri-ink-soft); font-size: 11px; letter-spacing: 0.04em; }
+  .ing .slot { display: flex; flex-wrap: wrap; align-items: center; gap: 7px; }
+  .ing.wide { grid-template-columns: 1fr; gap: 8px; }
+  .ing.wide .step { display: flex; align-items: baseline; gap: 7px; }
+  .ing.wide .step b { display: inline; font-size: 11px; }
+  .reasonline { font-size: 13px; line-height: 19px; color: var(--miri-ink); }
+  .reasonline span { color: var(--miri-muted); }
+  .eq { display: flex; align-items: center; gap: 10px; margin: 16px 0 11px; font-size: 11px; font-weight: 700; letter-spacing: 0.04em; color: var(--miri-muted); }
+  .eq::after { content: ""; flex: 1; height: 1px; background: var(--miri-hairline); }
+  .panel { border: 1px solid var(--miri-hairline); border-radius: 12px; padding: 4px; }
+  .qwrap { display: flex; flex-direction: column; }
+  .review { border: 1px solid var(--miri-hairline); border-radius: 10px; padding: 14px 15px; margin-top: 10px; background: #fff; }
+  .review .rtop { display: flex; align-items: center; justify-content: space-between; gap: 10px; margin-bottom: 10px; }
+  .review .rtop .rt { font-size: 13px; font-weight: 700; }
+  .review .chips { display: flex; flex-wrap: wrap; gap: 7px; margin-bottom: 13px; }
+  .review .ract { display: flex; gap: 9px; }
+  .foot { grid-column: 1 / -1; font-size: 11.5px; line-height: 17px; color: var(--miri-muted); border-top: 1px solid var(--miri-hairline); padding-top: 13px; }
+  .foot b { color: var(--miri-ink-soft); font-weight: 600; }
+</style>
+</head>
+<body>
+  <div id="root" class="wrap"></div>
+  <script src="https://unpkg.com/react@18.3.1/umd/react.development.js" integrity="sha384-hD6/rw4ppMLGNu3tX5cjIb+uRZ7UkRJ6BPkLpg4hAu/6onKUg4lLsHAs9EBPT82L" crossorigin="anonymous"></script>
+  <script src="https://unpkg.com/react-dom@18.3.1/umd/react-dom.development.js" integrity="sha384-u6aeetuaXnQ38mYT8rp6sbXaQe3NL9t+IBXmnYxwkUI2Hw4bsp2Wvmx4yRQF1uAm" crossorigin="anonymous"></script>
+  <script src="https://unpkg.com/@babel/standalone@7.29.0/babel.min.js" integrity="sha384-m08KidiNqLdpJqLq95G/LEi8Qvjl/xUYll3QILypMoQ65QorJ9Lvtp2RXYGBFj1y" crossorigin="anonymous"></script>
+  <script src="../_ds_bundle.js"></script>
+  <script type="text/babel">
+    const { Button, SignalBadge, EvidenceChip, SignalCard, QueueRow, ApprovalStatus } = window.MIRIDesignSystem_eb0ed5;
+
+    function Customer() {
+      return (
+        <div className="col customer">
+          <div className="chead"><h2>고객앱 신호 카드</h2><span className="who">가게 코치 · 모바일</span></div>
+          <div className="flow">STATUS <span className="sep">→</span> REASON <span className="sep">→</span> NEXT ACTION</div>
+
+          <div className="recipe">
+            <div className="ing">
+              <span className="step">재료 1<b>SignalBadge</b></span>
+              <span className="slot"><SignalBadge state="risk" audience="customer" /></span>
+            </div>
+            <div className="ing">
+              <span className="step">재료 2<b>이유 2–3줄</b></span>
+              <span className="slot">
+                <span className="reasonline">식자재·인건비 결제가 넷째 주에 몰려 있어요<br /><span>월말 상환일과 가까워요</span></span>
+              </span>
+            </div>
+            <div className="ing">
+              <span className="step">재료 3<b>EvidenceChip</b></span>
+              <span className="slot">
+                <EvidenceChip kind="source">카드매출·정산·상환 일정</EvidenceChip>
+                <EvidenceChip kind="approval">직원 확인 대기</EvidenceChip>
+              </span>
+            </div>
+            <div className="ing">
+              <span className="step">재료 4<b>Button</b></span>
+              <span className="slot"><Button size="sm">상담으로 확인</Button></span>
+            </div>
+          </div>
+
+          <div className="eq">= 조합 결과 · SignalCard</div>
+          <SignalCard
+            state="risk"
+            title="이번 달 고정비가 겹쳐 한번 살펴볼 점이 있어요"
+            reasons={['식자재·인건비 결제가 넷째 주에 몰려 있어요', '월말 상환일과 가까워요']}
+            evidence={[{ kind: 'source', text: '카드매출·정산·상환 일정' }]}
+            approvalPending
+            ctaLabel="상담으로 확인"
+            secondaryLabel="나중에"
+          />
+        </div>
+      );
+    }
+
+    function Staff() {
+      return (
+        <div className="col staff">
+          <div className="chead"><h2>직원 콘솔 큐 → 승인</h2><span className="who">관계금융 관제실 · 데스크톱</span></div>
+          <div className="flow">PRIORITY QUEUE <span className="sep">→</span> EVIDENCE <span className="sep">→</span> APPROVAL</div>
+
+          <div className="recipe">
+            <div className="ing wide">
+              <span className="step">재료 1<b>QueueRow</b></span>
+              <div className="panel qwrap">
+                <QueueRow
+                  name="정읍 한식당"
+                  segment="외식업 · 전북 정읍"
+                  state="risk"
+                  reason="고정비 4주차 집중 + 상환일 근접, 자금 공백 예상"
+                  score={84} scoreDelta={12}
+                  assignee="김상담"
+                  approval="needs-review"
+                  lastContact="5/28"
+                  selected
+                />
+              </div>
+            </div>
+            <div className="ing">
+              <span className="step">재료 2<b>EvidenceChip</b></span>
+              <span className="slot">
+                <EvidenceChip kind="evidence">고정비 4주차 집중</EvidenceChip>
+                <EvidenceChip kind="source">카드매출·정산</EvidenceChip>
+                <EvidenceChip kind="consent">매출 분석 동의</EvidenceChip>
+              </span>
+            </div>
+            <div className="ing">
+              <span className="step">재료 3<b>ApprovalStatus</b></span>
+              <span className="slot"><ApprovalStatus status="needs-review" variant="outline" assignee="김상담" /></span>
+            </div>
+          </div>
+
+          <div className="eq">= 조합 결과 · 검토 패널</div>
+          <div className="review">
+            <div className="rtop">
+              <span className="rt">정읍 한식당 · 선제 연락 초안</span>
+              <ApprovalStatus status="needs-review" variant="outline" />
+            </div>
+            <div className="chips">
+              <EvidenceChip kind="evidence">고정비 4주차 집중</EvidenceChip>
+              <EvidenceChip kind="source">카드매출·정산·상환</EvidenceChip>
+              <EvidenceChip kind="consent">매출 분석 동의</EvidenceChip>
+            </div>
+            <div className="ract">
+              <Button variant="strong" size="md">근거 확인 후 승인</Button>
+              <Button variant="secondary" size="md">보류</Button>
+            </div>
+          </div>
+        </div>
+      );
+    }
+
+    function App() {
+      return (
+        <>
+          <Customer />
+          <Staff />
+          <div className="foot">
+            두 구조는 <b>순서가 잠겨</b> 있습니다 — 고객은 <b>상태 → 이유 → 한 가지 행동</b>, 직원은 <b>왜 먼저 봐야 하는지 → 근거 → 승인</b>.
+            같은 재료(Badge·Chip·Button)를 쓰되 청중에 따라 카피 레지스터만 바뀝니다. 직원의 내부 <b>risk</b>는 고객 화면에서 파란 <b>“상담으로 확인”</b>으로 번역되고, 근거·동의·승인 상태는 항상 함께 노출됩니다.
+          </div>
+        </>
+      );
+    }
+    ReactDOM.createRoot(document.getElementById('root')).render(<App />);
+  </script>
+</body>
+</html>

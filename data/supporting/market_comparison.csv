@@ -1,0 +1,6 @@
+borrower_id,as_of_month,own_monthly_sales_10k,area_median_sales_10k,sales_vs_area_pct,market_percentile,comparison_label
+B-HERO-001,2026-06,1380,1943.7,-29.0,27,상권 평균 이하
+B-HERO-002,2026-06,880,1100.0,-20.0,34,상권 평균 이하
+B-HERO-003,2026-06,2380,2356.4,1.0,51,상권 평균 이상
+B-HERO-004,2026-06,1770,2011.4,-12.0,40,상권 평균 이하
+B-HERO-005,2026-06,3450,2716.5,27.0,72,상권 평균 이상

@@ -1,0 +1,76 @@
+<!-- @dsCard group="Components" viewport="760x680" name="Customer — SignalCard" subtitle="Fixed structure + states: default · compact · empty · stale · consent · HITL" -->
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="utf-8" />
+<link rel="stylesheet" href="../../styles.css" />
+<style>
+  body { margin: 0; font-family: var(--font-ui); background: var(--surface-page); }
+  .wrap { padding: 22px; display: grid; grid-template-columns: 1fr 1fr; gap: 16px; align-items: start; }
+  .gl { grid-column: 1 / -1; font-size: 11px; font-weight: 600; letter-spacing: 0.04em; text-transform: uppercase; color: var(--miri-muted); margin: 6px 0 -4px; }
+</style>
+</head>
+<body>
+  <div id="root" class="wrap"></div>
+  <script src="https://unpkg.com/react@18.3.1/umd/react.development.js" integrity="sha384-hD6/rw4ppMLGNu3tX5cjIb+uRZ7UkRJ6BPkLpg4hAu/6onKUg4lLsHAs9EBPT82L" crossorigin="anonymous"></script>
+  <script src="https://unpkg.com/react-dom@18.3.1/umd/react-dom.development.js" integrity="sha384-u6aeetuaXnQ38mYT8rp6sbXaQe3NL9t+IBXmnYxwkUI2Hw4bsp2Wvmx4yRQF1uAm" crossorigin="anonymous"></script>
+  <script src="https://unpkg.com/@babel/standalone@7.29.0/babel.min.js" integrity="sha384-m08KidiNqLdpJqLq95G/LEi8Qvjl/xUYll3QILypMoQ65QorJ9Lvtp2RXYGBFj1y" crossorigin="anonymous"></script>
+  <script src="../../_ds_bundle.js"></script>
+  <script type="text/babel">
+    const { SignalCard } = window.MIRIDesignSystem_eb0ed5;
+    function Demo() {
+      return (
+        <>
+          <div className="gl">기본 — badge → 판단 → 이유 → 근거 → CTA</div>
+          <SignalCard
+            state="safe"
+            title="이번 주 가게 흐름이 안정적이에요"
+            reasons={['카드매출이 지난주와 비슷하게 유지됐어요', '단골 손님 재방문이 조금 늘었어요']}
+            evidence={[{ kind: 'source', text: '카드매출, 배달정산' }, { kind: 'updated', text: '오늘 09:20' }]}
+            ctaLabel="이번 주 요약 보기"
+            secondaryLabel="나중에"
+          />
+          <SignalCard
+            state="watch"
+            title="이번 주 저녁 주문이 조금 줄었어요"
+            reasons={['지난주보다 저녁 6–9시 주문이 12% 적어요', '리뷰 점수는 여전히 좋아요 (4.6점)']}
+            evidence={[{ kind: 'source', text: '배달정산, 리뷰 24건' }, { kind: 'consent', text: '매출·리뷰 분석' }]}
+            stale staleNote="6월 6일"
+            ctaLabel="도움받을 수 있는 지원 보기"
+            secondaryLabel="나중에"
+          />
+
+          <div className="gl">도움 필요 신호 (고객은 빨강·경고 아닌 파랑 "상담으로 확인") + 직원 확인 대기</div>
+          <SignalCard
+            state="risk"
+            title="이번 달 고정비가 겹쳐 한번 살펴볼 점이 있어요"
+            reasons={['식자재·인건비 결제가 넷째 주에 몰려 있어요', '월말 상환일과 가까워요']}
+            evidence={[{ kind: 'source', text: '카드매출·정산·상환 일정' }]}
+            approvalPending
+            ctaLabel="상담으로 확인"
+            secondaryLabel="나중에"
+          />
+          <SignalCard
+            state="watch"
+            title="매출·리뷰 분석 동의가 필요해요"
+            consentMissing
+            consentText="이 신호를 보려면 매출·정산 분석 동의가 필요해요. 동의는 설정에서 언제든 끌 수 있어요."
+            ctaLabel="동의하고 보기"
+          />
+
+          <div className="gl">compact (시그널 타일) · empty (아직 신호 없음)</div>
+          <SignalCard
+            variant="compact"
+            state="safe"
+            title="오늘 매출, 평소와 비슷해요"
+            reasons={['점심 장사가 귫준하게 이어졌어요']}
+            evidence={[{ kind: 'updated', text: '방금 전' }]}
+          />
+          <SignalCard empty />
+        </>
+      );
+    }
+    ReactDOM.createRoot(document.getElementById('root')).render(<Demo />);
+  </script>
+</body>
+</html>

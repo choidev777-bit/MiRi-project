@@ -1,0 +1,22 @@
+<!-- @dsCard group="Spacing" viewport="700x180" name="Elevation" subtitle="Flat-first — borders separate cards; shadow only for modals/sheets" -->
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="utf-8" />
+<link rel="stylesheet" href="../styles.css" />
+<style>
+  body { margin: 0; font-family: var(--font-ui); background: var(--miri-surface-cool); }
+  .wrap { padding: 28px 22px; display: flex; gap: 26px; align-items: center; }
+  .item { display: flex; flex-direction: column; align-items: center; gap: 12px; }
+  .box { width: 120px; height: 70px; background: var(--miri-surface); border: 1px solid var(--miri-hairline); border-radius: var(--radius-lg); }
+  .nm { font-size: 11px; color: var(--miri-ink); font-weight: 600; }
+</style>
+</head>
+<body>
+  <div class="wrap">
+    <div class="item"><div class="box"></div><div class="nm">card · flat (1px hairline)</div></div>
+    <div class="item"><div class="box" style="box-shadow:var(--shadow-float);border:none"></div><div class="nm">shadow-float · modal/sheet only</div></div>
+    <div class="item"><div class="box" style="background:var(--miri-primary);border:none"></div><div class="nm">CTA · flat, color-led</div></div>
+  </div>
+</body>
+</html>

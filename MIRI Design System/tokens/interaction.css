@@ -1,0 +1,69 @@
+/* MIRI — Interaction & accessibility tokens
+   Focus, motion, and state utilities. Banking UI: motion is minimal and
+   functional; focus is always visible; nothing communicates state by color
+   alone. These classes are applied by the React components and by demos so
+   keyboard + reduced-motion behaviour is consistent everywhere. */
+
+/* ---- Visible focus ring ----
+   Apply `class="miri-focusable"` to ANY interactive element — buttons,
+   role="button" rows, filter tabs, checkboxes. Mouse clicks stay quiet;
+   keyboard focus shows a clear 2px ring that follows the element's radius. */
+.miri-focusable:focus { outline: none; }
+.miri-focusable:focus-visible {
+  outline: var(--focus-ring-width, 2px) solid var(--focus-ring, #1769E0);
+  outline-offset: var(--focus-ring-offset, 2px);
+  border-radius: inherit;
+}
+/* For dense table rows the ring sits just inside the row instead of outside,
+   so it never collides with the neighbouring row's border. */
+.miri-focusable--inset:focus-visible {
+  outline-offset: calc(-1 * var(--focus-ring-width, 2px));
+}
+
+/* ---- Clickable queue / list row hover ----
+   Selected rows (aria-pressed / aria-selected = true) keep their tint; only
+   un-selected rows tint on hover. */
+.miri-row { cursor: pointer; transition: background 120ms ease; }
+.miri-row[aria-disabled="true"] { cursor: default; opacity: 0.55; }
+.miri-row:not([aria-pressed="true"]):not([aria-selected="true"]):not([aria-disabled="true"]):hover {
+  background: var(--miri-surface-cool);
+}
+
+/* ---- Button loading spinner ----
+   A small functional ring; respects reduced-motion (renders static there). */
+.miri-spin {
+  display: inline-block;
+  width: 14px;
+  height: 14px;
+  border-radius: 999px;
+  border: 2px solid currentColor;
+  border-top-color: transparent;
+  opacity: 0.9;
+  animation: miri-spin-kf 720ms linear infinite;
+}
+@keyframes miri-spin-kf { to { transform: rotate(360deg); } }
+
+/* ---- Reduced motion ----
+   Honour the user's OS setting: kill decorative animation and the spinner. */
+@media (prefers-reduced-motion: reduce) {
+  .miri-spin { animation: none; }
+  .miri-anim-rise,
+  .enter { animation: none !important; }
+}
+
+/* ---- Skeleton shimmer (DataTable loading state) ---- */
+@keyframes miri-skel { to { background-position: -200% 0; } }
+@media (prefers-reduced-motion: reduce) {
+  [style*="miri-skel"] { animation: none !important; }
+}
+
+/* ---- Screen-reader-only helper ---- */
+.miri-visually-hidden {
+  position: absolute;
+  width: 1px; height: 1px;
+  padding: 0; margin: -1px;
+  overflow: hidden;
+  clip: rect(0, 0, 0, 0);
+  white-space: nowrap;
+  border: 0;
+}

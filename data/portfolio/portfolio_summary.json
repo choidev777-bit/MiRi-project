@@ -1,0 +1,52 @@
+{
+  "as_of_month": "2026-06",
+  "total_borrowers": 100,
+  "triage_distribution": {
+    "D": 15,
+    "C": 20,
+    "B": 35,
+    "A": 30
+  },
+  "province_distribution": {
+    "전라북도": 50,
+    "전라남도": 50
+  },
+  "city_distribution": {
+    "정읍시": 8,
+    "군산시": 8,
+    "전주시": 7,
+    "목포시": 8,
+    "여수시": 8,
+    "익산시": 7,
+    "나주시": 7,
+    "남원시": 7,
+    "무안군": 7,
+    "완주군": 7,
+    "순천시": 7,
+    "광양시": 7,
+    "김제시": 6,
+    "해남군": 6
+  },
+  "food_subtype_distribution": {
+    "한식": 11,
+    "커피음료": 11,
+    "치킨": 11,
+    "분식": 12,
+    "일식": 12,
+    "중식": 11,
+    "양식": 11,
+    "패스트푸드": 11,
+    "호프간이주점": 10
+  },
+  "rm_distribution": {
+    "최연준": 50,
+    "김설빈": 50
+  },
+  "kpi": {
+    "focus_borrowers_c_or_d": 35,
+    "d_grade_borrowers": 15,
+    "avg_monthly_sales_10k": 2292.6,
+    "avg_loan_balance_10k": 5859.1
+  },
+  "note": "intended_triage는 데모 구성용 등급이다. 실제 score/triage는 이재용 산출 후 병합."
+}

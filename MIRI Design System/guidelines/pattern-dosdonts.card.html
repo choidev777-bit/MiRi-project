@@ -1,0 +1,134 @@
+<!-- @dsCard group="Patterns" viewport="1000x1080" name="도 · 돈트 — 신호와 신뢰" subtitle="색엔 항상 라벨 · 고객 risk는 파란 상담 · 점수엔 변화+이유 · 화면당 강한 CTA 하나." -->
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="utf-8" />
+<link rel="stylesheet" href="../styles.css" />
+<style>
+  body { margin: 0; font-family: var(--font-ui); background: var(--miri-surface-cool); color: var(--miri-ink); }
+  .wrap { padding: 26px; display: flex; flex-direction: column; gap: 18px; }
+  .rule { background: #fff; border: 1px solid var(--miri-hairline); border-radius: 14px; padding: 16px 18px 18px; }
+  .rt { display: flex; align-items: baseline; gap: 10px; margin-bottom: 13px; }
+  .rt .n { font-family: var(--font-number); font-size: 12px; font-weight: 700; color: var(--miri-muted); font-variant-numeric: tabular-nums; }
+  .rt h3 { font-size: 15px; font-weight: 700; letter-spacing: -0.01em; margin: 0; }
+  .rt .rd { font-size: 12.5px; color: var(--miri-muted); }
+  .pair { display: grid; grid-template-columns: 1fr 1fr; gap: 14px; }
+  .pair.stack { grid-template-columns: 1fr; }
+  .ex { border: 1px solid var(--miri-hairline); border-radius: 11px; overflow: hidden; }
+  .ex .tag { display: flex; align-items: center; gap: 6px; padding: 8px 13px; font-size: 11.5px; font-weight: 700; letter-spacing: 0.02em; border-bottom: 1px solid var(--miri-hairline); }
+  .ex.good .tag { color: var(--miri-safe-text); background: var(--miri-safe-bg); }
+  .ex.bad .tag { color: var(--miri-risk-text); background: var(--miri-risk-bg); }
+  .ex .tag i { font-style: normal; font-size: 12px; }
+  .ex .body { padding: 16px 15px; display: flex; flex-wrap: wrap; align-items: center; gap: 9px; min-height: 30px; }
+  .ex .body.col { flex-direction: column; align-items: flex-start; }
+  .note { font-size: 11.5px; color: var(--miri-muted); line-height: 17px; margin-top: 11px; }
+  .note b { color: var(--miri-ink-soft); font-weight: 600; }
+
+  /* hand-built "don't" specimens */
+  .baredot { width: 11px; height: 11px; border-radius: 999px; }
+  .alarm { display: inline-flex; align-items: center; gap: 7px; background: #D93025; color: #fff; font-size: 12.5px; font-weight: 700; padding: 7px 14px; border-radius: 999px; }
+  .alarmbox { width: 100%; background: var(--miri-risk-bg); border: 1px solid var(--miri-risk); border-radius: 10px; padding: 12px 14px; }
+  .alarmbox .ah { font-size: 14px; font-weight: 800; color: #D93025; }
+  .alarmbox .as { font-size: 12px; color: var(--miri-risk-text); margin-top: 3px; }
+  .barescore { font-family: var(--font-number); font-size: 30px; font-weight: 800; color: var(--miri-ink); font-variant-numeric: tabular-nums; line-height: 1; }
+  .badbtn { height: 44px; padding: 0 16px; border-radius: 10px; background: var(--miri-primary); color: #fff; font-family: var(--font-ui); font-size: 14px; font-weight: 700; border: 0; }
+  .badrow { display: flex; align-items: center; justify-content: space-between; gap: 16px; width: 100%; padding: 4px 2px; }
+  .badrow .bn { font-size: 14px; font-weight: 700; }
+</style>
+</head>
+<body>
+  <div id="root" class="wrap"></div>
+  <script src="https://unpkg.com/react@18.3.1/umd/react.development.js" integrity="sha384-hD6/rw4ppMLGNu3tX5cjIb+uRZ7UkRJ6BPkLpg4hAu/6onKUg4lLsHAs9EBPT82L" crossorigin="anonymous"></script>
+  <script src="https://unpkg.com/react-dom@18.3.1/umd/react-dom.development.js" integrity="sha384-u6aeetuaXnQ38mYT8rp6sbXaQe3NL9t+IBXmnYxwkUI2Hw4bsp2Wvmx4yRQF1uAm" crossorigin="anonymous"></script>
+  <script src="https://unpkg.com/@babel/standalone@7.29.0/babel.min.js" integrity="sha384-m08KidiNqLdpJqLq95G/LEi8Qvjl/xUYll3QILypMoQ65QorJ9Lvtp2RXYGBFj1y" crossorigin="anonymous"></script>
+  <script src="../_ds_bundle.js"></script>
+  <script type="text/babel">
+    const { Button, SignalBadge, EvidenceChip, QueueRow } = window.MIRIDesignSystem_eb0ed5;
+    const Good = ({ children, col }) => (
+      <div className="ex good"><div className="tag"><i>✓</i> 권장</div><div className={'body' + (col ? ' col' : '')}>{children}</div></div>
+    );
+    const Bad = ({ children, col }) => (
+      <div className="ex bad"><div className="tag"><i>✕</i> 지양</div><div className={'body' + (col ? ' col' : '')}>{children}</div></div>
+    );
+
+    function App() {
+      return (
+        <>
+          <div className="rule">
+            <div className="rt"><span className="n">01</span><h3>색에는 항상 텍스트 라벨</h3><span className="rd">색만으로는 의미를 전달하지 않는다 (접근성·색약).</span></div>
+            <div className="pair">
+              <Good>
+                <SignalBadge state="safe" audience="customer" />
+                <SignalBadge state="watch" audience="customer" />
+                <SignalBadge state="caution" audience="customer" />
+              </Good>
+              <Bad>
+                <span className="baredot" style={{ background: 'var(--miri-safe)' }} />
+                <span className="baredot" style={{ background: 'var(--miri-watch)' }} />
+                <span className="baredot" style={{ background: 'var(--miri-caution)' }} />
+                <span style={{ fontSize: '12px', color: 'var(--miri-muted)', marginLeft: '4px' }}>점만 — 무슨 뜻인지 알 수 없음</span>
+              </Bad>
+            </div>
+          </div>
+
+          <div className="rule">
+            <div className="rt"><span className="n">02</span><h3>고객 화면의 risk는 빨강 경고가 아니라 파란 “상담으로 확인”</h3></div>
+            <div className="pair">
+              <Good>
+                <SignalBadge state="risk" audience="customer" />
+                <Button size="sm">상담으로 확인</Button>
+              </Good>
+              <Bad col>
+                <div className="alarmbox">
+                  <div className="ah">⚠ 부실 위험 고객</div>
+                  <div className="as">한도 축소 · 회수 검토 대상입니다</div>
+                </div>
+                <span className="alarm">신용등급 하락</span>
+              </Bad>
+            </div>
+            <div className="note">금지어: <b>위험·부실·연체·회수·한도 축소·대출 거절·신용등급 하락</b>. 같은 신호도 고객에겐 “도움 필요 신호 → 상담으로 확인”으로 번역한다.</div>
+          </div>
+
+          <div className="rule">
+            <div className="rt"><span className="n">03</span><h3>점수는 변화량 + 이유와 함께</h3><span className="rd">맨숫자 금지 — “왜 먼저 봐야 하는지” 한 줄을 붙인다.</span></div>
+            <div className="pair stack">
+              <Good col>
+                <div style={{ width: '100%', border: '1px solid var(--miri-hairline)', borderRadius: '10px', overflow: 'hidden' }}>
+                  <QueueRow
+                    name="정읍 한식당" segment="외식업 · 전북 정읍" state="risk"
+                    reason="고정비 4주차 집중 + 상환일 근접, 자금 공백 예상"
+                    score={84} scoreDelta={12} assignee="김상담" approval="needs-review" lastContact="5/28"
+                  />
+                </div>
+              </Good>
+              <Bad col>
+                <div className="badrow">
+                  <span className="bn">정읍 한식당</span>
+                  <span className="barescore">84</span>
+                </div>
+                <span style={{ fontSize: '12px', color: 'var(--miri-muted)' }}>변화도 이유도 없는 점수 — 무엇을 해야 할지 판단 불가</span>
+              </Bad>
+            </div>
+          </div>
+
+          <div className="rule">
+            <div className="rt"><span className="n">04</span><h3>화면당 강한 CTA는 하나</h3><span className="rd">나머지는 secondary / ghost. 채워진 버튼이 경쟁하지 않게.</span></div>
+            <div className="pair">
+              <Good>
+                <Button size="md">지금 상담 신청</Button>
+                <Button size="md" variant="ghost">나중에</Button>
+              </Good>
+              <Bad>
+                <button className="badbtn">지금 신청</button>
+                <button className="badbtn">상담 예약</button>
+                <button className="badbtn">자세히</button>
+              </Bad>
+            </div>
+          </div>
+        </>
+      );
+    }
+    ReactDOM.createRoot(document.getElementById('root')).render(<App />);
+  </script>
+</body>
+</html>

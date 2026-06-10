@@ -1,0 +1,26 @@
+<!-- @dsCard group="Spacing" viewport="700x160" name="Corner radius" subtitle="Lightly rounded, clustered near 10px — angular and bank-grade" -->
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="utf-8" />
+<link rel="stylesheet" href="../styles.css" />
+<style>
+  body { margin: 0; font-family: var(--font-ui); background: var(--miri-surface); }
+  .wrap { padding: 22px; display: flex; gap: 18px; align-items: flex-end; }
+  .item { display: flex; flex-direction: column; align-items: center; gap: 8px; }
+  .box { width: 64px; height: 64px; background: var(--miri-soft); border: 1px solid var(--miri-primary); }
+  .nm { font-size: 11px; color: var(--miri-ink); font-weight: 600; }
+  .px { font-size: 11px; color: var(--miri-muted); font-variant-numeric: tabular-nums; }
+  .pill { width: 80px; height: 32px; }
+</style>
+</head>
+<body>
+  <div class="wrap">
+    <div class="item"><div class="box" style="border-radius:var(--radius-sm)"></div><div class="nm">sm</div><div class="px">6</div></div>
+    <div class="item"><div class="box" style="border-radius:var(--radius-md)"></div><div class="nm">md</div><div class="px">8</div></div>
+    <div class="item"><div class="box" style="border-radius:var(--radius-lg)"></div><div class="nm">lg</div><div class="px">10</div></div>
+    <div class="item"><div class="box" style="border-radius:var(--radius-xl)"></div><div class="nm">xl</div><div class="px">12</div></div>
+    <div class="item"><div class="box pill" style="border-radius:var(--radius-pill)"></div><div class="nm">pill</div><div class="px">999</div></div>
+  </div>
+</body>
+</html>

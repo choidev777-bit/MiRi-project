@@ -1,0 +1,76 @@
+<!-- @dsCard group="Components" viewport="440x620" name="Customer — BottomSheet" subtitle="모바일 시트(직원 Modal 짝): 드래그 핸들·스크림·근거+동의+상담 CTA" -->
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="utf-8" />
+<link rel="stylesheet" href="../../styles.css" />
+<style>
+  body { margin: 0; font-family: var(--font-ui); background: var(--surface-page); }
+  .wrap { padding: 20px; min-height: 580px; position: relative; }
+  .hint { font-size: 12px; color: var(--miri-muted); margin-bottom: 14px; }
+  .ev { display: flex; justify-content: space-between; gap: 12px; padding: 9px 0; border-top: 1px solid var(--miri-hairline); font-size: 13.5px; }
+  .ev:first-of-type { border-top: 0; }
+  .ev .k { color: var(--miri-ink); font-weight: 600; }
+  .ev .v { color: var(--miri-ink-soft); }
+  .note { display: flex; align-items: center; gap: 7px; font-size: 12px; color: var(--miri-muted); }
+  .note i { width: 5px; height: 5px; border-radius: 999px; background: var(--miri-hairline-strong); flex: none; }
+</style>
+</head>
+<body>
+  <div id="root" class="wrap"></div>
+  <script src="https://unpkg.com/react@18.3.1/umd/react.development.js" integrity="sha384-hD6/rw4ppMLGNu3tX5cjIb+uRZ7UkRJ6BPkLpg4hAu/6onKUg4lLsHAs9EBPT82L" crossorigin="anonymous"></script>
+  <script src="https://unpkg.com/react-dom@18.3.1/umd/react-dom.development.js" integrity="sha384-u6aeetuaXnQ38mYT8rp6sbXaQe3NL9t+IBXmnYxwkUI2Hw4bsp2Wvmx4yRQF1uAm" crossorigin="anonymous"></script>
+  <script src="https://unpkg.com/@babel/standalone@7.29.0/babel.min.js" integrity="sha384-m08KidiNqLdpJqLq95G/LEi8Qvjl/xUYll3QILypMoQ65QorJ9Lvtp2RXYGBFj1y" crossorigin="anonymous"></script>
+  <script src="../../_ds_bundle.js"></script>
+  <script type="text/babel">
+    const { BottomSheet, SignalCard, Button, EvidenceChip } = window.MIRIDesignSystem_eb0ed5;
+
+    function Demo() {
+      const [open, setOpen] = React.useState(true);
+      return (
+        <>
+          <div className="hint">신호 카드를 탭하면 시트가 맥락을 유지한 채 올라와요. 핸들을 아래로 끌거나 스크림을 탭하면 닫혀요.</div>
+          <SignalCard
+            state="watch"
+            title="이번 주 저녁 주문이 조금 줄었어요"
+            reasons={['지난주보다 저녁 6–9시 주문이 12% 적어요']}
+            evidence={[{ kind: 'source', text: '배달정산' }, { kind: 'updated', text: '오늘 09:20' }]}
+            ctaLabel="자세히 보기"
+            onCta={() => setOpen(true)}
+          />
+
+          <BottomSheet
+            open={open}
+            onClose={() => setOpen(false)}
+            title="이번 주 살펴볼 점"
+            description="연결된 데이터를 기준으로 살펴봤어요"
+            footer={<Button variant="primary" fullWidth onClick={() => setOpen(false)}>상담으로 같이 확인</Button>}
+          >
+            <div style={{ fontSize: '14px', lineHeight: '21px', color: 'var(--miri-ink-soft)' }}>
+              저녁 시간대 주문이 줄어든 흐름이에요. 부담이 커지기 전에 함께 살펴보면 좋아요.
+            </div>
+            <div>
+              <div className="ev"><span className="k">저녁 주문</span><span className="v">지난주 대비 −12%</span></div>
+              <div className="ev"><span className="k">리뷰 점수</span><span className="v">4.6점 · 유지</span></div>
+              <div className="ev"><span className="k">정산 흐름</span><span className="v">지연 없음</span></div>
+            </div>
+            <div style={{ display: 'flex', flexWrap: 'wrap', gap: '6px' }}>
+              <EvidenceChip kind="source">배달정산, 리뷰 24건</EvidenceChip>
+              <EvidenceChip kind="consent">매출·리뷰 분석</EvidenceChip>
+              <EvidenceChip kind="updated">오늘 09:20</EvidenceChip>
+            </div>
+            <div className="note"><i></i>신청 전 전북은행 직원이 함께 확인해 드려요.</div>
+          </BottomSheet>
+
+          {!open && (
+            <div style={{ position: 'absolute', left: 20, right: 20, bottom: 20 }}>
+              <Button variant="secondary" fullWidth onClick={() => setOpen(true)}>시트 다시 열기</Button>
+            </div>
+          )}
+        </>
+      );
+    }
+    ReactDOM.createRoot(document.getElementById('root')).render(<Demo />);
+  </script>
+</body>
+</html>

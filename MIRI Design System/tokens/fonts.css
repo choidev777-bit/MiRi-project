@@ -1,0 +1,12 @@
+/* MIRI — Webfonts
+   Pretendard: Korean/Latin UI typeface (variable). Loaded from jsDelivr CDN.
+   Used for ALL UI including numerics/KPI (tabular figures via
+   font-variant-numeric). No separate numeric face is bundled. */
+
+@font-face {
+  font-family: 'Pretendard';
+  src: url('https://cdn.jsdelivr.net/gh/orioncactus/pretendard@v1.3.9/dist/web/variable/woff2/PretendardVariable.woff2') format('woff2-variations');
+  font-weight: 45 920;
+  font-style: normal;
+  font-display: swap;
+}

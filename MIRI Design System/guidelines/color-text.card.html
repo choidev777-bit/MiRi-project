@@ -1,0 +1,24 @@
+<!-- @dsCard group="Colors" viewport="700x130" name="Text colors" subtitle="Ink for titles & body, soft + muted for meta" -->
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="utf-8" />
+<link rel="stylesheet" href="../styles.css" />
+<style>
+  body { margin: 0; font-family: var(--font-ui); background: var(--miri-surface); }
+  .wrap { padding: 22px; display: flex; gap: 28px; align-items: baseline; }
+  .item span { display: block; }
+  .lbl { font-size: 11px; color: var(--miri-muted); margin-top: 6px; font-variant-numeric: tabular-nums; }
+  .t1 { font-size: 22px; font-weight: 700; color: var(--miri-ink); }
+  .t2 { font-size: 18px; font-weight: 500; color: var(--miri-ink-soft); }
+  .t3 { font-size: 16px; color: var(--miri-muted); }
+</style>
+</head>
+<body>
+  <div class="wrap">
+    <div class="item"><span class="t1">이번 주 가게 흐름</span><span class="lbl">ink · #1F2933</span></div>
+    <div class="item"><span class="t2">살펴볼 점이 있어요</span><span class="lbl">ink-soft · #4B5563</span></div>
+    <div class="item"><span class="t3">출처 · 동의 범위</span><span class="lbl">muted · #666666</span></div>
+  </div>
+</body>
+</html>

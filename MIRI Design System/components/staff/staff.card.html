@@ -1,0 +1,75 @@
+<!-- @dsCard group="Components" viewport="760x620" name="Staff — KPI, Queue, Approval" subtitle="Dashboard metrics, keyboard-operable queue rows (selected/unread/locked), HITL approval states" -->
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="utf-8" />
+<link rel="stylesheet" href="../../styles.css" />
+<style>
+  body { margin: 0; font-family: var(--font-ui); background: var(--surface-staff-ground); }
+  .wrap { padding: 22px; display: flex; flex-direction: column; gap: 20px; }
+  .kpis { display: grid; grid-template-columns: repeat(3, 1fr); gap: 16px; }
+  .gl { font-size: 11px; font-weight: 600; letter-spacing: 0.04em; text-transform: uppercase; color: var(--miri-muted); margin-bottom: 12px; }
+  .panel { background: #fff; border: 1px solid var(--miri-hairline); border-radius: var(--radius-md); overflow: hidden; }
+  .approvals { display: flex; flex-wrap: wrap; gap: 10px 16px; align-items: center; }
+  .approvals.outline { gap: 10px; }
+</style>
+</head>
+<body>
+  <div id="root" class="wrap"></div>
+  <script src="https://unpkg.com/react@18.3.1/umd/react.development.js" integrity="sha384-hD6/rw4ppMLGNu3tX5cjIb+uRZ7UkRJ6BPkLpg4hAu/6onKUg4lLsHAs9EBPT82L" crossorigin="anonymous"></script>
+  <script src="https://unpkg.com/react-dom@18.3.1/umd/react-dom.development.js" integrity="sha384-u6aeetuaXnQ38mYT8rp6sbXaQe3NL9t+IBXmnYxwkUI2Hw4bsp2Wvmx4yRQF1uAm" crossorigin="anonymous"></script>
+  <script src="https://unpkg.com/@babel/standalone@7.29.0/babel.min.js" integrity="sha384-m08KidiNqLdpJqLq95G/LEi8Qvjl/xUYll3QILypMoQ65QorJ9Lvtp2RXYGBFj1y" crossorigin="anonymous"></script>
+  <script src="../../_ds_bundle.js"></script>
+  <script type="text/babel">
+    const { KpiCard, QueueRow, ApprovalStatus } = window.MIRIDesignSystem_eb0ed5;
+    function Demo() {
+      return (
+        <>
+          <div className="kpis">
+            <KpiCard label="이번 주 우선 개입" value="12" unit="건" delta="▲ 3" deltaTone="down" meta="전주 대비 · 자금 공백 임박" />
+            <KpiCard label="선제 연락 승인률" value="86" unit="%" delta="+4%p" deltaTone="up" meta="최근 30일" />
+            <KpiCard label="승인 대기" value="5" unit="건" accent meta="직원 검토 필요" />
+          </div>
+          <div>
+            <div className="gl">주목 차주 큐 — selected · unread · locked (키보드 조작 가능)</div>
+            <div className="panel">
+              <QueueRow name="행복분식" segment="외식업 · 전주 덕진" state="caution" selected unread
+                reason="6/14 자금 공백 예상, 리뷰 부정 키워드 2주 연속 증가"
+                score={64} scoreDelta={9} assignee="김상담" approval="pending" lastContact="5/28" onClick={() => {}} />
+              <QueueRow name="우리수퍼" segment="소매업 · 익산 영등" state="watch" unread
+                reason="저녁 매출 3주 연속 완만한 감소, 단골 재방문은 유지"
+                score={48} scoreDelta={4} assignee="이주임" approval="draft" lastContact="6/01" onClick={() => {}} />
+              <QueueRow name="민들레꽃집" segment="서비스 · 군산 수송" state="risk"
+                reason="정산 지연 2건 + 카드매출 급감, 자금 공백 임박"
+                score={81} scoreDelta={14} assignee="박과장" approval="approved" lastContact="6/05" onClick={() => {}} />
+              <QueueRow name="한빛세탁" segment="서비스 · 정읍" state="safe" disabled
+                reason="다른 담당자 검토 중 · 이번 주 잠금"
+                score={39} assignee="한담당" approval="held" lastContact="6/02" />
+            </div>
+          </div>
+          <div>
+            <div className="gl">ApprovalStatus — plain (dot + label, 교제용 기본형)</div>
+            <div className="approvals">
+              <ApprovalStatus status="draft" />
+              <ApprovalStatus status="pending" assignee="김상담" />
+              <ApprovalStatus status="needs-review" />
+              <ApprovalStatus status="approved" />
+              <ApprovalStatus status="rejected" />
+              <ApprovalStatus status="auto-blocked" />
+              <ApprovalStatus status="held" />
+              <ApprovalStatus status="sent" />
+            </div>
+            <div className="gl" style={{ marginTop: '16px' }}>ApprovalStatus — outline (승인 패널 강조용, 얇은 각진 outline)</div>
+            <div className="approvals outline">
+              <ApprovalStatus status="pending" variant="outline" assignee="김상담" />
+              <ApprovalStatus status="approved" variant="outline" />
+              <ApprovalStatus status="rejected" variant="outline" />
+            </div>
+          </div>
+        </>
+      );
+    }
+    ReactDOM.createRoot(document.getElementById('root')).render(<Demo />);
+  </script>
+</body>
+</html>

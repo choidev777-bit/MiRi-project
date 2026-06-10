@@ -1,0 +1,319 @@
+<!-- @dsCard group="Channels" viewport="1200x3400" name="Channel Matrix & 검수 체크리스트" subtitle="채널별 UX 판단 기준 — 고객앱·직원콘솔·상담/콜센터·알림·관리자 + Claude Design 교정 체크리스트" -->
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="utf-8" />
+<link rel="stylesheet" href="../styles.css" />
+<style>
+  :root { --ch-cust: var(--miri-primary); --ch-staff: var(--miri-primary-strong); --ch-call: #118CCF; --ch-notif: var(--miri-safe); --ch-admin: #6B5BD2; }
+  * { box-sizing: border-box; }
+  body { margin: 0; font-family: var(--font-ui); color: var(--miri-ink); background: var(--surface-staff-ground); }
+  .doc { max-width: 1140px; margin: 0 auto; padding: 34px 30px 60px; }
+
+  /* ---- header ---- */
+  .hd { border-bottom: 2px solid var(--miri-ink); padding-bottom: 18px; margin-bottom: 26px; }
+  .hd .kick { font-size: 12px; font-weight: 700; letter-spacing: 0.08em; text-transform: uppercase; color: var(--miri-primary-bank); }
+  .hd h1 { margin: 8px 0 0; font-size: 30px; font-weight: 700; letter-spacing: -0.02em; }
+  .hd p { margin: 10px 0 0; font-size: 15px; line-height: 23px; color: var(--miri-ink-soft); max-width: 760px; text-wrap: pretty; }
+  .hd .sot { margin-top: 12px; font-size: 12.5px; color: var(--miri-muted); }
+  .hd .sot b { color: var(--miri-ink-soft); font-weight: 600; }
+
+  .sec { margin-top: 40px; }
+  .sec > h2 { font-size: 13px; font-weight: 700; letter-spacing: 0.06em; text-transform: uppercase; color: var(--miri-muted); margin: 0 0 16px; padding-bottom: 9px; border-bottom: 1px solid var(--miri-hairline-strong); }
+
+  /* ---- quick comparison strip ---- */
+  .quick { width: 100%; border-collapse: collapse; background: var(--miri-surface); border: 1px solid var(--miri-hairline); border-radius: var(--radius-md); overflow: hidden; }
+  .quick th, .quick td { text-align: left; padding: 13px 15px; font-size: 13px; vertical-align: top; border-bottom: 1px solid var(--miri-hairline); }
+  .quick thead th { background: var(--surface-staff-ground); font-size: 11px; font-weight: 700; letter-spacing: 0.04em; text-transform: uppercase; color: var(--miri-muted); }
+  .quick tbody tr:last-child td { border-bottom: 0; }
+  .quick .chn { font-weight: 700; font-size: 14px; display: flex; align-items: center; gap: 9px; white-space: nowrap; }
+  .quick .chn i { width: 9px; height: 9px; border-radius: 999px; flex: none; }
+  .quick td .dim { color: var(--miri-ink-soft); }
+  .quick .dens { font-weight: 600; }
+
+  /* ---- channel detail cards ---- */
+  .chan { background: var(--miri-surface); border: 1px solid var(--miri-hairline); border-radius: var(--radius-md); padding: 0; margin-bottom: 16px; overflow: hidden; }
+  .chan > .ch-h { display: flex; align-items: baseline; gap: 12px; padding: 16px 20px; border-bottom: 1px solid var(--miri-hairline); border-left: 4px solid var(--accent, var(--miri-primary)); }
+  .chan > .ch-h .n { font-size: 17px; font-weight: 700; letter-spacing: -0.01em; }
+  .chan > .ch-h .role { font-size: 13px; color: var(--miri-muted); }
+  .chan > .ch-h .surf { margin-left: auto; font-size: 11px; font-weight: 600; color: var(--miri-ink-soft); background: var(--surface-staff-ground); border: 1px solid var(--miri-hairline); border-radius: var(--radius-sm); padding: 4px 9px; white-space: nowrap; }
+  .grid { display: grid; grid-template-columns: 132px 1fr; }
+  .grid .lab { font-size: 12px; font-weight: 700; color: var(--miri-muted); padding: 12px 18px; border-bottom: 1px solid var(--miri-hairline); border-right: 1px solid var(--miri-hairline); background: #FCFCFD; }
+  .grid .val { font-size: 13.5px; line-height: 20px; color: var(--miri-ink-soft); padding: 12px 18px; border-bottom: 1px solid var(--miri-hairline); text-wrap: pretty; }
+  .grid .lab:last-of-type, .grid .val:last-child { border-bottom: 0; }
+  .grid .val.review { background: #FAFBFF; color: var(--miri-ink); }
+  .grid .val.ban { color: var(--miri-ink-soft); }
+  .grid .val b { color: var(--miri-ink); font-weight: 600; }
+  .grid .val .no { color: var(--miri-risk-text); font-weight: 600; }
+  .grid .val code { font-family: ui-monospace, Menlo, monospace; font-size: 12px; background: var(--surface-staff-ground); padding: 1px 5px; border-radius: 4px; }
+  .qa { display: flex; gap: 8px; padding: 3px 0; }
+  .qa .qn { color: var(--miri-primary-strong); font-weight: 700; flex: none; }
+
+  /* ---- standard structure diagrams ---- */
+  .struct { display: grid; grid-template-columns: 1fr 1fr; gap: 18px; }
+  @media (max-width: 900px) { .struct { grid-template-columns: 1fr; } }
+  .flow { background: var(--miri-surface); border: 1px solid var(--miri-hairline); border-radius: var(--radius-md); padding: 20px; }
+  .flow .fh { display: flex; align-items: center; gap: 10px; margin-bottom: 4px; }
+  .flow .fh .dot { width: 10px; height: 10px; border-radius: 999px; flex: none; }
+  .flow .fh .ft { font-size: 15px; font-weight: 700; }
+  .flow .fseq { font-size: 12px; font-weight: 700; letter-spacing: 0.02em; color: var(--miri-muted); margin: 4px 0 16px; }
+  .step { display: grid; grid-template-columns: 30px 1fr; gap: 12px; position: relative; padding-bottom: 16px; }
+  .step:last-child { padding-bottom: 0; }
+  .step::before { content: ""; position: absolute; left: 14px; top: 30px; bottom: 0; width: 2px; background: var(--miri-hairline); }
+  .step:last-child::before { display: none; }
+  .step .sn { width: 30px; height: 30px; border-radius: 999px; background: var(--surface-staff-ground); border: 1px solid var(--miri-hairline-strong); display: grid; place-items: center; font-size: 13px; font-weight: 700; color: var(--miri-ink); z-index: 1; }
+  .step .st { font-size: 14px; font-weight: 700; }
+  .step .sd { font-size: 12.5px; line-height: 19px; color: var(--miri-ink-soft); margin-top: 3px; text-wrap: pretty; }
+  .step .ex { font-size: 12px; line-height: 18px; color: var(--miri-muted); margin-top: 5px; padding: 7px 10px; background: var(--surface-staff-ground); border-radius: var(--radius-sm); }
+  .flow .rule { margin-top: 16px; padding-top: 14px; border-top: 1px solid var(--miri-hairline); font-size: 12.5px; color: var(--miri-ink-soft); }
+  .flow .rule b { color: var(--miri-ink); }
+
+  /* ---- checklists ---- */
+  .lists { display: grid; grid-template-columns: 1fr 1fr; gap: 18px; }
+  @media (max-width: 900px) { .lists { grid-template-columns: 1fr; } }
+  .list { background: var(--miri-surface); border: 1px solid var(--miri-hairline); border-radius: var(--radius-md); padding: 18px 20px; }
+  .list.ban { border-color: var(--miri-hairline-strong); background: #FCFBFB; }
+  .list h3 { margin: 0 0 4px; font-size: 14.5px; font-weight: 700; display: flex; align-items: center; gap: 8px; }
+  .list h3 .tag { font-size: 11px; font-weight: 700; padding: 2px 8px; border-radius: var(--radius-sm); }
+  .list h3 .tag.c { color: var(--ch-cust); background: var(--miri-soft); }
+  .list h3 .tag.s { color: var(--ch-staff); background: #ECEFFA; }
+  .list .sub { font-size: 12px; color: var(--miri-muted); margin: 0 0 12px; }
+  .ck { list-style: none; margin: 0; padding: 0; }
+  .ck li { display: grid; grid-template-columns: 18px 1fr; gap: 9px; padding: 7px 0; font-size: 13px; line-height: 19px; color: var(--miri-ink); border-top: 1px solid var(--miri-hairline); text-wrap: pretty; }
+  .ck li:first-child { border-top: 0; }
+  .ck li .bx { width: 15px; height: 15px; border-radius: 4px; border: 1.5px solid var(--miri-hairline-strong); margin-top: 2px; }
+  .ck.no li .bx { border: 0; color: var(--miri-risk-text); font-weight: 800; display: grid; place-items: center; margin-top: 0; }
+  .ck li code { font-family: ui-monospace, Menlo, monospace; font-size: 11.5px; background: var(--surface-staff-ground); padding: 1px 5px; border-radius: 4px; }
+  .ck li b { font-weight: 600; }
+  .foot { margin-top: 34px; font-size: 12px; color: var(--miri-muted); border-top: 1px solid var(--miri-hairline); padding-top: 14px; text-wrap: pretty; }
+</style>
+</head>
+<body>
+  <main class="doc">
+    <header class="hd">
+      <div class="kick">MIRI · Channel UX Standard</div>
+      <h1>Channel Matrix &amp; 검수 체크리스트</h1>
+      <p>MIRI는 단순 UI kit이 아니라 <b>채널별 UX 판단 기준</b>이 있는 디자인 시스템이다. PXD가 JB에 한 일의 핵심은 예쁜 시안이 아니라 <b>전 채널에서 일관된 경험을 만드는 표준</b>이다. 이 문서는 각 채널의 목적·밀도·톤·신호 표현·금지 패턴을 고정하고, Claude Design 산출물을 바로 교정하는 체크리스트를 제공한다.</p>
+      <div class="sot">기준 출처(SoT) · <b>tokens/*.css</b> (토큰), <b>readme.md</b> (원칙·보이스), 이 카드 (채널 표준). 충돌 시 토큰이 우선.</div>
+    </header>
+
+    <!-- ===== Quick comparison ===== -->
+    <section class="sec">
+      <h2>한눈에 보기 — 5채널 비교</h2>
+      <table class="quick">
+        <thead>
+          <tr><th>채널</th><th>목적 (한 줄)</th><th>정보 밀도</th><th>톤</th><th>신호/상태 표현</th></tr>
+        </thead>
+        <tbody>
+          <tr>
+            <td><span class="chn"><i style="background:var(--ch-cust)"></i>고객앱</span></td>
+            <td><span class="dim">가게 흐름을 이해하고 부담 전에 도움·상담으로 연결</span></td>
+            <td class="dens">낮음 · 한 화면 한 메시지</td>
+            <td><span class="dim">해요체 · 안심 코치</span></td>
+            <td><span class="dim">outlined pill / dot+label · 최severe=은행블루</span></td>
+          </tr>
+          <tr>
+            <td><span class="chn"><i style="background:var(--ch-staff)"></i>직원콘솔</span></td>
+            <td><span class="dim">우선 차주를 근거와 함께 스캔, 승인으로 선제 개입</span></td>
+            <td class="dens">높음 · 표/큐/근거</td>
+            <td><span class="dim">업무·근거 우선</span></td>
+            <td><span class="dim">dot+label · 승인=얇은 outline · 선택=row rail</span></td>
+          </tr>
+          <tr>
+            <td><span class="chn"><i style="background:var(--ch-call)"></i>상담/콜센터</span></td>
+            <td><span class="dim">통화 중 고객 맥락 즉시 파악 · 안내·기록</span></td>
+            <td class="dens">중–높음 · 좌 맥락 / 우 스크립트</td>
+            <td><span class="dim">직원톤 + 읽어줄 완화 카피</span></td>
+            <td><span class="dim">dot+label · 읽어줄 상태는 완화 라벨 병기</span></td>
+          </tr>
+          <tr>
+            <td><span class="chn"><i style="background:var(--ch-notif)"></i>알림</span></td>
+            <td><span class="dim">적시에 부드럽게 환기, 앱으로 초대 (통보 아님)</span></td>
+            <td class="dens">최소 · 1줄 + 1액션</td>
+            <td><span class="dim">고객톤 · 안심</span></td>
+            <td><span class="dim">색·배지 없음 · 텍스트만 · 완화 라벨</span></td>
+          </tr>
+          <tr>
+            <td><span class="chn"><i style="background:var(--ch-admin)"></i>관리자/리포트</span></td>
+            <td><span class="dim">모델·승인·동의·공정성 감독, 정책 조정</span></td>
+            <td class="dens">매우 높음 · 집계 우선</td>
+            <td><span class="dim">중립·정량</span></td>
+            <td><span class="dim">차트 + 숫자요약 병기 · dot+label</span></td>
+          </tr>
+        </tbody>
+      </table>
+    </section>
+
+    <!-- ===== Channel detail ===== -->
+    <section class="sec">
+      <h2>채널별 상세 기준</h2>
+
+      <!-- 고객앱 -->
+      <article class="chan" style="--accent:var(--ch-cust)">
+        <div class="ch-h"><span class="n">① 고객앱</span><span class="role">가게 코치 · 모바일 PWA</span><span class="surf">ground #FFFFFF · card r12 · CTA r10</span></div>
+        <div class="grid">
+          <div class="lab">목적</div><div class="val">사장님이 매출·정산·리뷰·상권 흐름을 이해하고, 부담이 커지기 <b>전에</b> 도움·상담으로 자연스럽게 연결된다. 은행 앱 안의 조용한 부가서비스.</div>
+          <div class="lab">사용자 상태</div><div class="val">비전문가 · 바쁨 · 불안에 민감 · 모바일 한 손 · 짧은 주의력. 한 번에 하나만 판단.</div>
+          <div class="lab">정보 밀도</div><div class="val"><b>낮음.</b> 한 화면 한 메시지. <code>status → reason → next action</code>. 요약 대시보드 + 핵심 신호 타일 3 + strong CTA 1, above the fold.</div>
+          <div class="lab">톤앤매너</div><div class="val">해요체 · 사장님 호칭 · 안심시키는 코치. "도와드릴 게 있어요." 문장은 짧게 끊고 숫자는 맥락화.</div>
+          <div class="lab">CTA 규칙</div><div class="val">화면당 <b>primary 1개.</b> 위험 흐름도 danger 버튼 없이 "상담으로 확인"으로. floating 챗봇 버튼 없음.</div>
+          <div class="lab">신호/상태</div><div class="val">outlined pill 또는 dot+label, <b>항상 텍스트 라벨.</b> 최severe 상태는 빨강이 아니라 은행블루 consult("도움 필요 신호 → 상담으로 확인"). 색 단독 금지.</div>
+          <div class="lab">금지 패턴</div><div class="val ban"><span class="no">금지어:</span> 위험·부실·연체·경고·회수·한도 축소·대출 거절·신용등급 하락·위험 차주. 빨강 풀블리드 경고, 그라데이션/glow/glass, raw 숫자 덤프, 자동 실행 암시.</div>
+          <div class="lab">검수 기준</div><div class="val review"><div class="qa"><span class="qn">Q</span><span>첫 시선이 status→reason→next action인가? primary 1개인가? 금지어 0개인가? 최severe가 빨강 아닌가? 출처·동의·HITL note 노출되나?</span></div></div>
+        </div>
+      </article>
+
+      <!-- 직원콘솔 -->
+      <article class="chan" style="--accent:var(--ch-staff)">
+        <div class="ch-h"><span class="n">② 직원콘솔</span><span class="role">관계금융 관제실 · 데스크톱</span><span class="surf">ground #F1F2F4 · card r8</span></div>
+        <div class="grid">
+          <div class="lab">목적</div><div class="val">우선 봐야 할 차주를 <b>근거와 함께</b> 빠르게 스캔하고, 승인 절차를 거쳐 선제 개입한다. AI로 관계금융을 규모화.</div>
+          <div class="lab">사용자 상태</div><div class="val">전문가 · 다건 처리 · 빠른 스캔 · 책임 동반 · 데스크톱 집중.</div>
+          <div class="lab">정보 밀도</div><div class="val"><b>높음.</b> 표/큐/근거 우선. <code>priority queue → evidence → approval/action</code>. 좌 리스트 / 우 상세·승인.</div>
+          <div class="lab">톤앤매너</div><div class="val">업무·근거 우선. 감성 카피 X. 모든 행에 <b>"왜 먼저 봐야 하는지"</b> 한 줄. 내부 risk 분류 허용.</div>
+          <div class="lab">CTA 규칙</div><div class="val">파랑 = 선택 행 · 활성 탭 · <b>주 승인 CTA</b>에만. 행마다 버튼 남발 X.</div>
+          <div class="lab">신호/상태</div><div class="val"><b>dot + label</b> (pill/chip 남발 금지). 승인 상태 = 얇은 각진 outline/icon. 선택 = left rail + 옅은 블루 tint. 신호색은 작게.</div>
+          <div class="lab">금지 패턴</div><div class="val ban">status pill 남발, 고객 연락 <span class="no">자동 실행</span>, 근거 없는 점수, 감성 카피, 빨강 글로우, 작업면을 파랗게 칠하기.</div>
+          <div class="lab">검수 기준</div><div class="val review"><div class="qa"><span class="qn">Q</span><span>큐 행마다 reason 한 줄 있나? 점수에 변화량+근거 동반? 승인 게이트("승인 전 자동 실행 없음") 보이나? status가 dot+label인가? 작업면 #F1F2F4 + 흰 카드인가?</span></div></div>
+        </div>
+      </article>
+
+      <!-- 상담/콜센터 -->
+      <article class="chan" style="--accent:var(--ch-call)">
+        <div class="ch-h"><span class="n">③ 상담/콜센터</span><span class="role">상담원 화면 · 데스크톱</span><span class="surf">ground #F1F2F4 · card r8 · 통화 타이머</span></div>
+        <div class="grid">
+          <div class="lab">목적</div><div class="val">통화 중 고객 맥락을 즉시 파악하고, 안내 스크립트로 상담하며 기록·후속을 남긴다. 직원콘솔의 1:1 통화 변형.</div>
+          <div class="lab">사용자 상태</div><div class="val">상담원 · 실시간 통화 · 멀티태스킹(화면+귀) · 3초 내 조회가 생명.</div>
+          <div class="lab">정보 밀도</div><div class="val"><b>중–높음.</b> 좌 = 고객 카드·이력·근거, 우 = 안내 스크립트·체크리스트·메모. 통화 타이머·상태.</div>
+          <div class="lab">톤앤매너</div><div class="val"><b>두 톤 병행:</b> 상담원이 읽는 업무 정보(직원톤) + 고객에게 읽어줄 문구(완화 고객톤). 읽어줄 문구는 절대 평가·심사 어조 아님.</div>
+          <div class="lab">CTA 규칙</div><div class="val">통화 액션(상담 기록 저장, 후속 예약, 자료 발송) 명확. 발송은 <b>승인 게이트</b> 통과. 담당자가 직접 보냄.</div>
+          <div class="lab">신호/상태</div><div class="val">직원 dot+label. 고객에게 읽어줄 상태는 완화 라벨 병기(예: 내부 "주의" → 읽어줄 "이번 주 살펴볼 점").</div>
+          <div class="lab">금지 패턴</div><div class="val ban">고객이 화면을 볼 가능성에도 겁주는 빨강, 자동 발송, 스크립트에 <span class="no">금지어</span>, 동의 범위 밖 데이터 낭독.</div>
+          <div class="lab">검수 기준</div><div class="val review"><div class="qa"><span class="qn">Q</span><span>고객 맥락을 3초 내 파악 가능? 읽어줄 문구가 완화톤인가? 기록·후속이 승인 흐름에 들어가나? 동의 범위 내 데이터만 표시?</span></div></div>
+        </div>
+      </article>
+
+      <!-- 알림 -->
+      <article class="chan" style="--accent:var(--ch-notif)">
+        <div class="ch-h"><span class="n">④ 알림</span><span class="role">문자 · 카카오 · 푸시 · 인앱</span><span class="surf">텍스트 우선 · 1 액션 · 딥링크</span></div>
+        <div class="grid">
+          <div class="lab">목적</div><div class="val">적시에 부드럽게 주의를 환기하고 앱으로 데려온다. <b>통보가 아니라 초대.</b></div>
+          <div class="lab">사용자 상태</div><div class="val">앱 밖 · 맥락 없음 · 방해에 민감 · 한 줄로 판단. 알림 피로 주의.</div>
+          <div class="lab">정보 밀도</div><div class="val"><b>최소.</b> 제목 1줄 + 본문 1–2줄 + 액션 1. 숫자는 최소·맥락 동반.</div>
+          <div class="lab">톤앤매너</div><div class="val">고객톤(해요체) · 안심. "저녁 주문이 조금 줄었어요. 같이 확인해 볼까요?"</div>
+          <div class="lab">CTA 규칙</div><div class="val">딥링크 1개(해당 화면으로 정확히). 카카오 템플릿·푸시 길이 등 <b>채널 규제 준수.</b></div>
+          <div class="lab">신호/상태</div><div class="val">색·배지 없음 — <b>텍스트만.</b> 상태는 완화 라벨. 긴급 푸시로 공포 유발 금지.</div>
+          <div class="lab">금지 패턴</div><div class="val ban"><span class="no">금지어</span>(위험·연체·경고…), 빨강·🚨 이모지, 과도 빈도, 금융 권유 자동 느낌, raw 점수 노출.</div>
+          <div class="lab">검수 기준</div><div class="val review"><div class="qa"><span class="qn">Q</span><span>한 줄로 안심+행동 유도되나? 금지어 0개? 액션 1개·딥링크 정확? 빈도/시간대 배려? 동의 범위 내 데이터만 언급?</span></div></div>
+        </div>
+      </article>
+
+      <!-- 관리자/리포트 -->
+      <article class="chan" style="--accent:var(--ch-admin)">
+        <div class="ch-h"><span class="n">⑤ 관리자/리포트</span><span class="role">운영·감독 · 데스크톱</span><span class="surf">ground #F1F2F4 · card r8 · 집계 우선</span></div>
+        <div class="grid">
+          <div class="lab">목적</div><div class="val">모델·캠페인·승인·동의·공정성 지표를 감독하고 정책을 조정한다. 내부 거버넌스 화면.</div>
+          <div class="lab">사용자 상태</div><div class="val">운영·리스크·컴플라이언스 담당. 집계·추세·예외 관리. 정의와 기준에 민감.</div>
+          <div class="lab">정보 밀도</div><div class="val"><b>매우 높음.</b> 대시보드·표·필터·기간. 집계 우선 → drill-down. 모든 지표에 정의/기준.</div>
+          <div class="lab">톤앤매너</div><div class="val">중립·정량. 감성 X. 지표 정의를 툴팁/주석으로 명시(무엇을·어떻게 셌는지).</div>
+          <div class="lab">CTA 규칙</div><div class="val">파랑 = 주 액션(정책 저장 · 내보내기). 위험한 일괄 작업은 <b>확인 게이트.</b></div>
+          <div class="lab">신호/상태</div><div class="val">차트 + <b>숫자 요약 병기.</b> 상태 dot+label. 임계 초과는 라벨 + 근거(색 단독 X).</div>
+          <div class="lab">금지 패턴</div><div class="val ban">고객 PII 불필요 노출, 근거 없는 <span class="no">자동 차단</span>, 색만으로 임계 표시, 가짜/허영 지표.</div>
+          <div class="lab">검수 기준</div><div class="val review"><div class="qa"><span class="qn">Q</span><span>모든 지표에 정의/기준 있나? 차트에 숫자요약 있나? 동의·승인·공정성 노출? PII 최소화? 일괄 작업에 확인 게이트?</span></div></div>
+        </div>
+      </article>
+    </section>
+
+    <!-- ===== Standard structures ===== -->
+    <section class="sec">
+      <h2>표준 화면 구조 — 못박기</h2>
+      <div class="struct">
+        <div class="flow">
+          <div class="fh"><span class="dot" style="background:var(--ch-cust)"></span><span class="ft">고객앱 표준</span></div>
+          <div class="fseq">STATUS → REASON → NEXT ACTION</div>
+          <div class="step"><span class="sn">1</span><div><div class="st">STATUS · 상태</div><div class="sd">완화 라벨 + dot/badge로 한 줄 상태. 무엇이 변했는지.</div><div class="ex">"이번 주 살펴볼 점이 있어요"</div></div></div>
+          <div class="step"><span class="sn">2</span><div><div class="st">REASON · 이유</div><div class="sd">쉬운 이유 2–3줄 + 출처·동의 chip. 숫자는 맥락화.</div><div class="ex">"저녁 6–9시 주문이 지난주보다 12% 적어요 · 출처: 배달정산"</div></div></div>
+          <div class="step"><span class="sn">3</span><div><div class="st">NEXT ACTION · 다음 행동</div><div class="sd">primary 1개 + 선택 secondary. HITL note 동반.</div><div class="ex">[상담으로 확인] · "신청 전 직원이 함께 확인해 드려요"</div></div></div>
+          <div class="rule"><b>규칙:</b> 위→아래 한 방향, 한 화면 한 결정. 빨강 경고·자동 실행 없음.</div>
+        </div>
+        <div class="flow">
+          <div class="fh"><span class="dot" style="background:var(--ch-staff)"></span><span class="ft">직원콘솔 표준</span></div>
+          <div class="fseq">PRIORITY QUEUE → EVIDENCE → APPROVAL/ACTION</div>
+          <div class="step"><span class="sn">1</span><div><div class="st">PRIORITY QUEUE · 우선 큐</div><div class="sd">"악화 속도 + 자금 공백 임박순" 정렬. 행마다 "왜 먼저" 한 줄 + dot+label + 관찰점수(변화량).</div><div class="ex">행복분식 · 주의 · "6/14 자금 공백 예상" · 64 ▲9</div></div></div>
+          <div class="step"><span class="sn">2</span><div><div class="st">EVIDENCE · 근거</div><div class="sd">선택 시 드라이버·출처·동의 범위·업데이트. 점수 = 변화량 + 근거.</div><div class="ex">매출 −8% · 정산 지연 없음 · 동의: 운영·매출 · 09:20</div></div></div>
+          <div class="step"><span class="sn">3</span><div><div class="st">APPROVAL/ACTION · 승인·실행</div><div class="sd">초안 → 직원 검토 → 승인 → 연락 stepper. 승인 전 자동 실행 없음.</div><div class="ex">[연락 승인] → [상담 연락 진행] · 2단계 게이트</div></div></div>
+          <div class="rule"><b>규칙:</b> 좌 리스트 / 우 상세·승인. <b>근거 없이는 액션 없음.</b></div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ===== Review checklists ===== -->
+    <section class="sec">
+      <h2>Claude Design 검수 체크리스트</h2>
+      <div class="lists">
+        <div class="list">
+          <h3><span class="tag c">고객</span> 고객 화면 체크리스트</h3>
+          <p class="sub">고객앱 · 알림 · 상담원이 고객에게 읽어줄 문구</p>
+          <ul class="ck">
+            <li><span class="bx"></span><span>첫 시선이 <b>status → reason → next action</b> 순서</span></li>
+            <li><span class="bx"></span><span>primary CTA 화면당 1개, 위험 흐름도 "상담으로 확인"</span></li>
+            <li><span class="bx"></span><span>금지어 0개 (위험/부실/연체/경고/회수/한도축소/대출거절/신용등급/위험차주)</span></li>
+            <li><span class="bx"></span><span>최severe 상태가 빨강 풀블리드 아님 → 은행블루 consult</span></li>
+            <li><span class="bx"></span><span>모든 신호에 텍스트 라벨 (색 단독 X)</span></li>
+            <li><span class="bx"></span><span>출처·동의 범위·업데이트 chip 노출</span></li>
+            <li><span class="bx"></span><span>HITL note("직원이 함께 확인") 존재</span></li>
+            <li><span class="bx"></span><span>floating 챗봇 / 그라데이션 / glow / glass 없음</span></li>
+            <li><span class="bx"></span><span>ground 흰색, 카드 <code>r12</code>, CTA <code>r10</code></span></li>
+            <li><span class="bx"></span><span>숫자는 맥락화 (raw 덤프 X)</span></li>
+          </ul>
+        </div>
+        <div class="list">
+          <h3><span class="tag s">직원</span> 직원 화면 체크리스트</h3>
+          <p class="sub">직원콘솔 · 상담/콜센터 · 관리자</p>
+          <ul class="ck">
+            <li><span class="bx"></span><span>큐 행마다 <b>"왜 먼저 봐야 하는지"</b> 한 줄</span></li>
+            <li><span class="bx"></span><span>점수에 변화량 + 근거 동반</span></li>
+            <li><span class="bx"></span><span>status = <b>dot + label</b> (pill/chip 남발 X)</span></li>
+            <li><span class="bx"></span><span>승인 = 얇은 각진 outline/icon, 선택 = row rail + tint</span></li>
+            <li><span class="bx"></span><span>승인 게이트("승인 전 자동 실행 없음") 명시</span></li>
+            <li><span class="bx"></span><span>근거(드라이버·출처·동의·업데이트) 표시</span></li>
+            <li><span class="bx"></span><span>작업면 <code>#F1F2F4</code> + 흰 카드, <code>r8</code></span></li>
+            <li><span class="bx"></span><span>파랑 = 선택/활성/주 승인 CTA에만</span></li>
+            <li><span class="bx"></span><span>내부 risk 라벨이 고객 카피로 새지 않음</span></li>
+            <li><span class="bx"></span><span>행 키보드 조작 · focus ring · 차트 숫자요약</span></li>
+          </ul>
+        </div>
+        <div class="list ban">
+          <h3>🚫 공통 금지 패턴</h3>
+          <p class="sub">채널 불문 — 보이면 즉시 제거</p>
+          <ul class="ck no">
+            <li><span class="bx">✕</span><span>색만으로 상태 전달 / 고객 화면 빨강 풀블리드 경고</span></li>
+            <li><span class="bx">✕</span><span>glassmorphism · 무지개 그라데이션 · glow · 과한 shadow</span></li>
+            <li><span class="bx">✕</span><span>이모지 남발 · 마케팅 느낌표</span></li>
+            <li><span class="bx">✕</span><span>가짜 metric · 의미 없는 숫자/아이콘 (data slop)</span></li>
+            <li><span class="bx">✕</span><span>AI 자동 실행 · 자동 판정 암시</span></li>
+            <li><span class="bx">✕</span><span>JB/전북은행 실제 UI 복제</span></li>
+            <li><span class="bx">✕</span><span>동의 범위 밖 데이터 언급 · 불필요한 PII 노출</span></li>
+          </ul>
+        </div>
+        <div class="list">
+          <h3>토큰 / 컴포넌트 일탈 체크</h3>
+          <p class="sub">시스템에서 벗어난 값·요소 잡아내기</p>
+          <ul class="ck">
+            <li><span class="bx"></span><span>색이 <code>tokens/colors.css</code> 토큰인가 (임의 hex X)</span></li>
+            <li><span class="bx"></span><span>radius가 <code>6/8/10/12</code> 스케일 (20px 등 legacy X)</span></li>
+            <li><span class="bx"></span><span>surface = 흰색(고객) / <code>#F1F2F4</code>(직원)</span></li>
+            <li><span class="bx"></span><span>shadow 없음 (모달/시트만 floating)</span></li>
+            <li><span class="bx"></span><span>Pretendard + <code>tabular-nums</code> (숫자)</span></li>
+            <li><span class="bx"></span><span>시스템 컴포넌트 사용 (Button/SignalCard/QueueRow/ApprovalStatus…)</span></li>
+            <li><span class="bx"></span><span>focus-visible 링 / <code>.miri-focusable</code></span></li>
+            <li><span class="bx"></span><span>status 라벨 항상 텍스트 동반</span></li>
+          </ul>
+        </div>
+      </div>
+    </section>
+
+    <p class="foot">이 카드는 채널 표준의 단일 기준이다. 다음 패스에서 이 기준을 바탕으로 Form/Input/Modal/DataTable 컴포넌트 세트를 만든다 — 채널 기준이 먼저, 컴포넌트가 나중. 토큰·보이스 원칙은 <b>readme.md</b>, 토큰 값은 <b>tokens/*.css</b>를 따른다.</p>
+  </main>
+</body>
+</html>

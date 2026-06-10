@@ -1,0 +1,271 @@
+# MIRI Design System Review — JB/PXD 기준 반영
+
+Date: 2026-06-08
+Input: `/Users/pinkim/.hermes/cache/documents/doc_648badd15b0c_MIRI Design System.zip`
+Working root: `/Users/pinkim/.hermes/work/miri-design-system-review-20260608-safe`
+Reference: PXD `JB 디지털채널 UX 표준 가이드라인 수립` page, description: “JB금융그룹의 모든 디지털채널에서의 일관된 사용자 경험을 위한 통합 UX 가이드라인 제작”.
+
+## 1. 결론
+
+현재 MIRI 디자인 시스템은 방향 자체는 좋다. 특히 “은행 안의 AI, AI처럼 튀는 은행이 아님”, 고객 화면의 “가게 코치”, 직원 화면의 “관계금융 관제실”이라는 핵심 언어는 JB/PXD 참고와 잘 맞는다.
+
+다만 지금 상태는 아직 “디자인 시스템”이라기보다 “잘 정리된 프로토타입 번들”에 가깝다. PXD가 JB에 했던 일의 핵심은 예쁜 화면 제작이 아니라 **모든 디지털 채널에서 동일하게 적용되는 UX 표준 가이드라인**이다. 그래서 MIRI도 다음 단계에서는 화면별 취향보다 **채널별 규칙, 토큰 단일화, 컴포넌트 상태, 접근성, 검수 체크리스트**를 먼저 강화해야 한다.
+
+## 2. 확인한 구성
+
+주요 구성:
+- `readme.md`: 디자인 시스템 설명, 원칙, 토큰, 컴포넌트, UI kit 안내
+- `tokens/colors.css`: 색상, 표면, 텍스트, 신호, semantic alias
+- `tokens/typography.css`: Pretendard 기반 타입 스케일
+- `tokens/spacing.css`: spacing, radius, elevation, layout size
+- `components/core`: Button, SignalBadge, EvidenceChip
+- `components/customer`: SignalCard
+- `components/staff`: KpiCard, QueueRow, ApprovalStatus
+- `ui_kits/customer-app`: 모바일 고객 앱 click-through
+- `ui_kits/staff-dashboard`: 직원 대시보드 click-through
+- `guidelines/*.card.html`: 색상/타입/간격/브랜드 표본 카드
+- `uploads/*.png`, `uploads/miri_design.md`: 원본 시안/설계 자료
+
+정적 스캔 결과:
+- 전체 주요 텍스트/코드 파일: 64개
+- JSX inline style 파일: 14개
+- 버튼 포함 JSX 파일: 6개
+- `aria-` 또는 `role` 포함 JSX 파일: 2개뿐
+- HTML 데모와 JSX에 hard-coded px/color 값이 많음
+
+## 3. 잘 된 점
+
+### A. 디자인 언어의 핵심 방향이 맞음
+- “은행 안의 AI”라는 문장이 매우 좋다. AI 서비스 특유의 네온/그라데이션/챗봇 과시를 막는 좋은 기준이다.
+- 고객 화면은 “위험” 대신 “살펴볼 점”, “도움 필요 신호”, “상담으로 확인”으로 완화되어 있다.
+- 직원 화면은 “관찰 · 주의 · 우선 개입 · 승인 대기” 등 업무용 언어가 분리되어 있다.
+
+### B. 고객/직원 채널 분리가 이미 들어가 있음
+- 고객: 모바일, 부드러운 해요체, 1 strong CTA, 짧은 설명
+- 직원: 데스크톱, 큐/근거/승인 중심, 더 조밀한 정보 구조
+- 이 분리는 PXD식 “디지털채널 UX 표준”으로 발전시키기 좋은 출발점이다.
+
+### C. 토큰의 기본 골격이 있음
+- brand blue, surface, text, hairline, safe/watch/caution/risk가 나뉘어 있다.
+- `--text-primary`, `--surface-card`, `--action-primary` 같은 semantic alias도 일부 존재한다.
+- shadow를 줄이고 hairline 중심으로 간다는 원칙도 은행 UI에 맞다.
+
+## 4. 바로 고쳐야 할 문제 P0
+
+### P0-1. Canonical token 값이 서로 다름
+
+같은 디자인 시스템 안에서 원본 spec, README, CSS 값이 일부 충돌한다.
+
+사례:
+- `uploads/miri_design.md`
+  - `surface-warm: #F4F6FA`
+  - radius: sm 8, md 12, lg 16, xl 20
+  - watch `#B77900`, caution `#D85F00`
+- `tokens/colors.css`
+  - `--miri-surface-warm: #FFFFFF`
+  - watch `#ECA400`, caution `#F4731E`
+- `tokens/spacing.css`
+  - radius: sm 6, md 8, lg 10, xl 12
+- `readme.md`
+  - 앞부분에는 `surface-warm #F4F6FA`라고 설명하지만, 뒤쪽 surface rules에는 customer ground `#FFFFFF`라고 설명한다.
+
+수정 방향:
+- 최종 source of truth를 하나로 정한다. 추천: `tokens/*.css`를 실제 구현 source of truth로 두고, `uploads/miri_design.md`는 “legacy/original brief”로 낮춘다.
+- README에 “현재 확정값”만 남긴다.
+- `_ds_manifest.json`, HTML card, prompt 문서도 같은 값으로 재생성한다.
+
+권장 확정값:
+- Customer ground: `#FFFFFF`
+- Staff ground: `#F1F2F4` 또는 `#F3F5F8` 중 하나만 확정. PXD/JB 콘솔 감각이면 `#F1F2F4`가 더 현실적인 업무면 느낌.
+- Customer card radius: 10–12px
+- Staff panel radius: 8px
+- CTA radius: 10px 또는 12px
+- 16–20px의 큰 둥근 카드 기준은 “은행 앱”보다 “SaaS/캐주얼” 쪽으로 흐를 수 있어 축소 유지가 좋다.
+
+### P0-2. 직원 콘솔의 status pill 규칙이 구현과 문서가 충돌
+
+README는 직원 콘솔에서 “Status is dot + label only — never a pill”이라고 하지만, 구현은 `SBadge`, `Approval`, badge/chip 형태가 많이 보인다.
+
+수정 방향:
+- 직원 콘솔 상태 표시는 기본형을 `dot + text`로 고정한다.
+- pill은 고객 화면의 consent/source 또는 작은 보조 태그에만 제한한다.
+- 직원 큐에서는 선택 행, 승인 상태, 위험 상태를 모두 pill로 표현하지 말고 다음 구조로 분리한다:
+  - 위험/주의: 작은 dot + label
+  - 승인: 텍스트 상태 + 얇은 outline 또는 icon
+  - 선택: row left rail + pale blue tint
+
+### P0-3. 접근성 기본기가 부족함
+
+정적 스캔 기준 `aria-`/`role`이 있는 JSX 파일이 2개뿐이다. 동시에 클릭 가능한 `div`, inline hover, mouse event 기반 상태가 많다.
+
+수정 방향:
+- 클릭 가능한 row는 `button` 또는 `role="button"`, `tabIndex=0`, Enter/Space 핸들러를 넣는다.
+- 모든 버튼/row/filter에 focus-visible 스타일을 토큰화한다.
+- signal color는 이미 text label과 함께 쓰는 원칙이 있으므로 구현에서도 강제한다.
+- charts에는 text summary를 같이 둔다.
+
+## 5. 다음 릴리즈 전 보강 P1
+
+### P1-1. 컴포넌트 상태 매트릭스가 부족함
+
+현재 컴포넌트는 존재하지만 상태 정의가 얕다.
+
+필요한 상태:
+- Button: default, hover, pressed, focus, disabled, loading, icon-only 금지/허용 규칙
+- SignalBadge: safe/watch/caution/risk/customer-consult/staff-risk 분리
+- SignalCard: compact/expanded, empty, stale data, consent missing, staff approval pending
+- QueueRow: default, hover, selected, focus, unread/new, disabled/locked
+- ApprovalStatus: pending, approved, rejected, needs-review, auto-blocked
+
+### P1-2. form/input 계열이 없음
+
+실제 은행 앱/직원 콘솔에는 입력, 검색, 필터, 날짜, 메모, 사유 입력, 승인 코멘트가 필수다.
+
+추가 컴포넌트:
+- TextField
+- Select/FilterButton
+- SearchField
+- Textarea/NoteField
+- Date/Time slot selector
+- Modal/BottomSheet
+- Toast/InlineAlert
+- EmptyState
+- DataTable base
+
+### P1-3. 토큰 사용 방식이 구현에서 약함
+
+JSX 14개 파일이 inline style 중심이다. demo라면 괜찮지만 “디자인 시스템”으로 쓰려면 토큰과 컴포넌트 API를 더 명확히 해야 한다.
+
+수정 방향:
+- inline style을 줄이고 component class 또는 style recipe로 이동한다.
+- spacing/radius/type은 임의 px 대신 token reference를 우선 사용한다.
+- 데모 HTML은 “스펙 표본”과 “실제 컴포넌트”를 분리한다.
+
+### P1-4. PXD/JB 관점의 “채널 표준” 장이 더 필요함
+
+PXD work page가 말하는 핵심은 “JB금융그룹의 모든 디지털채널에서 일관된 사용자 경험”이다. MIRI에는 고객앱/직원콘솔은 있지만, 채널 확장 규칙이 아직 부족하다.
+
+추가할 장:
+- Channel Matrix
+  - 고객 모바일 앱
+  - 직원 콘솔
+  - 상담/콜센터 화면
+  - 알림/문자/카카오/푸시
+  - 관리자/리포트 화면
+- 각 채널별:
+  - 목적
+  - 금지어
+  - CTA 규칙
+  - 상태/위험 표현 규칙
+  - 근거/동의/승인 노출 수준
+  - 화면 밀도
+
+## 6. 낮은 우선순위 P2
+
+- mark/wordmark는 임시 자산으로 괜찮지만 JB 실제 브랜드처럼 보이게 과하게 흉내내면 안 된다.
+- charts는 최소 규칙만 있으므로, 추후 금융 데이터 시각화 기준이 필요하다.
+- motion은 원칙만 있고 구현 토큰이 없다. 은행 UI라면 motion은 최소화하되 focus/pressed feedback은 명확해야 한다.
+- guidelines card HTML은 보기 좋지만, 실제 Figma/Claude Design 검수용 checklist와 연결이 약하다.
+
+## 7. 수정된 디자인 언어 가이드라인
+
+### 핵심 문장
+MIRI는 전북은행 앱 안에서는 “사장님의 가게 흐름을 같이 살피는 조용한 코치”, 직원 화면에서는 “근거와 승인 절차가 분명한 관계금융 관제실”이어야 한다. AI가 앞에 나오는 서비스가 아니라, 은행의 신뢰와 직원의 판단을 돕는 조용한 인프라처럼 보여야 한다.
+
+### 시각 원칙
+1. Blue is official, not decorative.
+   - 파랑은 CTA, 선택, 공식 영역에만 쓴다.
+   - 배경 전체를 파랗게 칠하거나 그라데이션으로 AI 느낌을 내지 않는다.
+
+2. Flat-first banking surface.
+   - 카드 구분은 shadow가 아니라 1px hairline, spacing, typography로 한다.
+   - glassmorphism, glow, heavy shadow 금지.
+
+3. Customer soft, staff crisp.
+   - 고객: 더 여유롭고 부드러운 문장, 큰 CTA, 짧은 정보.
+   - 직원: 더 조밀한 표/큐/근거, 빠른 스캔, 명확한 승인 상태.
+
+4. Signal never stands alone.
+   - 색만으로 상태를 말하지 않는다.
+   - 상태는 항상 label + reason + next action과 함께 둔다.
+
+5. Risk is internal, support is external.
+   - 고객에게는 위험/부실/연체/경고를 직접 노출하지 않는다.
+   - 직원에게는 risk를 허용하되 근거와 승인 절차를 반드시 붙인다.
+
+### Claude Design 산출물 검수 순서
+
+앞으로 Claude Design이 만든 화면을 받으면 이 순서로 고친다.
+
+1. 화면을 먼저 분류한다.
+   - 고객앱인가, 직원콘솔인가, 알림인가, 관리자 화면인가?
+   - 고객 화면과 직원 화면의 밀도/문체/상태 표현을 섞지 않는다.
+
+2. 첫 화면 구조를 본다.
+   - 고객: status → reason → next action
+   - 직원: priority queue → reason/evidence → approval/action
+
+3. 색 사용을 줄인다.
+   - primary blue는 한 화면의 주요 행동/선택에만 둔다.
+   - red/orange는 고객 화면에서 크게 쓰지 않는다.
+   - 색 배지가 있으면 반드시 텍스트 라벨을 둔다.
+
+4. 표면을 은행답게 만든다.
+   - 과한 rounded, floating shadow, gradient, glow 제거.
+   - white card + hairline + clean spacing으로 정리.
+
+5. 문장을 바꾼다.
+   - 고객: “위험합니다” → “살펴볼 점이 있어요”
+   - 고객: “대출/부실/연체” 직접표현 줄이기
+   - 직원: 감성 카피보다 “왜 먼저 봐야 하는지” 근거 한 줄
+
+6. 근거/동의/승인 게이트를 추가한다.
+   - source chip: 카드매출, 배달정산, 리뷰 등
+   - updated time
+   - consent scope
+   - staff approval state
+
+7. 접근성을 확인한다.
+   - 버튼/row focus visible
+   - keyboard로 이동 가능
+   - chart는 숫자 요약 포함
+   - 상태는 색뿐 아니라 텍스트 포함
+
+## 8. Claude Design 수정 프롬프트 템플릿
+
+```text
+이 화면을 MIRI JB/PXD 디자인 언어 기준으로 수정해줘.
+
+핵심 기준:
+- 은행 안의 AI처럼 보여야 한다. AI SaaS처럼 튀면 안 된다.
+- 고객 화면이면 “가게 코치”: 부드러운 해요체, 위험/부실/연체/경고 금지, status → reason → next action.
+- 직원 화면이면 “관계금융 관제실”: 큐/근거/승인 중심, 표/리스트 우선, 감성 카피보다 업무 근거.
+- 파랑은 공식/CTA/선택에만 사용. 그라데이션, glow, glass, 과한 shadow 금지.
+- white card + 1px hairline + 낮은 radius + 명확한 typography.
+- 모든 신호는 색상만 쓰지 말고 label + reason + source + updated/consent/approval을 붙여라.
+- 직원 콘솔 상태는 pill 남발 금지. dot + label, selected row rail, small signal only.
+
+수정 결과는 다음 형식으로 줘:
+1. 유지할 것
+2. 바꿀 것
+3. 제거할 것
+4. 최종 화면 설명
+5. 컴포넌트/토큰 변경 목록
+```
+
+## 9. 우선 작업 순서
+
+1. Token source of truth 정리
+   - `tokens/*.css`, `readme.md`, `uploads/miri_design.md`, `_ds_manifest.json` 충돌 제거
+2. Staff status 표현 정리
+   - pill 남발 제거, dot + label 기준 적용
+3. 접근성 패치
+   - focus-visible, keyboard row, aria label, chart summary
+4. 컴포넌트 상태 매트릭스 추가
+   - Button, Badge, SignalCard, QueueRow, ApprovalStatus
+5. Form/Input/Modal/DataTable 추가
+6. Channel Matrix 문서 추가
+
+## 10. 민기에게 전달할 한 줄 요약
+
+PXD/JB 참고는 “예쁜 시안”보다 “전 채널 UX 표준화”가 핵심이라, MIRI도 지금의 좋은 톤을 유지하되 토큰 충돌 제거, 직원콘솔 상태 표현 정리, 접근성/상태 매트릭스/채널별 규칙을 보강해야 한다.

@@ -1,0 +1,121 @@
+borrower_id,consent_scope,consent_name,required,granted,updated_at,source_screen,withdrawal_policy
+B-HERO-001,terms,서비스 이용약관,true,true,2026-06-07T09:10:00+09:00,C0-3/C4,service_stop_flow
+B-HERO-001,privacy,개인정보 수집·이용,true,true,2026-06-07T09:10:00+09:00,C0-3/C4,service_stop_flow
+B-HERO-001,credit_loan_info,신용정보·여신정보 활용,true,true,2026-06-07T09:10:00+09:00,C0-3/C4,service_stop_flow
+B-HERO-001,business_store_info,사업자·매장정보 활용,true,true,2026-06-07T09:10:00+09:00,C0-3/C4,service_stop_flow
+B-HERO-001,operation_sales_data,운영·매출 데이터 활용,true,true,2026-06-07T09:10:00+09:00,C0-3/C4,service_stop_flow
+B-HERO-001,market_public_data,상권·공공 데이터 분석,true,true,2026-06-07T09:10:00+09:00,C0-3/C4,service_stop_flow
+B-HERO-001,external_operation_signal,외부 운영 신호 활용,true,true,2026-06-07T09:10:00+09:00,C0-3/C4,service_stop_flow
+B-HERO-001,marketing_notifications,혜택·마케팅 알림 수신,false,true,2026-06-07T09:10:00+09:00,C0-3/C4,toggle
+B-HERO-002,terms,서비스 이용약관,true,true,2026-06-07T09:10:00+09:00,C0-3/C4,service_stop_flow
+B-HERO-002,privacy,개인정보 수집·이용,true,true,2026-06-07T09:10:00+09:00,C0-3/C4,service_stop_flow
+B-HERO-002,credit_loan_info,신용정보·여신정보 활용,true,true,2026-06-07T09:10:00+09:00,C0-3/C4,service_stop_flow
+B-HERO-002,business_store_info,사업자·매장정보 활용,true,true,2026-06-07T09:10:00+09:00,C0-3/C4,service_stop_flow
+B-HERO-002,operation_sales_data,운영·매출 데이터 활용,true,true,2026-06-07T09:10:00+09:00,C0-3/C4,service_stop_flow
+B-HERO-002,market_public_data,상권·공공 데이터 분석,true,true,2026-06-07T09:10:00+09:00,C0-3/C4,service_stop_flow
+B-HERO-002,external_operation_signal,외부 운영 신호 활용,true,true,2026-06-07T09:10:00+09:00,C0-3/C4,service_stop_flow
+B-HERO-002,marketing_notifications,혜택·마케팅 알림 수신,false,false,2026-06-07T09:10:00+09:00,C0-3/C4,toggle
+B-HERO-003,terms,서비스 이용약관,true,true,2026-06-07T09:10:00+09:00,C0-3/C4,service_stop_flow
+B-HERO-003,privacy,개인정보 수집·이용,true,true,2026-06-07T09:10:00+09:00,C0-3/C4,service_stop_flow
+B-HERO-003,credit_loan_info,신용정보·여신정보 활용,true,true,2026-06-07T09:10:00+09:00,C0-3/C4,service_stop_flow
+B-HERO-003,business_store_info,사업자·매장정보 활용,true,true,2026-06-07T09:10:00+09:00,C0-3/C4,service_stop_flow
+B-HERO-003,operation_sales_data,운영·매출 데이터 활용,true,true,2026-06-07T09:10:00+09:00,C0-3/C4,service_stop_flow
+B-HERO-003,market_public_data,상권·공공 데이터 분석,true,true,2026-06-07T09:10:00+09:00,C0-3/C4,service_stop_flow
+B-HERO-003,external_operation_signal,외부 운영 신호 활용,true,true,2026-06-07T09:10:00+09:00,C0-3/C4,service_stop_flow
+B-HERO-003,marketing_notifications,혜택·마케팅 알림 수신,false,true,2026-06-07T09:10:00+09:00,C0-3/C4,toggle
+B-HERO-004,terms,서비스 이용약관,true,true,2026-06-07T09:10:00+09:00,C0-3/C4,service_stop_flow
+B-HERO-004,privacy,개인정보 수집·이용,true,true,2026-06-07T09:10:00+09:00,C0-3/C4,service_stop_flow
+B-HERO-004,credit_loan_info,신용정보·여신정보 활용,true,true,2026-06-07T09:10:00+09:00,C0-3/C4,service_stop_flow
+B-HERO-004,business_store_info,사업자·매장정보 활용,true,true,2026-06-07T09:10:00+09:00,C0-3/C4,service_stop_flow
+B-HERO-004,operation_sales_data,운영·매출 데이터 활용,true,true,2026-06-07T09:10:00+09:00,C0-3/C4,service_stop_flow
+B-HERO-004,market_public_data,상권·공공 데이터 분석,true,true,2026-06-07T09:10:00+09:00,C0-3/C4,service_stop_flow
+B-HERO-004,external_operation_signal,외부 운영 신호 활용,true,true,2026-06-07T09:10:00+09:00,C0-3/C4,service_stop_flow
+B-HERO-004,marketing_notifications,혜택·마케팅 알림 수신,false,false,2026-06-07T09:10:00+09:00,C0-3/C4,toggle
+B-HERO-005,terms,서비스 이용약관,true,true,2026-06-07T09:10:00+09:00,C0-3/C4,service_stop_flow
+B-HERO-005,privacy,개인정보 수집·이용,true,true,2026-06-07T09:10:00+09:00,C0-3/C4,service_stop_flow
+B-HERO-005,credit_loan_info,신용정보·여신정보 활용,true,true,2026-06-07T09:10:00+09:00,C0-3/C4,service_stop_flow
+B-HERO-005,business_store_info,사업자·매장정보 활용,true,true,2026-06-07T09:10:00+09:00,C0-3/C4,service_stop_flow
+B-HERO-005,operation_sales_data,운영·매출 데이터 활용,true,true,2026-06-07T09:10:00+09:00,C0-3/C4,service_stop_flow
+B-HERO-005,market_public_data,상권·공공 데이터 분석,true,true,2026-06-07T09:10:00+09:00,C0-3/C4,service_stop_flow
+B-HERO-005,external_operation_signal,외부 운영 신호 활용,true,true,2026-06-07T09:10:00+09:00,C0-3/C4,service_stop_flow
+B-HERO-005,marketing_notifications,혜택·마케팅 알림 수신,false,true,2026-06-07T09:10:00+09:00,C0-3/C4,toggle
+B-PORT-001,terms,서비스 이용약관,true,true,2026-06-07T09:10:00+09:00,C0-3/C4,service_stop_flow
+B-PORT-001,privacy,개인정보 수집·이용,true,true,2026-06-07T09:10:00+09:00,C0-3/C4,service_stop_flow
+B-PORT-001,credit_loan_info,신용정보·여신정보 활용,true,true,2026-06-07T09:10:00+09:00,C0-3/C4,service_stop_flow
+B-PORT-001,business_store_info,사업자·매장정보 활용,true,true,2026-06-07T09:10:00+09:00,C0-3/C4,service_stop_flow
+B-PORT-001,operation_sales_data,운영·매출 데이터 활용,true,true,2026-06-07T09:10:00+09:00,C0-3/C4,service_stop_flow
+B-PORT-001,market_public_data,상권·공공 데이터 분석,true,true,2026-06-07T09:10:00+09:00,C0-3/C4,service_stop_flow
+B-PORT-001,external_operation_signal,외부 운영 신호 활용,true,true,2026-06-07T09:10:00+09:00,C0-3/C4,service_stop_flow
+B-PORT-001,marketing_notifications,혜택·마케팅 알림 수신,false,true,2026-06-07T09:10:00+09:00,C0-3/C4,toggle
+B-PORT-002,terms,서비스 이용약관,true,true,2026-06-07T09:10:00+09:00,C0-3/C4,service_stop_flow
+B-PORT-002,privacy,개인정보 수집·이용,true,true,2026-06-07T09:10:00+09:00,C0-3/C4,service_stop_flow
+B-PORT-002,credit_loan_info,신용정보·여신정보 활용,true,true,2026-06-07T09:10:00+09:00,C0-3/C4,service_stop_flow
+B-PORT-002,business_store_info,사업자·매장정보 활용,true,true,2026-06-07T09:10:00+09:00,C0-3/C4,service_stop_flow
+B-PORT-002,operation_sales_data,운영·매출 데이터 활용,true,true,2026-06-07T09:10:00+09:00,C0-3/C4,service_stop_flow
+B-PORT-002,market_public_data,상권·공공 데이터 분석,true,true,2026-06-07T09:10:00+09:00,C0-3/C4,service_stop_flow
+B-PORT-002,external_operation_signal,외부 운영 신호 활용,true,true,2026-06-07T09:10:00+09:00,C0-3/C4,service_stop_flow
+B-PORT-002,marketing_notifications,혜택·마케팅 알림 수신,false,true,2026-06-07T09:10:00+09:00,C0-3/C4,toggle
+B-PORT-003,terms,서비스 이용약관,true,true,2026-06-07T09:10:00+09:00,C0-3/C4,service_stop_flow
+B-PORT-003,privacy,개인정보 수집·이용,true,true,2026-06-07T09:10:00+09:00,C0-3/C4,service_stop_flow
+B-PORT-003,credit_loan_info,신용정보·여신정보 활용,true,true,2026-06-07T09:10:00+09:00,C0-3/C4,service_stop_flow
+B-PORT-003,business_store_info,사업자·매장정보 활용,true,true,2026-06-07T09:10:00+09:00,C0-3/C4,service_stop_flow
+B-PORT-003,operation_sales_data,운영·매출 데이터 활용,true,true,2026-06-07T09:10:00+09:00,C0-3/C4,service_stop_flow
+B-PORT-003,market_public_data,상권·공공 데이터 분석,true,true,2026-06-07T09:10:00+09:00,C0-3/C4,service_stop_flow
+B-PORT-003,external_operation_signal,외부 운영 신호 활용,true,true,2026-06-07T09:10:00+09:00,C0-3/C4,service_stop_flow
+B-PORT-003,marketing_notifications,혜택·마케팅 알림 수신,false,false,2026-06-07T09:10:00+09:00,C0-3/C4,toggle
+B-PORT-004,terms,서비스 이용약관,true,true,2026-06-07T09:10:00+09:00,C0-3/C4,service_stop_flow
+B-PORT-004,privacy,개인정보 수집·이용,true,true,2026-06-07T09:10:00+09:00,C0-3/C4,service_stop_flow
+B-PORT-004,credit_loan_info,신용정보·여신정보 활용,true,true,2026-06-07T09:10:00+09:00,C0-3/C4,service_stop_flow
+B-PORT-004,business_store_info,사업자·매장정보 활용,true,true,2026-06-07T09:10:00+09:00,C0-3/C4,service_stop_flow
+B-PORT-004,operation_sales_data,운영·매출 데이터 활용,true,true,2026-06-07T09:10:00+09:00,C0-3/C4,service_stop_flow
+B-PORT-004,market_public_data,상권·공공 데이터 분석,true,true,2026-06-07T09:10:00+09:00,C0-3/C4,service_stop_flow
+B-PORT-004,external_operation_signal,외부 운영 신호 활용,true,true,2026-06-07T09:10:00+09:00,C0-3/C4,service_stop_flow
+B-PORT-004,marketing_notifications,혜택·마케팅 알림 수신,false,true,2026-06-07T09:10:00+09:00,C0-3/C4,toggle
+B-PORT-005,terms,서비스 이용약관,true,true,2026-06-07T09:10:00+09:00,C0-3/C4,service_stop_flow
+B-PORT-005,privacy,개인정보 수집·이용,true,true,2026-06-07T09:10:00+09:00,C0-3/C4,service_stop_flow
+B-PORT-005,credit_loan_info,신용정보·여신정보 활용,true,true,2026-06-07T09:10:00+09:00,C0-3/C4,service_stop_flow
+B-PORT-005,business_store_info,사업자·매장정보 활용,true,true,2026-06-07T09:10:00+09:00,C0-3/C4,service_stop_flow
+B-PORT-005,operation_sales_data,운영·매출 데이터 활용,true,true,2026-06-07T09:10:00+09:00,C0-3/C4,service_stop_flow
+B-PORT-005,market_public_data,상권·공공 데이터 분석,true,true,2026-06-07T09:10:00+09:00,C0-3/C4,service_stop_flow
+B-PORT-005,external_operation_signal,외부 운영 신호 활용,true,true,2026-06-07T09:10:00+09:00,C0-3/C4,service_stop_flow
+B-PORT-005,marketing_notifications,혜택·마케팅 알림 수신,false,true,2026-06-07T09:10:00+09:00,C0-3/C4,toggle
+B-PORT-006,terms,서비스 이용약관,true,true,2026-06-07T09:10:00+09:00,C0-3/C4,service_stop_flow
+B-PORT-006,privacy,개인정보 수집·이용,true,true,2026-06-07T09:10:00+09:00,C0-3/C4,service_stop_flow
+B-PORT-006,credit_loan_info,신용정보·여신정보 활용,true,true,2026-06-07T09:10:00+09:00,C0-3/C4,service_stop_flow
+B-PORT-006,business_store_info,사업자·매장정보 활용,true,true,2026-06-07T09:10:00+09:00,C0-3/C4,service_stop_flow
+B-PORT-006,operation_sales_data,운영·매출 데이터 활용,true,true,2026-06-07T09:10:00+09:00,C0-3/C4,service_stop_flow
+B-PORT-006,market_public_data,상권·공공 데이터 분석,true,true,2026-06-07T09:10:00+09:00,C0-3/C4,service_stop_flow
+B-PORT-006,external_operation_signal,외부 운영 신호 활용,true,true,2026-06-07T09:10:00+09:00,C0-3/C4,service_stop_flow
+B-PORT-006,marketing_notifications,혜택·마케팅 알림 수신,false,true,2026-06-07T09:10:00+09:00,C0-3/C4,toggle
+B-PORT-007,terms,서비스 이용약관,true,true,2026-06-07T09:10:00+09:00,C0-3/C4,service_stop_flow
+B-PORT-007,privacy,개인정보 수집·이용,true,true,2026-06-07T09:10:00+09:00,C0-3/C4,service_stop_flow
+B-PORT-007,credit_loan_info,신용정보·여신정보 활용,true,true,2026-06-07T09:10:00+09:00,C0-3/C4,service_stop_flow
+B-PORT-007,business_store_info,사업자·매장정보 활용,true,true,2026-06-07T09:10:00+09:00,C0-3/C4,service_stop_flow
+B-PORT-007,operation_sales_data,운영·매출 데이터 활용,true,true,2026-06-07T09:10:00+09:00,C0-3/C4,service_stop_flow
+B-PORT-007,market_public_data,상권·공공 데이터 분석,true,true,2026-06-07T09:10:00+09:00,C0-3/C4,service_stop_flow
+B-PORT-007,external_operation_signal,외부 운영 신호 활용,true,true,2026-06-07T09:10:00+09:00,C0-3/C4,service_stop_flow
+B-PORT-007,marketing_notifications,혜택·마케팅 알림 수신,false,false,2026-06-07T09:10:00+09:00,C0-3/C4,toggle
+B-PORT-008,terms,서비스 이용약관,true,true,2026-06-07T09:10:00+09:00,C0-3/C4,service_stop_flow
+B-PORT-008,privacy,개인정보 수집·이용,true,true,2026-06-07T09:10:00+09:00,C0-3/C4,service_stop_flow
+B-PORT-008,credit_loan_info,신용정보·여신정보 활용,true,true,2026-06-07T09:10:00+09:00,C0-3/C4,service_stop_flow
+B-PORT-008,business_store_info,사업자·매장정보 활용,true,true,2026-06-07T09:10:00+09:00,C0-3/C4,service_stop_flow
+B-PORT-008,operation_sales_data,운영·매출 데이터 활용,true,true,2026-06-07T09:10:00+09:00,C0-3/C4,service_stop_flow
+B-PORT-008,market_public_data,상권·공공 데이터 분석,true,true,2026-06-07T09:10:00+09:00,C0-3/C4,service_stop_flow
+B-PORT-008,external_operation_signal,외부 운영 신호 활용,true,true,2026-06-07T09:10:00+09:00,C0-3/C4,service_stop_flow
+B-PORT-008,marketing_notifications,혜택·마케팅 알림 수신,false,true,2026-06-07T09:10:00+09:00,C0-3/C4,toggle
+B-PORT-009,terms,서비스 이용약관,true,true,2026-06-07T09:10:00+09:00,C0-3/C4,service_stop_flow
+B-PORT-009,privacy,개인정보 수집·이용,true,true,2026-06-07T09:10:00+09:00,C0-3/C4,service_stop_flow
+B-PORT-009,credit_loan_info,신용정보·여신정보 활용,true,true,2026-06-07T09:10:00+09:00,C0-3/C4,service_stop_flow
+B-PORT-009,business_store_info,사업자·매장정보 활용,true,true,2026-06-07T09:10:00+09:00,C0-3/C4,service_stop_flow
+B-PORT-009,operation_sales_data,운영·매출 데이터 활용,true,true,2026-06-07T09:10:00+09:00,C0-3/C4,service_stop_flow
+B-PORT-009,market_public_data,상권·공공 데이터 분석,true,true,2026-06-07T09:10:00+09:00,C0-3/C4,service_stop_flow
+B-PORT-009,external_operation_signal,외부 운영 신호 활용,true,true,2026-06-07T09:10:00+09:00,C0-3/C4,service_stop_flow
+B-PORT-009,marketing_notifications,혜택·마케팅 알림 수신,false,true,2026-06-07T09:10:00+09:00,C0-3/C4,toggle
+B-PORT-010,terms,서비스 이용약관,true,true,2026-06-07T09:10:00+09:00,C0-3/C4,service_stop_flow
+B-PORT-010,privacy,개인정보 수집·이용,true,true,2026-06-07T09:10:00+09:00,C0-3/C4,service_stop_flow
+B-PORT-010,credit_loan_info,신용정보·여신정보 활용,true,true,2026-06-07T09:10:00+09:00,C0-3/C4,service_stop_flow
+B-PORT-010,business_store_info,사업자·매장정보 활용,true,true,2026-06-07T09:10:00+09:00,C0-3/C4,service_stop_flow
+B-PORT-010,operation_sales_data,운영·매출 데이터 활용,true,true,2026-06-07T09:10:00+09:00,C0-3/C4,service_stop_flow
+B-PORT-010,market_public_data,상권·공공 데이터 분석,true,true,2026-06-07T09:10:00+09:00,C0-3/C4,service_stop_flow
+B-PORT-010,external_operation_signal,외부 운영 신호 활용,true,true,2026-06-07T09:10:00+09:00,C0-3/C4,service_stop_flow
+B-PORT-010,marketing_notifications,혜택·마케팅 알림 수신,false,true,2026-06-07T09:10:00+09:00,C0-3/C4,toggle

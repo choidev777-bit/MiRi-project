@@ -1,0 +1,361 @@
+<!-- @dsCard group="Channels" viewport="1200x5200" name="고객앱 디자인 언어 & 리뷰 루브릭" subtitle="MIRI 고객앱 디자인 언어 · Claude Design 리뷰 루브릭 · 화면별 수정 매핑표 (C1–C4·empty·error·상담)" -->
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="utf-8" />
+<link rel="stylesheet" href="../styles.css" />
+<style>
+  * { box-sizing: border-box; }
+  body { margin: 0; font-family: var(--font-ui); color: var(--miri-ink); background: var(--surface-staff-ground); }
+  .doc { max-width: 1140px; margin: 0 auto; padding: 34px 30px 64px; }
+
+  .hd { border-bottom: 2px solid var(--miri-ink); padding-bottom: 18px; margin-bottom: 8px; }
+  .hd .kick { font-size: 12px; font-weight: 700; letter-spacing: .08em; text-transform: uppercase; color: var(--miri-primary-bank); }
+  .hd h1 { margin: 8px 0 0; font-size: 30px; font-weight: 700; letter-spacing: -.02em; }
+  .hd p { margin: 10px 0 0; font-size: 15px; line-height: 23px; color: var(--miri-ink-soft); max-width: 800px; text-wrap: pretty; }
+  .hd .sot { margin-top: 12px; font-size: 12.5px; color: var(--miri-muted); }
+  .hd .sot b { color: var(--miri-ink-soft); font-weight: 600; }
+
+  .sec { margin-top: 42px; }
+  .sec > h2 { font-size: 13px; font-weight: 700; letter-spacing: .06em; text-transform: uppercase; color: var(--miri-muted); margin: 0 0 4px; }
+  .sec > .lead { font-size: 13.5px; color: var(--miri-ink-soft); margin: 0 0 16px; padding-bottom: 12px; border-bottom: 1px solid var(--miri-hairline-strong); text-wrap: pretty; }
+
+  /* principles */
+  .princ { display: grid; grid-template-columns: 1fr 1fr; gap: 12px; }
+  @media (max-width: 880px){ .princ { grid-template-columns: 1fr; } }
+  .pc { background: var(--miri-surface); border: 1px solid var(--miri-hairline); border-radius: var(--radius-md); padding: 15px 17px; display: flex; gap: 13px; }
+  .pc .pn { font-family: var(--font-number); font-size: 15px; font-weight: 700; color: var(--miri-primary); flex: none; width: 22px; }
+  .pc .pt { font-size: 14.5px; font-weight: 700; margin-bottom: 3px; }
+  .pc .pd { font-size: 13px; line-height: 19px; color: var(--miri-ink-soft); text-wrap: pretty; }
+
+  /* token grid */
+  .tok { display: grid; grid-template-columns: 1fr 1fr; gap: 14px; }
+  @media (max-width: 880px){ .tok { grid-template-columns: 1fr; } }
+  .tk { background: var(--miri-surface); border: 1px solid var(--miri-hairline); border-radius: var(--radius-md); padding: 16px 18px; }
+  .tk h3 { margin: 0 0 12px; font-size: 13.5px; font-weight: 700; }
+  .sw { display: flex; align-items: center; gap: 11px; padding: 7px 0; border-top: 1px solid var(--miri-hairline); }
+  .sw:first-of-type { border-top: 0; }
+  .sw .chip { width: 30px; height: 30px; border-radius: 7px; flex: none; border: 1px solid rgba(0,0,0,.08); }
+  .sw .sk { font-size: 13px; font-weight: 600; }
+  .sw .sv { font-family: var(--font-number); font-size: 12px; color: var(--miri-muted); }
+  .sw .su { margin-left: auto; font-size: 11.5px; color: var(--miri-ink-soft); text-align: right; max-width: 230px; text-wrap: pretty; }
+  .tl { padding: 8px 0; border-top: 1px solid var(--miri-hairline); font-size: 13px; line-height: 20px; color: var(--miri-ink-soft); display: grid; grid-template-columns: 96px 1fr; gap: 12px; }
+  .tl:first-of-type { border-top: 0; }
+  .tl b { color: var(--miri-ink); font-weight: 600; }
+  .tl code, .mono { font-family: ui-monospace, Menlo, monospace; font-size: 12px; background: var(--surface-staff-ground); padding: 1px 5px; border-radius: 4px; }
+
+  /* state matrix */
+  .states { display: flex; flex-direction: column; gap: 12px; }
+  .st { background: var(--miri-surface); border: 1px solid var(--miri-hairline); border-radius: var(--radius-md); overflow: hidden; border-left: 4px solid var(--ac, var(--miri-primary)); }
+  .st .sh { display: flex; align-items: baseline; gap: 10px; padding: 13px 18px; border-bottom: 1px solid var(--miri-hairline); }
+  .st .sh .nm { font-size: 15.5px; font-weight: 700; }
+  .st .sh .scr { font-size: 12px; color: var(--miri-muted); }
+  .st .sh .ap { margin-left: auto; font-size: 11px; font-weight: 600; color: var(--miri-ink-soft); background: var(--surface-staff-ground); border: 1px solid var(--miri-hairline); border-radius: var(--radius-sm); padding: 3px 9px; }
+  .st .sb { display: grid; grid-template-columns: 1fr 1fr; }
+  @media (max-width: 880px){ .st .sb { grid-template-columns: 1fr; } }
+  .st .sb > div { padding: 12px 18px; font-size: 13px; line-height: 19px; color: var(--miri-ink-soft); }
+  .st .sb .do { border-right: 1px solid var(--miri-hairline); }
+  .st .sb .lab { font-size: 11px; font-weight: 700; letter-spacing: .03em; text-transform: uppercase; color: var(--miri-muted); margin-bottom: 6px; }
+  .st .sb .ex { margin-top: 7px; font-size: 12px; color: var(--miri-ink); background: var(--surface-staff-ground); border-radius: var(--radius-sm); padding: 7px 10px; text-wrap: pretty; }
+
+  /* copy do/dont */
+  .copy { display: grid; grid-template-columns: 1fr 1fr; gap: 14px; }
+  @media (max-width: 880px){ .copy { grid-template-columns: 1fr; } }
+  .cl { border-radius: var(--radius-md); border: 1px solid var(--miri-hairline); overflow: hidden; }
+  .cl .clh { padding: 11px 16px; font-size: 13px; font-weight: 700; display: flex; align-items: center; gap: 8px; }
+  .cl.no .clh { background: var(--miri-risk-bg); color: var(--miri-risk-text); }
+  .cl.yes .clh { background: var(--miri-safe-bg); color: var(--miri-safe-text); }
+  .cl ul { margin: 0; padding: 6px 0; list-style: none; background: var(--miri-surface); }
+  .cl li { padding: 8px 16px; font-size: 13.5px; line-height: 19px; border-top: 1px solid var(--miri-hairline); color: var(--miri-ink); }
+  .cl li:first-child { border-top: 0; }
+  .cl.no li { text-decoration: line-through; text-decoration-color: var(--miri-risk); color: var(--miri-muted); }
+
+  /* forbidden patterns */
+  .forb { display: grid; grid-template-columns: 1fr 1fr; gap: 10px; }
+  @media (max-width: 880px){ .forb { grid-template-columns: 1fr; } }
+  .fb { display: grid; grid-template-columns: 20px 1fr; gap: 10px; padding: 11px 14px; background: var(--miri-surface); border: 1px solid var(--miri-hairline); border-radius: var(--radius-md); font-size: 13px; line-height: 19px; }
+  .fb .x { color: var(--miri-risk-text); font-weight: 800; }
+  .fb b { font-weight: 600; }
+  .fb .alt { color: var(--miri-muted); font-size: 12px; }
+
+  /* pxd note */
+  .pxd { background: var(--miri-surface); border: 1px solid var(--miri-hairline); border-radius: var(--radius-md); padding: 18px 20px; }
+  .pxd p { margin: 0 0 12px; font-size: 13.5px; line-height: 21px; color: var(--miri-ink-soft); text-wrap: pretty; }
+  .pxd p:last-child { margin-bottom: 0; }
+  .pxd b { color: var(--miri-ink); font-weight: 600; }
+
+  /* rubric */
+  .rub { background: var(--miri-surface); border: 1px solid var(--miri-hairline); border-radius: var(--radius-md); overflow: hidden; }
+  .rub .rstep { display: grid; grid-template-columns: 130px 1fr; border-top: 1px solid var(--miri-hairline); }
+  .rub .rstep:first-child { border-top: 0; }
+  .rub .rk { padding: 13px 16px; font-size: 13px; font-weight: 700; color: var(--miri-ink); background: #FCFCFD; border-right: 1px solid var(--miri-hairline); }
+  .rub .rv { padding: 13px 16px; font-size: 13px; line-height: 20px; color: var(--miri-ink-soft); text-wrap: pretty; }
+  .rub .rv .p0, .rub .rv .p1, .rub .rv .p2 { display: inline-block; font-size: 11px; font-weight: 700; padding: 1px 7px; border-radius: 4px; margin-right: 4px; }
+  .rub .rv .p0 { background: var(--miri-risk-bg); color: var(--miri-risk-text); }
+  .rub .rv .p1 { background: var(--miri-watch-bg); color: var(--miri-watch-text); }
+  .rub .rv .p2 { background: var(--surface-staff-ground); color: var(--miri-ink-soft); }
+  .rub .rv code { font-family: ui-monospace, Menlo, monospace; font-size: 12px; background: var(--surface-staff-ground); padding: 1px 5px; border-radius: 4px; }
+
+  .ex2 { background: var(--miri-surface); border: 1px solid var(--miri-hairline); border-left: 3px solid var(--miri-primary); border-radius: var(--radius-md); padding: 16px 18px; margin-top: 14px; }
+  .ex2 .eh { font-size: 11px; font-weight: 700; letter-spacing: .04em; text-transform: uppercase; color: var(--miri-muted); margin-bottom: 10px; }
+  .ex2 .er { font-size: 13px; line-height: 20px; margin: 5px 0; color: var(--miri-ink-soft); }
+  .ex2 .er b { color: var(--miri-ink); }
+  .ex2 .prompt { margin-top: 12px; padding: 12px 14px; background: var(--miri-dashboard-navy); color: #E8EEF6; border-radius: var(--radius-sm); font-family: ui-monospace, Menlo, monospace; font-size: 12px; line-height: 18px; white-space: pre-wrap; }
+
+  /* screen mapping */
+  .map { width: 100%; border-collapse: collapse; background: var(--miri-surface); border: 1px solid var(--miri-hairline); border-radius: var(--radius-md); overflow: hidden; }
+  .map th, .map td { text-align: left; padding: 13px 15px; font-size: 12.5px; vertical-align: top; border-bottom: 1px solid var(--miri-hairline); line-height: 18px; }
+  .map thead th { background: var(--surface-staff-ground); font-size: 11px; font-weight: 700; letter-spacing: .03em; text-transform: uppercase; color: var(--miri-muted); }
+  .map tbody tr:last-child td { border-bottom: 0; }
+  .map .sc { font-weight: 700; font-size: 13.5px; white-space: nowrap; }
+  .map .sc small { display: block; font-weight: 400; font-size: 11px; color: var(--miri-muted); margin-top: 2px; }
+  .map td b { color: var(--miri-ink); font-weight: 600; }
+  .map .no { color: var(--miri-risk-text); font-weight: 600; }
+  .map td.rule { color: var(--miri-ink-soft); }
+
+  .foot { margin-top: 38px; font-size: 12px; color: var(--miri-muted); border-top: 1px solid var(--miri-hairline); padding-top: 14px; text-wrap: pretty; }
+</style>
+</head>
+<body>
+  <main class="doc">
+    <header class="hd">
+      <div class="kick">MIRI · Customer App Design Language</div>
+      <h1>고객앱 디자인 언어 &amp; 리뷰 루브릭</h1>
+      <p>MIRI 고객앱은 독립 SaaS가 아니라 <b>전북은행 앱 안에 자연스럽게 들어가는 고객용 부가 서비스</b>다. PXD가 JB 디지털채널에 만든 것은 장식이 아니라 <b>반복 가능한 UX 상태·문구 체계·컴포넌트 일관성</b>이다. 이 문서는 그 기준으로 고객앱 디자인 언어를 고정하고, Claude Design 산출물을 바로 교정하는 루브릭과 화면별 매핑을 제공한다.</p>
+      <div class="sot">기준 출처(SoT) · <b>tokens/*.css</b>(토큰) · <b>readme.md</b>(보이스) · <b>channel-matrix</b>(채널 표준) · 이 카드(고객앱 실행 지침). 충돌 시 토큰 우선.</div>
+    </header>
+
+    <!-- 1. 브랜드 원칙 -->
+    <section class="sec">
+      <h2>1 · 브랜드 원칙 — 은행 안의 AI</h2>
+      <p class="lead">AI처럼 튀는 은행이 아니라, 은행 안에서 조용히 챙겨주는 코치. 고객은 평가받는 게 아니라 <b>은행이 내 가게를 같이 살펴봐 준다</b>는 느낌을 받아야 한다.</p>
+      <div class="princ">
+        <div class="pc"><div class="pn">1</div><div><div class="pt">은행 안의 AI</div><div class="pd">전북은행 앱의 부가 서비스처럼 보인다. 독립 SaaS 브랜딩·튀는 AI 연출 금지.</div></div></div>
+        <div class="pc"><div class="pn">2</div><div><div class="pt">화려함보다 안정</div><div class="pd">새 SaaS 카드 UI보다 흰 면·얇은 구분선·절제된 블루 CTA·안정적 정보 구조.</div></div></div>
+        <div class="pc"><div class="pn">3</div><div><div class="pt">평가가 아닌 코치</div><div class="pd">불안·위험·등급·회수·한도 축소 표현 금지. "같이 살펴봐요" 톤.</div></div></div>
+        <div class="pc"><div class="pn">4</div><div><div class="pt">신뢰 요소 반복</div><div class="pd">데이터 연결·동의 범위·출처·최근 업데이트는 숨은 약관이 아니라 신뢰 요소로 반복 노출.</div></div></div>
+        <div class="pc"><div class="pn">5</div><div><div class="pt">주 CTA 하나</div><div class="pd">한 화면 주 행동 1개. 보조 행동은 텍스트 링크·얇은 보더 버튼으로 낮춘다.</div></div></div>
+        <div class="pc"><div class="pn">6</div><div><div class="pt">과장 제거</div><div class="pd">검은 폰 프레임·device mockup·강한 그림자·glass·무지개 그라데이션·이모지·SaaS 카드 나열 제거.</div></div></div>
+        <div class="pc"><div class="pn">7</div><div><div class="pt">단색 라인 아이콘</div><div class="pd">필요한 아이콘은 단색 라인 또는 텍스트 라벨 중심. 컬러풀 일러스트 금지.</div></div></div>
+      </div>
+    </section>
+
+    <!-- 2. 토큰 기준 -->
+    <section class="sec">
+      <h2>2 · 토큰 기준</h2>
+      <p class="lead">색은 임의 hex가 아니라 토큰을 쓴다. 고객앱의 가장 진한 상태도 <b>빨강이 아니라 은행블루(consult)</b>다.</p>
+      <div class="tok">
+        <div class="tk">
+          <h3>컬러 — 블루는 CTA·선택·공식 영역에만</h3>
+          <div class="sw"><span class="chip" style="background:#1769E0"></span><span><div class="sk">primary</div><div class="sv">#1769E0</div></span><span class="su">고객 CTA·활성 상태 (주 행동 1개)</span></div>
+          <div class="sw"><span class="chip" style="background:#005EB0"></span><span><div class="sk">primary-bank / consult</div><div class="sv">#005EB0</div></span><span class="su">공식·신뢰 영역, <b>점검 필요</b>의 "상담으로 확인" 톤</span></div>
+          <div class="sw"><span class="chip" style="background:#EAF4FF"></span><span><div class="sk">soft</div><div class="sv">#EAF4FF</div></span><span class="su">선택·코치 표면 연한 블루 (남용 금지)</span></div>
+          <div class="sw"><span class="chip" style="background:#18A058"></span><span><div class="sk">safe</div><div class="sv">#18A058</div></span><span class="su">좋아요/정상 — 라벨과 함께만</span></div>
+          <div class="sw"><span class="chip" style="background:#ECA400"></span><span><div class="sk">watch</div><div class="sv">#ECA400</div></span><span class="su">살펴볼 점 — 라벨과 함께만</span></div>
+          <div class="sw"><span class="chip" style="background:#F4731E"></span><span><div class="sk">caution</div><div class="sv">#F4731E</div></span><span class="su">이번 주 확인 — 라벨과 함께만</span></div>
+          <div class="sw"><span class="chip" style="background:#D93025"></span><span><div class="sk">risk</div><div class="sv">#D93025</div></span><span class="su"><span class="no">고객 화면 직접 노출 금지</span> → consult 블루로 완화</span></div>
+        </div>
+        <div class="tk">
+          <h3>타입 · 간격 · 면 · 라운드</h3>
+          <div class="tl"><b>글꼴</b><div>Pretendard. 숫자는 <code>tabular-nums</code>.</div></div>
+          <div class="tl"><b>본문</b><div>가독성 우선. 본문 15–16px, 보조 설명도 12px 이상 — <b>너무 작게 만들지 말 것</b>.</div></div>
+          <div class="tl"><b>제목</b><div>한 화면 한 메시지. 판단 문장은 17–20px, 줄 끊어 읽기 쉽게.</div></div>
+          <div class="tl"><b>면</b><div>흰 배경 <code>#FFFFFF</code>. 구획은 색이 아니라 계층 + hairline으로.</div></div>
+          <div class="tl"><b>선</b><div>1px 얇은 회색 <code>#E5E5E5</code>.</div></div>
+          <div class="tl"><b>그림자</b><div>고객앱 최소화. 카드 그림자 거의 없음 (시트/모달만 약하게).</div></div>
+          <div class="tl"><b>라운드</b><div>카드 <code>12px</code>, CTA <code>10px</code>. 과하게 둥글지 않게 — 은행 앱 안정감.</div></div>
+          <div class="tl"><b>CTA</b><div>주 1개 = solid primary, 흰 텍스트, 불투명. 비활성은 <b>중립 회색</b>(연한 파랑 금지). 보조 = 텍스트 링크/얇은 보더.</div></div>
+          <div class="tl"><b>아이콘</b><div>단색 라인. 텍스트 라벨 동반. 장식 일러스트·이모지 금지.</div></div>
+        </div>
+      </div>
+    </section>
+
+    <!-- 3. 상태 체계 -->
+    <section class="sec">
+      <h2>3 · 상태 체계 → 화면 매핑</h2>
+      <p class="lead">다섯 상태를 화면·컴포넌트에 고정한다. 각 상태의 톤과 "하는 것 / 안 하는 것"을 못박는다.</p>
+      <div class="states">
+        <div class="st" style="--ac:#1769E0">
+          <div class="sh"><span class="nm">기본 안내</span><span class="scr">오늘의 신호 + 다음 행동을 한 화면에</span><span class="ap">C1 홈 / 오늘의 신호</span></div>
+          <div class="sb">
+            <div class="do"><div class="lab">한다</div>오늘의 신호 카드 + 한 줄 판단 + 주 CTA 1개. status → reason → next action 순서. 신뢰 chip(출처·업데이트)을 함께.<div class="ex">"이번 주 챙겨볼 신호가 있어요" → 이유 2–3줄 → [이번 주 요약 보기]</div></div>
+            <div><div class="lab">안 한다</div>대시보드형 숫자 나열, 여러 CTA 경쟁, 빨강 경고, raw 점수 노출.</div>
+          </div>
+        </div>
+        <div class="st" style="--ac:#005EB0">
+          <div class="sh"><span class="nm">데이터 연결 전</span><span class="scr">연결하면 뭐가 좋아지는지 + 동의 범위 먼저</span><span class="ap">C4 동의 / 데이터 연결</span></div>
+          <div class="sb">
+            <div class="do"><div class="lab">한다</div>연결 이점 → 동의 범위 → 철회 가능 안내 순서. 무엇을·왜·어디까지 보는지 평이하게.<div class="ex">"매출·정산을 연결하면 가게 흐름을 같이 살펴볼 수 있어요. 동의는 설정에서 언제든 끌 수 있어요."</div></div>
+            <div><div class="lab">안 한다</div>약관을 작은 회색 글씨로 숨기기, "전체 동의" 강요, 연결 안 하면 불이익처럼 보이게.</div>
+          </div>
+        </div>
+        <div class="st" style="--ac:#18A058">
+          <div class="sh"><span class="nm">데이터 연결 완료</span><span class="scr">출처·업데이트·분석 범위를 카드 하단에 반복</span><span class="ap">AI 판단 카드 footer · 연결 chip</span></div>
+          <div class="sb">
+            <div class="do"><div class="lab">한다</div>모든 판단 카드 하단에 출처 + 최근 업데이트 시간 + 동의 범위 chip 반복. 신뢰는 한 번이 아니라 매번.<div class="ex">출처: 카드매출·배달정산 · 최근 업데이트 오늘 09:20 · 동의 범위: 운영·매출</div></div>
+            <div><div class="lab">안 한다</div>출처 생략, 오래된 데이터를 최신처럼, 동의 안 한 데이터까지 분석한 듯 표현.</div>
+          </div>
+        </div>
+        <div class="st" style="--ac:#F4731E">
+          <div class="sh"><span class="nm">점검 필요</span><span class="scr">경고가 아니라 "같이 확인해요" 톤</span><span class="ap">C2 신호 상세 · C3 추천 카드</span></div>
+          <div class="sb">
+            <div class="do"><div class="lab">한다</div>완화 라벨 + 이유 + [상담으로 같이 확인] CTA. 가장 진한 상태도 consult 블루.<div class="ex">"현금흐름이 빡빡해질 수 있어요" → 근거 → [상담으로 같이 확인할 수 있어요]</div></div>
+            <div><div class="lab">안 한다</div>빨강 풀블리드, 느낌표·경보 아이콘, "위험/부실/연체/경고", 자동 조치 암시.</div>
+          </div>
+        </div>
+        <div class="st" style="--ac:#666666">
+          <div class="sh"><span class="nm">오류 / 데이터 부족</span><span class="scr">고객에게 책임을 돌리지 않는다</span><span class="ap">empty state · error state</span></div>
+          <div class="sb">
+            <div class="do"><div class="lab">한다</div>차분한 안내 + 다시 시도/연결 안내. 빈 화면도 불안하지 않게.<div class="ex">"일시적으로 불러오지 못했어요. 잠시 후 다시 시도해 주세요." / "연결된 데이터가 아직 적어요."</div></div>
+            <div><div class="lab">안 한다</div>"오류 코드 500", "입력이 잘못됨", 빨강 X 대형 아이콘, 빈 화면 방치.</div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- 4. 문구 체계 -->
+    <section class="sec">
+      <h2>4 · 문구 체계</h2>
+      <p class="lead">고객 화면 카피는 평가어를 쓰지 않는다. 내부 risk 분류는 직원 화면에만 — 고객에게는 완화어로 번역한다.</p>
+      <div class="copy">
+        <div class="cl no">
+          <div class="clh">✕ 고객 화면 금지어</div>
+          <ul>
+            <li>부실 위험</li>
+            <li>회수 위험 · 위험 차주</li>
+            <li>한도 축소 가능성</li>
+            <li>신용등급 하락</li>
+            <li>대출 거절 가능성</li>
+            <li>위험 등급 · 연체 · 경고</li>
+          </ul>
+        </div>
+        <div class="cl yes">
+          <div class="clh">✓ 권장 문구</div>
+          <ul>
+            <li>이번 주 챙겨볼 신호가 있어요</li>
+            <li>현금흐름이 빡빡해질 수 있어요</li>
+            <li>상담으로 같이 확인할 수 있어요</li>
+            <li>도움받을 수 있는 지원책을 먼저 확인해볼게요</li>
+            <li>연결된 데이터를 기준으로 살펴봤어요</li>
+            <li>최근 업데이트 기준이에요</li>
+          </ul>
+        </div>
+      </div>
+    </section>
+
+    <!-- 5. 금지 패턴 -->
+    <section class="sec">
+      <h2>5 · 하면 안 되는 디자인 패턴</h2>
+      <div class="forb">
+        <div class="fb"><span class="x">✕</span><div><b>검은 휴대폰 프레임 / device mockup</b><div class="alt">→ 화면을 뷰포트에 직접, 은행 앱 안의 화면처럼</div></div></div>
+        <div class="fb"><span class="x">✕</span><div><b>강한 그림자 · glassmorphism · blur</b><div class="alt">→ 흰 면 + 1px hairline, 그림자 최소</div></div></div>
+        <div class="fb"><span class="x">✕</span><div><b>무지개 그라데이션 · glow</b><div class="alt">→ 단색 면, 블루는 CTA에만</div></div></div>
+        <div class="fb"><span class="x">✕</span><div><b>이모지 · 컬러풀 일러스트</b><div class="alt">→ 단색 라인 아이콘 또는 텍스트 라벨</div></div></div>
+        <div class="fb"><span class="x">✕</span><div><b>범용 SaaS 카드 나열 (그리드 6칸)</b><div class="alt">→ 한 화면 한 메시지, 우선순위 있는 정보 구조</div></div></div>
+        <div class="fb"><span class="x">✕</span><div><b>여러 개의 경쟁하는 CTA</b><div class="alt">→ 주 CTA 1개 + 보조는 텍스트 링크</div></div></div>
+        <div class="fb"><span class="x">✕</span><div><b>빨강 풀블리드 경고 · 경보 아이콘</b><div class="alt">→ consult 블루 "상담으로 확인"</div></div></div>
+        <div class="fb"><span class="x">✕</span><div><b>출처·동의·업데이트 숨기기</b><div class="alt">→ 판단 카드마다 신뢰 chip 반복</div></div></div>
+      </div>
+    </section>
+
+    <!-- 6. PXD/JB 해석 -->
+    <section class="sec">
+      <h2>6 · PXD / JB 레퍼런스를 어떻게 해석했나</h2>
+      <div class="pxd">
+        <p><b>베끼는 것이 아니라 기준으로 해석한다.</b> PXD의 "JB 디지털채널 UX 표준 가이드라인 수립"은 특정 화면의 장식을 모방하라는 뜻이 아니라, JB/전북은행 디지털 채널 전반에서 <b>반복 가능한 UX 상태·문구 체계·컴포넌트 일관성</b>을 만들라는 의미로 받아들였다.</p>
+        <p><b>그래서 MIRI는</b> 화면마다 새 비주얼을 발명하지 않는다. 같은 상태(기본/연결 전/연결 완료/점검 필요/오류)는 같은 레이아웃·같은 문구 골격·같은 컴포넌트로 나온다. 고객이 어느 화면에서도 "전북은행 앱"이라고 느끼게.</p>
+        <p><b>독립 SaaS로 보이지 않게.</b> MIRI 고유의 튀는 브랜드 컬러·일러스트·마케팅 카피 대신, 전북은행의 절제된 블루·흰 면·신뢰 요소(출처·동의·업데이트)를 반복한다. AI는 보조이지 주인공이 아니다.</p>
+      </div>
+    </section>
+
+    <!-- 7. 리뷰 루브릭 -->
+    <section class="sec">
+      <h2>7 · Claude Design 결과물 리뷰 루브릭</h2>
+      <p class="lead">화면 이미지를 받으면 아래 순서로 리뷰한다. 우선순위는 <b>고객 신뢰·문구 위험 우선</b>.</p>
+      <div class="rub">
+        <div class="rstep"><div class="rk">① 채널·화면 분류</div><div class="rv">어느 화면인가(C1–C4·empty·error·상담). 8절 매핑표의 해당 행 규칙을 기준으로 잡는다.</div></div>
+        <div class="rstep"><div class="rk">② 유지할 것</div><div class="rv">기준에 맞는 부분(흰 면, 1px 선, 절제된 블루, status→reason→action, 신뢰 chip, 주 CTA 1개)을 명시해 살린다.</div></div>
+        <div class="rstep"><div class="rk">③ 바꿀 것 + 우선순위</div><div class="rv"><span class="p0">P0</span>고객 불안·금융 신뢰 훼손·문구 위험(금지어, 빨강 경고, 평가 톤) <span class="p1">P1</span>JB/전북은행 앱처럼 안 보이는 UI(device mockup, SaaS 카드, glass, 여러 CTA) <span class="p2">P2</span>완성도(간격·정렬·타이포·아이콘 통일)</div></div>
+        <div class="rstep"><div class="rk">④ 구체 수정 지시</div><div class="rv">"이 요소를 → 이렇게" 수준으로. 토큰·문구·컴포넌트명을 지정한다. (예: 빨강 배지 → <code>consult</code> 블루 + "상담으로 확인", 카드 그림자 제거, CTA 2개 → 1개 + 텍스트 링크)</div></div>
+        <div class="rstep"><div class="rk">⑤ 재투입 프롬프트</div><div class="rv">Claude Design에 그대로 넣을 수정 프롬프트를 함께 작성한다 (아래 예시 형식).</div></div>
+      </div>
+
+      <div class="ex2">
+        <div class="eh">리뷰 예시 — "오늘의 신호" 화면이 빨강 경고 + 카드 6칸 + 그림자로 왔을 때</div>
+        <div class="er"><b>유지:</b> 흰 배경, 상단 한 줄 판단 문장, 출처 표기.</div>
+        <div class="er"><b>바꿀 것:</b> <span style="color:var(--miri-risk-text);font-weight:600">P0</span> 빨강 "위험" 배지·"부실 가능성" 문구 → consult 블루 + "이번 주 챙겨볼 신호가 있어요". <span style="color:var(--miri-watch-text);font-weight:600">P1</span> SaaS 카드 6칸 그리드 → 신호 카드 1 + 보조 신호 리스트. 카드 그림자 제거 → 1px hairline. <span style="color:var(--miri-ink-soft);font-weight:600">P2</span> CTA 2개("자세히"·"상담") → 주 CTA 1개 + 텍스트 링크.</div>
+        <div class="prompt">전북은행 앱 안의 고객용 화면이다. 독립 SaaS가 아니다.
+- 빨강 경고/위험·부실·연체 표현을 모두 제거하고, 가장 진한 상태도 은행블루(#005EB0)로 "상담으로 같이 확인할 수 있어요" 톤으로 바꿔라.
+- 배경은 흰색, 카드 그림자는 없애고 1px #E5E5E5 구분선만 써라. glass·그라데이션·이모지 금지.
+- SaaS 카드 6칸 그리드 대신, 한 화면 한 메시지: 오늘의 신호 카드 1개(상태→이유→주 CTA 1개) + 그 아래 보조 신호 리스트.
+- 모든 판단 카드 하단에 출처·최근 업데이트 시간·동의 범위를 작은 chip으로 반복 노출하라.
+- 주 CTA는 [상담으로 같이 확인] 하나만 solid 파랑으로, 보조 행동은 텍스트 링크로 낮춰라.</div>
+      </div>
+    </section>
+
+    <!-- 8. 화면별 매핑표 -->
+    <section class="sec">
+      <h2>8 · 화면별 수정 매핑표</h2>
+      <p class="lead">화면이 들어오면 해당 행의 규칙·상태·금지를 그대로 적용한다.</p>
+      <table class="map">
+        <thead>
+          <tr><th>화면</th><th>목적 / 구조</th><th>핵심 규칙</th><th>상태·신뢰</th><th>금지</th></tr>
+        </thead>
+        <tbody>
+          <tr>
+            <td class="sc">C1 홈<small>오늘의 신호</small></td>
+            <td>오늘의 신호 + 다음 행동을 한 화면에. <b>status → reason → next action</b>.</td>
+            <td class="rule">신호 카드 1개 + 보조 신호 리스트. 주 CTA 1개. 본문 15–16px.</td>
+            <td>기본 안내. 카드 하단 출처·업데이트 chip.</td>
+            <td><span class="no">대시보드 숫자 나열</span>, 다중 CTA, 빨강.</td>
+          </tr>
+          <tr>
+            <td class="sc">C2 신호 상세</td>
+            <td>한 신호를 깊게: 무엇이·왜 변했나 + 같이 확인할 행동.</td>
+            <td class="rule">완화 라벨 + 이유 2–3줄 + 근거(숫자는 맥락화) + [상담으로 같이 확인].</td>
+            <td>점검 필요(consult 블루). 출처·동의·업데이트 반복.</td>
+            <td><span class="no">위험/부실/연체/경고</span>, 경보 아이콘.</td>
+          </tr>
+          <tr>
+            <td class="sc">C3 지원 추천 카드</td>
+            <td>도움받을 수 있는 지원책을 먼저 안내.</td>
+            <td class="rule">"도움받을 수 있는 지원책을 먼저 확인해볼게요" 톤. 추천 1–2개, 각 이유 한 줄.</td>
+            <td>점검 필요/기본. 자동 신청 아님 — 직원 확인 동반.</td>
+            <td><span class="no">자동 승인·강매 느낌</span>, 한도/등급 언급.</td>
+          </tr>
+          <tr>
+            <td class="sc">C4 데이터 연결<small>동의 관리</small></td>
+            <td>연결하면 뭐가 좋아지는지 + 동의 범위 먼저 설명.</td>
+            <td class="rule">이점 → 동의 범위 → 철회 가능 순서. 평이한 말로. 전체동의 강요 금지.</td>
+            <td>데이터 연결 전/후. 연결 후엔 상태 chip + 분석 범위.</td>
+            <td><span class="no">약관 숨기기</span>, 미연결 불이익 강조.</td>
+          </tr>
+          <tr>
+            <td class="sc">empty state</td>
+            <td>아직 보여줄 신호·데이터가 없을 때.</td>
+            <td class="rule">차분한 안내 + 다음 행동(연결/대기). 불안하지 않게.</td>
+            <td>데이터 부족. "연결된 데이터가 아직 적어요."</td>
+            <td><span class="no">빈 화면 방치</span>, 고객 탓.</td>
+          </tr>
+          <tr>
+            <td class="sc">error state</td>
+            <td>일시적으로 불러오지 못함.</td>
+            <td class="rule">"일시적으로 불러오지 못했어요" + [다시 시도]. 책임 전가 금지.</td>
+            <td>오류. 마지막 업데이트 시점 표기 유지.</td>
+            <td><span class="no">오류 코드·빨강 X</span>, "입력 오류".</td>
+          </tr>
+          <tr>
+            <td class="sc">상담 연결 CTA</td>
+            <td>모든 점검 필요 흐름의 종착 행동.</td>
+            <td class="rule">[상담으로 같이 확인] solid 블루 1개. 신청 전 직원 확인 note.</td>
+            <td>점검 필요. "신청 전 직원이 함께 확인해 드려요."</td>
+            <td><span class="no">danger 버튼</span>, 자동 발송·자동 신청.</td>
+          </tr>
+        </tbody>
+      </table>
+    </section>
+
+    <p class="foot">이 카드는 고객앱 디자인 언어의 실행 기준이다. 직원 화면 기준·5채널 비교는 <b>channel-matrix</b> 카드, 토큰 값은 <b>tokens/*.css</b>, 보이스 원칙은 <b>readme.md</b>를 따른다. Claude Design 산출물은 7절 루브릭 → 8절 매핑 순으로 교정한다.</p>
+  </main>
+</body>
+</html>

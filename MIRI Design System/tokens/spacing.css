@@ -1,0 +1,49 @@
+/* MIRI — Spacing, radius & elevation tokens
+   Depth is shallow and stable — bank-grade, not floating-SaaS.
+   Customer surfaces are softer (larger radius); staff surfaces are tidier. */
+
+:root {
+  /* ---- Spacing scale ---- */
+  --space-xs: 4px;
+  --space-sm: 8px;
+  --space-md: 16px;
+  --space-lg: 24px;
+  --space-xl: 32px;
+  --space-xxl: 48px;
+
+  /* Layout-specific */
+  --space-mobile-page: 20px;   /* customer L/R padding */
+  --space-mobile-gap: 16px;    /* customer card gap */
+  --space-dashboard-gap: 24px; /* staff dashboard card gap */
+
+  /* ---- Radius ---- (SOURCE OF TRUTH; original brief's larger 8/12/16/20
+     scale is legacy — see readme.md.) Tight, lightly-rounded, bank-grade.
+     Confirmed usage:
+       customer card  → xl 12px   (softest corner in the system)
+       customer CTA   → lg 10px
+       staff card/panel → md 8px  (tidier, denser)
+       desktop button/filter/chip-as-rect → sm 6px */
+  --radius-sm: 6px;    /* desktop buttons / filters, chips-as-rect */
+  --radius-md: 8px;    /* staff cards & panels, desktop buttons */
+  --radius-lg: 10px;   /* mobile CTA */
+  --radius-xl: 12px;   /* mobile customer cards — largest soft corner */
+  --radius-pill: 999px;/* badges & chips only */
+
+  /* ---- Elevation (flat-first; borders carry separation, not shadows) ---- */
+  /* Customer & staff cards: white surface + 1px hairline, no shadow (bank-app flat). */
+  --shadow-card: none;
+  /* Staff panel: same flat treatment. */
+  --shadow-panel: none;
+  /* Floating: modals / detail panels only — does not obscure context. */
+  --shadow-float: 0 8px 24px rgba(23, 35, 60, 0.12), 0 2px 6px rgba(23, 35, 60, 0.08);
+  /* Raised CTA / primary action — kept minimal. */
+  --shadow-action: none;
+
+  /* ---- Layout sizes ---- */
+  --layout-sidebar-w: 240px;
+  --layout-content-max: 1440px;
+  --layout-detail-panel: 400px;
+  --layout-table-row: 60px;
+  --layout-cta-height: 52px;
+  --layout-btn-desktop: 40px;
+}

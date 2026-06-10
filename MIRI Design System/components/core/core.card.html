@@ -1,0 +1,73 @@
+<!-- @dsCard group="Components" viewport="700x460" name="Core — Button, Badge, Evidence" subtitle="Customer = outlined pill, staff = dot+label status; button states incl. loading/disabled" -->
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="utf-8" />
+<link rel="stylesheet" href="../../styles.css" />
+<style>
+  body { margin: 0; font-family: var(--font-ui); background: var(--miri-surface-warm); }
+  .wrap { padding: 22px; display: flex; flex-direction: column; gap: 20px; }
+  .group { background: #fff; border: 1px solid var(--miri-hairline); border-radius: var(--radius-lg); padding: 18px; }
+  .gl { font-size: 11px; font-weight: 600; letter-spacing: 0.04em; text-transform: uppercase; color: var(--miri-muted); margin-bottom: 14px; }
+  .row { display: flex; flex-wrap: wrap; gap: 12px; align-items: center; }
+  .mb { margin-bottom: 12px; }
+</style>
+</head>
+<body>
+  <div id="root" class="wrap"></div>
+  <script src="https://unpkg.com/react@18.3.1/umd/react.development.js" integrity="sha384-hD6/rw4ppMLGNu3tX5cjIb+uRZ7UkRJ6BPkLpg4hAu/6onKUg4lLsHAs9EBPT82L" crossorigin="anonymous"></script>
+  <script src="https://unpkg.com/react-dom@18.3.1/umd/react-dom.development.js" integrity="sha384-u6aeetuaXnQ38mYT8rp6sbXaQe3NL9t+IBXmnYxwkUI2Hw4bsp2Wvmx4yRQF1uAm" crossorigin="anonymous"></script>
+  <script src="https://unpkg.com/@babel/standalone@7.29.0/babel.min.js" integrity="sha384-m08KidiNqLdpJqLq95G/LEi8Qvjl/xUYll3QILypMoQ65QorJ9Lvtp2RXYGBFj1y" crossorigin="anonymous"></script>
+  <script src="../../_ds_bundle.js"></script>
+  <script type="text/babel">
+    const { Button, SignalBadge, EvidenceChip } = window.MIRIDesignSystem_eb0ed5;
+    function Demo() {
+      return (
+        <>
+          <div className="group">
+            <div className="gl">Button</div>
+            <div className="row mb">
+              <Button variant="primary">상담 연결하기</Button>
+              <Button variant="secondary">나중에 보기</Button>
+              <Button variant="ghost">상세 보기</Button>
+            </div>
+            <div className="row">
+              <Button variant="dashboard" size="md">선제 연락 승인</Button>
+              <Button variant="strong" size="md">근거 확인</Button>
+              <Button variant="secondary" size="md">보류</Button>
+              <Button variant="primary" size="sm">신청</Button>
+              <Button variant="primary" size="md" loading>승인 처리 중</Button>
+              <Button variant="primary" size="md" disabled>승인 대기</Button>
+            </div>
+          </div>
+          <div className="group">
+            <div className="gl">SignalBadge — customer / staff</div>
+            <div className="row mb">
+              <SignalBadge state="safe" audience="customer" />
+              <SignalBadge state="watch" audience="customer" />
+              <SignalBadge state="caution" audience="customer" />
+              <SignalBadge state="risk" audience="customer" />
+            </div>
+            <div className="row">
+              <SignalBadge state="safe" audience="staff" />
+              <SignalBadge state="watch" audience="staff" />
+              <SignalBadge state="caution" audience="staff" />
+              <SignalBadge state="risk" audience="staff" />
+            </div>
+          </div>
+          <div className="group">
+            <div className="gl">EvidenceChip</div>
+            <div className="row">
+              <EvidenceChip kind="source">카드매출, 배달정산, 리뷰 24건</EvidenceChip>
+              <EvidenceChip kind="consent">매출·리뷰 분석</EvidenceChip>
+              <EvidenceChip kind="approval">직원 승인 전 자동 연락 없음</EvidenceChip>
+              <EvidenceChip kind="updated">오늘 09:20</EvidenceChip>
+            </div>
+          </div>
+        </>
+      );
+    }
+    ReactDOM.createRoot(document.getElementById('root')).render(<Demo />);
+  </script>
+</body>
+</html>

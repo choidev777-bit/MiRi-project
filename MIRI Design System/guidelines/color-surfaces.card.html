@@ -1,0 +1,25 @@
+<!-- @dsCard group="Colors" viewport="700x150" name="Surfaces & lines" subtitle="Cool-neutral mobile ground, cool dashboard ground, navy chrome" -->
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="utf-8" />
+<link rel="stylesheet" href="../styles.css" />
+<style>
+  body { margin: 0; font-family: var(--font-ui); background: var(--miri-surface); }
+  .wrap { display: flex; gap: 12px; padding: 20px; flex-wrap: wrap; }
+  .sw { flex: 1 1 0; min-width: 100px; }
+  .chip { height: 56px; border-radius: 10px; border: 1px solid var(--miri-hairline); }
+  .nm { font-size: 12px; font-weight: 600; color: var(--miri-ink); margin-top: 8px; }
+  .hex { font-size: 11px; color: var(--miri-muted); font-variant-numeric: tabular-nums; }
+</style>
+</head>
+<body>
+  <div class="wrap">
+    <div class="sw"><div class="chip" style="background:var(--miri-surface)"></div><div class="nm">surface</div><div class="hex">#FFFFFF</div></div>
+    <div class="sw"><div class="chip" style="background:var(--miri-surface-warm)"></div><div class="nm">surface-warm</div><div class="hex">#FFFFFF · app ground</div></div>
+    <div class="sw"><div class="chip" style="background:var(--miri-surface-cool)"></div><div class="nm">surface-cool</div><div class="hex">#F3F5F8</div></div>
+    <div class="sw"><div class="chip" style="background:var(--miri-soft)"></div><div class="nm">soft</div><div class="hex">#EAF4FF</div></div>
+    <div class="sw"><div class="chip" style="background:var(--miri-dashboard-navy)"></div><div class="nm">dashboard-navy</div><div class="hex">#17233C</div></div>
+  </div>
+</body>
+</html>

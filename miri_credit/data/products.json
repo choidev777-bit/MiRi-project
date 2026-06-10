@@ -1,0 +1,104 @@
+[
+  {
+    "product_id": "semas_general_2026",
+    "name": "소상공인 일반경영안정자금",
+    "source": "소진공",
+    "product_type": "정책융자",
+    "debt_category": "conditional_debt",
+    "fund_purpose": ["운전"],
+    "target_business": ["소상공인(개인)", "소상공인(법인)"],
+    "eligibility": {
+      "industry_allow": "요식업포함",
+      "region_allow": ["전국"],
+      "max_annual_sales_10k": 12000,
+      "min_biz_age_months": 0,
+      "max_biz_age_months": null,
+      "requires_no_current_overdue": true,
+      "credit_target": "일반",
+      "requires_affordability_check": true,
+      "requires_rm_review": false
+    },
+    "triage_policy": {
+      "recommended_triage": ["A", "B", "C"],
+      "blocked_triage": ["D"],
+      "customer_visible_triage": ["A", "B", "C"],
+      "employee_only_triage": [],
+      "d_grade_rule": "D등급은 일반 신규대출 자동권유 금지. 채무조정·재기지원·보증부 조건부 지원을 우선한다."
+    },
+    "limit_max_10k": 7000,
+    "interest_rate_pct": "정책금리(변동)",
+    "guarantee_ratio": null,
+    "keywords": ["경영안정", "운전자금", "긴급"],
+    "eligibility_text_raw": "업력 무관 소상공인 운전자금. 휴·폐업자 제외. 현재 연체 없을 것. TODO: 적재일 기준 한도·금리 확인 필요.",
+    "apply_url": "https://ols.semas.or.kr/",
+    "apply_period": "상시"
+  },
+  {
+    "product_id": "kamco_saessulbal_2026",
+    "name": "새출발기금(채무조정)",
+    "source": "캠코",
+    "product_type": "채무조정",
+    "debt_category": "relief",
+    "fund_purpose": ["대환"],
+    "target_business": ["소상공인(개인)", "소상공인(법인)"],
+    "eligibility": {
+      "industry_allow": "전체",
+      "region_allow": ["전국"],
+      "max_annual_sales_10k": null,
+      "min_biz_age_months": 0,
+      "max_biz_age_months": null,
+      "requires_no_current_overdue": false,
+      "credit_target": "저신용전용",
+      "requires_affordability_check": false,
+      "requires_rm_review": true
+    },
+    "triage_policy": {
+      "recommended_triage": ["D"],
+      "blocked_triage": [],
+      "customer_visible_triage": ["C", "D"],
+      "employee_only_triage": [],
+      "d_grade_rule": "연체·부실 위험 차주의 채무조정. D등급에 우선 노출, RM 검토 동반."
+    },
+    "limit_max_10k": null,
+    "interest_rate_pct": "원금조정·이자감면(조정안별 상이)",
+    "guarantee_ratio": null,
+    "keywords": ["채무조정", "재기", "연체"],
+    "eligibility_text_raw": "코로나 피해 및 부실(우려) 개인사업자·소상공인 대상 채무조정. 90일 이상 연체 또는 부실우려. TODO: 적재일 기준 세부 자격 확인 필요.",
+    "apply_url": "https://www.newstart.or.kr/",
+    "apply_period": "상시"
+  },
+  {
+    "product_id": "jbbank_operating_2026",
+    "name": "전북은행 사업자 운전자금 대출",
+    "source": "전북은행",
+    "product_type": "은행대출",
+    "debt_category": "new_debt",
+    "fund_purpose": ["운전"],
+    "target_business": ["소상공인(개인)", "소기업"],
+    "eligibility": {
+      "industry_allow": "요식업포함",
+      "region_allow": ["전북", "전남"],
+      "max_annual_sales_10k": null,
+      "min_biz_age_months": 12,
+      "max_biz_age_months": null,
+      "requires_no_current_overdue": true,
+      "credit_target": "일반",
+      "requires_affordability_check": true,
+      "requires_rm_review": false
+    },
+    "triage_policy": {
+      "recommended_triage": ["A", "B"],
+      "blocked_triage": ["D"],
+      "customer_visible_triage": ["A", "B"],
+      "employee_only_triage": ["C"],
+      "d_grade_rule": "A/B 중심 추천. C는 RM 검토 후 조건부, D는 신규대출 자동권유 차단."
+    },
+    "limit_max_10k": 5000,
+    "interest_rate_pct": "신용등급별 차등(연 5~9% 내외)",
+    "guarantee_ratio": null,
+    "keywords": ["운전자금", "사업자대출"],
+    "eligibility_text_raw": "전북·전남 소재 업력 1년 이상 사업자 운전자금. 현재 연체 없을 것. TODO: 적재일 기준 한도·금리 확인 필요.",
+    "apply_url": "https://www.jbbank.co.kr/",
+    "apply_period": "상시"
+  }
+]
