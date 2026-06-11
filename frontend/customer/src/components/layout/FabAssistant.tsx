@@ -1,0 +1,22 @@
+/**
+ * 미리 도우미 FAB — 우하단 플로팅 버튼(✦, 미리 워치풀 닷 마크).
+ * 클릭 시 onOpen 콜백만 호출 — AI 도우미 시트는 Phase 2+에서 연결한다.
+ * 탭바(하단 84px) 위에 떠 있고, 떠 있는 표면이므로 var(--shadow-float)를 쓴다.
+ */
+export default function FabAssistant({ onOpen }: { onOpen: () => void }) {
+  return (
+    <button
+      type="button"
+      className="miri-focusable absolute bottom-[84px] right-[18px] z-[35] grid h-14 w-14 cursor-pointer place-items-center rounded-full border-0 bg-miri-primary"
+      style={{ boxShadow: 'var(--shadow-float)' }}
+      aria-label="미리 도우미 — 궁금한 점을 함께 확인해요"
+      onClick={onOpen}
+    >
+      {/* 미리 브랜드 마크(워치풀 닷) — 데모 HTML #fab과 동일 */}
+      <svg width="34" height="34" viewBox="0 0 56 56" fill="none" aria-hidden="true">
+        <circle cx="28" cy="28" r="15" fill="var(--miri-on-dark)" />
+        <circle cx="28" cy="28" r="6.5" fill="var(--miri-primary)" />
+      </svg>
+    </button>
+  )
+}

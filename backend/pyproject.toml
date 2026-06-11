@@ -1,0 +1,32 @@
+[project]
+name = "miri-backend"
+version = "0.1.0"
+description = "미리(Miri) 백엔드 통합 허브 — FastAPI + Pydantic AI + SQLite + Logfire (최연준)"
+readme = "README.md"
+requires-python = ">=3.11,<3.12"
+dependencies = [
+    # 웹 서버
+    "fastapi>=0.115",
+    "uvicorn[standard]>=0.34",
+    # AI Agent / 관측 (STAGE 1+ 본격 사용, STAGE 0은 instrument만)
+    "pydantic-ai-slim[anthropic]>=0.0.40",
+    "logfire[fastapi]>=3.0",
+    # miri_credit/src(이재용) import 위해 동일 런타임 의존성 필요
+    #   ScoreService → model/persist/shap/lightgbm/pandas 체인
+    "pandas>=3.0.3",
+    "numpy>=2.0",
+    "lightgbm>=4.6.0",
+    "shap>=0.51.0",
+    "scikit-learn>=1.9.0",
+    "joblib>=1.5.0",
+]
+
+[tool.uv]
+# 백엔드는 자체 venv. miri_credit은 코드 0줄 수정 원칙 → sys.path 부트스트랩으로 import
+#   (app/miri_credit_bridge.py). 패키지 의존이 아니라 경로 의존.
+package = false
+
+[dependency-groups]
+dev = [
+    "pytest>=9.0.3",
+]

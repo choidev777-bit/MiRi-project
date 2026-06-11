@@ -1,0 +1,133 @@
+@import "tailwindcss";
+@import "./styles/tokens.css";
+
+@custom-variant dark (&:is(.dark *));
+
+@theme inline {
+  /* radius — DS 확정: staff card/panel 8 / desktop button·filter 6 */
+  --radius-sm: 6px;
+  --radius-md: 8px;
+  --radius-lg: 10px;
+  --radius-xl: 12px;
+  --radius-pill: 999px;
+
+  --font-sans: var(--font-ui);
+  --shadow-float: var(--shadow-float);
+
+  /* shadcn 시맨틱 — :root에서 --miri-* 로 정의 */
+  --color-background: var(--background);
+  --color-foreground: var(--foreground);
+  --color-card: var(--card);
+  --color-card-foreground: var(--card-foreground);
+  --color-popover: var(--popover);
+  --color-popover-foreground: var(--popover-foreground);
+  --color-primary: var(--primary);
+  --color-primary-foreground: var(--primary-foreground);
+  --color-secondary: var(--secondary);
+  --color-secondary-foreground: var(--secondary-foreground);
+  --color-muted: var(--muted);
+  --color-muted-foreground: var(--muted-foreground);
+  --color-accent: var(--accent);
+  --color-accent-foreground: var(--accent-foreground);
+  --color-destructive: var(--destructive);
+  --color-border: var(--border);
+  --color-input: var(--input);
+  --color-ring: var(--ring);
+
+  /* MIRI 팔레트 → Tailwind 유틸리티 (bg-miri-navy, text-miri-grade-d …) */
+  --color-miri-primary: var(--miri-primary);
+  --color-miri-primary-strong: var(--miri-primary-strong);
+  --color-miri-primary-bank: var(--miri-primary-bank);
+  --color-miri-primary-action: var(--miri-primary-action);
+  --color-miri-accent-sky: var(--miri-accent-sky);
+  --color-miri-accent-mint: var(--miri-accent-mint);
+  --color-miri-surface: var(--miri-surface);
+  --color-miri-surface-warm: var(--miri-surface-warm);
+  --color-miri-surface-staff: var(--miri-surface-staff);
+  --color-miri-surface-cool: var(--miri-surface-cool);
+  --color-miri-soft: var(--miri-soft);
+  --color-miri-navy: var(--miri-dashboard-navy);
+  --color-miri-ink: var(--miri-ink);
+  --color-miri-ink-soft: var(--miri-ink-soft);
+  --color-miri-muted: var(--miri-muted);
+  --color-miri-on-dark: var(--miri-on-dark);
+  --color-miri-on-dark-soft: var(--miri-on-dark-soft);
+  --color-miri-hairline: var(--miri-hairline);
+  --color-miri-hairline-strong: var(--miri-hairline-strong);
+  --color-miri-safe: var(--miri-safe);
+  --color-miri-safe-text: var(--miri-safe-text);
+  --color-miri-safe-bg: var(--miri-safe-bg);
+  --color-miri-watch: var(--miri-watch);
+  --color-miri-watch-text: var(--miri-watch-text);
+  --color-miri-watch-bg: var(--miri-watch-bg);
+  --color-miri-caution: var(--miri-caution);
+  --color-miri-caution-text: var(--miri-caution-text);
+  --color-miri-caution-bg: var(--miri-caution-bg);
+  --color-miri-risk: var(--miri-risk);
+  --color-miri-risk-text: var(--miri-risk-text);
+  --color-miri-risk-bg: var(--miri-risk-bg);
+  --color-miri-consult: var(--miri-consult);
+  --color-miri-consult-text: var(--miri-consult-text);
+  --color-miri-consult-bg: var(--miri-consult-bg);
+  --color-miri-grade-a: var(--miri-grade-a);
+  --color-miri-grade-b: var(--miri-grade-b);
+  --color-miri-grade-c: var(--miri-grade-c);
+  --color-miri-grade-d: var(--miri-grade-d);
+}
+
+:root {
+  /* 브랜드 블루 통일 (데모 MIRI 직원 :root와 동일) — 공식 은행 블루와
+     강조 블루를 모두 밝은 CTA 블루(#1769E0)로 합친다. */
+  --miri-primary-bank: var(--miri-primary);
+  --miri-primary-strong: var(--miri-primary);
+
+  /* 사이드바 배경 — 데모 .side와 동일한 밝은 파랑 그라데이션
+     (linear-gradient(180deg, #1769E0 0%, #1153BC 100%)). 네이비 아님. */
+  --miri-sidebar-bg: linear-gradient(180deg, var(--miri-primary) 0%, #1153BC 100%);
+
+  /* 직원 콘솔 바닥: 백오피스 그레이 위 흰 카드 */
+  --background: var(--miri-surface-staff);
+  --foreground: var(--miri-ink);
+
+  --card: var(--miri-surface);
+  --card-foreground: var(--miri-ink);
+  --popover: var(--miri-surface);
+  --popover-foreground: var(--miri-ink);
+
+  --primary: var(--miri-primary);
+  --primary-foreground: var(--miri-on-dark);
+
+  --secondary: var(--miri-surface-cool);
+  --secondary-foreground: var(--miri-ink);
+
+  --muted: var(--miri-surface-cool);
+  --muted-foreground: var(--miri-muted);
+
+  /* 틴트 금지(2026-06-10) — 액센트/호버도 차분한 그레이 */
+  --accent: var(--miri-surface-cool);
+  --accent-foreground: var(--miri-ink);
+
+  --destructive: var(--miri-risk);
+  --border: var(--miri-hairline);
+  --input: var(--miri-hairline-strong);
+  --ring: var(--miri-focus);
+}
+
+@layer base {
+  * {
+    @apply border-border outline-ring/50;
+  }
+  /* 데스크톱 셸: 높이 사슬을 100%로 고정하고 창(body) 스크롤을 잠가
+     스크롤은 AppShell 안의 main 하나만 갖게 한다(이중 세로 스크롤바 방지). */
+  html,
+  body,
+  #root {
+    height: 100%;
+  }
+  body {
+    @apply bg-background text-foreground;
+    font-family: var(--font-ui);
+    -webkit-font-smoothing: antialiased;
+    overflow: hidden;
+  }
+}

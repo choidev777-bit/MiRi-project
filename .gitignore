@@ -44,3 +44,4 @@ logfire*
 # Env files
 .env
 .env.*
+!.env.example
