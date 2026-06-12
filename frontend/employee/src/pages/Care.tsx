@@ -308,63 +308,70 @@ export default function Care() {
               <span style={skel('45%', 16)} />
             </div>
           ) : (
-            <div className="grid flex-1 grid-cols-1 items-center gap-x-[22px] gap-y-[10px] sm:grid-cols-[auto_1fr]">
-              {/* 도넛: 담당 N곳 + A~D 분포 세그먼트 */}
-              <div>
-                <DonutChart
-                  segments={GRADE_LIST.map((g) => ({ value: cnt[g], color: GRADE_META[g].color }))}
-                  centerValue={items.length}
-                  centerLabel="담당 차주"
-                  size={138}
-                />
-              </div>
-              {/* 이번 주 우선 케어 C/D 헤드라인 */}
-              <div style={{ display: 'flex', alignItems: 'center', gap: '12px', paddingLeft: '14px' }}>
-                <span style={{ fontFamily: 'var(--font-number)', fontSize: '38px', fontWeight: 800, color: 'var(--miri-ink)', lineHeight: 1, letterSpacing: '-0.02em', fontVariantNumeric: 'tabular-nums' }}>
-                  {cnt.C + cnt.D}
-                </span>
-                <span style={{ fontSize: '13px', fontWeight: 700, color: 'var(--miri-ink-soft)', lineHeight: '17px' }}>
-                  이번 주
-                  <br />
-                  우선 케어
-                  <span style={{ display: 'flex', gap: '12px', marginTop: '5px', fontSize: '12px', fontWeight: 600, color: 'var(--miri-muted)' }}>
-                    <span style={{ display: 'inline-flex', alignItems: 'center', gap: '5px', lineHeight: 1 }}>
-                      <i aria-hidden="true" style={{ width: '8px', height: '8px', borderRadius: '999px', background: 'var(--miri-grade-d)' }} />D {cnt.D}
-                    </span>
-                    <span style={{ display: 'inline-flex', alignItems: 'center', gap: '5px', lineHeight: 1 }}>
-                      <i aria-hidden="true" style={{ width: '8px', height: '8px', borderRadius: '999px', background: 'var(--miri-grade-c)' }} />C {cnt.C}
+            <div className="grid flex-1 grid-cols-1 gap-x-[24px] gap-y-[16px] sm:grid-cols-[auto_1fr]">
+              {/* ── 좌측 컬럼: 도넛(상단 2/3) + 이번 주 우선 케어(하단 1/3) ── */}
+              <div style={{ display: 'flex', flexDirection: 'column', minWidth: '170px', minHeight: 0 }}>
+                {/* 도넛: 담당 N곳 + A~D 분포 세그먼트 — 상단 2/3 */}
+                <div style={{ flex: 2, display: 'flex', alignItems: 'center', justifyContent: 'center', minHeight: 0, paddingBottom: '8px' }}>
+                  <DonutChart
+                    segments={GRADE_LIST.map((g) => ({ value: cnt[g], color: GRADE_META[g].color }))}
+                    centerValue={items.length}
+                    centerLabel="담당 차주"
+                    size={176}
+                  />
+                </div>
+                {/* 이번 주 우선 케어 C/D 헤드라인 — 하단 1/3 */}
+                <div style={{ flex: 1, display: 'flex', alignItems: 'center', justifyContent: 'center', gap: '12px', borderTop: '1px solid var(--miri-hairline)', paddingTop: '12px' }}>
+                  <span style={{ fontFamily: 'var(--font-number)', fontSize: '38px', fontWeight: 800, color: 'var(--miri-ink)', lineHeight: 1, letterSpacing: '-0.02em', fontVariantNumeric: 'tabular-nums' }}>
+                    {cnt.C + cnt.D}
+                  </span>
+                  <span style={{ fontSize: '13px', fontWeight: 700, color: 'var(--miri-ink-soft)', lineHeight: '17px' }}>
+                    이번 주
+                    <br />
+                    우선 케어
+                    <span style={{ display: 'flex', gap: '12px', marginTop: '5px', fontSize: '12px', fontWeight: 600, color: 'var(--miri-muted)' }}>
+                      <span style={{ display: 'inline-flex', alignItems: 'center', gap: '5px', lineHeight: 1 }}>
+                        <i aria-hidden="true" style={{ width: '8px', height: '8px', borderRadius: '999px', background: 'var(--miri-grade-d)' }} />D {cnt.D}
+                      </span>
+                      <span style={{ display: 'inline-flex', alignItems: 'center', gap: '5px', lineHeight: 1 }}>
+                        <i aria-hidden="true" style={{ width: '8px', height: '8px', borderRadius: '999px', background: 'var(--miri-grade-c)' }} />C {cnt.C}
+                      </span>
                     </span>
                   </span>
-                </span>
-              </div>
-              {/* 등급 분포 범례 (점 + 라벨 + 건수) */}
-              <div>
-                <div style={COL_H}>등급 분포</div>
-                <div style={{ display: 'flex', flexDirection: 'column', gap: '6px' }}>
-                  {GRADE_LIST.map((g) => (
-                    <span key={g} style={{ display: 'flex', alignItems: 'center', gap: '8px', minHeight: '15px', fontSize: '13px', color: 'var(--miri-ink-soft)', whiteSpace: 'nowrap' }}>
-                      <i aria-hidden="true" style={{ width: '10px', height: '10px', borderRadius: '3px', background: GRADE_META[g].color, flex: 'none' }} />
-                      {g} {GRADE_META[g].label}
-                      <b style={{ marginLeft: 'auto', fontWeight: 700, color: 'var(--miri-ink)', fontVariantNumeric: 'tabular-nums', paddingLeft: '10px' }}>{cnt[g]}</b>
-                    </span>
-                  ))}
                 </div>
               </div>
-              {/* 주요 위험 사유 막대 (채움 = 차트 용도) */}
-              <div>
-                <div style={COL_H}>
-                  주요 위험 사유 <span style={{ fontSize: '10.5px', fontWeight: 500, color: 'var(--miri-muted)' }}>C·D</span>
-                </div>
-                <div style={{ display: 'flex', flexDirection: 'column', gap: '6px' }}>
-                  {reasonRows.map(([k, v]) => (
-                    <div key={k} style={{ display: 'grid', gridTemplateColumns: '64px minmax(40px, 1fr) 18px', alignItems: 'center', gap: '10px', minHeight: '15px' }}>
-                      <span style={{ fontSize: '12.5px', color: 'var(--miri-ink-soft)', whiteSpace: 'nowrap' }}>{k}</span>
-                      <span style={{ height: '8px', borderRadius: '3px', background: 'var(--miri-surface-cool)', overflow: 'hidden' }}>
-                        <span style={{ display: 'block', height: '100%', borderRadius: '3px', width: `${(v / reasonMax) * 100}%`, background: 'var(--miri-caution)' }} />
+
+              {/* ── 우측 컬럼: 등급 분포(상) + 주요 위험 사유(하) ── */}
+              <div style={{ display: 'flex', flexDirection: 'column', justifyContent: 'center', gap: '18px' }}>
+                {/* 등급 분포 범례 (점 + 라벨 + 건수) */}
+                <div>
+                  <div style={COL_H}>등급 분포</div>
+                  <div style={{ display: 'flex', flexDirection: 'column', gap: '6px' }}>
+                    {GRADE_LIST.map((g) => (
+                      <span key={g} style={{ display: 'flex', alignItems: 'center', gap: '8px', minHeight: '15px', fontSize: '13px', color: 'var(--miri-ink-soft)', whiteSpace: 'nowrap' }}>
+                        <i aria-hidden="true" style={{ width: '10px', height: '10px', borderRadius: '3px', background: GRADE_META[g].color, flex: 'none' }} />
+                        {g} {GRADE_META[g].label}
+                        <b style={{ marginLeft: 'auto', fontWeight: 700, color: 'var(--miri-ink)', fontVariantNumeric: 'tabular-nums', paddingLeft: '10px' }}>{cnt[g]}</b>
                       </span>
-                      <span style={{ fontSize: '12px', fontWeight: 700, color: 'var(--miri-ink)', textAlign: 'right', fontVariantNumeric: 'tabular-nums' }}>{v}</span>
-                    </div>
-                  ))}
+                    ))}
+                  </div>
+                </div>
+                {/* 주요 위험 사유 막대 (채움 = 차트 용도) */}
+                <div>
+                  <div style={COL_H}>
+                    주요 위험 사유 <span style={{ fontSize: '10.5px', fontWeight: 500, color: 'var(--miri-muted)' }}>C·D</span>
+                  </div>
+                  <div style={{ display: 'flex', flexDirection: 'column', gap: '6px' }}>
+                    {reasonRows.map(([k, v]) => (
+                      <div key={k} style={{ display: 'grid', gridTemplateColumns: '64px minmax(40px, 1fr) 18px', alignItems: 'center', gap: '10px', minHeight: '15px' }}>
+                        <span style={{ fontSize: '12.5px', color: 'var(--miri-ink-soft)', whiteSpace: 'nowrap' }}>{k}</span>
+                        <span style={{ height: '8px', borderRadius: '3px', background: 'var(--miri-surface-cool)', overflow: 'hidden' }}>
+                          <span style={{ display: 'block', height: '100%', borderRadius: '3px', width: `${(v / reasonMax) * 100}%`, background: 'var(--miri-caution)' }} />
+                        </span>
+                        <span style={{ fontSize: '12px', fontWeight: 700, color: 'var(--miri-ink)', textAlign: 'right', fontVariantNumeric: 'tabular-nums' }}>{v}</span>
+                      </div>
+                    ))}
+                  </div>
                 </div>
               </div>
             </div>
