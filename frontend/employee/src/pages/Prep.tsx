@@ -28,9 +28,9 @@ const STEPS = ['금융·케어 선택', 'AI 대본 생성', '저장 → 상담 �
 const CARD = 'rounded-md border border-miri-hairline bg-miri-surface'
 /** AppShell 작업면 패딩(px-6 py-5)을 상쇄해 StepFlow를 전폭 sticky로. */
 const STEP_BLEED = { marginTop: '-20px', marginLeft: '-24px', marginRight: '-24px' } as const
-/** 선택 = 좌측 3px 블루 레일 + 1px 링 (틴트 금지). */
+/** 선택 = 1px 블루 링(전체 테두리)만 (좌측 3px 레일 제거 · 틴트 금지). */
 const SELECTED_RING = {
-  boxShadow: 'inset 3px 0 0 0 var(--miri-primary), 0 0 0 1px var(--miri-primary)',
+  boxShadow: '0 0 0 1px var(--miri-primary)',
 } as const
 
 /** 금융지원 타입 톤 — 외곽선·점 전용(배경 틴트 금지). 데모 t-loan/gov/extend/restart 매핑. */
@@ -174,7 +174,7 @@ function FinanceCard({ rec, on, onToggle }: { rec: FinanceRec; on: boolean; onTo
           aria-pressed={on}
           onClick={onToggle}
           className={
-            'miri-focusable inline-flex h-8 flex-none items-center gap-1.5 whitespace-nowrap rounded-md border px-3 text-xs font-bold transition-colors ' +
+            'miri-focusable inline-flex h-8 flex-none items-center gap-1.5 whitespace-nowrap rounded-full border px-3.5 text-xs font-bold transition-colors ' +
             (on
               ? 'border-transparent bg-miri-primary text-miri-on-dark'
               : 'border-miri-hairline-strong bg-miri-surface text-miri-ink-soft')
@@ -196,9 +196,7 @@ function FinanceCard({ rec, on, onToggle }: { rec: FinanceRec; on: boolean; onTo
           ).map(([k, v]) => (
             <div
               key={k}
-              className={
-                'rounded-md px-2.5 py-2 ' + (on ? 'border border-miri-hairline bg-miri-surface' : 'bg-miri-surface-cool')
-              }
+              className="rounded-md border border-miri-hairline px-2.5 py-2"
             >
               <span className="block text-[11px] text-miri-muted">{k}</span>
               <span className="mt-0.5 block text-[13px] font-bold text-miri-ink">{v}</span>
@@ -504,14 +502,14 @@ function PrepWorkbench({ detail, dupCount, header }: { detail: BorrowerDetail; d
                   </button>
                 </div>
                 <FormField label="상담 진행 대본" hint="수정 가능">
-                  <Textarea rows={9} value={script} onChange={(e) => setScript(e.target.value)} />
+                  <Textarea rows={9} value={script} onChange={(e) => setScript(e.target.value)} style={{ background: 'var(--miri-surface-cool)' }} />
                 </FormField>
                 <FormField
                   label="고객 안내 문구"
                   hint="수정 가능"
                   helper="메모는 상담을 진행하며 ‘상담 기록’에서 작성합니다. 자동 발송은 없습니다."
                 >
-                  <Textarea rows={4} value={draft} onChange={(e) => setDraft(e.target.value)} />
+                  <Textarea rows={4} value={draft} onChange={(e) => setDraft(e.target.value)} style={{ background: 'var(--miri-surface-cool)' }} />
                 </FormField>
               </div>
             )}

@@ -109,6 +109,8 @@ export default function Care() {
   const [openId, setOpenId] = useState<string | null>(null)
   const [reload, setReload] = useState(0)
   const [toast, setToast] = useState({ msg: '', on: false })
+  const [reqPage, setReqPage] = useState(0)
+  const [reqExpanded, setReqExpanded] = useState(false)
   const toastTimer = useRef<ReturnType<typeof setTimeout> | null>(null)
 
   const borrowers = useAsync(() => getBorrowers(), [reload])
@@ -201,6 +203,22 @@ export default function Care() {
     })
     return m
   }, [requests.data])
+
+  // 상담 신청 인박스 — 처음엔 첫 3건만 + 더보기 버튼(페이저 없음).
+  // 더보기를 누르면 '페이지 모드'로 전환: 6건/페이지 + 하단 페이저(번호+화살표).
+  const REQ_PAGE_SIZE = 6
+  const REQ_COLLAPSED = 3
+  const reqTotalPages = Math.max(1, Math.ceil(reqList.length / REQ_PAGE_SIZE))
+  const reqPageSafe = Math.min(reqPage, reqTotalPages - 1)
+  const reqPageItems = reqList.slice(reqPageSafe * REQ_PAGE_SIZE, reqPageSafe * REQ_PAGE_SIZE + REQ_PAGE_SIZE)
+  // 접힘: 전체 중 첫 3건만 / 펼침(페이지 모드): 현재 페이지(최대 6건)
+  const reqVisible = reqExpanded ? reqPageItems : reqList.slice(0, REQ_COLLAPSED)
+  const reqHidden = reqList.length - REQ_COLLAPSED // 더보기 +N = 전체 숨김 수
+  const reqShowMore = !reqExpanded && reqHidden > 0
+  const reqShowPager = reqExpanded && reqTotalPages > 1 // 페이저는 더보기 이후에만
+  const goReqPage = (n: number) => {
+    setReqPage(Math.max(0, Math.min(n, reqTotalPages - 1)))
+  }
 
   // ── 토스트 · 상태 변경 ─────────────────────────────────────
   const showToast = (msg: string) => {
@@ -308,63 +326,70 @@ export default function Care() {
               <span style={skel('45%', 16)} />
             </div>
           ) : (
-            <div className="grid flex-1 grid-cols-1 items-center gap-x-[22px] gap-y-[10px] sm:grid-cols-[auto_1fr]">
-              {/* 도넛: 담당 N곳 + A~D 분포 세그먼트 */}
-              <div>
-                <DonutChart
-                  segments={GRADE_LIST.map((g) => ({ value: cnt[g], color: GRADE_META[g].color }))}
-                  centerValue={items.length}
-                  centerLabel="담당 차주"
-                  size={138}
-                />
-              </div>
-              {/* 이번 주 우선 케어 C/D 헤드라인 */}
-              <div style={{ display: 'flex', alignItems: 'center', gap: '12px', paddingLeft: '14px' }}>
-                <span style={{ fontFamily: 'var(--font-number)', fontSize: '38px', fontWeight: 800, color: 'var(--miri-ink)', lineHeight: 1, letterSpacing: '-0.02em', fontVariantNumeric: 'tabular-nums' }}>
-                  {cnt.C + cnt.D}
-                </span>
-                <span style={{ fontSize: '13px', fontWeight: 700, color: 'var(--miri-ink-soft)', lineHeight: '17px' }}>
-                  이번 주
-                  <br />
-                  우선 케어
-                  <span style={{ display: 'flex', gap: '12px', marginTop: '5px', fontSize: '12px', fontWeight: 600, color: 'var(--miri-muted)' }}>
-                    <span style={{ display: 'inline-flex', alignItems: 'center', gap: '5px', lineHeight: 1 }}>
-                      <i aria-hidden="true" style={{ width: '8px', height: '8px', borderRadius: '999px', background: 'var(--miri-grade-d)' }} />D {cnt.D}
-                    </span>
-                    <span style={{ display: 'inline-flex', alignItems: 'center', gap: '5px', lineHeight: 1 }}>
-                      <i aria-hidden="true" style={{ width: '8px', height: '8px', borderRadius: '999px', background: 'var(--miri-grade-c)' }} />C {cnt.C}
+            <div className="grid flex-1 grid-cols-1 gap-x-[24px] gap-y-[16px] sm:grid-cols-[auto_1fr]">
+              {/* ── 좌측 컬럼: 도넛(상단 2/3) + 이번 주 우선 케어(하단 1/3) ── */}
+              <div style={{ display: 'flex', flexDirection: 'column', minWidth: '170px', minHeight: 0 }}>
+                {/* 도넛: 담당 N곳 + A~D 분포 세그먼트 — 상단 2/3 */}
+                <div style={{ flex: 2, display: 'flex', alignItems: 'center', justifyContent: 'center', minHeight: 0, paddingBottom: '8px' }}>
+                  <DonutChart
+                    segments={GRADE_LIST.map((g) => ({ value: cnt[g], color: GRADE_META[g].color }))}
+                    centerValue={items.length}
+                    centerLabel="담당 차주"
+                    size={176}
+                  />
+                </div>
+                {/* 이번 주 우선 케어 C/D 헤드라인 — 하단 1/3 */}
+                <div style={{ flex: 1, display: 'flex', alignItems: 'center', justifyContent: 'center', gap: '12px', borderTop: '1px solid var(--miri-hairline)', paddingTop: '12px' }}>
+                  <span style={{ fontFamily: 'var(--font-number)', fontSize: '38px', fontWeight: 800, color: 'var(--miri-ink)', lineHeight: 1, letterSpacing: '-0.02em', fontVariantNumeric: 'tabular-nums' }}>
+                    {cnt.C + cnt.D}
+                  </span>
+                  <span style={{ fontSize: '13px', fontWeight: 700, color: 'var(--miri-ink-soft)', lineHeight: '17px' }}>
+                    이번 주
+                    <br />
+                    우선 케어
+                    <span style={{ display: 'flex', gap: '12px', marginTop: '5px', fontSize: '12px', fontWeight: 600, color: 'var(--miri-muted)' }}>
+                      <span style={{ display: 'inline-flex', alignItems: 'center', gap: '5px', lineHeight: 1 }}>
+                        <i aria-hidden="true" style={{ width: '8px', height: '8px', borderRadius: '999px', background: 'var(--miri-grade-d)' }} />D {cnt.D}
+                      </span>
+                      <span style={{ display: 'inline-flex', alignItems: 'center', gap: '5px', lineHeight: 1 }}>
+                        <i aria-hidden="true" style={{ width: '8px', height: '8px', borderRadius: '999px', background: 'var(--miri-grade-c)' }} />C {cnt.C}
+                      </span>
                     </span>
                   </span>
-                </span>
-              </div>
-              {/* 등급 분포 범례 (점 + 라벨 + 건수) */}
-              <div>
-                <div style={COL_H}>등급 분포</div>
-                <div style={{ display: 'flex', flexDirection: 'column', gap: '6px' }}>
-                  {GRADE_LIST.map((g) => (
-                    <span key={g} style={{ display: 'flex', alignItems: 'center', gap: '8px', minHeight: '15px', fontSize: '13px', color: 'var(--miri-ink-soft)', whiteSpace: 'nowrap' }}>
-                      <i aria-hidden="true" style={{ width: '10px', height: '10px', borderRadius: '3px', background: GRADE_META[g].color, flex: 'none' }} />
-                      {g} {GRADE_META[g].label}
-                      <b style={{ marginLeft: 'auto', fontWeight: 700, color: 'var(--miri-ink)', fontVariantNumeric: 'tabular-nums', paddingLeft: '10px' }}>{cnt[g]}</b>
-                    </span>
-                  ))}
                 </div>
               </div>
-              {/* 주요 위험 사유 막대 (채움 = 차트 용도) */}
-              <div>
-                <div style={COL_H}>
-                  주요 위험 사유 <span style={{ fontSize: '10.5px', fontWeight: 500, color: 'var(--miri-muted)' }}>C·D</span>
-                </div>
-                <div style={{ display: 'flex', flexDirection: 'column', gap: '6px' }}>
-                  {reasonRows.map(([k, v]) => (
-                    <div key={k} style={{ display: 'grid', gridTemplateColumns: '64px minmax(40px, 1fr) 18px', alignItems: 'center', gap: '10px', minHeight: '15px' }}>
-                      <span style={{ fontSize: '12.5px', color: 'var(--miri-ink-soft)', whiteSpace: 'nowrap' }}>{k}</span>
-                      <span style={{ height: '8px', borderRadius: '3px', background: 'var(--miri-surface-cool)', overflow: 'hidden' }}>
-                        <span style={{ display: 'block', height: '100%', borderRadius: '3px', width: `${(v / reasonMax) * 100}%`, background: 'var(--miri-caution)' }} />
+
+              {/* ── 우측 컬럼: 등급 분포(상) + 주요 위험 사유(하) ── */}
+              <div style={{ display: 'flex', flexDirection: 'column', justifyContent: 'center', gap: '18px' }}>
+                {/* 등급 분포 범례 (점 + 라벨 + 건수) */}
+                <div>
+                  <div style={COL_H}>등급 분포</div>
+                  <div style={{ display: 'flex', flexDirection: 'column', gap: '6px' }}>
+                    {GRADE_LIST.map((g) => (
+                      <span key={g} style={{ display: 'flex', alignItems: 'center', gap: '8px', minHeight: '15px', fontSize: '13px', color: 'var(--miri-ink-soft)', whiteSpace: 'nowrap' }}>
+                        <i aria-hidden="true" style={{ width: '10px', height: '10px', borderRadius: '3px', background: GRADE_META[g].color, flex: 'none' }} />
+                        {g} {GRADE_META[g].label}
+                        <b style={{ marginLeft: 'auto', fontWeight: 700, color: 'var(--miri-ink)', fontVariantNumeric: 'tabular-nums', paddingLeft: '10px' }}>{cnt[g]}</b>
                       </span>
-                      <span style={{ fontSize: '12px', fontWeight: 700, color: 'var(--miri-ink)', textAlign: 'right', fontVariantNumeric: 'tabular-nums' }}>{v}</span>
-                    </div>
-                  ))}
+                    ))}
+                  </div>
+                </div>
+                {/* 주요 위험 사유 막대 (채움 = 차트 용도) */}
+                <div>
+                  <div style={COL_H}>
+                    주요 위험 사유 <span style={{ fontSize: '10.5px', fontWeight: 500, color: 'var(--miri-muted)' }}>C·D</span>
+                  </div>
+                  <div style={{ display: 'flex', flexDirection: 'column', gap: '6px' }}>
+                    {reasonRows.map(([k, v]) => (
+                      <div key={k} style={{ display: 'grid', gridTemplateColumns: '64px minmax(40px, 1fr) 18px', alignItems: 'center', gap: '10px', minHeight: '15px' }}>
+                        <span style={{ fontSize: '12.5px', color: 'var(--miri-ink-soft)', whiteSpace: 'nowrap' }}>{k}</span>
+                        <span style={{ height: '8px', borderRadius: '3px', background: 'var(--miri-surface-cool)', overflow: 'hidden' }}>
+                          <span style={{ display: 'block', height: '100%', borderRadius: '3px', width: `${(v / reasonMax) * 100}%`, background: 'var(--miri-caution)' }} />
+                        </span>
+                        <span style={{ fontSize: '12px', fontWeight: 700, color: 'var(--miri-ink)', textAlign: 'right', fontVariantNumeric: 'tabular-nums' }}>{v}</span>
+                      </div>
+                    ))}
+                  </div>
                 </div>
               </div>
             </div>
@@ -427,7 +452,9 @@ export default function Care() {
       {/* ── ③ 고객앱에서 들어온 상담 신청 ───────────────────── */}
       {reqList.length > 0 && (
         <section aria-label="고객앱에서 들어온 상담 신청">
-          <div style={{ display: 'flex', alignItems: 'baseline', justifyContent: 'space-between', gap: '12px', flexWrap: 'wrap', marginBottom: '13px' }}>
+          {/* 데모 .appreq — 흰 박스 + 파랑 1px 테두리(14px radius) 컨테이너 */}
+          <div style={{ background: 'var(--miri-surface)', border: '1px solid var(--miri-primary)', borderRadius: '14px', padding: '16px 18px' }}>
+            <div style={{ display: 'flex', alignItems: 'baseline', justifyContent: 'space-between', gap: '12px', flexWrap: 'wrap', marginBottom: '13px' }}>
             <span style={{ display: 'inline-flex', alignItems: 'center', gap: '8px', fontSize: '14px', fontWeight: 700, color: 'var(--miri-ink)' }}>
               <span aria-hidden="true" style={{ width: '24px', height: '24px', display: 'grid', placeItems: 'center', color: 'var(--miri-primary)', flex: 'none' }}>
                 <svg viewBox="0 0 24 24" width="15" height="15" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round">
@@ -441,7 +468,7 @@ export default function Care() {
             <span style={{ fontSize: '12px', color: 'var(--miri-muted)' }}>고객이 직접 신청했어요 · 바로 상담을 준비하세요</span>
           </div>
           <div className="grid gap-3 lg:grid-cols-3">
-            {reqList.map(({ q, b }) => (
+            {reqVisible.map(({ q, b }) => (
               <article
                 key={b.id}
                 style={{ border: '1px solid var(--miri-hairline)', borderRadius: 'var(--radius-xl)', padding: '13px 15px', background: 'var(--miri-surface-cool)', display: 'flex', flexDirection: 'column', gap: '6px' }}
@@ -464,6 +491,62 @@ export default function Care() {
                 </div>
               </article>
             ))}
+            </div>
+
+            {reqShowMore && (
+              <div style={{ display: 'flex', justifyContent: 'center', marginTop: '12px' }}>
+                <button
+                  type="button"
+                  className="miri-focusable"
+                  onClick={() => setReqExpanded(true)}
+                  style={{ display: 'inline-flex', alignItems: 'center', gap: '6px', fontFamily: 'var(--font-ui)', cursor: 'pointer', border: '1px solid var(--miri-hairline-strong)', background: 'var(--miri-surface)', color: 'var(--miri-ink-soft)', padding: '8px 16px', borderRadius: 'var(--radius-pill)', fontSize: '12.5px', fontWeight: 700 }}
+                >
+                  더보기 <span style={{ color: 'var(--miri-muted)', fontWeight: 600 }}>+{reqHidden}</span>
+                  <svg aria-hidden="true" viewBox="0 0 24 24" width="14" height="14" fill="none" stroke="currentColor" strokeWidth="2.4" strokeLinecap="round" strokeLinejoin="round"><path d="M6 9l6 6 6-6" /></svg>
+                </button>
+              </div>
+            )}
+
+            {reqShowPager && (
+              <div style={{ display: 'flex', alignItems: 'center', justifyContent: 'center', gap: '4px', marginTop: '14px', paddingTop: '14px', borderTop: '1px solid var(--miri-hairline)' }}>
+                <button
+                  type="button"
+                  className="miri-focusable"
+                  aria-label="이전 페이지"
+                  disabled={reqPageSafe === 0}
+                  onClick={() => goReqPage(reqPageSafe - 1)}
+                  style={{ width: '28px', height: '28px', display: 'grid', placeItems: 'center', border: '1px solid var(--miri-hairline-strong)', background: 'var(--miri-surface)', borderRadius: 'var(--radius-sm)', color: 'var(--miri-ink-soft)', cursor: reqPageSafe === 0 ? 'default' : 'pointer', opacity: reqPageSafe === 0 ? 0.4 : 1 }}
+                >
+                  <svg viewBox="0 0 24 24" width="15" height="15" fill="none" stroke="currentColor" strokeWidth="2.4" strokeLinecap="round" strokeLinejoin="round"><path d="M15 6l-6 6 6 6" /></svg>
+                </button>
+                {Array.from({ length: reqTotalPages }, (_, i) => {
+                  const on = i === reqPageSafe
+                  return (
+                    <button
+                      key={i}
+                      type="button"
+                      className="miri-focusable"
+                      aria-label={`${i + 1}페이지`}
+                      aria-current={on ? 'page' : undefined}
+                      onClick={() => goReqPage(i)}
+                      style={{ minWidth: '28px', height: '28px', padding: '0 8px', border: on ? '1px solid var(--miri-primary)' : '1px solid transparent', background: on ? 'var(--miri-primary)' : 'transparent', color: on ? 'var(--miri-on-dark)' : 'var(--miri-ink-soft)', borderRadius: 'var(--radius-sm)', fontSize: '12.5px', fontWeight: 700, fontVariantNumeric: 'tabular-nums', cursor: 'pointer' }}
+                    >
+                      {i + 1}
+                    </button>
+                  )
+                })}
+                <button
+                  type="button"
+                  className="miri-focusable"
+                  aria-label="다음 페이지"
+                  disabled={reqPageSafe === reqTotalPages - 1}
+                  onClick={() => goReqPage(reqPageSafe + 1)}
+                  style={{ width: '28px', height: '28px', display: 'grid', placeItems: 'center', border: '1px solid var(--miri-hairline-strong)', background: 'var(--miri-surface)', borderRadius: 'var(--radius-sm)', color: 'var(--miri-ink-soft)', cursor: reqPageSafe === reqTotalPages - 1 ? 'default' : 'pointer', opacity: reqPageSafe === reqTotalPages - 1 ? 0.4 : 1 }}
+                >
+                  <svg viewBox="0 0 24 24" width="15" height="15" fill="none" stroke="currentColor" strokeWidth="2.4" strokeLinecap="round" strokeLinejoin="round"><path d="M9 6l6 6-6 6" /></svg>
+                </button>
+              </div>
+            )}
           </div>
         </section>
       )}

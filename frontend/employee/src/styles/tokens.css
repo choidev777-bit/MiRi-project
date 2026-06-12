@@ -13,43 +13,43 @@
 
 :root {
   /* ==== colors.css ==== */
-  /* ---- Brand blues ---- */
-  --miri-primary: #1769E0;        /* core action blue — customer CTA, active states */
-  --miri-primary-strong: #0A31A8; /* JB trust blue — dashboard headers, emphasis */
-  --miri-primary-bank: #005EB0;   /* Jeonbuk bank blue — financial / official areas */
-  --miri-primary-action: #118CCF; /* links, secondary CTA, small desktop buttons */
+  /* ---- Brand blues ---- (employee = 직원 데모: 모든 블루를 CTA 블루로 통합) */
+  --miri-primary: #1769E0;        /* core action blue */
+  --miri-primary-strong: #1769E0; /* [직원 데모] 통합 블루로 재정의 */
+  --miri-primary-bank: #1769E0;   /* [직원 데모] 통합 블루로 재정의 */
+  --miri-primary-action: #1769E0; /* [직원 데모] 통합 블루로 재정의 */
   --miri-accent-sky: #00B2FF;     /* chart selection / limited highlight only */
   --miri-accent-mint: #18A058;    /* positive accent */
 
-  /* ---- Surfaces ---- */
+  /* ---- Surfaces ---- (직원 데모: 콘솔 그라운드 = 흰색) */
   --miri-surface: #FFFFFF;        /* customer cards, dashboard panels */
   --miri-surface-warm: #FFFFFF;   /* customer app ground — white */
-  --miri-surface-staff: #F1F2F4;  /* employee console work surface (back-office gray) */
-  --miri-surface-cool: #F1F2F4;   /* = staff ground; also source/consent chip fill */
-  --miri-soft: #EAF4FF;           /* [강등 · 2026-06-10] 차트·막대 채움 외 사용 금지 — 선택은 파랑 레일+링 */
-  --miri-dashboard-navy: #17233C; /* employee sidebar / dark chrome */
+  --miri-surface-staff: #FFFFFF;  /* [직원 데모] 콘솔 그라운드 = 흰색 (.app surface) */
+  --miri-surface-cool: #F5F6F8;   /* [직원 데모] 아주 연한 구획 보조 배경 */
+  --miri-soft: #EAF2FB;           /* [직원 데모] 아주 연한 블루 · 제한적 사용 */
+  --miri-dashboard-navy: #16233C; /* [직원 데모] side-navy */
 
-  /* ---- Text ---- */
-  --miri-ink: #1F2933;
-  --miri-ink-soft: #4B5563;
-  --miri-muted: #666666;
+  /* ---- Text ---- (직원 데모 ink/ink-soft/muted) */
+  --miri-ink: #111827;
+  --miri-ink-soft: #1F2937;
+  --miri-muted: #6B7280;
   --miri-on-dark: #FFFFFF;
-  --miri-on-dark-soft: #AEB9CC;
+  --miri-on-dark-soft: #CADEF3;
 
-  /* ---- Lines ---- */
-  --miri-hairline: #E5E5E5;
-  --miri-hairline-strong: #D4D9E0;
+  /* ---- Lines ---- (직원 데모 hairline) */
+  --miri-hairline: #E6E8EC;
+  --miri-hairline-strong: #D5D9DF;
 
-  /* ---- Signal 4단계 ----
+  /* ---- Signal 4단계 ---- (직원 데모 safe/watch 값으로 정렬, caution/risk는 데모와 동일)
      [틴트 규칙 · 2026-06-10] -bg 틴트는 차트 채움·진행 막대 전용.
      칩·배지·안내 상자·아이콘 배경 사용 금지 — 상태는 점+라벨, 강조는 외곽선, 선택은 파랑 레일+1px 링. */
-  --miri-safe: #18A058;
-  --miri-safe-text: #0B6B3A;
-  --miri-safe-bg: #EAF8F0;
+  --miri-safe: #1A8A4F;
+  --miri-safe-text: #136B3C;
+  --miri-safe-bg: #EDF6F0;
 
-  --miri-watch: #ECA400;
-  --miri-watch-text: #8A5A00;
-  --miri-watch-bg: #FFF7DB;
+  --miri-watch: #C98A00;
+  --miri-watch-text: #875D00;
+  --miri-watch-bg: #FAF3E2;
 
   --miri-caution: #F4731E;
   --miri-caution-text: #B04A00;

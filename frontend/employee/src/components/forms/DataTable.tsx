@@ -253,7 +253,7 @@ export function DataTable<Row = unknown>({
           onMouseLeave={onMouseLeave}
           style={{
             background: 'transparent',
-            boxShadow: selected ? 'inset 3px 0 0 var(--miri-primary), inset 0 0 0 1px var(--miri-primary)' : 'none',
+            boxShadow: selected ? 'inset 0 0 0 1px var(--miri-primary)' : 'none',
             cursor: interactive ? 'pointer' : 'default',
             transition: 'background 120ms ease',
           }}
