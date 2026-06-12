@@ -14,6 +14,8 @@ export interface SignalBadgeProps extends React.ComponentPropsWithoutRef<'span'>
   /** 자동 문안 대신 쓸 라벨. */
   label?: string
   size?: 'sm' | 'md'
+  /** 아웃라인 필 없이 점+라벨만(테두리·면 없음). */
+  bare?: boolean
 }
 
 const COPY: Record<NonNullable<SignalBadgeProps['state']>, { customer: string; staff: string }> = {
@@ -35,6 +37,7 @@ export function SignalBadge({
   audience = 'customer',
   label,
   size = 'md',
+  bare = false,
   style,
   ...rest
 }: SignalBadgeProps) {
@@ -47,6 +50,34 @@ export function SignalBadge({
       : t0
   const text = label ?? (COPY[state] ? COPY[state][audience] : state)
   const fz = size === 'sm' ? '11px' : '12px'
+
+  // 아웃라인 필 제거 — 점+라벨만(톤 텍스트 색 유지). 데모 '상태=점+라벨' 규칙.
+  if (bare) {
+    return (
+      <span
+        style={{
+          fontFamily: 'var(--font-ui)',
+          display: 'inline-flex',
+          alignItems: 'center',
+          gap: '6px',
+          color: t.text,
+          fontSize: fz,
+          fontWeight: 600,
+          letterSpacing: '0.01em',
+          lineHeight: 1.4,
+          whiteSpace: 'nowrap',
+          ...style,
+        }}
+        {...rest}
+      >
+        <span
+          aria-hidden="true"
+          style={{ width: '6px', height: '6px', borderRadius: '999px', background: t.line, flex: 'none' }}
+        />
+        {text}
+      </span>
+    )
+  }
 
   // 직원(관제) 레지스터: 컨테이너 없는 점 + 라벨 — 밀도 높은 표에서 깔끔하게 읽힌다.
   if (audience === 'staff') {

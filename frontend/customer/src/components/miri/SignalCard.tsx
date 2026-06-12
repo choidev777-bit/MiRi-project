@@ -60,7 +60,7 @@ export function SignalCard({
   variant = 'default',
   empty = false,
   emptyText = '아직 살펴볼 신호가 없어요',
-  emptySub = '새로운 변화가 보이면 미리가 먼저 알려드릴게요.',
+  emptySub = '새로운 변화가 보이면 MiRi가 먼저 알려드릴게요.',
   stale = false,
   staleNote,
   consentMissing = false,

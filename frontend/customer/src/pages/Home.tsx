@@ -57,7 +57,7 @@ export default function Home() {
       <header className="pt-1">
         <div className="text-[14px] font-bold text-miri-primary">{greeting()}</div>
         <h1 className="miri-h1 mt-[2px]">{me ? `${me.store.owner} 사장님` : '사장님'}</h1>
-        <div className="mt-[3px] text-[13px] text-miri-muted">오늘 가게 흐름, 미리가 함께 보고 있어요</div>
+        <div className="mt-[3px] text-[13px] text-miri-muted">오늘 가게 흐름, MiRi가 함께 보고 있어요</div>
       </header>
 
       {/* 1) 오늘 매출 — 히어로. 탭하면 진단으로 (데모 .todaysale) */}

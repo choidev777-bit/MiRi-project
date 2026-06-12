@@ -75,7 +75,7 @@ export default function Complete() {
     <div className="flex flex-col gap-4">
       {/* 접수 히어로 — 데모 .done-hero / .done-check */}
       <div className="flex flex-col items-center gap-3.5 pb-1.5 pt-[18px] text-center">
-        <div className="grid h-16 w-16 place-items-center rounded-full border-2 border-miri-safe bg-miri-surface">
+        <div className="grid h-16 w-16 place-items-center rounded-full border-2 border-miri-primary-bank bg-miri-surface">
           <svg viewBox="0 0 24 24" className="h-[30px] w-[30px]" fill="none" aria-hidden="true">
             <path
               d="M5 12.5l4.2 4.2L19 7"
