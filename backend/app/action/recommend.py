@@ -45,6 +45,26 @@ _RECO_CACHE: dict[tuple[str, str], "Recommendation"] = {}
 def clear_reco_cache() -> None:
     _RECO_CACHE.clear()
 
+
+def reco_cache_items() -> list[dict]:
+    """캐시 → 직렬화 리스트(스냅샷 저장용). [{borrower_id, audience, reco}]."""
+    return [
+        {"borrower_id": k[0], "audience": k[1], "reco": v.model_dump()}
+        for k, v in _RECO_CACHE.items()
+    ]
+
+
+def prime_reco_cache(items: list[dict]) -> int:
+    """스냅샷 리스트 → 캐시 적재(부팅 로드용). 적재 건수 반환. 손상 엔트리는 건너뜀."""
+    n = 0
+    for it in items or []:
+        try:
+            _RECO_CACHE[(it["borrower_id"], it["audience"])] = Recommendation.model_validate(it["reco"])
+            n += 1
+        except Exception:  # noqa: BLE001 — 손상 엔트리는 라이브로 폴백(비치명)
+            continue
+    return n
+
 # ── 위기유형 → care 행동(관계·관리). 시스템아키텍처 careActions 대응. ──
 _CARE_BY_CRISIS: dict[str, tuple[str, str, str]] = {
     # crisis: (key, title, desc)
@@ -174,11 +194,14 @@ def _ground_prompt(candidates: list, ground: dict[str, str], crisis: list[str],
 
 
 async def _llm_enrich(cards: list[FinanceCard], candidates: list, rag, crisis: list[str],
-                      audience: str) -> tuple[list[FinanceCard], str | None]:
-    """LLM으로 순서·사유·요약 grounding. 실패/비후보 → 결정적 유지(degrade)."""
+                      audience: str, budget: float | None = None) -> tuple[list[FinanceCard], str | None, bool]:
+    """LLM으로 순서·사유·요약 grounding. 실패/비후보 → 결정적 유지(degrade).
+
+    반환 3번째(grounded): LLM이 유효 pick으로 실제 그라운딩했는지. False면 결정적 유지(=degrade)
+    이므로 호출부가 캐시를 건너뛴다(예산초과·0픽 결과를 영구 캐시해 근거가 안 나오는 것 방지)."""
     ground = rag.ground_texts([p.product_id for p in candidates[:6]]) if rag else {}
     prompt = _ground_prompt(candidates, ground, crisis, audience)
-    result = await asyncio.wait_for(_recommender.run(prompt), timeout=config.LLM_BUDGET_SECONDS)
+    result = await asyncio.wait_for(_recommender.run(prompt), timeout=budget or config.LLM_BUDGET_SECONDS)
     narration = result.output
 
     valid_ids = {p.product_id for p in candidates}
@@ -202,27 +225,30 @@ async def _llm_enrich(cards: list[FinanceCard], candidates: list, rag, crisis: l
         if len(enriched) >= _TOP_N:
             break
 
-    if not enriched:                              # LLM이 유효 pick 0 → 결정적 유지
-        return cards, None
+    if not enriched:                              # LLM이 유효 pick 0 → 결정적 유지(미그라운딩)
+        return cards, None, False
     enriched[0] = enriched[0].model_copy(update={"lead": True})
     for c in enriched[1:]:
         if c.lead:
             c.lead = False
-    return enriched, (narration.summary.strip() or None)
+    return enriched, (narration.summary.strip() or None), True
 
 
 # ── 진입점 ───────────────────────────────────────────────────────────
 async def recommend_for_borrower(
     score_service, products: list, borrower_id: str, *,
-    audience: str = "staff", rag=None,
+    audience: str = "staff", rag=None, budget: float | None = None, assessment=None,
 ) -> Recommendation:
-    """차주 1명 → 행동 추천(결정적 후보 + LLM grounding 사유). 항상 결정적으로 안전."""
-    if config.LLM_ENABLED:
-        cached = _RECO_CACHE.get((borrower_id, audience))
-        if cached is not None:
-            return cached
+    """차주 1명 → 행동 추천(결정적 후보 + LLM grounding 사유). 항상 결정적으로 안전.
 
-    assessment = mc.assess_borrower(score_service, borrower_id)
+    assessment가 주어지면 재계산하지 않는다(상세 엔드포인트의 1회 산출분 공유 → 중복 SHAP 제거)."""
+    # 캐시 히트 → 즉시 반환. LLM 활성 여부와 무관 — 사전계산 스냅샷은 키·네트워크 없이도 제공.
+    cached = _RECO_CACHE.get((borrower_id, audience))
+    if cached is not None:
+        return cached
+
+    if assessment is None:
+        assessment = mc.assess_borrower(score_service, borrower_id)
     if isinstance(assessment, mc.DataUnavailable):
         return Recommendation(borrower_id=borrower_id, available=False, audience=audience,
                               llm_enabled=config.LLM_ENABLED, reason=assessment.reason)
@@ -242,10 +268,12 @@ async def recommend_for_borrower(
     cards = _finance_cards(mr.visible, plan.fund_purpose, crisis)
     summary = _summary(assessment.triage, crisis, plan.is_fallback, len(cards))
 
-    # LLM grounding(키 있을 때만, 실패 무해).
+    # LLM grounding(키 있을 때만, 실패 무해). grounded=실제 그라운딩 성공 여부(캐시 판단용).
+    had_cards = bool(cards)
+    grounded = False
     if config.LLM_ENABLED and cards:
         try:
-            cards, llm_summary = await _llm_enrich(cards, mr.visible, rag, crisis, audience)
+            cards, llm_summary, grounded = await _llm_enrich(cards, mr.visible, rag, crisis, audience, budget=budget)
             if llm_summary:
                 summary = llm_summary
         except Exception as e:  # noqa: BLE001 — LLM 실패 → 결정적 카드·요약 유지(데모 안전)
@@ -264,7 +292,10 @@ async def recommend_for_borrower(
         finance=cards, blocked=blocked, care_actions=_care_actions(crisis),
         follow_ups=_follow_ups(mr.visible, crisis), summary=summary,
     )
-    if config.LLM_ENABLED:
+    # 캐시는 LLM 그라운딩 성공분만(예산초과·0픽 degrade는 캐시 금지 → 다음 클릭에서 재시도,
+    #   run_judge의 'not fallback만 캐시'와 대칭). 후보가 애초에 없으면 결정적 완결이라 캐시
+    #   (재호출해도 LLM 미발생). → 워밍 중 예산초과가 degraded 추천을 영구 고착시키지 않는다.
+    if config.LLM_ENABLED and (grounded or not had_cards):
         _RECO_CACHE[(borrower_id, audience)] = result
     return result
 

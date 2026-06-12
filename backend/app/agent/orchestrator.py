@@ -33,6 +33,8 @@ _COMMON_PROMPT = (
     "3) 도구 결과 available=false면 데이터 부족이다. 추측하지 말고 '데이터 확인 필요'로만 안내한다.\n"
     "4) crisis_fallback=true(위기유형 비어 있음)면 특정 위기를 단정하지 말고 fallback=true로 두고,\n"
     "   '일반 경영안정 점검 + 담당 직원 검토 권장'으로 마무리한다.\n"
+    "5) 차주를 지칭할 때 내부 식별자(B-...로 시작하는 차주 ID 등)를 본문에 절대 쓰지 마라.\n"
+    "   주어가 필요하면 '사장님'으로 칭한다.\n"
 )
 
 _STAFF_PROMPT = (
@@ -79,7 +81,6 @@ def build_tool_payload(assessment: "mc.RiskAssessment", audience: str) -> dict:
 
     payload: dict = {
         "available": True,
-        "borrower_id": assessment.borrower_id,
         "as_of_month": assessment.as_of_month,
         "crisis_type": assessment.crisis_type,
         "crisis_fallback": not assessment.crisis_type,

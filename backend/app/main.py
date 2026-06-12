@@ -42,12 +42,32 @@ logging.basicConfig(
 logger = logging.getLogger("miri.main")
 
 
+def _prewarm_targets(panel, anchor: str) -> list[str]:
+    """프리웜 대상 차주 id — '우선 케어'(C·D 등급 또는 delta≥임계) 위험 우선 정렬·앵커 제외·상한.
+
+    default 필터 'attn'이 먼저 보여주는(=상세 모달이 먼저 클릭되는) 집합을 미리 데운다.
+    score_12m 내림차순으로 위험 높은 차주를 먼저 → 데모 첫 클릭이 가장 빨리 준비된다.
+    """
+    rows: list[tuple[str, float]] = []
+    for bid, rec in panel.by_id.items():
+        if bid == anchor:                       # 앵커는 위에서 양 트랙으로 이미 데움
+            continue
+        triage = rec.get("triage")
+        delta = rec.get("delta", 0) or 0
+        if triage in config.PREWARM_GRADES or delta >= config.PREWARM_DELTA_MIN:
+            rows.append((bid, rec.get("score_12m", 0.0)))
+    rows.sort(key=lambda x: x[1], reverse=True)
+    return [bid for bid, _ in rows[: config.PREWARM_MAX]]
+
+
 async def _prewarm(app: FastAPI) -> None:
     """기동 직후 백그라운드 프리웜 — 화면 첫 진입을 즉시 응답시킨다(데모 스냅함).
 
       1) 포트폴리오 패널 선빌드(스레드 오프로드) → 첫 /borrowers 목록 즉시.
       2) LLM 활성 시 앵커 차주(박진철) 판단·추천을 staff/customer 양 트랙으로 미리 호출
          → 내러티브·추천 캐시 선적재 → 첫 상세 모달/고객 진단이 LLM 대기 없이 즉시.
+      3) '우선 케어'(C·D + 급변) 차주의 staff 판단·추천도 동시성 제한으로 데움 → 앵커 외
+         차주를 처음 열어도 콜드 LLM 대기(~13s) 없이 즉시(캐시 히트 ~1s).
     실패는 비치명(무시) — 패널은 첫 요청에서 lazy 빌드, LLM은 요청 시 예산 폴백으로 안전.
     """
     try:
@@ -56,23 +76,77 @@ async def _prewarm(app: FastAPI) -> None:
         svc = getattr(app.state, "score_service", None)
         if svc is None:
             return
-        app.state.portfolio_panel = await asyncio.to_thread(portfolio_batch.build_panel, svc)
-        if config.LLM_ENABLED and config.PREWARM_ANCHOR:
-            from app.action import recommend
-            from app.agent.runner import run_judge
+        panel = await asyncio.to_thread(portfolio_batch.build_panel, svc)
+        app.state.portfolio_panel = panel
 
-            anchor = config.ANCHOR_BORROWER
-            gov = getattr(app.state, "governance", None)
-            products = getattr(app.state, "products", None) or []
-            rag = getattr(app.state, "rag", None)
-            # staff·customer 판단·추천을 동시에 데워 캐시 선적재(순차 ~52s → 병렬 ~13s).
-            await asyncio.gather(
-                run_judge(svc, anchor, audience="staff", governance=gov),
-                run_judge(svc, anchor, audience="customer", governance=gov),
-                recommend.recommend_for_borrower(svc, products, anchor, audience="staff", rag=rag),
-                recommend.recommend_for_borrower(svc, products, anchor, audience="customer", rag=rag),
-            )
-        logger.info("프리웜 완료 — 패널 + 앵커(%s) 캐시 준비", config.ANCHOR_BORROWER)
+        # 사전계산 스냅샷이 있으면 즉시 로드 → 콜드 0(전 차주 웜·라이브 LLM 0). 라이브 워밍 생략.
+        snap = config.LLM_SNAPSHOT_PATH
+        if snap.exists():
+            import json
+            from app.action.recommend import prime_reco_cache
+            from app.agent.runner import prime_narration_cache
+            from app.assess_cache import prime_assess_cache
+
+            data = await asyncio.to_thread(lambda: json.loads(snap.read_text(encoding="utf-8")))
+            a = prime_assess_cache(data.get("assess", []))
+            n = prime_narration_cache(data.get("narration", []))
+            r = prime_reco_cache(data.get("reco", []))
+            app.state.prewarm_done = True
+            logger.info("프리웜 완료 — 스냅샷 로드(assess=%d · narration=%d · reco=%d) → 콜드 0 · 라이브 LLM·SHAP 0",
+                        a, n, r)
+            return
+
+        if not (config.LLM_ENABLED and config.PREWARM_ANCHOR):
+            logger.info("프리웜 완료 — 패널만 준비(LLM 비활성/프리웜 off)")
+            app.state.prewarm_done = True
+            return
+
+        from app.action import recommend
+        from app.agent.runner import run_judge
+
+        anchor = config.ANCHOR_BORROWER
+        gov = getattr(app.state, "governance", None)
+        products = getattr(app.state, "products", None) or []
+        rag = getattr(app.state, "rag", None)
+
+        # ① 앵커: staff·customer 판단·추천을 동시에 데워 캐시 선적재(순차 ~52s → 병렬 ~13s).
+        await asyncio.gather(
+            run_judge(svc, anchor, audience="staff", governance=gov),
+            run_judge(svc, anchor, audience="customer", governance=gov),
+            recommend.recommend_for_borrower(svc, products, anchor, audience="staff", rag=rag),
+            recommend.recommend_for_borrower(svc, products, anchor, audience="customer", rag=rag),
+        )
+
+        # 디바운스 — 광역 워밍을 잠깐 늦춘다. --reload 저장 폭주 시 이 sleep 도중 프로세스 재시작이
+        #   프리웜 태스크를 취소(lifespan finally의 task.cancel) → 저장마다 40명 재워밍을 막는다.
+        #   데모(1회 부팅)엔 사실상 무영향(광역 워밍은 어차피 수십 초~분 단위).
+        if config.PREWARM_DELAY > 0:
+            await asyncio.sleep(config.PREWARM_DELAY)
+
+        # ② 우선 케어 차주: staff 트랙(상세 모달용)만, 동시성 제한으로 순차 가까이 데움.
+        #    차주당 판단·추천 2콜이 병렬 → 동시 in-flight = PREWARM_CONCURRENCY × 2.
+        targets = _prewarm_targets(panel, anchor)
+        if targets:
+            sem = asyncio.Semaphore(max(1, config.PREWARM_CONCURRENCY))
+
+            async def warm_one(bid: str) -> None:
+                async with sem:
+                    try:
+                        await asyncio.gather(
+                            run_judge(svc, bid, audience="staff", governance=gov),
+                            recommend.recommend_for_borrower(svc, products, bid, audience="staff", rag=rag),
+                        )
+                    except asyncio.CancelledError:
+                        raise
+                    except Exception as e:  # noqa: BLE001 — 차주 1명 실패는 비치명(요청 시 예산 폴백)
+                        logger.warning("프리웜 차주 실패(무해) %s: %s", bid, e)
+
+            logger.info("프리웜 — 우선케어 %d명 시작(동시 %d)", len(targets), config.PREWARM_CONCURRENCY)
+            await asyncio.gather(*(warm_one(b) for b in targets))
+
+        app.state.prewarm_done = True
+        logger.info("프리웜 완료 — 패널 + 앵커(%s) + 우선케어 %d명 캐시 준비",
+                    config.ANCHOR_BORROWER, len(targets))
     except asyncio.CancelledError:
         raise
     except Exception as e:  # noqa: BLE001 — 프리웜 실패는 비치명(lazy 빌드·예산 폴백으로 안전)
@@ -98,7 +172,8 @@ async def lifespan(app: FastAPI):
         config.ANCHOR_MONTH, len(app.state.products), app.state.rag.backend_name,
         app.state.governance.enforce,
     )
-    # 6) 프리웜(논블로킹) — 패널·앵커 캐시 선적재. 기동을 막지 않는다.
+    # 6) 프리웜(논블로킹) — 패널·앵커·우선케어 캐시 선적재. 기동을 막지 않는다.
+    app.state.prewarm_done = False
     app.state.prewarm_task = asyncio.create_task(_prewarm(app))
     yield
     task = getattr(app.state, "prewarm_task", None)
@@ -156,6 +231,9 @@ def health():
         "anchor_month": config.ANCHOR_MONTH,
         "artifacts_dir": str(config.ARTIFACTS_DIR),
         "db_path": str(config.DB_PATH),
+        # 프리웜 완료 여부 — 데모 운영자가 '캐시 준비됨(우선케어 즉시)'을 확인하는 신호.
+        #   False 동안 안 데워진 차주를 처음 열면 콜드(~13s) — 완료 후 시연 권장.
+        "prewarm_done": getattr(app.state, "prewarm_done", False),
     }
 
 

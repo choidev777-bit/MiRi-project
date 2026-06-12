@@ -20,10 +20,15 @@ def _seed_db(tmp_path_factory):
 
     db = tmp_path_factory.mktemp("miri_db") / "test.db"
     original = config.DB_PATH
+    original_snap = config.LLM_SNAPSHOT_PATH
     config.DB_PATH = db
+    # 사전계산 스냅샷을 부재 경로로 돌려 lifespan이 로드하지 않게 한다 → 캐시 비움·결정적 경로
+    # 강제(작업 폴더에 생성된 llm_cache_snapshot.json이 테스트를 오염시키지 않도록).
+    config.LLM_SNAPSHOT_PATH = db.parent / "no_snapshot.json"
     seed_all(str(db))           # init_db(스키마, model_runs 포함) + 더미데이터 적재
     yield db
     config.DB_PATH = original
+    config.LLM_SNAPSHOT_PATH = original_snap
 
 
 @pytest.fixture(autouse=True)

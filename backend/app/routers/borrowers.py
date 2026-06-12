@@ -27,6 +27,8 @@ from app.adapters.schemas_screen import (
 from app.agent.runner import run_judge
 from app.db.database import get_connection
 from app.governance import guard_and_audit
+from app import assess_cache
+from app import config
 from app import miri_credit_bridge as mc
 
 router = APIRouter(prefix="/api/staff", tags=["staff-borrowers"])
@@ -106,17 +108,21 @@ async def get_borrower_detail(borrower_id: str, request: Request):
                         action="view_detail", related_screen="E3", default_role="rm",
                         data_used="차주 프로필, 시계열 피처, 추천상품")
 
-    assessment = mc.assess_borrower(svc, borrower_id)
+    # 평가(점수·SHAP)는 캐시 우선 — 스냅샷 prime 시 SHAP 라이브 0 → 모달 ~200ms. 미스는 즉석 계산.
+    assessment = assess_cache.get(svc, borrower_id)
     if isinstance(assessment, mc.DataUnavailable):
         raise HTTPException(status_code=404, detail=f"차주 평가 불가: {assessment.reason}")
 
     products = getattr(request.app.state, "products", None) or []
     rag = getattr(request.app.state, "rag", None)
-    # 판단(LLM 서술)·행동(LLM grounding)을 동시 실행 — 콜드 지연 ~절반(순차 26s → 병렬 13s).
-    # 각 호출은 내부적으로 (borrower_id,audience) 캐시·예산 폴백을 가져 데모 반복은 즉시 응답.
+    # 판단(LLM 서술)·행동(LLM grounding)을 동시 실행. 사전계산 스냅샷이 로드돼 있으면 둘 다
+    # 캐시 히트라 LLM 없이 즉시(~1.4s). 미스(스냅샷 밖)면 DETAIL_LLM_DEADLINE 안에 LLM이
+    # 안 끝날 때 결정적 서술로 즉시 응답 → 모달이 항상 3초 천장 안에 뜬다.
+    deadline = config.DETAIL_LLM_DEADLINE
     judge, reco = await asyncio.gather(
-        run_judge(svc, borrower_id, audience="staff", governance=gov),
-        recommend.recommend_for_borrower(svc, products, borrower_id, audience="staff", rag=rag),
+        run_judge(svc, borrower_id, audience="staff", governance=gov, budget=deadline, assessment=assessment),
+        recommend.recommend_for_borrower(svc, products, borrower_id, audience="staff", rag=rag,
+                                         budget=deadline, assessment=assessment),
     )
     feature_row = borrower_row(svc, borrower_id)
 

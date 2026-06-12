@@ -104,6 +104,34 @@ ANCHOR_BORROWER = os.getenv("MIRI_ANCHOR_BORROWER", "B-HERO-001")
 #   앵커 프리웜 토글 — 기동 직후 백그라운드로 앵커 LLM을 미리 호출(데모 첫 진입 즉시). dev에서
 #   매 재기동 LLM 호출이 부담되면 MIRI_PREWARM=0으로 끈다(끄면 첫 진입만 느리고 이후 캐시).
 PREWARM_ANCHOR = os.getenv("MIRI_PREWARM", "1") not in {"0", "false", "False"}
+#   프리웜 확장 — 앵커뿐 아니라 '우선 케어' 차주(기본 C·D 등급 + 급변 delta≥임계)의 staff
+#   판단·추천 캐시를 기동 직후 미리 데운다 → 상세 모달 첫 진입의 콜드 LLM 대기(~13s)를 제거.
+#   default 필터 'attn'이 먼저 보여주는(=먼저 클릭되는) 집합과 정합. 동시성·상한으로 LLM
+#   호출 폭주(rate limit·비용)를 막는다. MIRI_PREWARM_MAX=0이면 앵커만 데움(기존 동작).
+PREWARM_GRADES = {
+    g.strip().upper()
+    for g in os.getenv("MIRI_PREWARM_GRADES", "C,D").split(",")
+    if g.strip()
+}
+PREWARM_DELTA_MIN = int(os.getenv("MIRI_PREWARM_DELTA_MIN", "6"))     # 급변 차주도 데움(isAttn 정합)
+PREWARM_CONCURRENCY = int(os.getenv("MIRI_PREWARM_CONCURRENCY", "3")) # 동시 차주 수(차주당 LLM 2콜)
+PREWARM_MAX = int(os.getenv("MIRI_PREWARM_MAX", "40"))               # 프리웜 차주 상한(비용 바운드)
+#   광역 워밍 디바운스(초) — C·D 차주 워밍 시작을 이만큼 늦춘다. uvicorn --reload 개발 중 저장이
+#   잦으면 이 sleep 도중 프로세스 재시작이 워밍 태스크를 취소 → 저장마다 40명을 재워밍하지 않는다
+#   (개발 토큰/레이트리밋 보호). 데모는 1회 부팅이라 무영향. 0이면 디바운스 없음.
+PREWARM_DELAY = float(os.getenv("MIRI_PREWARM_DELAY", "4"))
+
+# ── LLM 캐시 스냅샷 (사전계산·영속) — 콜드 제거, 3초 천장 ────────────────
+#   app.precompute가 전 차주 판단·추천 LLM 결과를 1회 생성해 이 파일에 저장한다. 부팅 시 main이
+#   캐시에 즉시 로드 → 첫 순간부터 모든 차주가 웜(~1.4s)이고 데모 중 라이브 LLM 호출 0건
+#   (키·네트워크 장애에도 안전). 파일이 없으면 기존 라이브 프리웜(앵커+C·D)으로 폴백.
+LLM_SNAPSHOT_PATH = Path(os.getenv("MIRI_LLM_SNAPSHOT", str(BACKEND_DIR / "llm_cache_snapshot.json")))
+#   precompute 동시성(차주-트랙 단위 · 각 judge+reco 2콜 병렬). 레이트리밋 보호.
+PRECOMPUTE_CONCURRENCY = int(os.getenv("MIRI_PRECOMPUTE_CONCURRENCY", "4"))
+#   상세 모달 라이브 LLM 데드라인(초) — 캐시 미스 시 이 시간 안에 LLM이 안 끝나면 결정적 서술로
+#   즉시 응답해 3초 천장을 보장한다(오버헤드 ~1.4s + 데드라인 → 총 <3s). 스냅샷이 완비되면
+#   전 차주 캐시 히트라 미발동(순수 안전망). 본선 실시간이면 올려도 됨.
+DETAIL_LLM_DEADLINE = float(os.getenv("MIRI_DETAIL_DEADLINE", "1.0"))
 
 # ── RAG (STAGE 2 · 행동) ──────────────────────────────────────────────
 #   임베딩 백엔드(RAG구현 문서 §3 결정 = 로컬 bge-m3, 단 LLM_ENABLED와 같은 'degrade'

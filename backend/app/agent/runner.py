@@ -31,6 +31,26 @@ def clear_narration_cache() -> None:
     _NARRATION_CACHE.clear()
 
 
+def narration_cache_items() -> list[dict]:
+    """캐시 → 직렬화 리스트(스냅샷 저장용). [{borrower_id, audience, narration}]."""
+    return [
+        {"borrower_id": k[0], "audience": k[1], "narration": v.model_dump()}
+        for k, v in _NARRATION_CACHE.items()
+    ]
+
+
+def prime_narration_cache(items: list[dict]) -> int:
+    """스냅샷 리스트 → 캐시 적재(부팅 로드용). 적재 건수 반환. 손상 엔트리는 건너뜀."""
+    n = 0
+    for it in items or []:
+        try:
+            _NARRATION_CACHE[(it["borrower_id"], it["audience"])] = JudgeNarration.model_validate(it["narration"])
+            n += 1
+        except Exception:  # noqa: BLE001 — 손상 엔트리는 라이브로 폴백(비치명)
+            continue
+    return n
+
+
 async def run_judge(
     score_service,
     borrower_id: str,
@@ -38,12 +58,17 @@ async def run_judge(
     audience: str = "staff",
     question: str | None = None,
     governance=None,
+    budget: float | None = None,
+    assessment=None,
 ) -> JudgeResponse:
     """차주 1명 판단(실시간 단건). LLM 가용성에 무관하게 결정적 결과는 항상 반환.
 
     governance(STAGE 6)는 MiriDeps 슬롯을 채워 오케스트레이터 도구가 동의·감사를 참조할 수
-    있게 한다(접근 게이트 자체는 라우터가 이미 통과시킴)."""
-    assessment = mc.assess_borrower(score_service, borrower_id)
+    있게 한다(접근 게이트 자체는 라우터가 이미 통과시킴).
+    assessment가 주어지면 재계산하지 않는다 — 상세 엔드포인트가 1회 산출분(SHAP)을 공유해
+    중복 평가를 없앤다(요청당 SHAP 1회 → 응답 지연 단축)."""
+    if assessment is None:
+        assessment = mc.assess_borrower(score_service, borrower_id)
     if isinstance(assessment, mc.DataUnavailable):
         return JudgeResponse(
             borrower_id=borrower_id,
@@ -57,7 +82,18 @@ async def run_judge(
 
     visible = _visible_assessment(assessment, audience)
 
-    # LLM 비활성 → 결정적 폴백 서술(오프라인 데모 안전).
+    # 캐시 히트(질문 없는 호출) → 즉시 반환. LLM 활성 여부와 무관 — 사전계산 스냅샷이 로드돼
+    # 있으면 키·네트워크 없이도 풀텍스트를 즉시 제공(데모 무대 안전, 콜드 0).
+    cache_key = (borrower_id, audience)
+    if question is None:
+        cached = _NARRATION_CACHE.get(cache_key)
+        if cached is not None:
+            return JudgeResponse(
+                borrower_id=borrower_id, available=True, audience=audience,
+                llm_enabled=config.LLM_ENABLED, assessment=visible, narration=cached,
+            )
+
+    # LLM 비활성(키 없음·스냅샷 미스) → 결정적 폴백 서술(오프라인 데모 안전).
     if not config.LLM_ENABLED:
         return JudgeResponse(
             borrower_id=borrower_id,
@@ -68,23 +104,13 @@ async def run_judge(
             narration=_deterministic_narration(assessment, audience),
         )
 
-    # 캐시 히트(질문 없는 페이지 로드 호출) → LLM 건너뛰고 즉시 반환.
-    cache_key = (borrower_id, audience)
-    if question is None:
-        cached = _NARRATION_CACHE.get(cache_key)
-        if cached is not None:
-            return JudgeResponse(
-                borrower_id=borrower_id, available=True, audience=audience,
-                llm_enabled=True, assessment=visible, narration=cached,
-            )
-
     deps = MiriDeps(score_service=score_service, audience=audience, assessment=assessment,
                     governance=governance)
     try:
-        # 예산 초과(LLM 지연)면 결정적 폴백으로 강등 — 화면 무한대기 방지.
+        # 예산/데드라인 초과(LLM 지연)면 결정적 폴백으로 강등 — 화면 무한대기 방지·3초 천장.
         result = await asyncio.wait_for(
             orchestrator.run(_build_prompt(borrower_id, audience, question), deps=deps),
-            timeout=config.LLM_BUDGET_SECONDS,
+            timeout=budget or config.LLM_BUDGET_SECONDS,
         )
         narration = result.output
         if question is None and not narration.fallback:
@@ -129,6 +155,14 @@ def _risk_labels(assessment: "mc.RiskAssessment", limit: int = 3) -> list[str]:
         if len(out) >= limit:
             break
     return out
+
+
+def deterministic_narration_for(assessment: "mc.RiskAssessment", audience: str) -> JudgeNarration:
+    """공개 래퍼 — 스냅샷 보강용 결정적 서술(위기 없는 안정 차주). LLM 미사용.
+
+    precompute가 위기유형이 없어 LLM이 폴백 처리한(=캐시 안 된) 차주의 narration을 결정적
+    서술로 채워 전 차주를 캐시 히트로 만든다 → 런타임 콜드/라이브 LLM 0."""
+    return _deterministic_narration(assessment, audience)
 
 
 def _deterministic_narration(assessment: "mc.RiskAssessment", audience: str) -> JudgeNarration:
