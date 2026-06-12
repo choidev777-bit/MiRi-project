@@ -344,7 +344,7 @@ function RecordItem({ rec, selected, onSelect }: { rec: PrepRecord; selected: bo
         (selected ? 'border-miri-primary' : 'border-miri-hairline hover:border-miri-hairline-strong') +
         (rec.status === 'done' ? ' opacity-70' : '')
       }
-      style={selected ? { boxShadow: 'inset 3px 0 0 var(--miri-primary), 0 0 0 1px var(--miri-primary)' } : undefined}
+      style={selected ? { boxShadow: '0 0 0 1px var(--miri-primary)' } : undefined}
       aria-current={selected || undefined}
       onClick={onSelect}
     >

@@ -204,17 +204,20 @@ export default function Care() {
     return m
   }, [requests.data])
 
-  // 상담 신청 인박스 페이지네이션 — 페이지당 6건, 접힘 3건(더보기로 6건), 6건 초과 시 페이지 이동
+  // 상담 신청 인박스 — 처음엔 첫 3건만 + 더보기 버튼(페이저 없음).
+  // 더보기를 누르면 '페이지 모드'로 전환: 6건/페이지 + 하단 페이저(번호+화살표).
   const REQ_PAGE_SIZE = 6
   const REQ_COLLAPSED = 3
   const reqTotalPages = Math.max(1, Math.ceil(reqList.length / REQ_PAGE_SIZE))
   const reqPageSafe = Math.min(reqPage, reqTotalPages - 1)
   const reqPageItems = reqList.slice(reqPageSafe * REQ_PAGE_SIZE, reqPageSafe * REQ_PAGE_SIZE + REQ_PAGE_SIZE)
-  const reqVisible = reqExpanded ? reqPageItems : reqPageItems.slice(0, REQ_COLLAPSED)
-  const reqShowMore = !reqExpanded && reqPageItems.length > REQ_COLLAPSED
+  // 접힘: 전체 중 첫 3건만 / 펼침(페이지 모드): 현재 페이지(최대 6건)
+  const reqVisible = reqExpanded ? reqPageItems : reqList.slice(0, REQ_COLLAPSED)
+  const reqHidden = reqList.length - REQ_COLLAPSED // 더보기 +N = 전체 숨김 수
+  const reqShowMore = !reqExpanded && reqHidden > 0
+  const reqShowPager = reqExpanded && reqTotalPages > 1 // 페이저는 더보기 이후에만
   const goReqPage = (n: number) => {
     setReqPage(Math.max(0, Math.min(n, reqTotalPages - 1)))
-    setReqExpanded(false)
   }
 
   // ── 토스트 · 상태 변경 ─────────────────────────────────────
@@ -498,13 +501,13 @@ export default function Care() {
                   onClick={() => setReqExpanded(true)}
                   style={{ display: 'inline-flex', alignItems: 'center', gap: '6px', fontFamily: 'var(--font-ui)', cursor: 'pointer', border: '1px solid var(--miri-hairline-strong)', background: 'var(--miri-surface)', color: 'var(--miri-ink-soft)', padding: '8px 16px', borderRadius: 'var(--radius-pill)', fontSize: '12.5px', fontWeight: 700 }}
                 >
-                  더보기 <span style={{ color: 'var(--miri-muted)', fontWeight: 600 }}>+{reqPageItems.length - REQ_COLLAPSED}</span>
+                  더보기 <span style={{ color: 'var(--miri-muted)', fontWeight: 600 }}>+{reqHidden}</span>
                   <svg aria-hidden="true" viewBox="0 0 24 24" width="14" height="14" fill="none" stroke="currentColor" strokeWidth="2.4" strokeLinecap="round" strokeLinejoin="round"><path d="M6 9l6 6 6-6" /></svg>
                 </button>
               </div>
             )}
 
-            {reqTotalPages > 1 && (
+            {reqShowPager && (
               <div style={{ display: 'flex', alignItems: 'center', justifyContent: 'center', gap: '4px', marginTop: '14px', paddingTop: '14px', borderTop: '1px solid var(--miri-hairline)' }}>
                 <button
                   type="button"
