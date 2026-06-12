@@ -413,6 +413,11 @@ export const APP_REQUESTS: AppRequest[] = [
   { borrowerId: 'seo', at: '오늘 09:03', topic: '중도상환 수수료 문의', msg: '중도상환 시 수수료가 어떻게 되는지 문의드립니다.' },
   { borrowerId: 'haeng', at: '오늘 08:12', topic: '상환 유예 문의', msg: '원금 상환 유예와 연체 이자 관련해서 문의드려요.' },
   { borrowerId: 'min', at: '어제 18:40', topic: '대환 대출 문의', msg: '지금 대출을 다른 상품으로 갈아탈 수 있을까요?' },
+  { borrowerId: 'baram', at: '오늘 10:05', topic: '운영자금 지원 문의', msg: '재료비가 올라서 운영자금 지원을 받을 수 있는지 궁금해요.' },
+  { borrowerId: 'narae', at: '오늘 08:47', topic: '상환액 조정 문의', msg: '겨울철 매출이 줄어서 월 상환액을 조금 줄일 수 있을까요?' },
+  { borrowerId: 'doori', at: '어제 17:22', topic: '카드 정산 지연 문의', msg: '카드 정산이 늦어져서 자금이 잠깐 막혔는데 방법이 있을까요?' },
+  { borrowerId: 'hanbit', at: '어제 14:10', topic: '금리 인하 요구 문의', msg: '거래 실적이 늘었는데 금리 인하를 신청할 수 있나요?' },
+  { borrowerId: 'jang', at: '어제 11:35', topic: '상환일 변경 문의', msg: '급여일이 바뀌어서 매월 상환일을 옮기고 싶습니다.' },
 ]
 
 // ---- 상담 준비 완료 기록 — 최초 1회 시드 (저장소 관리는 api/staff.ts) ----
