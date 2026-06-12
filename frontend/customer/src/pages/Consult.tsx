@@ -91,16 +91,8 @@ export default function Consult() {
 
   return (
     <div className="flex flex-col gap-4">
-      {/* 타이틀 행 — 데모 appbar.titlerow (뒤로 = 맞춤 지원) */}
+      {/* 타이틀 행 — 상담 탭 독립 진입점이라 뒤로가기 없음 */}
       <div className="flex items-center gap-2">
-        <button
-          type="button"
-          aria-label="뒤로"
-          onClick={() => navigate('/support')}
-          className="miri-focusable rounded-md pr-1 text-[22px] leading-none text-miri-ink"
-        >
-          ‹
-        </button>
         <div className="min-w-0">
           <h1 className="text-[21px] font-bold tracking-[-0.02em] text-miri-ink">상담 신청</h1>
           <div className="mt-0.5 text-[13px] text-miri-muted">필요한 도움을 선택해 주세요</div>

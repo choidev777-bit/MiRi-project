@@ -49,6 +49,14 @@ export default function AiSheet({ open, onClose, context }: AiSheetProps) {
     if (open) endRef.current?.scrollIntoView({ block: 'nearest' })
   }, [open, chat])
 
+  // 창을 닫으면 대화 내역·입력을 초기화 — 다시 열면 처음부터 시작한다.
+  React.useEffect(() => {
+    if (!open) {
+      setChat([])
+      setInput('')
+    }
+  }, [open])
+
   const ask = (question: string) => {
     const q = question.trim()
     if (!q || busy) return
@@ -139,8 +147,9 @@ export default function AiSheet({ open, onClose, context }: AiSheetProps) {
         </form>
       }
     >
-      {/* 컨텍스트별 추천 질문 — 데모 .qbtn. 대화 시작 전(chat 비었을 때)에만 노출. */}
-      {chat.length === 0 ? (
+      {/* 추천 질문 — 대화 시작 전(chat 비었음)이고 입력 중이 아닐 때만 노출.
+          입력란에 글자를 치면 숨기고, 비우면 다시 보인다. */}
+      {chat.length === 0 && !input.trim() && (
         <>
           <div className="text-xs text-miri-muted">이런 걸 물어볼 수 있어요</div>
           <div className="flex flex-col gap-2">
@@ -157,7 +166,8 @@ export default function AiSheet({ open, onClose, context }: AiSheetProps) {
             ))}
           </div>
         </>
-      ) : (
+      )}
+      {chat.length > 0 && (
         // 대화 중에는 추천 질문 대신 '대화 지우기' — 비우면 다시 추천 질문이 보인다.
         <div className="flex justify-end">
           <button
