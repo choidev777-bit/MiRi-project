@@ -98,21 +98,36 @@ export default function AiSheet({ open, onClose, context }: AiSheetProps) {
     <BottomSheet
       open={open}
       onClose={onClose}
+      style={{ height: '60%' }}
       title={
-        <span className="flex items-center gap-2.5">
-          {/* 미리 워치풀 닷 아바타 — 데모 .shead .av (FAB ✦ 마크와 동일 계열) */}
+        <span className="flex w-full items-center gap-2.5">
+          {/* MiRi 워치풀 닷 아바타 */}
           <span
             aria-hidden="true"
             className="grid h-[30px] w-[30px] flex-none place-items-center rounded-full bg-miri-primary-bank"
           >
             <span className="block h-[11px] w-[11px] rounded-full bg-miri-on-dark" />
           </span>
-          <span className="min-w-0">
+          <span className="min-w-0 flex-1">
             <span className="block text-[15px] font-bold text-miri-ink">MiRi 도우미</span>
-            <span className="block text-xs font-normal text-miri-muted">
+            <span className="block truncate text-xs font-normal text-miri-muted">
               사장님 상황을 함께 보고 답해요
             </span>
           </span>
+          {/* 대화 지우기 — 헤더 우측에 고정(채팅 스크롤과 분리, 글씨 안 가림). 누르면 chat·입력 초기화. */}
+          {chat.length > 0 && (
+            <button
+              type="button"
+              disabled={busy}
+              onClick={() => {
+                setChat([])
+                setInput('')
+              }}
+              className="miri-focusable flex-none whitespace-nowrap rounded-md px-2 py-1 text-xs font-semibold text-miri-primary disabled:opacity-50"
+            >
+              대화 지우기
+            </button>
+          )}
         </span>
       }
       footer={
@@ -166,19 +181,6 @@ export default function AiSheet({ open, onClose, context }: AiSheetProps) {
             ))}
           </div>
         </>
-      )}
-      {chat.length > 0 && (
-        // 대화 중에는 추천 질문 대신 '대화 지우기' — 비우면 다시 추천 질문이 보인다.
-        <div className="flex justify-end">
-          <button
-            type="button"
-            disabled={busy}
-            onClick={() => setChat([])}
-            className="miri-focusable text-xs font-semibold text-miri-primary disabled:opacity-50"
-          >
-            대화 지우기
-          </button>
-        </div>
       )}
 
       {/* 대화 누적 — 데모 .ans 답변 카드 */}
