@@ -335,7 +335,7 @@ function RecordDetail({
 }
 
 // ── 좌측 리스트 항목 ────────────────────────────────────────
-function RecordItem({ rec, selected, onSelect }: { rec: PrepRecord; selected: boolean; onSelect: () => void }) {
+function RecordItem({ rec, selected, onSelect, compact = false }: { rec: PrepRecord; selected: boolean; onSelect: () => void; compact?: boolean }) {
   return (
     <button
       type="button"
@@ -353,15 +353,19 @@ function RecordItem({ rec, selected, onSelect }: { rec: PrepRecord; selected: bo
         <span className="truncate text-[14.5px] font-bold text-miri-ink">{rec.name}</span>
       </span>
       <PrepStatusBadge status={rec.status} />
-      <span className="truncate text-xs text-miri-muted">
-        {rec.owner} 사장님 · {rec.region} · {rec.biz}
-      </span>
-      <span className="flex items-center justify-between gap-2">
-        <span className="text-[11.5px] font-semibold whitespace-nowrap text-miri-ink-soft">
-          금융 {rec.finance.length} · 케어 {rec.actions.length}
-        </span>
-        <span className="text-[11px] whitespace-nowrap text-miri-muted">{relTime(rec.completedAt)}</span>
-      </span>
+      {!compact && (
+        <>
+          <span className="truncate text-xs text-miri-muted">
+            {rec.owner} 사장님 · {rec.region} · {rec.biz}
+          </span>
+          <span className="flex items-center justify-between gap-2">
+            <span className="text-[11.5px] font-semibold whitespace-nowrap text-miri-ink-soft">
+              금융 {rec.finance.length} · 케어 {rec.actions.length}
+            </span>
+            <span className="text-[11px] whitespace-nowrap text-miri-muted">{relTime(rec.completedAt)}</span>
+          </span>
+        </>
+      )}
     </button>
   )
 }
@@ -374,6 +378,7 @@ export default function Record() {
   // 낙관적 패치 오버레이 — 원본(data)은 그대로 두고 화면 상태만 즉시 갱신
   const [patches, setPatches] = useState<Record<string, Partial<PrepRecord>>>({})
   const [open, setOpen] = useState<Record<PrepStatus, boolean>>({ ready: true, done: true })
+  const [listExpanded, setListExpanded] = useState(true)
 
   const records = useMemo(
     () => (data ? data.items.map((r) => (patches[r.id] ? { ...r, ...patches[r.id] } : r)) : null),
@@ -430,7 +435,7 @@ export default function Record() {
           </Button>
         </div>
       ) : (
-        <div className="grid items-start gap-5 lg:grid-cols-[312px_1fr]">
+        <div className={'grid items-start gap-5 ' + (listExpanded ? 'lg:grid-cols-[312px_1fr]' : 'lg:grid-cols-[190px_1fr]')}>
           {/* 좌측 — 고객 리스트 (대기/완료 그룹, 접기/펼치기) */}
           <aside className="flex flex-col gap-3 lg:sticky lg:top-5">
             <div className="flex items-center justify-between gap-2.5">
@@ -440,6 +445,17 @@ export default function Record() {
                   {ready.length}건 대기{doneList.length ? ` · 완료 ${doneList.length}` : ''}
                 </em>
               </span>
+              <button
+                type="button"
+                className="miri-focusable grid size-[26px] flex-none place-items-center rounded-sm border border-miri-hairline-strong bg-miri-surface text-miri-ink-soft transition-colors hover:text-miri-primary"
+                aria-label={listExpanded ? '고객 리스트 접기' : '고객 리스트 펼치기'}
+                aria-expanded={listExpanded}
+                onClick={() => setListExpanded((v) => !v)}
+              >
+                <svg viewBox="0 0 24 24" width="15" height="15" fill="none" stroke="currentColor" strokeWidth="2.2" strokeLinecap="round" strokeLinejoin="round">
+                  <path d={listExpanded ? 'M15 6l-6 6 6 6' : 'M9 6l6 6-6 6'} />
+                </svg>
+              </button>
             </div>
             {groups.map((g) => (
               <section key={g.key}>
@@ -477,7 +493,7 @@ export default function Record() {
                   (g.items.length ? (
                     <div className="mt-2 flex flex-col gap-2.5">
                       {g.items.map((r) => (
-                        <RecordItem key={r.id} rec={r} selected={r.id === id} onSelect={() => navigate(`/record/${r.id}`)} />
+                        <RecordItem key={r.id} rec={r} selected={r.id === id} compact={!listExpanded} onSelect={() => navigate(`/record/${r.id}`)} />
                       ))}
                     </div>
                   ) : (
