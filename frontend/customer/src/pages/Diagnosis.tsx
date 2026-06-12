@@ -86,7 +86,7 @@ export default function Diagnosis() {
           <svg viewBox="0 0 24 24" width="14" height="14" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true">
             <path d="M4 5h16M4 12h16M4 19h10" />
           </svg>
-          미리 컨설팅 리포트 · 2026.06.11
+          MiRi 컨설팅 리포트 · 2026.06.11
         </div>
         <div className="mt-[10px] flex flex-wrap items-center gap-2">
           <SignalBadge state={badgeState} audience="customer" />
@@ -100,6 +100,28 @@ export default function Diagnosis() {
         </p>
       </section>
 
+      {/* MiRi 분석 (구 '왜 이렇게 봤는지') — 근거 카드 + 근거/분석 범위 칩 */}
+      <section className="rounded-xl border border-miri-hairline bg-miri-surface p-[18px]">
+        <div className="mb-3 text-[15px] font-bold tracking-[-0.01em] text-miri-ink">MiRi 분석</div>
+        <div className="flex flex-col">
+          {data.why.map((w, i) => (
+            <div key={w.tag} className={cn('flex items-baseline gap-3 py-3', i === 0 ? 'pt-0' : 'border-t border-miri-hairline')}>
+              <span className="w-[52px] flex-none text-xs font-bold tracking-[-0.01em] text-miri-primary">{w.tag}</span>
+              <div className="min-w-0">
+                <div className="text-[15px] font-bold leading-[21px] tracking-[-0.02em] text-miri-ink">{w.lead}</div>
+                <div className="mt-[3px] text-[13px] leading-[19px] text-miri-muted" style={{ textWrap: 'pretty' }}>
+                  {w.detail}
+                </div>
+              </div>
+            </div>
+          ))}
+        </div>
+        <div className="flex flex-wrap gap-[6px] border-t border-miri-hairline pt-[13px]">
+          <EvidenceChip kind="evidence">{data.whyFoot.evidence}</EvidenceChip>
+          <EvidenceChip kind="consent">{data.whyFoot.scope}</EvidenceChip>
+        </div>
+      </section>
+
       {/* 최근 6개월 매출 추이 */}
       <section className="rounded-xl border border-miri-hairline bg-miri-surface p-[18px]">
         <div className="mb-3 flex items-baseline justify-between gap-[10px]">
@@ -107,29 +129,6 @@ export default function Diagnosis() {
           <span className="whitespace-nowrap text-xs text-miri-muted">단위 · {data.salesUnit}</span>
         </div>
         <Sales6Chart data={data.sales6} />
-      </section>
-
-      {/* 주변 상권 한눈에 보기 */}
-      <section className="rounded-xl border border-miri-hairline bg-miri-surface p-[18px]">
-        <div className="mb-3 flex items-baseline justify-between gap-[10px]">
-          <span className="text-[15px] font-bold tracking-[-0.01em] text-miri-ink">주변 상권 한눈에 보기</span>
-          <span className="whitespace-nowrap text-xs text-miri-muted">{data.areaScope}</span>
-        </div>
-        <HoodMap />
-        <div className="mt-3 flex flex-wrap gap-x-4 gap-y-[10px]">
-          <span className="inline-flex items-center gap-[6px] text-xs text-miri-ink-soft">
-            <i className="h-[10px] w-[10px] flex-none rounded-full bg-miri-primary" aria-hidden="true" />내 매장
-          </span>
-          <span className="inline-flex items-center gap-[6px] text-xs text-miri-ink-soft">
-            <i className="h-[10px] w-[10px] flex-none rounded-full bg-miri-on-dark-soft" aria-hidden="true" />주변 같은 업종
-          </span>
-          <span className="inline-flex items-center gap-[6px] text-xs text-miri-ink-soft">
-            <i className="h-[10px] w-[10px] flex-none rounded-full bg-miri-caution" aria-hidden="true" />유동인구 밀집
-          </span>
-        </div>
-        <p className="mt-[10px] text-[12.5px] text-miri-muted" style={{ textWrap: 'pretty' }}>
-          주변 한식 매장과 유동인구 흐름을 함께 본 거예요. 위치·시간대 강점을 살리는 데 참고돼요.
-        </p>
       </section>
 
       {/* 주변과 비교하면 */}
@@ -160,7 +159,30 @@ export default function Diagnosis() {
         ))}
       </section>
 
-      {/* 함께 살펴본 항목 — 4축, 상태는 점+라벨(건강도 원값 비노출, 데모 동일) */}
+      {/* 주변 상권 한눈에 보기 */}
+      <section className="rounded-xl border border-miri-hairline bg-miri-surface p-[18px]">
+        <div className="mb-3 flex items-baseline justify-between gap-[10px]">
+          <span className="text-[15px] font-bold tracking-[-0.01em] text-miri-ink">주변 상권 한눈에 보기</span>
+          <span className="whitespace-nowrap text-xs text-miri-muted">{data.areaScope}</span>
+        </div>
+        <HoodMap />
+        <div className="mt-3 flex flex-wrap gap-x-4 gap-y-[10px]">
+          <span className="inline-flex items-center gap-[6px] text-xs text-miri-ink-soft">
+            <i className="h-[10px] w-[10px] flex-none rounded-full bg-miri-primary" aria-hidden="true" />내 매장
+          </span>
+          <span className="inline-flex items-center gap-[6px] text-xs text-miri-ink-soft">
+            <i className="h-[10px] w-[10px] flex-none rounded-full bg-miri-on-dark-soft" aria-hidden="true" />주변 같은 업종
+          </span>
+          <span className="inline-flex items-center gap-[6px] text-xs text-miri-ink-soft">
+            <i className="h-[10px] w-[10px] flex-none rounded-full bg-miri-caution" aria-hidden="true" />유동인구 밀집
+          </span>
+        </div>
+        <p className="mt-[10px] text-[12.5px] text-miri-muted" style={{ textWrap: 'pretty' }}>
+          주변 한식 매장과 유동인구 흐름을 함께 본 거예요. 위치·시간대 강점을 살리는 데 참고돼요.
+        </p>
+      </section>
+
+      {/* 함께 살펴본 항목 — 4축, 상태는 점+라벨(아웃라인 필 제거, 건강도 원값 비노출) */}
       <section className="rounded-xl border border-miri-hairline bg-miri-surface p-[18px]">
         <div className="mb-1 text-[15px] font-bold tracking-[-0.01em] text-miri-ink">함께 살펴본 항목</div>
         <div className="flex flex-col">
@@ -174,34 +196,12 @@ export default function Diagnosis() {
               )}
             >
               <div className="text-[15px] font-bold text-miri-ink">{a.name}</div>
-              <SignalBadge state={a.state} audience="customer" size="sm" />
+              <SignalBadge state={a.state} audience="customer" size="sm" bare />
               <div className="col-span-2 text-[13px] leading-[19px] text-miri-ink-soft" style={{ textWrap: 'pretty' }}>
                 {a.desc}
               </div>
             </div>
           ))}
-        </div>
-      </section>
-
-      {/* 왜 이렇게 봤는지 — 근거 카드 + 근거/분석 범위 칩 */}
-      <section className="rounded-xl border border-miri-hairline bg-miri-surface p-[18px]">
-        <div className="mb-3 text-[13px] font-bold text-miri-ink">왜 이렇게 봤는지</div>
-        <div className="flex flex-col">
-          {data.why.map((w, i) => (
-            <div key={w.tag} className={cn('flex items-baseline gap-3 py-3', i === 0 ? 'pt-0' : 'border-t border-miri-hairline')}>
-              <span className="w-[52px] flex-none text-xs font-bold tracking-[-0.01em] text-miri-primary">{w.tag}</span>
-              <div className="min-w-0">
-                <div className="text-[15px] font-bold leading-[21px] tracking-[-0.02em] text-miri-ink">{w.lead}</div>
-                <div className="mt-[3px] text-[13px] leading-[19px] text-miri-muted" style={{ textWrap: 'pretty' }}>
-                  {w.detail}
-                </div>
-              </div>
-            </div>
-          ))}
-        </div>
-        <div className="flex flex-wrap gap-[6px] border-t border-miri-hairline pt-[13px]">
-          <EvidenceChip kind="evidence">{data.whyFoot.evidence}</EvidenceChip>
-          <EvidenceChip kind="consent">{data.whyFoot.scope}</EvidenceChip>
         </div>
       </section>
 
@@ -215,9 +215,6 @@ export default function Diagnosis() {
 
       <Button fullWidth onClick={() => navigate('/support')}>
         부담 줄이는 방법 보기
-      </Button>
-      <Button variant="secondary" fullWidth className="-mt-1" onClick={() => navigate('/consult')}>
-        상담으로 확인
       </Button>
       <p className="miri-caption pb-1 text-center" style={{ fontSize: '12.5px' }}>
         실제 지원 가능 여부는 상담을 통해 함께 확인해요

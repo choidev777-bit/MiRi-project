@@ -148,7 +148,7 @@ export default function ConsentDetail() {
           동의한 목적 안에서만 살펴봐요
         </p>
         <p className="mt-2 text-[14.5px] leading-[22px] text-miri-ink-soft" style={{ textWrap: 'pretty' }}>
-          미리는 아래 동의 범위를 벗어난 데이터는 보지 않아요. 선택 동의는 여기서 언제든 바꿀 수 있어요.
+          MiRi는 아래 동의 범위를 벗어난 데이터는 보지 않아요. 선택 동의는 여기서 언제든 바꿀 수 있어요.
         </p>
       </section>
 

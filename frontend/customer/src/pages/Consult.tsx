@@ -6,8 +6,7 @@ import type { ConsultMethod, ConsultPurpose, ConsultTime } from '@/api/types'
 import { Button } from '@/components/ui/button'
 import { cn } from '@/lib/utils'
 
-/* 선택 표시 — 좌측 3px 블루 레일 + 1px 링 (틴트 금지 규칙) */
-const RAIL_RING = { boxShadow: 'inset 3px 0 0 var(--miri-primary), inset 0 0 0 1px var(--miri-primary)' }
+/* 선택 표시 — 1px 블루 링(전체 테두리)만. 좌측 3px 레일 제거(틴트 금지). */
 const RING = { boxShadow: 'inset 0 0 0 1px var(--miri-primary)' }
 
 /** 선택 체크 — 데모 checkSVG (currentColor 상속) */
@@ -124,7 +123,7 @@ export default function Consult() {
                   'miri-focusable flex w-full items-center justify-between gap-3 rounded-xl border bg-miri-surface px-4 py-[15px] text-left',
                   selected ? 'border-miri-primary' : 'border-miri-hairline',
                 )}
-                style={selected ? RAIL_RING : undefined}
+                style={selected ? RING : undefined}
               >
                 <span className="min-w-0">
                   <span className="block text-[15px] font-bold text-miri-ink">{p.label}</span>

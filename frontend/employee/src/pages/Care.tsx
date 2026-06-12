@@ -396,9 +396,9 @@ export default function Care() {
           )}
         </section>
 
-        <section style={{ ...TILE, paddingBottom: '10px', minHeight: '204px' }} aria-label="지역별 우선 케어 지도">
+        <section style={{ ...TILE, paddingBottom: '10px', minHeight: '204px' }} aria-label="지역별 현황 지도">
           <div style={{ display: 'flex', alignItems: 'center', justifyContent: 'space-between', marginBottom: '8px', minHeight: '22px' }}>
-            <span style={{ fontSize: '12.5px', fontWeight: 700, color: 'var(--miri-ink)', whiteSpace: 'nowrap' }}>지역별 우선 케어</span>
+            <span style={{ fontSize: '12.5px', fontWeight: 700, color: 'var(--miri-ink)', whiteSpace: 'nowrap' }}>지역별 현황</span>
             <div style={{ display: 'flex', alignItems: 'center', gap: '1px' }}>
               <button
                 type="button"

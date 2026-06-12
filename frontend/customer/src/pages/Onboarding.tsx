@@ -21,7 +21,7 @@ const GROUP_SUM: Record<string, string> = {
   opt: '공개 운영 신호 · 혜택 알림',
 }
 const ITEM_DESC: Record<string, string> = {
-  '서비스 이용약관': '미리 서비스 이용 기본 약관',
+  '서비스 이용약관': 'MiRi 서비스 이용 기본 약관',
   '개인정보 수집·이용': '본인·사업자 식별',
   '신용정보·사업자정보 활용': '대출 보유·상환·매장 정보',
   '매출·정산 데이터': '월매출·원가·순익 흐름',
@@ -328,7 +328,7 @@ export default function Onboarding() {
             <div className="mt-2 flex items-center gap-2.5">
               <MiriMark size={40} />
               <span className="text-lg font-bold tracking-tight text-miri-primary">
-                미리 <span className="font-medium text-miri-muted">MIRI</span>
+                MiRi
               </span>
             </div>
             <div>

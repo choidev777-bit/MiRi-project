@@ -170,22 +170,6 @@ export default function Info() {
         )}
       </section>
 
-      {/* ④ 동의 요약 링크카드 — 데모 .linkcard → /info/consent */}
-      <button
-        type="button"
-        onClick={() => navigate('/info/consent')}
-        className="miri-focusable miri-row flex w-full items-center gap-3 rounded-xl border border-miri-hairline bg-miri-surface p-4 text-left"
-      >
-        <span className="min-w-0 flex-1">
-          <span className="block text-[14.5px] font-bold tracking-[-0.01em] text-miri-ink">동의 범위</span>
-          <span className="mt-[3px] block text-[12.5px] text-miri-muted">{consentSummary}</span>
-        </span>
-        <span className="flex-none text-[13px] font-semibold text-miri-primary-action">자세히 보기</span>
-        <span aria-hidden="true" className="flex-none text-[22px] leading-none text-miri-hairline-strong">
-          ›
-        </span>
-      </button>
-
       {/* ⑤ 데이터 연동 상태 — 데모 .conn (점+라벨) */}
       <section className="rounded-xl border border-miri-hairline bg-miri-surface px-[18px] py-2">
         <div className="pt-2 text-[13px] font-bold text-miri-ink">데이터 연동 상태</div>
@@ -223,6 +207,34 @@ export default function Info() {
           )
         })}
       </section>
+
+      {/* ④ 동의 요약 링크카드 — 데모 .linkcard → /info/consent (제일 아래로 이동) */}
+      <button
+        type="button"
+        onClick={() => navigate('/info/consent')}
+        className="miri-focusable miri-row flex w-full items-center gap-3 rounded-xl border border-miri-hairline bg-miri-surface p-4 text-left"
+      >
+        <span className="min-w-0 flex-1">
+          <span className="block text-[14.5px] font-bold tracking-[-0.01em] text-miri-ink">동의 범위</span>
+          <span className="mt-[3px] block text-[12.5px] text-miri-muted">{consentSummary}</span>
+        </span>
+        <span className="flex-none text-[13px] font-semibold text-miri-primary-action">자세히 보기</span>
+        <span aria-hidden="true" className="flex-none text-[22px] leading-none text-miri-hairline-strong">
+          ›
+        </span>
+      </button>
+
+      {/* 서비스 소개 다시 보기 — 온보딩 재진입(miri_onboarded 초기화 후 /onboarding) */}
+      <button
+        type="button"
+        onClick={() => {
+          localStorage.removeItem('miri_onboarded')
+          navigate('/onboarding')
+        }}
+        className="miri-focusable w-full py-1.5 text-center text-[14px] font-bold text-miri-primary"
+      >
+        서비스 소개 다시 보기
+      </button>
 
       {/* ⑥ 변경 안내 캡션 ⬜ */}
       <p className="py-0.5 text-center text-[12.5px] text-miri-muted">

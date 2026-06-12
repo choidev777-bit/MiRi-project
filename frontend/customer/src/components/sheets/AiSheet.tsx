@@ -100,7 +100,7 @@ export default function AiSheet({ open, onClose, context }: AiSheetProps) {
             <span className="block h-[11px] w-[11px] rounded-full bg-miri-on-dark" />
           </span>
           <span className="min-w-0">
-            <span className="block text-[15px] font-bold text-miri-ink">미리 도우미</span>
+            <span className="block text-[15px] font-bold text-miri-ink">MiRi 도우미</span>
             <span className="block text-xs font-normal text-miri-muted">
               사장님 상황을 함께 보고 답해요
             </span>
@@ -139,21 +139,37 @@ export default function AiSheet({ open, onClose, context }: AiSheetProps) {
         </form>
       }
     >
-      {/* 컨텍스트별 추천 질문 — 데모 .qbtn */}
-      <div className="text-xs text-miri-muted">이런 걸 물어볼 수 있어요</div>
-      <div className="flex flex-col gap-2">
-        {faq.map((item) => (
+      {/* 컨텍스트별 추천 질문 — 데모 .qbtn. 대화 시작 전(chat 비었을 때)에만 노출. */}
+      {chat.length === 0 ? (
+        <>
+          <div className="text-xs text-miri-muted">이런 걸 물어볼 수 있어요</div>
+          <div className="flex flex-col gap-2">
+            {faq.map((item) => (
+              <button
+                key={item.q}
+                type="button"
+                disabled={busy}
+                onClick={() => ask(item.q)}
+                className="miri-focusable miri-row rounded-lg border border-miri-hairline bg-miri-surface-cool px-3.5 py-3 text-left text-sm font-semibold text-miri-ink disabled:cursor-default disabled:opacity-55"
+              >
+                {item.q}
+              </button>
+            ))}
+          </div>
+        </>
+      ) : (
+        // 대화 중에는 추천 질문 대신 '대화 지우기' — 비우면 다시 추천 질문이 보인다.
+        <div className="flex justify-end">
           <button
-            key={item.q}
             type="button"
             disabled={busy}
-            onClick={() => ask(item.q)}
-            className="miri-focusable miri-row rounded-lg border border-miri-hairline bg-miri-surface-cool px-3.5 py-3 text-left text-sm font-semibold text-miri-ink disabled:cursor-default disabled:opacity-55"
+            onClick={() => setChat([])}
+            className="miri-focusable text-xs font-semibold text-miri-primary disabled:opacity-50"
           >
-            {item.q}
+            대화 지우기
           </button>
-        ))}
-      </div>
+        </div>
+      )}
 
       {/* 대화 누적 — 데모 .ans 답변 카드 */}
       {chat.map((c) => (
