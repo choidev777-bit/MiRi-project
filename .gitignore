@@ -45,3 +45,9 @@ logfire*
 .env
 .env.*
 !.env.example
+
+# OMC tooling state
+.omc/
+
+# Vite cache
+.vite/
