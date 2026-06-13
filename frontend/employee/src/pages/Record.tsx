@@ -282,7 +282,7 @@ function RecordDetail({
               <span className="text-[11.5px] text-miri-muted">상담 중 직접 작성</span>
             </div>
             <Textarea
-              rows={8}
+              rows={5}
               value={memo}
               disabled={done}
               placeholder="상담하면서 메모하세요. 고객 반응·합의 사항·다음 약속 등."
