@@ -1,4 +1,4 @@
-import { Suspense } from 'react'
+import { Suspense, useState } from 'react'
 import { Outlet, useLocation } from 'react-router-dom'
 import Sidebar from '@/components/layout/Sidebar'
 import { SIDEBAR_ITEMS } from '@/components/layout/sidebarItems'
@@ -10,14 +10,30 @@ import PageLoader from '@/components/ui/PageLoader'
  * max-width 1440px(var(--layout-content-max)) 콘텐츠 스크롤 영역.
  * 시각 기준: "MIRI 직원 데모.html" 사이드바/상단바 구조.
  */
-const BASE_DATE = '2026.06.11'
 const PENDING_APPROVALS = 3
+
+const pad = (n: number) => String(n).padStart(2, '0')
+/** YYYY.MM.DD */
+const fmtDate = (d: Date) => `${d.getFullYear()}.${pad(d.getMonth() + 1)}.${pad(d.getDate())}`
+/** 오늘 HH:MM */
+const fmtTime = (d: Date) => `오늘 ${pad(d.getHours())}:${pad(d.getMinutes())}`
 
 export default function AppShell() {
   const location = useLocation()
   const current = SIDEBAR_ITEMS.find(
     (it) => location.pathname === it.to || location.pathname.startsWith(it.to + '/')
   )
+
+  // 기준일 = 오늘(라이브 날짜) · 업데이트 = 마지막 새로고침 시각.
+  // 백엔드 미연동 — TODO: refresh()에서 데이터 재조회 + 기준일을 백엔드 기준 시점으로 동기화.
+  const [baseDate] = useState(() => new Date())
+  const [updatedAt, setUpdatedAt] = useState(() => new Date())
+  const [refreshing, setRefreshing] = useState(false)
+  const refresh = () => {
+    setUpdatedAt(new Date()) // 형식상 새로고침 누른 시각으로 갱신
+    setRefreshing(true)
+    window.setTimeout(() => setRefreshing(false), 700)
+  }
 
   return (
     <div className="flex h-full overflow-hidden bg-miri-surface-staff text-miri-ink">
@@ -38,16 +54,37 @@ export default function AppShell() {
             )}
           </nav>
           <div className="flex flex-none items-center gap-3">
-            <div className="flex items-baseline gap-1.5">
+            <div className="flex items-center gap-1.5">
               <span className="text-[11px] text-miri-muted">업데이트</span>
-              <span className="text-[12.5px] font-bold tabular-nums text-miri-ink">오늘 09:20</span>
+              <span className="text-[12.5px] font-bold tabular-nums text-miri-ink">{fmtTime(updatedAt)}</span>
+              <button
+                type="button"
+                aria-label="업데이트 새로고침"
+                onClick={refresh}
+                className="miri-focusable grid size-[20px] flex-none place-items-center rounded-sm text-miri-muted transition-colors hover:text-miri-primary"
+              >
+                <svg
+                  viewBox="0 0 24 24"
+                  width="14"
+                  height="14"
+                  fill="none"
+                  stroke="currentColor"
+                  strokeWidth="2"
+                  strokeLinecap="round"
+                  strokeLinejoin="round"
+                  className={refreshing ? 'animate-spin' : ''}
+                >
+                  <path d="M21 12a9 9 0 1 1-2.64-6.36" />
+                  <path d="M21 4v5h-5" />
+                </svg>
+              </button>
             </div>
             <span aria-hidden="true" className="text-[11px] text-miri-hairline-strong">
               ·
             </span>
             <div className="flex items-baseline gap-1.5">
               <span className="text-[11px] text-miri-muted">기준일</span>
-              <span className="text-[12.5px] font-bold tabular-nums text-miri-ink">{BASE_DATE}</span>
+              <span className="text-[12.5px] font-bold tabular-nums text-miri-ink">{fmtDate(baseDate)}</span>
             </div>
             <span aria-hidden="true" className="text-[11px] text-miri-hairline-strong">
               ·

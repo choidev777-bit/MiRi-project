@@ -214,7 +214,7 @@ function RecordDetail({
         </div>
       </section>
 
-      <div className="grid items-start gap-4 xl:grid-cols-[1.05fr_0.95fr]">
+      <div className="grid items-stretch gap-4 xl:grid-cols-[1.05fr_0.95fr]">
         <div className="flex min-w-0 flex-col gap-4">
           {/* 상담 대본 */}
           <section className="rounded-md border border-miri-hairline bg-miri-surface p-5">
@@ -275,13 +275,14 @@ function RecordDetail({
             </div>
           </section>
 
-          {/* 상담 메모 — onChange 디바운스 즉시 저장 */}
-          <section className="rounded-md border border-miri-hairline bg-miri-surface p-5">
+          {/* 상담 메모 — onChange 디바운스 즉시 저장. fill로 남는 높이를 채워 우측 하단(상담완료)을 좌측과 정렬 */}
+          <section className="flex flex-1 flex-col rounded-md border border-miri-hairline bg-miri-surface p-5">
             <div className="mb-3 flex flex-wrap items-baseline gap-2">
               <h2 className="text-[13px] font-bold text-miri-ink">상담 메모</h2>
               <span className="text-[11.5px] text-miri-muted">상담 중 직접 작성</span>
             </div>
             <Textarea
+              fill
               rows={5}
               value={memo}
               disabled={done}
