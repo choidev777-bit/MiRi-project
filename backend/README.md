@@ -84,16 +84,16 @@ curl http://localhost:8000/api/customer/consent          # 동의 현황(groups)
 curl -X PATCH http://localhost:8000/api/customer/consent -H "Content-Type: application/json" -d '{"scope":"privacy","granted":false}'
 ```
 
-## STAGE 7 — 리뷰 하이브리드(비정형 신호 레이어) · 팀 재검토 안건
+## STAGE 7 — 리뷰 하이브리드 (rv_* 모델 반영, 2026-06-13 D1·D2·D8)
 
-rv_* 5신호를 **모델 밖 별도 레이어**로 노출(모델 동결 — frozen 모델은 23피처 그대로,
-`modelIntegrated=false`). 구조화 판단을 보강·교차검증하는 참고 신호.
+rv_* 5신호를 합성 재학습으로 **모델에 반영**(23→28피처, `modelIntegrated=true`). 신호 레이어는
+그 rv_* 추세를 화면(E3/E4)에 **근거로 시각화**한다(점수 판단의 SHAP 사유를 보강·교차검증).
 
 | 구성 | 파일 | 내용 |
 |------|------|------|
 | 신호 레이어 | `app/review/signal_layer.py` | `heroes_reviews_signals.csv` → 월별 rv_* 추세(결정적). 위기유형 매핑 |
-| 채점/추출 | `app/review/scorer.py` | 운영건강도 1~5·5 이진신호 — 이재용 `review_score`/`llm_extract` 재사용 + 키 없으면 결정적 키워드 폴백 |
-| 엔드포인트 | `app/routers/review.py` | `GET /api/staff/borrowers/{id}/review-signals` · `POST /api/review/score` · `POST /api/review/extract` |
+| 신호 추출 | `app/review/scorer.py` | 리뷰 1건 → 5 이진 선행신호 — 이재용 `review_llm_extract` 재사용 + 키 없으면 결정적 키워드 폴백 (1~5 운영건강도 트랙은 D1로 폐기) |
+| 엔드포인트 | `app/routers/review.py` | `GET /api/staff/borrowers/{id}/review-signals` · `POST /api/review/extract` (구 `POST /api/review/score`는 D1로 제거) |
 
 ## 사전 준비
 
