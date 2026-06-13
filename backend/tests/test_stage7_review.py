@@ -1,7 +1,7 @@
 """STAGE 7(리뷰 하이브리드) 결정적 정합 테스트.
 
 검증 대상:
-  1) 비정형 신호 레이어: B-HERO-001 월별 rv_* 추세 + 모델 밖(modelIntegrated=false) 명시.
+  1) 리뷰 신호 레이어: B-HERO-001 월별 rv_* 추세 + 모델 반영(modelIntegrated=true) 명시.
   2) 위기유형 매핑: 현금경색 선행신호(rv_portion_menu_shrink)가 추세에 존재.
   3) 이진 신호 추출(결정적 폴백).
   4) 엔드포인트(review-signals·extract) 통합.
@@ -22,7 +22,7 @@ ANCHOR = "B-HERO-001"
 def test_signal_layer_anchor():
     layer = build_signal_layer(ANCHOR)
     assert layer.available and layer.trend
-    assert layer.modelIntegrated is False           # frozen 모델 미반영(별도 레이어)
+    assert layer.modelIntegrated is True            # rv_* 모델 반영(28피처)
     assert layer.note and layer.asOfMonth
     # 모든 신호값은 0~1
     for pt in layer.trend:
@@ -72,7 +72,7 @@ def test_endpoint_review_signals(client):
     r = client.get(f"/api/staff/borrowers/{ANCHOR}/review-signals")
     assert r.status_code == 200
     body = r.json()
-    assert body["modelIntegrated"] is False and body["available"] is True
+    assert body["modelIntegrated"] is True and body["available"] is True
     assert isinstance(body["trend"], list) and body["trend"]
 
 

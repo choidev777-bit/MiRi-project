@@ -20,7 +20,7 @@ router = APIRouter(tags=["review"])
 
 @router.get("/api/staff/borrowers/{borrower_id}/review-signals", response_model=ReviewSignalLayer)
 def get_review_signals(borrower_id: str, request: Request, anchor_month: str | None = None):
-    """차주 비정형 리뷰 신호 레이어(모델 밖). 동의 게이트 통과 후 감사로그 기록.
+    """차주 리뷰 rv_* 신호 추세 레이어(모델 반영 근거). 동의 게이트 통과 후 감사로그 기록.
 
     기본은 데모 앵커월(config.ANCHOR_MONTH)까지로 절단해 점수 판단과 정합. anchor_month
     쿼리로 다른 시점(예: 미래 회복월) 검수 가능."""

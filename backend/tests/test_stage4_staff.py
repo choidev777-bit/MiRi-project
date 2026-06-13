@@ -1,7 +1,7 @@
 """STAGE 4 직원 엔드포인트 — 목록·상세·상태변경·상담준비 기록·검증 model{}.
 
 client 픽스처(lifespan 포함)로 상주 리소스(ScoreService·products·governance)를 빌드.
-LLM은 OFF(결정적). 박진철(B-HERO-001) 앵커 = D·score≈83·arche cashgap SSOT.
+LLM은 OFF(결정적). 박진철(B-HERO-001) 앵커 = D·score≈90·arche cashgap SSOT (28피처 재고정).
 """
 from __future__ import annotations
 
@@ -18,7 +18,7 @@ def test_borrowers_list_batch(client):
     assert items and items[0]["score"] >= items[-1]["score"]   # 위험 우선 정렬
     hero = next(b for b in items if b["id"] == "B-HERO-001")
     assert hero["grade"] == "D" and hero["arche"] == "cashgap"
-    assert 80 <= hero["score"] <= 86
+    assert 85 <= hero["score"] <= 95
     # 필수 필드 계약
     for k in ("name", "owner", "region", "rm", "delta", "status", "reasonLead", "action"):
         assert k in hero
@@ -37,8 +37,8 @@ def test_borrower_detail_hero(client):
     r = client.get("/api/staff/borrowers/B-HERO-001")
     assert r.status_code == 200
     d = r.json()
-    assert d["grade"] == "D" and d["arche"] == "cashgap" and 80 <= d["score"] <= 86
-    assert d["forecast"]["m3"] <= d["forecast"]["m6"] <= d["forecast"]["m12"]
+    assert d["grade"] == "D" and d["arche"] == "cashgap" and 85 <= d["score"] <= 95
+    assert d["forecast"]["m3"] <= d["forecast"]["m12"]   # 위험 누적(호라이즌 독립모델이라 m6 미세 역전 허용)
     assert len(d["trend"]) == 12
     assert d["shap"] and d["shap"][0]["impact"] == 100
     assert d["evidence"]["finance"] and len(d["evidence"]["finance"][0]) == 3

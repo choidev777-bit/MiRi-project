@@ -1,8 +1,8 @@
-"""리뷰 하이브리드 입출력 스키마 (STAGE 7 · 팀 재검토 안건).
+"""리뷰 하이브리드 입출력 스키마 (STAGE 7).
 
-⚠️ 모델 동결 원칙(리뷰하이브리드_README §5·§9): 학습셋 5000건엔 리뷰가 없어 frozen 모델은
-   23피처 그대로다. rv_* 신호는 **모델 안에 넣지 않고**, 화면(E3/E4)에 **별도 '비정형 신호
-   레이어'**로 노출한다 — 구조화 신호를 보강·교차검증하는 용도. (modelIntegrated=false로 못박음)
+리뷰 rv_* 5신호는 합성 재학습으로 **모델에 반영**된다(23→28피처, D1·D2). 본 신호 레이어는
+   그 rv_* 추세를 화면(E3/E4)에 **근거로 시각화**한다(점수 판단의 SHAP 사유를 보강).
+   (modelIntegrated=true. 구 '모델 밖 별도 레이어'는 1~5 트랙 폐기 전 설계 — 2026-06-13 갱신)
 """
 from __future__ import annotations
 
@@ -37,17 +37,17 @@ class LeadingReviewSignal(BaseModel):
 
 
 class ReviewSignalLayer(BaseModel):
-    """차주 1명의 비정형 리뷰 신호 레이어(모델 밖). 구조화 판단을 보강·교차검증."""
+    """차주 1명의 리뷰 rv_* 신호 추세 레이어. 모델 반영 점수의 근거를 시각화."""
 
     borrowerId: str
     asOfMonth: str | None = None
-    modelIntegrated: bool = Field(default=False, description="frozen 모델 미반영(별도 신호 레이어)")
+    modelIntegrated: bool = Field(default=True, description="모델에 rv_* 반영됨(28피처). 본 레이어는 근거 추세 시각화")
     available: bool = True
     leadingSignals: list[LeadingReviewSignal] = Field(default_factory=list)
     trend: list[ReviewSignalPoint] = Field(default_factory=list)
     note: str = (
-        "리뷰 신호는 모델 점수에 들어가지 않는 별도 레이어입니다(모델 동결). 구조화 판단을 "
-        "보강·교차검증하는 참고 신호이며, 조작 가능성이 있어 보수적으로 해석합니다."
+        "리뷰 신호는 모델 점수에 반영되며(rv_* 5종, 28피처), 이 추세는 그 근거(SHAP 위험사유)를 "
+        "시각화합니다. 리뷰는 조작 가능성이 있어 보조 신호로 보수적으로 해석합니다."
     )
 
 
