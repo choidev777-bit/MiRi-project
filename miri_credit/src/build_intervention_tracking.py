@@ -1,5 +1,5 @@
 """
-build_intervention_tracking — 개입 사이클 분기 추적 데이터 산출 (작업3, SYS-21 소비용).
+build_intervention_tracking - 개입 사이클 분기 추적 데이터 산출 (작업3, SYS-21 소비용).
 
 data/scores.csv(월별 score_12m)와 data/interventions/intervention_cases.csv(개입 시점)를
 borrower_id로 결합해, 개입 이후 각 추적월의 점수·Δ를 분기 라벨과 함께 산출한다.
@@ -10,7 +10,7 @@ SYS-21(개선 추적 루프)·E6-03(미개선 에스컬레이션)이 소비.
 - quarter = ceil(months_since / 3)  (개입 후 1~3개월=Q1, 4~6=Q2 …)
 - delta_from_baseline = score_12m - baseline  (음수=개선, 양수=악화)
 
-⚠️ 임계 판정(개선/미개선/악화/종료)은 **기능명세서 SYS-21 단독 소유** — 본 모듈은 Δ 실값과
+⚠️ 임계 판정(개선/미개선/악화/종료)은 **기능명세서 SYS-21 단독 소유** - 본 모듈은 Δ 실값과
    quarter 라벨만 공급하고 판정 라벨·임계 숫자는 정의하지 않는다(월권·중복정의 금지).
 ⚠️ 데모 데이터는 시계열이 최신월에서 끝나 실제로는 Q1까지만 채워진다(미래 분기는 데이터 도착 시).
 
@@ -55,7 +55,7 @@ def build_tracking(scores: pd.DataFrame, iv: pd.DataFrame) -> pd.DataFrame:
         bid = r[ID_COL]
         g = by_id.get(bid)
         if g is None:
-            raise ValueError(f"scores.csv에 차주 {bid} 점수 없음 — build_scores 먼저 실행")
+            raise ValueError(f"scores.csv에 차주 {bid} 점수 없음 - build_scores 먼저 실행")
         iv_month = pd.Period(str(r["intervention_at"])[:7], freq="M")
         before_m = str(iv_month - 1)
         base_hit = g.loc[g[TIME_COL] == before_m, SCORE_COL]
@@ -92,7 +92,7 @@ def main() -> None:
             "quarter", SCORE_COL, "delta_from_baseline"]
     print(tracking[show].to_string(index=False))
     qmax = int(tracking["quarter"].max()) if len(tracking) else 0
-    print(f"[범위] 채워진 분기: Q1~Q{qmax} (데모 데이터 한계 — 이후 분기는 실데이터 도착 시)")
+    print(f"[범위] 채워진 분기: Q1~Q{qmax} (데모 데이터 한계 - 이후 분기는 실데이터 도착 시)")
 
 
 if __name__ == "__main__":
