@@ -116,13 +116,13 @@ FEATURE_TO_CRISIS = {
 
 ### 5.4 통합 체크리스트
 
-- [ ] `model.FEATURE_COLS` +5
-- [ ] `model.REASON_TEMPLATES` +4 (위험사유)
-- [ ] `model.MITIGANT_LABELS` +1 (완화)
-- [ ] `crisis_type.FEATURE_TO_CRISIS` +4
-- [ ] 학습셋 5000건에 rv_* 생성(또는 0 채움) → 재학습
-- [ ] AUC 비교: 23피처(baseline) vs 28피처(hybrid)
-- [ ] E3 SHAP·E4 개입안에서 rv_* 사유 노출 확인
+- [x] `model.FEATURE_COLS` +5 (Phase 0·2)
+- [x] `model.REASON_TEMPLATES` +4 (위험사유) (Phase 2)
+- [x] `model.MITIGANT_LABELS` +1 (완화, positive_revisit) (Phase 2)
+- [x] `crisis_type.FEATURE_TO_CRISIS` +4 (Phase 2)
+- [x] 학습셋 5000건에 rv_* 생성(잠재 파생, D7 modest) → 재학습 (Phase 3)
+- [x] AUC 비교: 23피처(baseline 0.733) vs 28피처(hybrid 0.755, +0.02 보조 기여)
+- [x] E3 SHAP·E4 개입안에서 rv_* 사유 노출 확인 (박진철 위기월 rv_portion SHAP #2, 어댑터 payload "리뷰: 양·메뉴 축소")
 
 ---
 
