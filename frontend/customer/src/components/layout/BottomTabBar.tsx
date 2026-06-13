@@ -10,7 +10,7 @@ import { cn } from '@/lib/utils'
 const TABS = [
   { to: '/home', label: '홈', Icon: Home, match: ['/home'] },
   { to: '/diagnosis', label: '진단', Icon: Activity, match: ['/diagnosis'] },
-  { to: '/support', label: '상담', Icon: MessageCircle, match: ['/support', '/consult', '/complete'] },
+  { to: '/consult', label: '상담', Icon: MessageCircle, match: ['/consult', '/complete', '/support'] },
   { to: '/info', label: '내정보', Icon: UserRound, match: ['/info'] },
 ]
 

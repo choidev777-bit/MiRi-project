@@ -49,6 +49,14 @@ export default function AiSheet({ open, onClose, context }: AiSheetProps) {
     if (open) endRef.current?.scrollIntoView({ block: 'nearest' })
   }, [open, chat])
 
+  // 창을 닫으면 대화 내역·입력을 초기화 — 다시 열면 처음부터 시작한다.
+  React.useEffect(() => {
+    if (!open) {
+      setChat([])
+      setInput('')
+    }
+  }, [open])
+
   const ask = (question: string) => {
     const q = question.trim()
     if (!q || busy) return
@@ -90,21 +98,36 @@ export default function AiSheet({ open, onClose, context }: AiSheetProps) {
     <BottomSheet
       open={open}
       onClose={onClose}
+      style={{ height: '60%' }}
       title={
-        <span className="flex items-center gap-2.5">
-          {/* 미리 워치풀 닷 아바타 — 데모 .shead .av (FAB ✦ 마크와 동일 계열) */}
+        <span className="flex w-full items-center gap-2.5">
+          {/* MiRi 워치풀 닷 아바타 */}
           <span
             aria-hidden="true"
             className="grid h-[30px] w-[30px] flex-none place-items-center rounded-full bg-miri-primary-bank"
           >
             <span className="block h-[11px] w-[11px] rounded-full bg-miri-on-dark" />
           </span>
-          <span className="min-w-0">
-            <span className="block text-[15px] font-bold text-miri-ink">미리 도우미</span>
-            <span className="block text-xs font-normal text-miri-muted">
+          <span className="min-w-0 flex-1">
+            <span className="block text-[15px] font-bold text-miri-ink">MiRi 도우미</span>
+            <span className="block truncate text-xs font-normal text-miri-muted">
               사장님 상황을 함께 보고 답해요
             </span>
           </span>
+          {/* 대화 지우기 — 헤더 우측에 고정(채팅 스크롤과 분리, 글씨 안 가림). 누르면 chat·입력 초기화. */}
+          {chat.length > 0 && (
+            <button
+              type="button"
+              disabled={busy}
+              onClick={() => {
+                setChat([])
+                setInput('')
+              }}
+              className="miri-focusable flex-none whitespace-nowrap rounded-md px-2 py-1 text-xs font-semibold text-miri-primary disabled:opacity-50"
+            >
+              대화 지우기
+            </button>
+          )}
         </span>
       }
       footer={
@@ -139,21 +162,26 @@ export default function AiSheet({ open, onClose, context }: AiSheetProps) {
         </form>
       }
     >
-      {/* 컨텍스트별 추천 질문 — 데모 .qbtn */}
-      <div className="text-xs text-miri-muted">이런 걸 물어볼 수 있어요</div>
-      <div className="flex flex-col gap-2">
-        {faq.map((item) => (
-          <button
-            key={item.q}
-            type="button"
-            disabled={busy}
-            onClick={() => ask(item.q)}
-            className="miri-focusable miri-row rounded-lg border border-miri-hairline bg-miri-surface-cool px-3.5 py-3 text-left text-sm font-semibold text-miri-ink disabled:cursor-default disabled:opacity-55"
-          >
-            {item.q}
-          </button>
-        ))}
-      </div>
+      {/* 추천 질문 — 대화 시작 전(chat 비었음)이고 입력 중이 아닐 때만 노출.
+          입력란에 글자를 치면 숨기고, 비우면 다시 보인다. */}
+      {chat.length === 0 && !input.trim() && (
+        <>
+          <div className="text-xs text-miri-muted">이런 걸 물어볼 수 있어요</div>
+          <div className="flex flex-col gap-2">
+            {faq.map((item) => (
+              <button
+                key={item.q}
+                type="button"
+                disabled={busy}
+                onClick={() => ask(item.q)}
+                className="miri-focusable miri-row rounded-lg border border-miri-hairline bg-miri-surface-cool px-3.5 py-3 text-left text-sm font-semibold text-miri-ink disabled:cursor-default disabled:opacity-55"
+              >
+                {item.q}
+              </button>
+            ))}
+          </div>
+        </>
+      )}
 
       {/* 대화 누적 — 데모 .ans 답변 카드 */}
       {chat.map((c) => (

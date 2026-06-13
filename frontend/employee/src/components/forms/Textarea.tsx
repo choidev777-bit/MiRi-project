@@ -10,6 +10,8 @@ export interface TextareaProps extends TextareaHTMLAttributes<HTMLTextAreaElemen
   invalid?: boolean
   /** maxLength 없이도 카운터 강제 표시. */
   showCount?: boolean
+  /** flex 부모(높이)를 꽉 채우도록 늘림 — 컬럼 높이 정렬용. */
+  fill?: boolean
   style?: CSSProperties
 }
 
@@ -22,6 +24,7 @@ export function Textarea({
   showCount = false,
   disabled = false,
   invalid = false,
+  fill = false,
   id,
   style,
   ...rest
@@ -36,7 +39,13 @@ export function Textarea({
   const withCount = showCount || maxLength != null
 
   return (
-    <div style={{ position: 'relative', width: '100%' }}>
+    <div
+      style={{
+        position: 'relative',
+        width: '100%',
+        ...(fill ? { display: 'flex', flexDirection: 'column', flex: '1 1 0', minHeight: 0 } : null),
+      }}
+    >
       <textarea
         id={id}
         value={value}
@@ -64,6 +73,7 @@ export function Textarea({
           resize: 'vertical',
           minHeight: '64px',
           transition: 'border-color 120ms ease, box-shadow 120ms ease',
+          ...(fill ? { flex: '1 1 0', minHeight: '96px' } : null),
           ...style,
         }}
         {...rest}

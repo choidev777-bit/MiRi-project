@@ -41,7 +41,7 @@ export default function CustomerLayout() {
           </span>
         </span>
         <span className="text-xs font-bold text-miri-primary-bank" style={{ letterSpacing: '-0.01em' }}>
-          전북은행 <span className="font-medium text-miri-muted">· 미리</span>
+          전북은행 <span className="font-medium text-miri-muted">· MiRi</span>
         </span>
       </header>
 
