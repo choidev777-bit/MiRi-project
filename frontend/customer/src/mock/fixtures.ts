@@ -151,21 +151,31 @@ export const CONSENT: ConsentResponse = {
       label: '필수 동의',
       required: true,
       agreed: true,
-      items: [{ name: '서비스 이용약관' }, { name: '개인정보 수집·이용' }, { name: '신용정보·사업자정보 활용' }],
+      items: [
+        { id: 'req-tos', name: '서비스 이용약관', agreed: true },
+        { id: 'req-privacy', name: '개인정보 수집·이용', agreed: true },
+        { id: 'req-credit', name: '신용정보·사업자정보 활용', agreed: true },
+      ],
     },
     {
       id: 'data',
       label: '데이터 연결 동의',
       required: true,
       agreed: true,
-      items: [{ name: '매출·정산 데이터' }, { name: '상권·공공 데이터' }],
+      items: [
+        { id: 'data-sales', name: '매출·정산 데이터', agreed: true },
+        { id: 'data-area', name: '상권·공공 데이터', agreed: true },
+      ],
     },
     {
       id: 'opt',
       label: '선택 동의',
       required: false,
-      agreed: false,
-      items: [{ name: '공개 운영 신호 참고' }, { name: '혜택·마케팅 알림' }],
+      agreed: true,
+      items: [
+        { id: 'opt-signal', name: '공개 운영 신호 참고', agreed: true },
+        { id: 'opt-marketing', name: '혜택·마케팅 알림', agreed: false },
+      ],
     },
   ],
 }

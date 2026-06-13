@@ -7,6 +7,7 @@ import type {
   AssistantResponse,
   ConnectRequest,
   ConnectResponse,
+  ConsentItemPatchRequest,
   ConsentPatchRequest,
   ConsentResponse,
   ConsultHistory,
@@ -157,6 +158,24 @@ export function patchConsent(body: ConsentPatchRequest): Promise<ConsentResponse
     () => {
       consentState = {
         groups: consentState.groups.map((g) => (g.id === body.id ? { ...g, agreed: body.agreed } : g)),
+      }
+      return consentState
+    },
+    { method: 'PATCH', body: JSON.stringify(body) },
+  )
+}
+
+/** 선택 동의 항목 개별 변경 — 항목 토글 후 그룹 동의 상태는 '항목 중 하나라도 동의'로 재계산 */
+export function patchConsentItem(body: ConsentItemPatchRequest): Promise<ConsentResponse> {
+  return tryApi<ConsentResponse>(
+    '/api/customer/consent/item',
+    () => {
+      consentState = {
+        groups: consentState.groups.map((g) => {
+          if (!g.items.some((it) => it.id === body.id)) return g
+          const items = g.items.map((it) => (it.id === body.id ? { ...it, agreed: body.agreed } : it))
+          return { ...g, items, agreed: g.required ? g.agreed : items.some((it) => it.agreed) }
+        }),
       }
       return consentState
     },
