@@ -16,6 +16,7 @@ borrower_adapter — 김설빈 차주 데이터(화면 라벨 표기) → 모델
 - ⚠️ 실데이터 raw→피처 파이프라인(preprocess_raw, CLAUDE.md TODO)과 다르다. 여긴 표기 정규화 전용.
 - 매핑 테이블에 없는 값은 원본 유지 → 학습어휘 밖이면 ScoreService._warn_unseen_categories가 경고.
 - idempotent: 이미 학습어휘인 값(`골목상권`)은 매핑 키에 없어 그대로 통과 → 중복 적용 안전.
+- 리뷰 rv_* 5종 결측 시 0.0 채움(28피처 정합) — 리뷰 없는 portfolio 차주도 모델 채점 가능.
 """
 from __future__ import annotations
 
@@ -25,6 +26,11 @@ import pandas as pd
 COLUMN_RENAME = {
     "closure_rate_pct": "area_closure_rate_pct",
 }
+
+# 리뷰 신호 5종(model.FEATURE_COLS rv_*, 28피처). 리뷰 없는 차주(portfolio 등)는 컬럼이 없으므로
+#   adapt_frame에서 0.0(신호 없음)으로 채워 28피처 모델 채점이 항상 가능하게 한다.
+REVIEW_SIGNAL_COLS = ["rv_quality_decline", "rv_portion_menu_shrink", "rv_low_traffic",
+                      "rv_competition", "rv_positive_revisit"]
 
 # area_type: 화면 라벨 → 서울 상권 원본 표기(model 인코더 어휘)
 AREA_TYPE_MAP = {
@@ -55,4 +61,8 @@ def adapt_frame(df: pd.DataFrame) -> pd.DataFrame:
         out["area_type"] = out["area_type"].map(lambda v: AREA_TYPE_MAP.get(v, v))
     if "food_subtype" in out.columns:
         out["food_subtype"] = out["food_subtype"].map(lambda v: FOOD_SUBTYPE_MAP.get(v, v))
+    # 리뷰 신호 rv_* 결측 차주 = 신호 없음 → 0.0 채움(28피처 정합). 이미 있으면(_plus) 보존.
+    for rc in REVIEW_SIGNAL_COLS:
+        if rc not in out.columns:
+            out[rc] = 0.0
     return out

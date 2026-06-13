@@ -34,7 +34,7 @@ from borrower_adapter import adapt_frame
 DEFAULT_ART = M.ROOT / "artifacts" / "model_latest"
 DEFAULT_IN = M.ROOT.parent / "data" / "borrowers"   # 김설빈 차주 데이터(06-07/data/borrowers)
 DEFAULT_OUT = M.ROOT / "data"
-DEFAULT_INPUTS = ["heroes_timeseries.csv", "portfolio_dummy.csv"]
+DEFAULT_INPUTS = ["heroes_timeseries_plus.csv", "portfolio_dummy.csv"]
 
 # scores.csv 출력 계약(명령프롬프트 §5) — crisis_type은 csv에서 '|' 직렬화
 SCORE_COLS = ["borrower_id", "as_of_month", "score_3m", "score_6m", "score_12m",
@@ -119,6 +119,11 @@ def main() -> None:
     for name in args.inputs:
         raw = pd.read_csv(in_dir / name)
         adf = adapt_frame(raw)                      # 설빈 라벨 → 학습어휘(필수)
+        # 리뷰 신호 rv_* 없는 차주(portfolio_dummy 등) = 신호 없음 → 0.0 채움(LightGBM 견고).
+        for rc in ["rv_quality_decline", "rv_portion_menu_shrink", "rv_low_traffic",
+                   "rv_competition", "rv_positive_revisit"]:
+            if rc not in adf.columns:
+                adf[rc] = 0.0
         s, sh = build_scores(svc, adf, top_n=args.top_n)
         all_scores += s
         all_shap += sh

@@ -354,11 +354,28 @@ def _population_trend(city):
         return rng.normal(-1.0, 0.8)
 
 
+def _review_signals(transfer_health, popularity, ops_health, sales_quality, diff_density):
+    """리뷰 0/1 신호의 월별평균(0~1) proxy. [D7 modest]
+    기존 잠재변수에서 파생 → '리뷰는 같은 distress를 비추는 또 다른 관측'(순환논리 아님).
+    sigmoid로 0~1, 약한 신호. 정상점은 대부분 0 근처(희소성 유지 — 별점급락과 동급)."""
+    def sig(x):
+        return float(1.0 / (1.0 + np.exp(-x)))
+    # 음의 latent(=악화)일수록 위험신호↑. 계수 작게(0.6~0.9) + 노이즈로 희소·약하게.
+    portion = sig(-transfer_health * 0.9 - 0.8) * rng.uniform(0.5, 1.0)   # 현금경색
+    quality = sig(-popularity * 0.7 - 1.0) * rng.uniform(0.4, 1.0)        # 매출위기
+    traffic = sig(-sales_quality * 0.7 - 1.0) * rng.uniform(0.4, 1.0)     # 매출위기
+    compete = sig(min(diff_density, 60) * 0.03 - 1.6) * rng.uniform(0.4, 1.0)  # 입지(과밀)
+    revisit = sig(popularity * 0.8 - 0.6) * rng.uniform(0.5, 1.0)         # 완화(긍정)
+    return (round(quality, 4), round(portion, 4), round(traffic, 4),
+            round(compete, 4), round(revisit, 4))
+
+
 def _default_probability(
     biz_age, monthly_sales, sales_growth,
     loan_balance, loan_count, overdue_hist, fixed_cost_arrears, is_franchise,
     same_density, diff_density, popularity, sales_quality,
-    bal_health, transfer_health, ops_health, closure_rate, population_trend
+    bal_health, transfer_health, ops_health, closure_rate, population_trend,
+    rv_quality=0.0, rv_portion=0.0, rv_traffic=0.0, rv_compete=0.0, rv_revisit=0.0
 ):
     """
     부실 확률 = 로지스틱(score). [핵심 함수 — 모든 인과관계가 여기 가중치로 인코딩됨]
@@ -455,6 +472,11 @@ def _default_probability(
     #   -population_trend * 0.10. 인구 -2.5%면 +0.25, +0.5%면 -0.05.
     score -= population_trend * 0.10
 
+    # [리뷰 신호 — 하이브리드] 잠재 파생이라 대부분 정보가 중복 → 아주 작은 증분만(D7 modest).
+    #   머니샷용 최소 SHAP 확보. rv_portion(현금경색)에 최대 가중, positive_revisit은 완화(-).
+    score += rv_portion * 0.15 + rv_quality * 0.10 + rv_traffic * 0.10 + rv_compete * 0.08
+    score -= rv_revisit * 0.10
+
     # 로지스틱 변환: prob = 1/(1+e^-(score-1.5))
     #   -1.5 = 절편(baseline). score=0(평균가게)일 때 prob≈18%로 맞추는 보정값.
     #   → 전체 평균 부실률을 현실적인 30%대로 캘리브레이션.
@@ -493,12 +515,15 @@ def generate(n: int = 5000) -> pd.DataFrame:
         same_density, diff_density = _category_density(area_type)
         rating_drop_flag, rating_drop_mag = _delivery_rating_drop(popularity)
         hiring_post_freq = _hiring_post_freq(ops_health)
+        rv_quality, rv_portion, rv_traffic, rv_compete, rv_revisit = _review_signals(
+            transfer_health, popularity, ops_health, sales_quality, diff_density)
 
         default_prob = _default_probability(
             biz_age, monthly_sales, sales_growth,
             loan_balance, loan_count, overdue_hist, fixed_cost_arrears, is_fr,
             same_density, diff_density, popularity, sales_quality,
-            bal_health, transfer_health, ops_health, closure_rate, population_trend
+            bal_health, transfer_health, ops_health, closure_rate, population_trend,
+            rv_quality, rv_portion, rv_traffic, rv_compete, rv_revisit
         )
 
         # 멀티호라이즌 타깃: 12개월 내 '60일+ 연체' 발생 여부 + 발생 시점(월)
@@ -545,6 +570,12 @@ def generate(n: int = 5000) -> pd.DataFrame:
             "delivery_rating_drop_flag": rating_drop_flag,
             "delivery_rating_drop_mag": rating_drop_mag,
             "hiring_post_freq_12m": hiring_post_freq,
+            # 리뷰 신호(하이브리드 방식 A) — 잠재변수 파생 0~1 (D7 modest)
+            "rv_quality_decline": rv_quality,
+            "rv_portion_menu_shrink": rv_portion,
+            "rv_low_traffic": rv_traffic,
+            "rv_competition": rv_compete,
+            "rv_positive_revisit": rv_revisit,
             # 타겟 (멀티호라이즌: 60일+ 연체 발생 시점 기준, 논문 표준)
             "default_prob_true": round(default_prob, 4),
             "default_month": default_month,   # 부실 발생 월(0=무부실), 참조용

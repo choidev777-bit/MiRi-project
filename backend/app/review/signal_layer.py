@@ -3,7 +3,7 @@
 review_features.py와 동일한 '직전 N개월 평균(0~1)' 집계를 백엔드에서 읽기 전용으로 재현한다
 (원본은 김설빈 data/ — 0줄 수정). LLM·모델 불필요 → 항상 동작(오프라인 데모 안전).
 
-⚠️ 이 레이어는 frozen 모델에 **투입하지 않는다**. 화면(E3/E4)에 별도 신호로만 노출(모델 동결).
+이 레이어의 rv_* 신호는 합성 재학습으로 모델에 **반영**된다(28피처). 화면(E3/E4)엔 그 근거 추세로 노출.
 SSOT 주의: 신호 5종 이름·집계 규칙은 review_features.SIGNALS/WINDOW가 원본. 여기선 config 윈도우.
 """
 from __future__ import annotations
