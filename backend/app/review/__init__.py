@@ -5,7 +5,7 @@
 
 구성:
   · signal_layer.py: heroes_reviews_signals.csv → 월별 rv_* 추세(결정적, 항상 동작). E3/E4 신호.
-  · scorer.py      : 리뷰 1건 운영건강도(1~5)·5 이진신호 — 이재용 review_score/llm_extract 재사용 +
+  · scorer.py      : 리뷰 1건 → 5 이진 선행신호 — 이재용 review_llm_extract 재사용 +
                      키 없으면 결정적 키워드 폴백(degrade).
 경계: frozen 모델에 투입하지 않는다(modelIntegrated=false). 보강·교차검증 신호로만 노출.
 """
@@ -13,17 +13,14 @@ from __future__ import annotations
 
 from app.review.schemas import (
     ReviewBinarySignals,
-    ReviewHealthScore,
     ReviewSignalLayer,
 )
-from app.review.scorer import extract_signals, score_review
+from app.review.scorer import extract_signals
 from app.review.signal_layer import build_signal_layer
 
 __all__ = [
     "build_signal_layer",
-    "score_review",
     "extract_signals",
     "ReviewSignalLayer",
-    "ReviewHealthScore",
     "ReviewBinarySignals",
 ]

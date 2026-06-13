@@ -1,7 +1,6 @@
-"""리뷰 채점/추출 (STAGE 7) — 운영 컴포넌트. LLM(이재용 모듈 재사용) + 결정적 폴백.
+"""리뷰 신호 추출 (STAGE 7) — 운영 컴포넌트. LLM(이재용 모듈 재사용) + 결정적 폴백.
 
-두 운영 경로(리뷰하이브리드_README §2):
-  · score_review  : 리뷰 1건 → 운영건강도 1~5 (review_score.py 재사용).
+운영 경로(리뷰하이브리드_README §2):
   · extract_signals: 리뷰 1건 → 5 이진 선행신호 (review_llm_extract.py 재사용).
 
 degrade 철학(LLM_ENABLED·RAG와 동일): 키 있으면 LLM, 없거나 실패하면 **결정적 키워드 규칙**으로
@@ -13,7 +12,7 @@ import logging
 
 from app import config
 from app import miri_credit_bridge as mc  # noqa: F401 — sys.path 부트스트랩(review_* import 전)
-from app.review.schemas import ReviewBinarySignals, ReviewHealthScore
+from app.review.schemas import ReviewBinarySignals
 
 logger = logging.getLogger("miri.review.scorer")
 
@@ -45,45 +44,11 @@ def _detect_tags(text: str) -> list[str]:
     return [tag for tag, kws in _KW.items() if any(k in t for k in kws)]
 
 
-def _deterministic_health(text: str) -> ReviewHealthScore:
-    """키워드 규칙 운영건강도(1~5). LLM 없이 항상 — 지어내지 않고 어휘 매칭만."""
-    tags = _detect_tags(text)
-    tagset = set(tags)
-    risk = tagset & {"품질저하", "양메뉴축소", "집객부진", "경쟁심화"}
-    if "폐업언급" in tagset or "위생문제" in tagset:
-        score, reason = 1, "폐업/위생 등 강한 위험 신호 감지"
-    elif risk:
-        score, reason = 2, f"운영 악화 선행신호: {'·'.join(sorted(risk))}"
-    elif "긍정재방문" in tagset:
-        score, reason = 5, "단골·재방문 등 안정 운영 신호"
-    else:
-        score, reason = 3, "부실과 무관한 단순 감상·정보 부족"
-    confidence = 0.6 if tags else 0.3
-    return ReviewHealthScore(score=score, reason=reason, signals=tags,
-                             confidence=confidence, method="deterministic", llmEnabled=False)
-
-
 def _deterministic_extract(text: str) -> ReviewBinarySignals:
     """키워드 규칙 5 이진 신호. LLM 없이 항상."""
     tags = set(_detect_tags(text))
     flags = {sig: (tag in tags) for tag, sig in _TAG_TO_SIGNAL.items()}
     return ReviewBinarySignals(method="deterministic", llmEnabled=False, **flags)
-
-
-async def score_review(text: str) -> ReviewHealthScore:
-    """리뷰 1건 운영건강도. LLM 가용 시 review_score.py 재사용, 실패 시 결정적 폴백."""
-    if config.LLM_ENABLED:
-        try:
-            from review_score import score_one  # noqa: PLC0415 — 키 있을 때만 지연 import
-
-            s = await score_one(text)
-            return ReviewHealthScore(
-                score=s.score, reason=s.reason, signals=list(s.risk_signals),
-                confidence=round(s.confidence, 3), method="llm", llmEnabled=True,
-            )
-        except Exception as e:  # noqa: BLE001 — LLM 실패 → 결정적 폴백(데모 안전)
-            logger.warning("리뷰 채점 LLM 실패 → 결정적 폴백: %s", e)
-    return _deterministic_health(text)
 
 
 async def extract_signals(text: str) -> ReviewBinarySignals:

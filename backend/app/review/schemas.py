@@ -51,17 +51,6 @@ class ReviewSignalLayer(BaseModel):
     )
 
 
-class ReviewHealthScore(BaseModel):
-    """리뷰 1건 운영건강도(1~5) — review_score.py 계약 정합(맛 평가 아님)."""
-
-    score: int = Field(ge=1, le=5, description="1 위험 ~ 5 안정(운영 건강도)")
-    reason: str
-    signals: list[str] = Field(default_factory=list, description="감지 신호 한글 태그")
-    confidence: float = Field(ge=0.0, le=1.0)
-    method: str = Field(description="llm | deterministic(키 없거나 실패 시 규칙 폴백)")
-    llmEnabled: bool
-
-
 class ReviewBinarySignals(BaseModel):
     """리뷰 1건 → 5 이진 선행신호 — review_llm_extract.py 계약 정합."""
 
