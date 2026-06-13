@@ -43,6 +43,9 @@ FEATURE_COLS = [
     "area_closure_rate_pct", "population_trend_pct",
     # 평판·운영 (비금융 플랫폼) — v4: 별점절대값·리뷰수 제거, 별점급락·알바공고로 교체
     "delivery_rating_drop_flag", "delivery_rating_drop_mag", "hiring_post_freq_12m",
+    # 리뷰 신호(하이브리드 방식 A) — review_features.py 산출 rv_* 5종, 월별 직전3개월 평균(0~1)
+    "rv_quality_decline", "rv_portion_menu_shrink", "rv_low_traffic",
+    "rv_competition", "rv_positive_revisit",
     # 범주형
     "province", "city", "area_type", "food_subtype",
 ]
