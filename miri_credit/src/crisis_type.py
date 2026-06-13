@@ -35,7 +35,7 @@ CRISIS_TYPES = (
 # 피처 → 위기유형 lookup (§4-1 2열, 1피처=1유형). model.FEATURE_COLS와 대조 완료.
 #   미매핑(무시): is_franchise, floor_area_sqm, employee_count,
 #                 same_category_density_500m, diff_category_density_500m,
-#                 province, city, area_type, food_subtype
+#                 province, city, area_type, food_subtype, rv_positive_revisit(완화)
 FEATURE_TO_CRISIS = {
     # 현금경색 — SHAP 1·2위(데이터설계_근거 §11)
     "fixed_cost_arrears_count": "현금경색",
@@ -57,6 +57,11 @@ FEATURE_TO_CRISIS = {
     # 입지위기 — 상권·외부 인과
     "area_closure_rate_pct": "입지위기",
     "population_trend_pct": "입지위기",
+    # 리뷰 신호(하이브리드) — backend SIGNAL_META와 정합. positive_revisit은 완화→미매핑.
+    "rv_portion_menu_shrink": "현금경색",
+    "rv_quality_decline": "매출위기",
+    "rv_low_traffic": "매출위기",
+    "rv_competition": "입지위기",
 }
 
 DEFAULT_MARGIN = 0.15

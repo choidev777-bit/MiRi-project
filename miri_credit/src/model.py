@@ -82,6 +82,10 @@ REASON_TEMPLATES = {
     "same_category_density_500m": "동종 밀집(집객)",
     "diff_category_density_500m": "이종 과밀(경쟁)",
     "is_franchise": "프랜차이즈 가맹(브랜드 보호)",
+    "rv_quality_decline": "리뷰: 품질 저하 신호",
+    "rv_portion_menu_shrink": "리뷰: 양·메뉴 축소(현금경색 신호)",
+    "rv_low_traffic": "리뷰: 집객 부진 신호",
+    "rv_competition": "리뷰: 경쟁 심화 신호",
 }
 # 사유 노출 억제 [공정성/실무]: 지역·형태 차별 소지 또는 비행동성 → 사유로 표시 안 함.
 SUPPRESS_FEATURES = {"province", "city", "area_type", "food_subtype",
@@ -95,6 +99,7 @@ MITIGANT_LABELS = {
     "loan_count": "대출 건수 양호",
     "delivery_rating_drop_flag": "배달 별점 안정",
     "delivery_rating_drop_mag": "배달 별점 안정",
+    "rv_positive_revisit": "리뷰 호평·재방문(긍정)",
 }
 
 # LightGBM 하이퍼파라미터 — 과적합 억제 위주의 보수적 설정 [설계/관행]
