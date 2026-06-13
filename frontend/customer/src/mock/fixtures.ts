@@ -151,21 +151,31 @@ export const CONSENT: ConsentResponse = {
       label: '필수 동의',
       required: true,
       agreed: true,
-      items: [{ name: '서비스 이용약관' }, { name: '개인정보 수집·이용' }, { name: '신용정보·사업자정보 활용' }],
+      items: [
+        { id: 'req-tos', name: '서비스 이용약관', agreed: true },
+        { id: 'req-privacy', name: '개인정보 수집·이용', agreed: true },
+        { id: 'req-credit', name: '신용정보·사업자정보 활용', agreed: true },
+      ],
     },
     {
       id: 'data',
       label: '데이터 연결 동의',
       required: true,
       agreed: true,
-      items: [{ name: '매출·정산 데이터' }, { name: '상권·공공 데이터' }],
+      items: [
+        { id: 'data-sales', name: '매출·정산 데이터', agreed: true },
+        { id: 'data-area', name: '상권·공공 데이터', agreed: true },
+      ],
     },
     {
       id: 'opt',
       label: '선택 동의',
       required: false,
-      agreed: false,
-      items: [{ name: '공개 운영 신호 참고' }, { name: '혜택·마케팅 알림' }],
+      agreed: true,
+      items: [
+        { id: 'opt-signal', name: '공개 운영 신호 참고', agreed: true },
+        { id: 'opt-marketing', name: '혜택·마케팅 알림', agreed: false },
+      ],
     },
   ],
 }
@@ -287,11 +297,25 @@ export const ASSISTANT_FAQ: Record<AssistantContext, AssistantFaqItem[]> = {
   ],
   info: [
     {
-      q: '내 데이터는 어디에 쓰여요?',
+      q: '지금 받을 수 있는 혜택이 있나요?',
       answer:
-        '동의하신 매출·상권·전북은행 거래 정보를 살펴볼 때만 사용해요. 동의 범위 밖의 데이터는 쓰지 않아요.',
-      evidence: '데이터 사용 안내',
-      cta: { go: 'home', label: '홈으로' },
+        '전북은행과 오래 거래해 주신 사장님께는 관계금융 우대 상담과 전담 담당자 연결을 안내드려요. 상담에서 사장님 상황에 맞는 지원도 함께 살펴봐요.',
+      evidence: '거래 연차 · 우대 안내',
+      cta: { go: 'consult', label: '상담 신청하기' },
+    },
+    {
+      q: '상담은 어떻게 신청하나요?',
+      answer:
+        '상담 탭에서 도움이 필요한 내용과 방식(전화·방문·비대면), 희망 시간을 고르면 담당자가 검토 후 연락드려요. 자동으로 진행되는 건 없어요.',
+      evidence: '상담 신청 안내',
+      cta: { go: 'consult', label: '상담 신청하기' },
+    },
+    {
+      q: '데이터 연결을 끄면 어떻게 되나요?',
+      answer:
+        '선택 동의는 동의 범위에서 항목별로 언제든 끄고 켤 수 있어요. 끄면 그 데이터는 더 이상 보지 않고, 필수 동의 범위 안에서만 살펴봐요.',
+      evidence: '동의 범위 · 데이터 사용',
+      cta: { go: 'info/consent', label: '동의 범위 보기' },
     },
   ],
   complete: [

@@ -1,9 +1,9 @@
 import { useEffect, useState } from 'react'
 import { useNavigate } from 'react-router-dom'
-import { getConsent, getMe, patchConsent, postConnect } from '@/api/customer'
+import { getConsent, getMe, patchConsentItem, postConnect } from '@/api/customer'
 import { Button } from '@/components/ui/button'
 import PageLoader from '@/components/ui/PageLoader'
-import type { Connection, ConsentGroup } from '@/api/types'
+import type { Connection, ConsentGroup, ConsentItem } from '@/api/types'
 
 /**
  * A5-1. 동의 범위 상세 — 데모 screenConsentDetail 재현 + 그룹형 동의(consentGroups) 펼침.
@@ -84,7 +84,7 @@ export default function ConsentDetail() {
   const navigate = useNavigate()
   const [groups, setGroups] = useState<ConsentGroup[] | null>(null)
   const [conns, setConns] = useState<Connection[] | null>(null)
-  const [savingGroup, setSavingGroup] = useState<string | null>(null)
+  const [savingItem, setSavingItem] = useState<string | null>(null)
   const [connecting, setConnecting] = useState<string | null>(null)
 
   useEffect(() => {
@@ -102,16 +102,24 @@ export default function ConsentDetail() {
 
   if (!groups || !conns) return <PageLoader />
 
-  /** 선택 그룹 토글 — 낙관적 갱신 후 서버 응답으로 동기화, 실패 시 롤백 */
-  const toggleGroup = (g: ConsentGroup) => {
-    if (g.required || savingGroup) return
-    const next = !g.agreed
-    setGroups((prev) => prev!.map((x) => (x.id === g.id ? { ...x, agreed: next } : x)))
-    setSavingGroup(g.id)
-    patchConsent({ id: g.id, agreed: next })
+  /** 선택 동의 항목 개별 토글 — 낙관적 갱신 후 서버 응답으로 동기화, 실패 시 롤백 */
+  const toggleItem = (g: ConsentGroup, item: ConsentItem) => {
+    if (g.required || savingItem) return
+    const next = !item.agreed
+    const flip = (val: boolean) =>
+      setGroups((prev) =>
+        prev!.map((x) =>
+          x.id === g.id
+            ? { ...x, items: x.items.map((it) => (it.id === item.id ? { ...it, agreed: val } : it)) }
+            : x,
+        ),
+      )
+    flip(next)
+    setSavingItem(item.id)
+    patchConsentItem({ id: item.id, agreed: next })
       .then((res) => setGroups(res.groups))
-      .catch(() => setGroups((prev) => prev!.map((x) => (x.id === g.id ? { ...x, agreed: !next } : x))))
-      .finally(() => setSavingGroup(null))
+      .catch(() => flip(!next))
+      .finally(() => setSavingItem(null))
   }
 
   /** 미연결 데이터 소스 연결 — postConnect 후 상태 갱신 */
@@ -164,24 +172,10 @@ export default function ConsentDetail() {
                 {g.required ? '서비스 이용에 꼭 필요한 동의예요' : '원할 때 켜고 끌 수 있어요'}
               </div>
             </div>
-            {g.required ? (
+            {g.required && (
               <span className="inline-flex flex-none items-center gap-1.5 text-[12.5px] font-semibold text-miri-muted">
                 <LockIcon />
                 동의함 · 변경 불가
-              </span>
-            ) : (
-              <span className="inline-flex flex-none items-center gap-2">
-                <span
-                  className={`text-[12.5px] font-semibold ${g.agreed ? 'text-miri-ink-soft' : 'text-miri-muted'}`}
-                >
-                  {g.agreed ? '동의함' : '동의 안 함'}
-                </span>
-                <ToggleSwitch
-                  checked={g.agreed}
-                  disabled={savingGroup === g.id}
-                  label={`${g.label} ${g.agreed ? '동의함' : '동의 안 함'}`}
-                  onToggle={() => toggleGroup(g)}
-                />
               </span>
             )}
           </div>
@@ -192,11 +186,11 @@ export default function ConsentDetail() {
             </p>
           )}
 
-          {/* 그룹 항목 나열 — 데모 .conn 점+라벨 */}
+          {/* 그룹 항목 — 필수=동의 표시(잠금) · 선택=항목별 토글(개별 동의) */}
           <div className="mt-2">
             {g.items.map((item, i) => (
               <div
-                key={item.name}
+                key={item.id}
                 className={`flex items-center gap-[11px] py-[11px] ${
                   i < g.items.length - 1 ? 'border-b border-miri-hairline' : ''
                 }`}
@@ -204,10 +198,10 @@ export default function ConsentDetail() {
                 <span
                   aria-hidden="true"
                   className="h-2 w-2 flex-none rounded-full"
-                  style={{ background: g.agreed ? 'var(--miri-safe)' : 'var(--miri-hairline-strong)' }}
+                  style={{ background: item.agreed ? 'var(--miri-safe)' : 'var(--miri-hairline-strong)' }}
                 />
                 <span className="min-w-0 flex-1 text-[14.5px] font-semibold text-miri-ink">{item.name}</span>
-                {g.agreed ? (
+                {g.required ? (
                   <span className="inline-flex flex-none items-center gap-1.5 whitespace-nowrap text-[12.5px] font-semibold text-miri-safe-text">
                     <i className="grid h-[17px] w-[17px] flex-none place-items-center rounded-full bg-miri-safe text-miri-on-dark not-italic">
                       <CheckIcon size={10} />
@@ -215,7 +209,19 @@ export default function ConsentDetail() {
                     동의
                   </span>
                 ) : (
-                  <span className="flex-none text-[12.5px] text-miri-muted">미동의</span>
+                  <span className="inline-flex flex-none items-center gap-2">
+                    <span
+                      className={`text-[12.5px] font-semibold ${item.agreed ? 'text-miri-ink-soft' : 'text-miri-muted'}`}
+                    >
+                      {item.agreed ? '동의' : '미동의'}
+                    </span>
+                    <ToggleSwitch
+                      checked={item.agreed}
+                      disabled={savingItem === item.id}
+                      label={`${item.name} ${item.agreed ? '동의' : '미동의'}`}
+                      onToggle={() => toggleItem(g, item)}
+                    />
+                  </span>
                 )}
               </div>
             ))}

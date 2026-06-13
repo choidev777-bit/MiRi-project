@@ -319,7 +319,7 @@ export function BorrowerDetailModal({ open, borrowerId, appRequest, onClose, onS
             </div>
           </div>
 
-          <div className="grid gap-6 md:grid-cols-2">
+          <div className="grid items-start gap-6 md:grid-cols-2">
             {/* ── 좌측: 점수 · 전망 · 추이 · 사유 · 근거 ── */}
             <div style={{ display: 'flex', flexDirection: 'column', gap: '20px', minWidth: 0 }}>
               <div
@@ -480,29 +480,31 @@ export function BorrowerDetailModal({ open, borrowerId, appRequest, onClose, onS
                 <ShapBars items={detail.shap} />
               </div>
 
-              <div>
-                <SectionLabel>직원 코멘트</SectionLabel>
-                <textarea
-                  className="miri-focusable"
-                  rows={2}
-                  value={comment}
-                  onChange={(e) => setComment(e.target.value)}
-                  placeholder="예: 결제 집중 구간 확인 후 상환일 조정안 우선 제시."
-                  style={{
-                    width: '100%',
-                    fontFamily: 'var(--font-ui)',
-                    fontSize: '13.5px',
-                    lineHeight: '20px',
-                    color: 'var(--miri-ink)',
-                    border: '1px solid var(--miri-hairline-strong)',
-                    borderRadius: 'var(--radius-md)',
-                    padding: '11px 13px',
-                    resize: 'vertical',
-                    background: 'var(--miri-surface)',
-                  }}
-                />
-              </div>
             </div>
+          </div>
+
+          {/* 직원 코멘트 — 전체 폭(좁은 우측 컬럼에서 빼내 충분한 너비 확보, 내용 가림 방지) */}
+          <div>
+            <SectionLabel>직원 코멘트</SectionLabel>
+            <textarea
+              className="miri-focusable"
+              rows={3}
+              value={comment}
+              onChange={(e) => setComment(e.target.value)}
+              placeholder="예: 결제 집중 구간 확인 후 상환일 조정안 우선 제시."
+              style={{
+                width: '100%',
+                fontFamily: 'var(--font-ui)',
+                fontSize: '13.5px',
+                lineHeight: '20px',
+                color: 'var(--miri-ink)',
+                border: '1px solid var(--miri-hairline-strong)',
+                borderRadius: 'var(--radius-md)',
+                padding: '11px 13px',
+                resize: 'vertical',
+                background: 'var(--miri-surface)',
+              }}
+            />
           </div>
         </div>
       )}

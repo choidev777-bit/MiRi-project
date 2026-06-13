@@ -198,7 +198,9 @@ export interface AssistantResponse {
 /* ===== ⑧ 동의·연결 (거버넌스) ===== */
 
 export interface ConsentItem {
+  id: string
   name: string
+  agreed: boolean
 }
 
 export interface ConsentGroup {
@@ -215,6 +217,13 @@ export interface ConsentResponse {
 
 /** PATCH /api/customer/consent — 그룹 단위 동의 변경 */
 export interface ConsentPatchRequest {
+  id: string
+  agreed: boolean
+}
+
+/** PATCH /api/customer/consent/item — 선택 동의 항목 단위 변경(개별 동의) */
+export interface ConsentItemPatchRequest {
+  /** ConsentItem.id */
   id: string
   agreed: boolean
 }
