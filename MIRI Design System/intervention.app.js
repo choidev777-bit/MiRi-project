@@ -115,22 +115,23 @@ function App() {
     CDI().addPrepRecord(rec);
     setSaved(true);
     CDI().setCase(caseId);
-    showToast(b.name + ' · 상담 기록에 저장됐어요 (상담 대기)');
+    setTimeout(() => showToast(b.name + ' · 상담 기록에 저장됐어요 (상담 대기)'), 750);
   };
   const goRecord = () => { var t = document.querySelector('[data-go="record"]'); if (t) t.click(); };
 
-  const stepNow = saved ? 4 : (genState === 'done' ? 3 : (finList.length || actCount) ? 2 : 1);
+  const stepNow = saved ? 4 : genState === 'loading' ? 2 : genState === 'done' ? 3 : 1;
   const dupCount = CDI().getPrepRecords().filter((r) => r.caseId === caseId).length;
 
   return (
     <div className="page">
       <div className="ix-steps">
         {[['금융·케어 선택'], ['AI 대본 생성'], ['저장 → 상담 대기']].map((s, i) => {
-          const active = stepNow >= i + 1;
+          const n = i + 1;
+          const state = n < stepNow ? 'done' : n === stepNow ? 'on' : 'wait';
           return (
-            <div className={'ix-step' + (active ? ' on' : '')} key={i}>
-              <span className="ix-step-n">{i + 1}</span>{s[0]}
-              <span className="ix-step-tag">{active ? '진행중' : '대기'}</span>
+            <div className={'ix-step' + (state === 'on' ? ' on' : state === 'done' ? ' done' : '')} key={i}>
+              <span className="ix-step-n">{state === 'done' ? '✓' : n}</span>{s[0]}
+              <span className="ix-step-tag">{state === 'done' ? '완료' : state === 'on' ? '진행중' : '대기'}</span>
             </div>
           );
         })}
@@ -197,7 +198,7 @@ function App() {
         </div>
 
         {/* ② AI 상담 대본 */}
-        <div className="card ix-card">
+        <div className="card ix-card" data-tour="ix-ai">
           <div className="ix-sec-h"><div className="ix-sec-t"><span className="ix-sec-step">2</span>AI 상담 대본 · 문구</div><div className="ix-sec-s">선택한 금융지원·케어를 반영 · 수정 가능</div></div>
           {genState !== 'done' ? (
             <div className="ix-gen">
@@ -210,9 +211,9 @@ function App() {
             </div>
           ) : (
             <React.Fragment>
-              <div className="ix-field-l">상담 진행 대본</div>
-              <pre className="ix-script">{script}</pre>
-              <div className="ix-field-l">고객 안내 문구 <button type="button" className="ix-regen" onClick={generate}>다시 생성</button></div>
+              <div className="ix-field-l">상담 진행 대본 <span className="ix-field-hint">직접 수정할 수 있어요</span></div>
+              <textarea className="ix-script ix-script-ta" rows={Math.min(16, script.split('\n').length + 1)} value={script} onChange={(e) => setScript(e.target.value)} />
+              <div className="ix-field-l">고객 안내 문구 <span className="ix-field-hint">직접 수정할 수 있어요</span><button type="button" className="ix-regen" onClick={generate}>다시 생성</button></div>
               <textarea className="ix-draft" rows={4} value={draft} onChange={(e) => setDraft(e.target.value)} />
               <div className="ix-draft-note">메모는 상담을 진행하며 ‘상담 기록’에서 작성합니다. 자동 발송은 없습니다.</div>
             </React.Fragment>

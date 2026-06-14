@@ -88,7 +88,7 @@ export function SignalCard({
       {consentMissing ? (
         <div style={{
           fontSize: '13px', lineHeight: '20px', color: 'var(--miri-ink-soft)',
-          background: 'var(--miri-soft)', border: '1px solid var(--miri-hairline)',
+          background: 'var(--miri-surface)', border: '1px solid var(--miri-hairline-strong)',
           borderRadius: 'var(--radius-md)', padding: '12px 14px', textWrap: 'pretty',
         }}>
           <span aria-hidden="true" style={{ marginRight: '6px' }}>✓</span>{consentText}

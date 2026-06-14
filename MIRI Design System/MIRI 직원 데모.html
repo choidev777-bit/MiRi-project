@@ -5,7 +5,7 @@
 <meta charset="utf-8" />
 <meta name="viewport" content="width=device-width, initial-scale=1" />
 <meta name="theme-color" content="#005EB0" />
-<title>MIRI · 전북은행 관계금융 업무 콘솔</title>
+<title>MiRi · 전북은행 관계금융 업무 콘솔</title>
 <link rel="preconnect" href="https://cdn.jsdelivr.net" crossorigin />
 <link rel="stylesheet" href="styles.css" />
 <style>
@@ -664,25 +664,27 @@
   .tile-portfolio .tile-h { white-space: nowrap; }
   .tile-portfolio { padding: 14px 22px; }
   .tile-portfolio .tile-h { white-space: nowrap; }
-  .pf-2x2 { display: grid; grid-template-columns: auto 1fr; gap: 10px 22px; align-items: center; flex: 1; }
-  @media (max-width: 520px) { .pf-2x2 { grid-template-columns: 1fr; gap: 14px; justify-items: center; } }
+  .pf-2x2 { display: grid; grid-template-columns: auto 1fr; gap: 0 28px; align-items: stretch; flex: 1; }
+  @media (max-width: 520px) { .pf-2x2 { grid-template-columns: 1fr; gap: 18px; justify-items: center; } }
+  .pf-left { display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 10px; }
+  .pf-right { display: flex; flex-direction: column; justify-content: center; gap: 18px; }
   .pf-q { min-width: 0; }
-  .pf-q-donut .donut { width: 144px; flex: none; }
-  .pf-q-donut .donut-svg { width: 138px; height: 138px; }
+  .pf-q-donut .donut { width: 184px; flex: none; }
+  .pf-q-donut .donut-svg { width: 178px; height: 178px; }
   .pf-q-donut .donut-c1 { font-size: 31px; }
-  .pf-q-donut .donut-c2 { font-size: 9.5px; fill: var(--muted); }
-  .pf-q-head { display: flex; align-items: center; gap: 12px; padding-left: 14px; }
+  .pf-q-donut .donut-c2 { font-size: 11px; fill: var(--muted); }
+  .pf-q-head { display: flex; align-items: center; justify-content: center; gap: 11px; padding-left: 0; }
   .pf-headline-n { font-family: var(--font-num); font-size: 38px; font-weight: 800; color: var(--ink); line-height: 1; letter-spacing: -.02em; font-variant-numeric: tabular-nums; }
   .pf-headline-l { font-size: 13px; font-weight: 700; color: var(--ink-soft); line-height: 17px; }
   .pf-headline-l em { font-style: normal; font-weight: 600; color: var(--muted); font-size: 12px; }
   .pf-headline-dc { display: flex; gap: 12px; margin-top: 5px; }
   .pf-dc { display: inline-flex; align-items: center; gap: 5px; line-height: 1; }
   .pf-dc .vf-ndot { margin: 0; top: 0; }
-  .pf-q-legend, .pf-q-reasons { align-self: center; }
-  .pf-col-h { font-size: 11.5px; font-weight: 700; color: var(--muted); margin-bottom: 7px; display: flex; gap: 7px; align-items: baseline; letter-spacing: .01em; white-space: nowrap; }
-  .pf-col-h span { font-size: 10.5px; font-weight: 500; color: var(--hairline-strong); }
+  .pf-q-legend, .pf-q-reasons { align-self: stretch; }
+  .pf-col-h { font-size: 12px; font-weight: 800; color: var(--ink); margin-bottom: 7px; display: flex; gap: 7px; align-items: baseline; letter-spacing: .01em; white-space: nowrap; }
+  .pf-col-h span { font-size: 11px; font-weight: 600; color: var(--muted); }
   .pf-legend { display: flex; flex-direction: column; gap: 6px; }
-  .pf-leg-row { display: flex; align-items: center; gap: 8px; min-height: 15px; font-size: 13px; color: var(--ink-soft); white-space: nowrap; }
+  .pf-leg-row { display: flex; align-items: center; gap: 8px; min-height: 15px; font-size: 13px; color: var(--ink); white-space: nowrap; }
   .pf-leg-row i { width: 10px; height: 10px; border-radius: 3px; flex: none; }
   .pf-leg-row b { margin-left: auto; font-weight: 700; color: var(--ink); font-variant-numeric: tabular-nums; padding-left: 10px; }
   .pf-reasons .rzn { gap: 6px; }
@@ -788,6 +790,15 @@
   .appreq-btn.primary:hover { filter: brightness(.96); }
   .appreq-btn.ghost { background: var(--surface); color: var(--ink-soft); border-color: var(--hairline-strong); }
   .appreq-btn.ghost:hover { background: var(--surface-cool); color: var(--primary); }
+  .appreq-more { display: flex; justify-content: center; margin-top: 13px; }
+  .appreq-more-btn { display: inline-flex; align-items: center; gap: 6px; font-family: var(--font-ui); font-size: 12.5px; font-weight: 700; color: var(--primary); background: var(--surface); border: 1px solid var(--hairline-strong); border-radius: 999px; padding: 7px 17px; cursor: pointer; transition: border-color 130ms ease, background 130ms ease; }
+  .appreq-more-btn:hover { border-color: var(--primary); background: var(--surface-cool); }
+  .appreq-next { display: flex; justify-content: center; margin-top: 12px; padding-top: 11px; border-top: 1px solid var(--hairline); }
+  .appreq-next-btn { display: inline-flex; flex-direction: column; align-items: center; gap: 1px; font-family: var(--font-ui); font-size: 11.5px; font-weight: 700; color: var(--muted); background: none; border: 0; cursor: pointer; padding: 2px 12px; }
+  .appreq-next-btn:hover { color: var(--primary); }
+  .appreq-next-btn svg { animation: appreqBob 1.7s ease-in-out infinite; }
+  @media (prefers-reduced-motion: reduce) { .appreq-next-btn svg { animation: none; } }
+  @keyframes appreqBob { 0%, 100% { transform: translateY(0); } 50% { transform: translateY(3px); } }
   .m-appreq { display: flex; align-items: flex-start; gap: 11px; padding: 12px 14px; margin-bottom: 14px; border-radius: var(--r-md); background: var(--surface); border: 1px solid var(--primary); }
   .m-appreq-ico { width: 26px; height: 26px; border-radius: 7px; background: none; color: var(--primary); display: grid; place-items: center; flex: none; }
   .m-appreq-h { font-size: 13px; color: var(--ink); }
@@ -878,7 +889,7 @@
   .m-l-mk { font-size: 10.5px; font-weight: 700; color: var(--primary); }
   .m-l-sub { font-size: 11px; font-weight: 500; color: var(--muted); }
   .trend-svg { width: 100%; height: 150px; display: block; }
-  .trend-xl { font-size: 8.5px; fill: var(--muted); font-variant-numeric: tabular-nums; }
+  .trend-xl { font-size: 6px; fill: var(--muted); font-variant-numeric: tabular-nums; }
   .trend-th { font-size: 8.5px; font-weight: 700; }
   .trend-th.d { fill: var(--grade-d-text); }
   .trend-th.c { fill: var(--grade-c-text); }
@@ -1007,7 +1018,10 @@
   .ix-field-l:first-child { margin-top: 0; }
   .ix-script { margin: 0; font-family: var(--font-ui); font-size: 13.5px; line-height: 22px; color: var(--ink); white-space: pre-wrap; text-wrap: pretty;
     background: var(--surface-cool); border: 1px solid var(--hairline); border-radius: var(--r-md); padding: 14px 16px; }
-  .ix-regen { font-family: var(--font-ui); font-size: 11.5px; font-weight: 700; color: var(--primary); background: none; border: 0; cursor: pointer; padding: 0; }
+  .ix-script-ta { width: 100%; box-sizing: border-box; display: block; resize: vertical; min-height: 150px; white-space: pre-wrap; }
+  .ix-script-ta:focus { outline: none; border-color: var(--primary); box-shadow: 0 0 0 3px rgba(23,105,224,.12); background: var(--surface); }
+  .ix-field-hint { font-size: 11px; font-weight: 600; color: var(--muted); }
+  .ix-regen { font-family: var(--font-ui); font-size: 11.5px; font-weight: 700; color: var(--primary); background: none; border: 0; cursor: pointer; padding: 0; margin-left: auto; }
   .ix-script-enter { animation: ixrise .34s cubic-bezier(.22,.61,.36,1) both; }
   @keyframes ixrise { from { opacity: 0; transform: translateY(6px); } to { opacity: 1; transform: none; } }
   .ix-rec-mk { white-space: nowrap; }
@@ -1099,7 +1113,11 @@
 
   /* 목록 접기(compact) */
   .rec-side-title { font-size: 13px; font-weight: 700; color: var(--ink); }
-  .rec-collapse { appearance: none; display: inline-flex; align-items: center; justify-content: center; width: 28px; height: 28px; color: var(--ink-soft); background: var(--surface); border: 1px solid var(--hairline-strong); border-radius: 7px; padding: 0; cursor: pointer; flex: none; }
+  .rec-collapse { appearance: none; display: inline-flex; align-items: center; justify-content: center; width: 32px; height: 32px; color: var(--ink-soft); background: var(--surface); border: 1px solid var(--hairline-strong); border-radius: 7px; padding: 0; cursor: pointer; flex: none; position: relative; z-index: 2; }
+  .rec-collapse svg { pointer-events: none; }
+  .rec-side-title { min-width: 0; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+  .rec-grid.compact .rec-side-title em { display: none; }
+  .rec-finish { display: flex; flex-direction: column; gap: 16px; }
   .rec-collapse:hover { background: var(--surface-cool); color: var(--primary); }
   .rec-grid.compact { grid-template-columns: 156px 1fr; }
   .rec-grid.compact .rec-item-sub, .rec-grid.compact .rec-item-foot { display: none; }
@@ -1176,6 +1194,9 @@
   .ix-step.on .ix-step-n { background: var(--primary); border-color: var(--primary); color: #fff; }
   .ix-step-tag { font-size: 10.5px; font-weight: 700; color: var(--muted); margin-left: 3px; }
   .ix-step.on .ix-step-tag { color: var(--primary); }
+  .ix-step.done { color: var(--safe-text, #1F8A5B); border-color: var(--safe, #1F8A5B); background: var(--surface); }
+  .ix-step.done .ix-step-n { background: var(--safe, #1F8A5B); border-color: var(--safe, #1F8A5B); color: #fff; }
+  .ix-step.done .ix-step-tag { color: var(--safe-text, #1F8A5B); }
   .ix-rec-mk.core { color: var(--primary); font-weight: 700; }
   .ix-pack-row.prime b { color: var(--primary); }
 
@@ -1360,7 +1381,7 @@
     <aside class="side">
       <div class="side-brand">
         <span class="bankmark"><svg width="32" height="32" viewBox="0 0 56 56" fill="none" aria-hidden="true"><rect x="2" y="2" width="52" height="52" rx="16" fill="#fff"></rect><circle cx="28" cy="28" r="11" fill="#1769E0"></circle><circle cx="28" cy="28" r="4.8" fill="#fff"></circle></svg></span>
-        <div><div class="bn">전북은행</div><div class="bs">관계금융 관제실 · MIRI</div></div>
+        <div><div class="bn">전북은행</div><div class="bs">관계금융 관제실 · MiRi</div></div>
       </div>
       <nav class="side-nav" id="nav"></nav>
       <div class="side-me">
@@ -1781,13 +1802,13 @@
 <script src="https://unpkg.com/@babel/standalone@7.29.0/babel.min.js" integrity="sha384-m08KidiNqLdpJqLq95G/LEi8Qvjl/xUYll3QILypMoQ65QorJ9Lvtp2RXYGBFj1y" crossorigin="anonymous"></script>
 <script src="_ds_bundle.js"></script>
 <script src="recommend.js"></script>
-<script src="care-data.js?v=10"></script>
+<script src="care-data.js?v=12"></script>
 <script src="region-maps.js?v=7"></script>
-<script type="text/babel" src="staff-care.app.js?v=16"></script>
-<script type="text/babel" src="intervention.app.js?v=9"></script>
+<script type="text/babel" src="staff-care.app.js?v=25"></script>
+<script type="text/babel" src="intervention.app.js?v=13"></script>
 <script type="text/babel" src="verification.app.js?v=4"></script>
 <script type="text/babel" src="report.app.js"></script>
-<script type="text/babel" src="record.app.js?v=6"></script>
+<script type="text/babel" src="record.app.js?v=7"></script>
 
 <!-- ============ Guided tour (spotlight coach-marks) ============ -->
 <style>
@@ -1797,16 +1818,17 @@
   .tourbtn:hover { background: var(--soft); }
 
   #tour[hidden] { display: none; }
-  #tour { position: fixed; inset: 0; z-index: 200; }
+  #tour { position: fixed; inset: 0; z-index: 400; }
+  #tour.scrolling #tour-hl, #tour.scrolling #tour-pop { opacity: 0; }
   #tour-hl { position: fixed; border-radius: 12px; pointer-events: none;
     background: rgba(23,105,224,.10);
     border: 2.5px solid var(--primary);
     box-shadow: 0 0 0 9999px rgba(15,23,42,.55), 0 0 0 6px rgba(23,105,224,.22);
-    transition: top .26s cubic-bezier(.4,0,.2,1), left .26s cubic-bezier(.4,0,.2,1), width .26s cubic-bezier(.4,0,.2,1), height .26s cubic-bezier(.4,0,.2,1); }
+    transition: opacity .16s ease; }
   #tour-pop { position: fixed; width: 320px; max-width: calc(100vw - 32px); background: var(--surface);
     border: 1px solid var(--hairline); border-radius: 14px; box-shadow: 0 18px 48px rgba(15,23,42,.28);
     padding: 18px 18px 15px; z-index: 201;
-    transition: top .26s cubic-bezier(.4,0,.2,1), left .26s cubic-bezier(.4,0,.2,1); }
+    transition: opacity .16s ease; }
   #tour-pop .tour-x { position: absolute; top: 12px; right: 12px; width: 26px; height: 26px; display: grid; place-items: center;
     border: 0; background: none; color: var(--muted); font-size: 19px; line-height: 1; cursor: pointer; border-radius: 6px; }
   #tour-pop .tour-x:hover { background: var(--surface-cool); color: var(--ink); }
@@ -1822,6 +1844,7 @@
   #tour-pop .tour-back:hover { background: var(--surface-cool); }
   #tour-pop .tour-next { background: var(--primary); border: 1px solid transparent; color: #fff; font-size: 13px; padding: 7px 15px; }
   #tour-pop .tour-next:hover { filter: brightness(.96); }
+  #tour-pop .tour-next:disabled { opacity: .42; cursor: default; filter: none; }
   #tour-pop .tour-back[hidden] { display: none; }
   /* Page-jump cue shown when the tour moves to another screen */
   #tour.jumping #tour-hl, #tour.jumping #tour-pop { opacity: 0; pointer-events: none; transition: opacity .18s ease; }
@@ -1834,9 +1857,27 @@
     font-size: 12px; font-weight: 700; display: grid; place-items: center; font-variant-numeric: tabular-nums; }
   #tour-jump .tj-arrow { color: rgba(255,255,255,.6); }
   @keyframes tjump { from { opacity: 0; transform: translate(-50%,-46%) scale(.92); } to { opacity: 1; transform: translate(-50%,-50%) scale(1); } }
+  /* Moving cursor + click pulse shown when the tour switches screens */
+  #tour-cursor { position: fixed; left: 50%; top: 60%; width: 26px; height: 30px; z-index: 205; pointer-events: none; opacity: 0;
+    transition: left .5s cubic-bezier(.33,0,.2,1), top .5s cubic-bezier(.33,0,.2,1), opacity .18s ease; }
+  #tour-cursor.on { opacity: 1; }
+  #tour-cursor svg { display: block; filter: drop-shadow(0 3px 4px rgba(15,23,42,.4)); }
+  #tour-cursor.tap svg { animation: tcPress .3s ease-out; }
+  @keyframes tcPress { 0%,100% { transform: scale(1); } 45% { transform: scale(.82); } }
+  #tour-cursor::after { content: ''; position: absolute; left: 3px; top: 3px; width: 30px; height: 30px; margin: -15px 0 0 -15px;
+    border-radius: 999px; border: 2.5px solid var(--primary); opacity: 0; }
+  #tour-cursor.tap::after { animation: tcTap .42s ease-out; }
+  @keyframes tcTap { 0% { opacity: .85; transform: scale(.25); } 100% { opacity: 0; transform: scale(1.3); } }
+  /* Interstitial rest card — centered, no spotlight hole */
+  #tour.interstitial #tour-hl { border-color: transparent; background: transparent; box-shadow: 0 0 0 9999px rgba(15,23,42,.62); }
+  #tour.interstitial #tour-pop { width: 392px; text-align: center; padding: 24px 24px 18px; }
+  #tour.interstitial #tour-pop .tour-title { padding-right: 24px; font-size: 18px; }
+  #tour.interstitial #tour-pop .tour-foot { justify-content: center; }
+  #tour.interstitial #tour-cursor { opacity: 0 !important; }
 </style>
 <div id="tour" hidden>
   <div id="tour-hl"></div>
+  <div id="tour-cursor" aria-hidden="true"><svg viewBox="0 0 26 30" width="26" height="30"><path d="M5 3.2 L5 23.4 L10.1 18.7 L13.4 26.4 L16.7 25 L13.4 17.5 L20.4 17.5 Z" fill="#ffffff" stroke="#1f2937" stroke-width="1.6" stroke-linejoin="round"/></svg></div>
   <div id="tour-jump"><span class="tj-step"></span><span class="tj-label"></span><span class="tj-arrow">→</span><span class="tj-to"></span></div>
   <div id="tour-pop" role="dialog" aria-modal="true" aria-labelledby="tour-title">
     <button class="tour-x" type="button" aria-label="투어 닫기">×</button>
@@ -1855,18 +1896,207 @@
 <script>
   (function () {
     var STEPS = [
-      { screen: 'care', sel: '.side', title: '관계금융 케어 메뉴', desc: '고객 케어 홈을 중심으로 상담 준비·기록이 하나의 케어 프로그램으로 이어져요. 개입 관리·검증은 준비 중입니다.', place: 'right' },
-      { screen: 'care', sel: '#care-mount .ckpis', title: '포트폴리오 핵심 지표', desc: '담당 차주 수·C·D 위험 차주·3개월 내 위험 예상·평균 위험점수 변화를 한눈에 봅니다.', place: 'bottom' },
-      { screen: 'care', sel: '#care-mount .focus-filters', title: '오늘 먼저 볼 고객', desc: 'D 우선케어·악화 빠름·매출 급감·상담 필요·지원 추천으로 우선순위 차주를 빠르게 추려요.', place: 'bottom' },
-      { screen: 'care', sel: '#care-mount .focus-grid', title: '고객 카드 → 상세 근거', desc: '카드를 누르면 우측 상세 패널이 열려 점수 추이·SHAP 위험요인·매출/상권/금융행태 근거와 맞춤 금융지원을 확인합니다.', place: 'top' },
-      { screen: 'care', sel: '#care-mount .portfolio', title: '포트폴리오 현황', desc: '담당 차주의 등급 분포와 지역·업종별 위험 집중도를 한눈에 봅니다.', place: 'left' },
-      { screen: 'consult', sel: '#consult-tabs', title: '상담 준비 · 기록', desc: '상담 준비와 상담 기록을 한 메뉴에서 탭으로 오가며 진행해요. 준비에서 질문·표현을 챙기고, 상담 후 결과를 기록합니다.', place: 'bottom' },
-      { screen: 'consult', sel: '#consult-body', title: '상담 진행 화면', desc: '질문을 체크하고, 끝나면 메시지 초안을 검토해 직접 보냅니다. 자동 발송은 없습니다.', place: 'top' },
-      { screen: 'care', sel: '.topbar .tb-right', title: '언제든 다시 둘러보기', desc: '‘둘러보기’를 누르면 이 안내를 언제든 다시 볼 수 있어요. 상단에서 업데이트·기준일·승인 대기도 확인합니다.', place: 'bottom' }
+      { screen: 'care', sel: '#care-mount .appreq', title: '고객앱에서 들어온 상담 신청', desc: '앱에서 박진철 사장님(행복분식)이 보낸 상담 신청이 인박스 맨 위에 막 도착했어요. 신청 시각과 문의 내용이 그대로 넘어옵니다.', place: 'bottom', maxH: 300, scrollFrac: 0.22 },
+      { screen: 'care', sel: '#care-mount .tile-portfolio', title: '오늘의 케어 현황', desc: '담당 90곳의 등급 구성을 도넛 차트로 보고, 이번 주 우선 케어(C·D) 수와 주요 위험 사유를 한눈에 파악해요.', place: 'bottom' },
+      { screen: 'care', sel: '#care-mount .tile-map', title: '지역별 현황', desc: '전북뿐 아니라 ‹ › 로 광주·전남까지 넘겨 보며, 위험이 어디에 몰려 있는지 지역 단위로 살펴 케어 동선을 잡아요.', place: 'left', gate: 'region', onEnter: function (s) { flipToRegion('전남', s); } },
+      { screen: 'care', sel: '#care-mount .listwrap', title: '오늘 먼저 볼 고객', desc: '신호 등급과 변화량으로 우선순위를 추려요. 상담 신청이 온 박진철 사장님 같은 D 등급이 명단 가장 위에 옵니다.', place: 'top', maxH: 330, scrollFrac: 0.42 },
+      { screen: 'care', sel: '#care-mount .modal-head', title: '고객을 눌러 상세 보기', desc: '명단에서 박진철 사장님을 누르면 상세가 열려요. 직원은 보통 우선순위 명단에서 바로 고객을 선택합니다.', place: 'bottom', modal: true, gate: 'modal', before: function (s) { openDetailFromList('haeng', s); } },
+      { screen: 'care', sel: '#care-mount [data-tour="m-trend"]', title: '위험점수 추이', desc: '최근 12개월 위험점수 흐름으로, 언제부터 나빠졌는지·얼마나 가파른지 한눈에 봅니다.', place: 'right', modal: true },
+      { screen: 'care', sel: '#care-mount [data-tour="m-evidence"]', title: '무엇을 보고 판단했나', desc: '매출·상권·금융행태 세 갈래의 근거를 함께 제시해, 점수가 왜 이렇게 나왔는지 설명합니다.', place: 'right', modal: true },
+      { screen: 'care', sel: '#care-mount [data-tour="m-finance"]', title: '맞춤 금융지원 제안', desc: '위험 요인과 근거를 바탕으로, 이 고객에게 맞는 대출·정부지원을 미리가 추천해요. 직원은 여기서 상담 준비로 이어갑니다.', place: 'left', modal: true },
+      { interstitial: true, closeModal: true, setCase: 'haeng', title: '오늘 볼 고객을 정했어요', desc: '신청을 확인하고, 명단에서 박진철 사장님을 골라, 왜 챙겨야 하는지 근거까지 봤어요. 이제 이 고객의 상담을 준비해 볼까요?' },
+      { screen: 'prep', sel: '#prep-mount .ix-steps', title: '상담 준비 3단계', desc: '금융·케어를 고르고 → AI 대본을 만들고 → 저장해 상담 대기로 넘기는 흐름이에요. 지금은 1단계가 진행 중입니다.', place: 'bottom' },
+      { screen: 'prep', sel: '#prep-mount .ix-fin', title: '맞춤 금융지원·정부지원 선택', desc: '대출·정부지원·만기연장·재기지원을 묶어 제안해요. 고객 부담은 낮추고 은행은 거래를 잇는, 이 화면의 핵심입니다.', place: 'right', maxH: 360, scrollFrac: 0.26 },
+      { screen: 'prep', sel: '#prep-mount [data-tour="ix-ai"]', title: 'AI 상담 대본 생성', desc: '‘AI 상담 대본 생성’을 누르면 고른 금융지원·케어를 반영한 상담 대본과 고객 안내 문구가 만들어져요. 상담 대본과 안내 문구 모두 직원이 직접 수정할 수 있어요.', place: 'right', maxH: 560, scrollFrac: 0.06, gate: 'gen', before: function (s) { clickGenerate(s); } },
+      { screen: 'prep', sel: '#prep-mount .ix-save', title: '저장 → 상담 대기', desc: '대본까지 준비됐으면 저장해요. 이 건이 곧바로 ‘상담 기록’에 ‘상담 대기’로 넘어갑니다.', place: 'top', maxH: 320, scrollFrac: 0.34, gate: 'save', before: function (s) { clickSave(s); } },
+      { interstitial: true, title: '상담 준비를 마쳤어요', desc: '금융지원을 고르고, AI 대본을 만들고, 저장까지 끝냈어요. 방금 저장한 건이 상담 기록에 어떻게 들어왔는지 볼까요?' },
+      { screen: 'record', sel: '#record-mount .pagehead', title: '상담 기록', desc: '방금 저장한 박진철 사장님 건이 ‘상담 대기’로 막 들어왔어요. 상담 대기와 완료를 한곳에서 관리합니다.', place: 'bottom' },
+      { screen: 'record', sel: '#record-mount .rec-side', title: '상담 대기 목록', desc: '준비한 고객이 목록 맨 위에 ‘상담 대기’로 떠요. 고객을 고르면 준비한 내용 그대로 상담을 진행합니다.', place: 'right' },
+      { screen: 'record', sel: '#record-mount .rec-fin-sec', title: '맞춤 금융지원·정부지원', desc: '상담의 핵심이에요. 준비 단계에서 고른 대출·정부지원·만기연장이 그대로 정리돼, 상담에서 바로 안내하고 연결할 수 있어요.', place: 'right', maxH: 360, scrollFrac: 0.16, gate: 'collapse', before: function (s) { collapseRecordList(s); } },
+      { screen: 'record', sel: '#record-mount .rec-memo', title: '상담 메모 작성', desc: '상담을 진행하며 고객 반응·합의 사항·다음 약속을 메모로 남겨요. 입력하는 즉시 기록에 저장됩니다.', place: 'left', maxH: 300, scrollFrac: 0.32, gate: 'memo', before: function (s) { typeMemo(s); } },
+      { screen: 'record', sel: '#record-mount .rec-finish', title: '상담 완료 처리', desc: '방금 남긴 메모와 함께, 상담이 끝나면 ‘상담 완료 처리’로 종결해요. 완료로 기록되고, 다음 케어 주기로 이어집니다.', place: 'left', maxH: 520, scrollFrac: 0.32, gate: 'complete', before: function (s) { completeRecord(s); } },
+      { interstitial: true, title: '상담 내용까지 기록했어요', desc: '고객을 고르고, 준비하고, 상담을 진행해 완료까지 기록했어요. 마지막으로 이 케어가 실제로 효과가 있었는지 확인해 볼까요?' },
+      { screen: 'verification', sel: '#verification-mount .ckpis', title: '케어 성과 지표', desc: '최근 90일 개입 케이스 중 얼마나 개선됐는지·미개선이 몇 건인지 한눈에 봅니다.', place: 'bottom', scrollFrac: 0.08 },
+      { screen: 'verification', sel: '#verification-mount .vf-table-card', title: '케이스별 전후 위험점수', desc: '개입 전과 현재 점수를 나란히 비교해요. 변화량은 개선이면 초록, 악화면 빨강으로 표시됩니다.', place: 'right', maxH: 380, scrollFrac: 0.3 },
+      { screen: 'verification', sel: '#verification-mount .vf-esc', title: '미개선 케이스 에스컬레이션', desc: '개입 후에도 위험이 낮아지지 않은 케이스는 재상담·대면·채무조정 등 다음 단계로 연계해요.', place: 'left', maxH: 360, scrollFrac: 0.3 },
+      { interstitial: true, last: true, title: '케어 한 바퀴를 마쳤어요', desc: '앱에서 들어온 한 건의 상담 신청을 우선순위 선별 → 근거 확인 → 상담 준비 → 기록 → 성과 검증까지 끝까지 돌봤습니다. 이게 미리의 관계금융 케어예요.' }
     ];
+    // UX flow: the officer opens the detail by clicking the customer in the priority list (not the app-inbox card).
+    function openDetailFromList(bid, mySeq) {
+      if (document.querySelector('#care-mount .modal-wrap.open')) return;
+      tour.classList.add('scrolling');   // hide ring/popup until the modal is open & placed
+      var row = document.querySelector('#care-mount .lrow[data-bid="' + bid + '"]');
+      if (row) { var sc = scrollableAncestor(row); if (sc) animateScroll(sc, computeScrollTarget(row, sc, { scrollFrac: 0.42 }), 460); }
+      setTimeout(function () {
+        if (mySeq !== seq) return;
+        var el = document.querySelector('#care-mount .lrow[data-bid="' + bid + '"]')
+              || document.querySelector('#care-mount .appreq-card .appreq-btn.ghost');  // fallback
+        if (el) pointerClick(el, function () {
+          if (mySeq !== seq) return;
+          var fresh = document.querySelector('#care-mount .lrow[data-bid="' + bid + '"]')
+                   || document.querySelector('#care-mount .appreq-card .appreq-btn.ghost');
+          if (fresh) fresh.click();
+        });
+      }, 540);
+    }
+    // Prep: actually click '생성' to produce the AI script, then re-fit the ring
+    // around the now-expanded AI 대본 card so all generated content is framed.
+    function clickGenerate(mySeq) {
+      var btn = document.querySelector('#prep-mount .ix-gen-btn');
+      if (btn) { var sc = scrollableAncestor(btn); if (sc) animateScroll(sc, computeScrollTarget(btn, sc, { scrollFrac: 0.5 }), 420); }
+      setTimeout(function () {
+        if (mySeq !== seq) return;
+        var b2 = document.querySelector('#prep-mount .ix-gen-btn');
+        if (b2 && !b2.disabled) pointerClick(b2, function () {
+          if (mySeq !== seq) return;
+          b2.click();
+          var n = 0;
+          var iv = setInterval(function () {
+            if (mySeq !== seq) { clearInterval(iv); return; }
+            if (document.querySelector('#prep-mount .ix-script') || ++n > 30) {
+              clearInterval(iv);
+              // let the expand animation settle, then re-place so the ring grows to the full card
+              if (mySeq === seq && !tour.hidden) setTimeout(function () { if (mySeq === seq) { place(STEPS[i]); setTimeout(function () { if (mySeq === seq) demoEditScriptDraft(mySeq); }, 780); } }, 320);
+            }
+          }, 100);
+        });
+      }, 480);
+    }
+    // Prep: after the AI script is generated, demo that BOTH the script and the
+    // customer-facing draft are editable by typing a short addition into each.
+    function demoEditScriptDraft(mySeq) {
+      var SCRIPT_ADD = '\n⑥ (직접 추가) 사장님 반응 보고 만기연장은 부담되면 우선 안내';
+      var DRAFT_ADD = ' 편하신 시간에 연락 주시면 자세히 안내드릴게요.';
+      var setVal = function (el, v) {
+        var setter = Object.getOwnPropertyDescriptor(window.HTMLTextAreaElement.prototype, 'value').set;
+        setter.call(el, v); el.dispatchEvent(new Event('input', { bubbles: true }));
+      };
+      var ta = document.querySelector('#prep-mount .ix-script-ta');
+      if (!ta) return;
+      var base = ta.value;
+      moveCursorTo(ta); pulseCursor();
+      var n1 = 0;
+      (function tick1() {
+        if (mySeq !== seq) return;
+        var t = document.querySelector('#prep-mount .ix-script-ta');
+        if (!t) return;
+        setVal(t, base + SCRIPT_ADD.slice(0, n1));
+        if (++n1 <= SCRIPT_ADD.length) setTimeout(tick1, 36);
+        else setTimeout(editDraft, 520);
+      })();
+      function editDraft() {
+        if (mySeq !== seq) return;
+        var d = document.querySelector('#prep-mount .ix-draft');
+        if (!d) return;
+        var dbase = d.value;
+        moveCursorTo(d); pulseCursor();
+        var n2 = 0;
+        (function tick2() {
+          if (mySeq !== seq) return;
+          var t = document.querySelector('#prep-mount .ix-draft');
+          if (!t) return;
+          setVal(t, dbase + DRAFT_ADD.slice(0, n2));
+          if (++n2 <= DRAFT_ADD.length) setTimeout(tick2, 36);
+        })();
+      }
+    }
+    // Prep: wait for the script (생성 takes ~1.3s) then click '저장' to push it to 상담 대기.
+    function clickSave(mySeq, tries) {
+      tries = tries || 0;
+      if (mySeq !== seq) return;
+      var btn = null, all = document.querySelectorAll('#prep-mount .ix-save .ix-btn.primary, #prep-mount .ix-btn.primary');
+      for (var k = 0; k < all.length; k++) { if (/저장/.test(all[k].textContent)) { btn = all[k]; break; } }
+      if (btn) {
+        var sc = scrollableAncestor(btn); if (sc) animateScroll(sc, computeScrollTarget(btn, sc, { scrollFrac: 0.4 }), 460);
+        // pause a beat so the move to the 저장 button reads as a separate, deliberate click
+        setTimeout(function () { if (mySeq === seq) pointerClick(btn, function () { if (mySeq === seq) btn.click(); }); }, 650);
+        return;
+      }
+      if (tries < 45) setTimeout(function () { clickSave(mySeq, tries + 1); }, 100);
+    }
+    // Record: collapse the customer list so the 금융지원 detail takes the stage, then re-place.
+    function collapseRecordList(mySeq) {
+      var grid = document.querySelector('#record-mount .rec-grid');
+      if (grid && grid.classList.contains('compact')) return;
+      var btn = document.querySelector('#record-mount .rec-collapse');
+      if (!btn) return;
+      pointerClick(btn, function () {
+        if (mySeq !== seq) return;
+        btn.click();
+        setTimeout(function () { if (mySeq === seq && !tour.hidden) place(STEPS[i]); }, 460);
+      });
+    }
+    // Record: type a realistic consultation memo into the (controlled) textarea,
+    // character by character, so the user sees it being written.
+    var MEMO_TEXT = '전화 상담 진행. 상환 부담이 큰 시점이라 공감하고, JB윈윈 브릿지론 한도·금리 안내. 만기연장+거치도 함께 검토하기로. 다음 주 화요일 오후 재통화 약속.';
+    function typeMemo(mySeq) {
+      var ta = document.querySelector('#record-mount .rec-memo-input');
+      if (!ta) return;
+      var sc = scrollableAncestor(ta); if (sc) animateScroll(sc, computeScrollTarget(ta, sc, { scrollFrac: 0.32 }), 440);
+      setTimeout(function () {
+        if (mySeq !== seq) return;
+        var ta2 = document.querySelector('#record-mount .rec-memo-input');
+        if (!ta2 || ta2.disabled) return;
+        moveCursorTo(ta2); pulseCursor();
+        var setter = Object.getOwnPropertyDescriptor(window.HTMLTextAreaElement.prototype, 'value').set;
+        var idx = 0;
+        (function tick() {
+          if (mySeq !== seq) return;
+          var t = document.querySelector('#record-mount .rec-memo-input');
+          if (!t) return;
+          setter.call(t, MEMO_TEXT.slice(0, idx));
+          t.dispatchEvent(new Event('input', { bubbles: true }));
+          idx++;
+          if (idx <= MEMO_TEXT.length) setTimeout(tick, 42);
+        })();
+      }, 560);
+    }
+    // Record: complete the consultation (clicks 상담 완료 처리 → confirm → 완료).
+    function completeRecord(mySeq) {
+      if (document.querySelector('#record-mount .rec-done-banner')) return;
+      var byText = function (t) { var a = document.querySelectorAll('#record-mount button'); for (var k = 0; k < a.length; k++) { if (a[k].textContent.trim() === t) return a[k]; } return null; };
+      var b1 = byText('상담 완료 처리');
+      if (!b1) return;
+      pointerClick(b1, function () {
+        if (mySeq !== seq) return;
+        b1.click();   // reveal the confirm box
+        setTimeout(function () {
+          if (mySeq !== seq) return;
+          var b2 = byText('상담 완료 처리');   // now the confirm's button
+          if (b2) pointerClick(b2, function () { if (mySeq === seq) b2.click(); });
+        }, 620);
+      });
+    }
+    // Flip the region map (전북 → 광주 → 전남) with a visible cursor click each time.
+    function flipToRegion(label, mySeq) {
+      var n = 0;
+      var iv = setInterval(function () {
+        if (mySeq !== seq) { clearInterval(iv); return; }
+        var cur = document.querySelector('#care-mount .rmap-region');
+        if ((cur && cur.textContent.indexOf(label) >= 0) || n >= 4) { clearInterval(iv); return; }
+        var btn = document.querySelector('#care-mount .rmap-switch button[aria-label="다음 지역"]');
+        if (btn) { moveCursorTo(btn); pulseCursor(); btn.click(); }
+        n++;
+      }, 900);
+    }
+    function closeEvidence() {
+      var m = document.querySelector('#care-mount .modal-wrap.open');
+      if (m) { var x = m.querySelector('.modal-x'); if (x) x.click(); }
+    }
     var DONE_KEY = 'miri_staff_tour_done_v1';
     var i = 0;
     var seq = 0;        // bumps each render; stale placement loops bail out
+    var gateTimer = null;  // polls a gated step's completion to re-enable 다음
+    function gateReady(kind) {
+      if (kind === 'region') { var rg = document.querySelector('#care-mount .rmap-region'); return !!(rg && rg.textContent.indexOf('전남') >= 0); }
+      if (kind === 'modal') return !!document.querySelector('#care-mount .modal-wrap.open');
+      if (kind === 'gen') return !!document.querySelector('#prep-mount .ix-script');
+      if (kind === 'save') return !!document.querySelector('#prep-mount .ix-approved');
+      if (kind === 'collapse') return !!document.querySelector('#record-mount .rec-grid.compact');
+      if (kind === 'memo') { var m = document.querySelector('#record-mount .rec-memo-input'); return !!(m && m.value.length >= 40); }
+      if (kind === 'complete') return !!document.querySelector('#record-mount .rec-done-banner');
+      return true;
+    }
     var navIv = null;   // pending screen-switch poller
     var tour = document.getElementById('tour');
     var hl = document.getElementById('tour-hl');
@@ -1887,6 +2117,7 @@
       if (document.getElementById('report-mount')) return 'report';
       if (document.getElementById('prep-mount')) return 'prep';
       if (document.getElementById('record-mount')) return 'record';
+      if (document.getElementById('verification-mount')) return 'verification';
       return null;
     }
     function ensureScreen(screen, cb) {
@@ -1894,11 +2125,50 @@
       if (!screen || curScreen() === screen) { cb(); return; }
       var btn = document.querySelector('#nav [data-go="' + screen + '"]');
       if (!btn) { cb(); return; }
-      btn.click();
-      var t = 0;
-      navIv = setInterval(function () {
-        if (curScreen() === screen || ++t > 30) { clearInterval(navIv); navIv = null; setTimeout(cb, 170); }
-      }, 70);
+      pointerClick(btn, function () {
+        btn.click();
+        var t = 0;
+        navIv = setInterval(function () {
+          if (curScreen() === screen || ++t > 30) { clearInterval(navIv); navIv = null; setTimeout(cb, 170); }
+        }, 70);
+      });
+    }
+    var cursor = document.getElementById('tour-cursor');
+    var cursorHideT = null;
+    // Glide the cursor to a target naturally (short approach, never a screen-wide fly),
+    // and auto-hide it a moment later so it doesn't linger on read-only steps.
+    function moveCursorTo(el) {
+      var r = el.getBoundingClientRect();
+      var tx = r.left + Math.min(r.width / 2, 92), ty = r.top + r.height / 2;
+      var visible = cursor.classList.contains('on');
+      // The pointer's hotspot (tip) sits ~5px right / 3px down inside the SVG —
+      // offset so the TIP lands exactly on the target center (fixes slight misses).
+      var hx = 5, hy = 3;
+      var curX = parseFloat(cursor.style.left), curY = parseFloat(cursor.style.top);
+      var dist = (visible && !isNaN(curX)) ? Math.hypot((tx - hx) - curX, (ty - hy) - curY) : Infinity;
+      if (!visible || dist > 300) {
+        // Start the glide from ~120px out (toward where it came from) so the move
+        // is a natural short hop rather than a teleport or a cross-screen fly.
+        var ang = (visible && !isNaN(curX) && dist > 0) ? Math.atan2(curY - (ty - hy), curX - (tx - hx)) : Math.PI / 2;
+        cursor.style.transition = 'none';
+        cursor.style.left = (tx - hx + Math.cos(ang) * 120) + 'px';
+        cursor.style.top = (ty - hy + Math.sin(ang) * 120) + 'px';
+        cursor.classList.add('on');
+        void cursor.offsetWidth;
+        cursor.style.transition = '';
+      }
+      cursor.classList.add('on');
+      cursor.style.left = (tx - hx) + 'px'; cursor.style.top = (ty - hy) + 'px';   // glide via CSS transition
+      clearTimeout(cursorHideT);
+      cursorHideT = setTimeout(function () { cursor.classList.remove('on'); }, 1400);
+    }
+    function pulseCursor() {
+      cursor.classList.add('tap');
+      setTimeout(function () { cursor.classList.remove('tap'); }, 220);
+    }
+    function pointerClick(el, after) {
+      moveCursorTo(el);
+      setTimeout(function () { pulseCursor(); setTimeout(after, 200); }, 540);  // glide → tap → act (slower, clearer)
     }
 
     function scrollableAncestor(el) {
@@ -1910,17 +2180,36 @@
       }
       return null;
     }
-    function scrollIntoCenter(el) {
-      var sc = scrollableAncestor(el);
-      if (!sc) return;
+    function computeScrollTarget(el, sc, step) {
       var er = el.getBoundingClientRect(), cr = sc.getBoundingClientRect();
-      var elTopInSc = er.top - cr.top + sc.scrollTop;
-      var target = elTopInSc - (sc.clientHeight - el.offsetHeight) / 2;
-      target = Math.max(0, Math.min(target, sc.scrollHeight - sc.clientHeight));
-      sc.scrollTop = target;
+      var vh = sc.clientHeight, cur = sc.scrollTop;
+      var elTopInSc = er.top - cr.top + cur;
+      var maxTop = sc.scrollHeight - sc.clientHeight;
+      var cl = function (t) { return Math.max(0, Math.min(t, maxTop)); };
+      if (step && step.scrollFrac != null) return cl(elTopInSc - vh * step.scrollFrac);
+      // Already comfortably in view? Leave it where it is — so consecutive steps
+      // don't all get yanked to the viewport center and look like the same spot.
+      var topInView = er.top - cr.top, botInView = er.bottom - cr.top, margin = 22;
+      if (topInView >= margin && botInView <= vh - margin) return cur;
+      // Otherwise bring it in: tall targets centered, normal ones near the top third.
+      if (el.offsetHeight > vh * 0.6) return cl(elTopInSc - (vh - el.offsetHeight) / 2);
+      return cl(elTopInSc - vh * 0.2);
+    }
+    var scrollT = null;
+    function animateScroll(sc, to, dur, done) {
+      if (scrollT) { clearTimeout(scrollT); scrollT = null; }
+      var start = sc.scrollTop, dist = to - start, t0 = Date.now();
+      if (Math.abs(dist) < 2) { done && done(); return; }
+      (function tick() {
+        var p = Math.min(1, (Date.now() - t0) / (dur || 520));
+        sc.scrollTop = start + dist * (1 - Math.pow(1 - p, 3));
+        if (p < 1) scrollT = setTimeout(tick, 16);
+        else { scrollT = null; done && done(); }
+      })();
     }
 
     function doPlace(el, step) {
+      tour.classList.remove('scrolling');
       var r = el.getBoundingClientRect();
       var tall = r.height > window.innerHeight * 0.6;
       var padX = tall ? 3 : 6, padY = (tall || r.top < 20) ? 4 : 6;
@@ -1930,15 +2219,22 @@
       var t = Math.max(6, r.top - padY);
       var rt = Math.min(window.innerWidth - 6, r.right + padX);
       var b = Math.min(window.innerHeight - 6, r.bottom + padY);
+      if (step.maxH) b = Math.min(b, t + step.maxH);   // cap a very tall target so it doesn't fill the screen
       hl.style.top = t + 'px'; hl.style.left = l + 'px';
       hl.style.width = (rt - l) + 'px'; hl.style.height = (b - t) + 'px';
       var pw = pop.offsetWidth || 320, ph = pop.offsetHeight || 160, gap = 14;
       var pt, pl, pref = step.place || 'bottom';
-      if (pref === 'right' && r.right + gap + pw < window.innerWidth) { pl = r.right + gap; pt = tall ? (window.innerHeight - ph) / 2 : r.top; }
-      else if (pref === 'top' && r.top - gap - ph > 8) { pt = r.top - gap - ph; pl = r.left; }
-      else if (r.bottom + gap + ph < window.innerHeight) { pt = r.bottom + gap; pl = r.left; }
-      else if (r.top - gap - ph > 8) { pt = r.top - gap - ph; pl = r.left; }
-      else { pt = Math.min(window.innerHeight - ph - 8, r.bottom + gap); pl = r.left; }
+      var ringCy = t + (b - t) / 2;
+      if (step.pin === 'right' || step.pin === 'left') {
+        pl = step.pin === 'right' ? (window.innerWidth - pw - 18) : 18;
+        pt = ringCy - ph / 2;
+      }
+      else if (pref === 'left' && r.left - gap - pw > 8) { pl = r.left - gap - pw; pt = tall ? (window.innerHeight - ph) / 2 : t; }
+      else if (pref === 'right' && r.right + gap + pw < window.innerWidth) { pl = r.right + gap; pt = tall ? (window.innerHeight - ph) / 2 : r.top; }
+      else if (pref === 'top' && t - gap - ph > 8) { pt = t - gap - ph; pl = l; }
+      else if (b + gap + ph < window.innerHeight) { pt = b + gap; pl = l; }
+      else if (t - gap - ph > 8) { pt = t - gap - ph; pl = l; }
+      else { pt = Math.min(window.innerHeight - ph - 8, b + gap); pl = l; }
       pl = Math.max(8, Math.min(pl, window.innerWidth - pw - 8));
       pt = Math.max(8, Math.min(pt, window.innerHeight - ph - 8));
       pop.style.top = pt + 'px'; pop.style.left = pl + 'px';
@@ -1947,16 +2243,40 @@
       if (mySeq !== seq) return;            // a newer step has superseded this one
       tries = tries || 0;
       var el = target(step);
-      if (el && el.getBoundingClientRect().width > 0) { scrollIntoCenter(el); doPlace(el, step); return; }
-      if (tries > 40) return;
+      if (el && el.getBoundingClientRect().width > 0) {
+        var sc = scrollableAncestor(el);
+        if (sc) {
+          var to = computeScrollTarget(el, sc, step);
+          if (Math.abs(sc.scrollTop - to) > 4) {
+            tour.classList.add('scrolling');           // hide ring/popup; page visibly scrolls
+            animateScroll(sc, to, step.scrollDur || 560, function () { if (mySeq === seq) doPlace(el, step); });
+            return;
+          }
+        }
+        doPlace(el, step);
+        return;
+      }
+      if (tries > 45) return;
       setTimeout(function () { placeWhenReady(step, mySeq, tries + 1); }, 70);
     }
-    function place(step) { placeWhenReady(step, seq); }
+    function placeInterstitial() {
+      tour.classList.remove('scrolling');
+      // zero-size centered ring → full-screen dim with no visible hole; center the card
+      hl.style.width = '0px'; hl.style.height = '0px';
+      hl.style.left = Math.round(window.innerWidth / 2) + 'px';
+      hl.style.top = Math.round(window.innerHeight / 2) + 'px';
+      var pw = pop.offsetWidth || 380, ph = pop.offsetHeight || 180;
+      pop.style.left = Math.round((window.innerWidth - pw) / 2) + 'px';
+      pop.style.top = Math.round((window.innerHeight - ph) / 2) + 'px';
+    }
+    function place(step) { if (step.interstitial) { placeInterstitial(); return; } placeWhenReady(step, seq); }
 
     // Local screen metadata (the main app's SCREENS is out of this script's scope)
     var SCREEN_META = [
       { id: 'care', label: '고객 케어 홈' },
-      { id: 'consult', label: '상담' }
+      { id: 'prep', label: '상담 준비' },
+      { id: 'record', label: '상담 기록' },
+      { id: 'verification', label: '케어 성과' }
     ];
     function screenLabel(id) {
       for (var k = 0; k < SCREEN_META.length; k++) if (SCREEN_META[k].id === id) return SCREEN_META[k].label;
@@ -1971,12 +2291,67 @@
       seq++;
       var mySeq = seq;
       var step = STEPS[i];
+      tour.classList.remove('scrolling');   // clear any stale scroll-hide from a superseded step
+      if (cursor) cursor.classList.remove('on', 'tap');
       elTitle.textContent = step.title;
       elDesc.textContent = step.desc;
       elCount.textContent = (i + 1) + ' / ' + STEPS.length;
       btnBack.hidden = i === 0;
       btnNext.textContent = i === STEPS.length - 1 ? '완료' : '다음';
       btnSkip.style.visibility = i === STEPS.length - 1 ? 'hidden' : 'visible';
+
+      // Gate the 다음 button: while a step's action plays out (region flip, modal
+      // opening, AI script generating, saving, completing…) keep it disabled and
+      // only enable once the action has actually finished.
+      if (gateTimer) { clearInterval(gateTimer); gateTimer = null; }
+      if (step.gate) {
+        btnNext.disabled = true;
+        var gStart = Date.now();
+        gateTimer = setInterval(function () {
+          if (mySeq !== seq) { clearInterval(gateTimer); gateTimer = null; return; }
+          if (gateReady(step.gate) || Date.now() - gStart > 9000) { clearInterval(gateTimer); gateTimer = null; btnNext.disabled = false; }
+        }, 160);
+      } else {
+        btnNext.disabled = false;
+      }
+
+      // Interstitial "rest" card — a calm centered beat between sections.
+      if (step.interstitial) {
+        if (step.setCase && window.MIRICareData && window.MIRICareData.setCase) window.MIRICareData.setCase(step.setCase);
+        tour.classList.remove('jumping');
+        var openModal = document.querySelector('#care-mount .modal-wrap.open');
+        if (step.closeModal && openModal) {
+          // Leave the detail by visibly clicking its ✕, then reveal the rest card.
+          tour.classList.add('scrolling');     // hide popup/ring (cursor stays visible)
+          var xb = openModal.querySelector('.modal-x');
+          pointerClick(xb, function () {
+            if (mySeq !== seq) return;
+            if (xb) xb.click();
+            setTimeout(function () {
+              if (mySeq !== seq) return;
+              tour.classList.remove('scrolling');
+              tour.classList.add('interstitial');
+              placeInterstitial();
+            }, 460);
+          });
+          return;
+        }
+        if (step.closeModal) closeEvidence();
+        tour.classList.add('interstitial');
+        placeInterstitial();
+        return;
+      }
+      tour.classList.remove('interstitial');
+
+      if (!step.modal) closeEvidence();
+
+      // Safety settle: re-place once after things have mounted/scrolled, so a
+      // forward-nav race (esp. right after an interstitial or screen jump) can't
+      // leave the ring stuck at a stale position. Idempotent — no re-scroll if
+      // the target is already in view.
+      setTimeout(function () {
+        if (mySeq === seq && !STEPS[i].interstitial && !tour.hidden) place(STEPS[i]);
+      }, 1250);
 
       var fromScreen = curScreen();
       var toScreen = step.screen;
@@ -1996,22 +2371,32 @@
           // throttled when the preview/tab is backgrounded.)
           setTimeout(function () {
             if (mySeq !== seq) return;
+            if (step.before) step.before(mySeq);
             placeWhenReady(step, mySeq);
+            if (step.onEnter) setTimeout(function () { if (mySeq === seq) step.onEnter(mySeq); }, 650);
             setTimeout(function () { if (mySeq === seq) tour.classList.remove('jumping'); }, 30);
           }, 520);
         });
       } else {
         tour.classList.remove('jumping');
-        ensureScreen(toScreen, function () { placeWhenReady(step, mySeq); });
+        ensureScreen(toScreen, function () {
+          if (mySeq !== seq) return;
+          if (step.before) step.before(mySeq);
+          placeWhenReady(step, mySeq);
+          if (step.onEnter) setTimeout(function () { if (mySeq === seq) step.onEnter(mySeq); }, 650);
+        });
       }
     }
 
     function open() {
+      // Reset the demo's saved consultation records so every tour run starts clean
+      // (the save/complete steps below add박진철 fresh instead of piling up duplicates).
+      try { localStorage.removeItem('miri_prep_records_v7'); } catch (e) {}
       i = 0; tour.hidden = false;
       ensureScreen(STEPS[0].screen, function () { render(); });
     }
-    function close() { tour.hidden = true; try { localStorage.setItem(DONE_KEY, '1'); } catch (e) {} }
-    function next() { if (i < STEPS.length - 1) { i++; render(); } else close(); }
+    function close() { tour.hidden = true; closeEvidence(); if (cursor) cursor.classList.remove('on'); try { localStorage.setItem(DONE_KEY, '1'); } catch (e) {} }
+    function next() { if (btnNext.disabled) return; if (i < STEPS.length - 1) { i++; render(); } else close(); }
     function back() { if (i > 0) { i--; render(); } }
 
     btnNext.addEventListener('click', next);
@@ -2029,14 +2414,15 @@
 
     document.getElementById('tour-start').addEventListener('click', open);
 
-    // Auto-start on first visit, once the care island has painted.
+    // Auto-start: forced via ?tour=1 (hand-off from the customer app), else once on first visit.
+    var forced = /[?&]tour=1\b/.test(location.search) || location.hash === '#tour';
     var seen = false; try { seen = localStorage.getItem(DONE_KEY) === '1'; } catch (e) {}
-    if (!seen) {
+    if (forced || !seen) {
       var tries = 0;
       var iv = setInterval(function () {
-        if (document.querySelector('#care-mount .ckpis') && document.querySelector('#care-mount .focus-grid')) {
+        if (document.querySelector('#care-mount .tile-portfolio') && document.querySelector('#care-mount .appreq-card')) {
           clearInterval(iv); open();
-        } else if (++tries > 30) { clearInterval(iv); }
+        } else if (++tries > 50) { clearInterval(iv); if (document.getElementById('care-mount')) open(); }
       }, 200);
     }
   })();

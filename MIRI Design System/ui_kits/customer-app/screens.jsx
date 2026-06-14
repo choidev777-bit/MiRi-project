@@ -33,7 +33,7 @@ function ScreenOnboard({ go }) {
         </div>
         <div>
           <div style={{ fontSize: 16, fontWeight: 700, color: 'var(--miri-ink)', letterSpacing: '-0.01em' }}>전북은행 소상공인 지원</div>
-          <div style={{ fontSize: 12, color: 'var(--miri-muted)', marginTop: 1 }}>가게 코치 · MIRI</div>
+          <div style={{ fontSize: 12, color: 'var(--miri-muted)', marginTop: 1 }}>가게 코치 · MiRi</div>
         </div>
       </div>
       <div style={{ fontSize: 24, fontWeight: 700, lineHeight: '33px', letterSpacing: '-0.015em', color: 'var(--miri-ink)', textWrap: 'pretty', marginTop: 4 }}>

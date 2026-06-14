@@ -22,7 +22,7 @@ function Sidebar() {
         </div>
         <div>
           <div style={{ fontSize: 16, fontWeight: 700, letterSpacing: '-0.01em' }}>전북은행</div>
-          <div style={{ fontSize: 11, color: 'var(--miri-on-dark-soft)' }}>관계금융 업무 콘솔 · MIRI</div>
+          <div style={{ fontSize: 11, color: 'var(--miri-on-dark-soft)' }}>관계금융 업무 콘솔 · MiRi</div>
         </div>
       </div>
       <div style={{ padding: '14px 12px', display: 'flex', flexDirection: 'column', gap: 2, flex: 1 }}>

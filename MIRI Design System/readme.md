@@ -42,15 +42,27 @@ If you need to change a value, change it in `tokens/*.css` first, then reconcile
 | `guidelines/*.card.html` | Foundation specimen cards (Colors, Type, Spacing, Brand) + `channel-matrix` (Channels: channel UX standard & review checklists) + **Patterns**: `pattern-compose` (잠긴 화면 구조를 실제 컴포넌트로 조립) · `pattern-dosdonts` (도·돈트 — 라벨·고객 risk·점수·CTA). |
 | `components/core/` | `Button`, `SignalBadge`, `EvidenceChip`. |
 | `components/customer/` | `SignalCard` — fixed customer recommendation card. |
-| `components/staff/` | `KpiCard`, `QueueRow`, `ApprovalStatus`. |
+| `components/staff/` | `KpiCard`, `QueueRow`, `ApprovalStatus`, `SignalDot`, `Delta`, `StepFlow`, `DonutChart`, `TrendLine`, `RegionMap`. |
 | `components/forms/` | `FormField`, `TextInput`, `Select`, `SearchInput`, `Textarea`, `Modal`, `DataTable` — staff-console form & table primitives. |
 | `ui_kits/customer-app/` | Mobile 가게 코치 click-through (C0–C6). |
 | `ui_kits/staff-dashboard/` | Desktop 관계금융 관제실 (E1–E6). |
 | `assets/` | MIRI wordmark + mark (SVG). |
 | `SKILL.md` | Agent-Skill front-matter for download into Claude Code. |
 
-**Components:** Button · SignalBadge · EvidenceChip · SignalCard · KpiCard · QueueRow · ApprovalStatus · FormField · TextInput · Select · SearchInput · Textarea · Modal · DataTable.
-**UI kits:** customer-app (mobile) · staff-dashboard (desktop).
+**Components:** Button · SignalBadge · EvidenceChip · SignalCard · KpiCard · QueueRow · ApprovalStatus · SignalDot · Delta · StepFlow · DonutChart · TrendLine · RegionMap · FormField · TextInput · Select · SearchInput · Textarea · Modal · DataTable.
+**UI kits:** customer-app (mobile) · staff-dashboard (desktop — E1–E6, **legacy reference**; 살아있는 표준은 `MIRI 직원 데모.html`).
+
+### Staff console v2 rules (2026-06-10 — 직원 데모에서 확정)
+상세 스펙시먼: `guidelines/staff-console-rules.card.html` (DS 탭 → Staff Dashboard). 요약:
+
+1. **틴트 배경 금지(시스템 전체)** — 고객앱·직원 콘솔 모두, 칩·배지·안내 상자·아이콘 뒤에 옅은 색 면을 깔지 않는다. 상태는 점+라벨, 강조는 외곽선, **선택은 파랑 레일 + 1px 링**(틴트 아님). 신호 `-bg` 틴트는 **차트 채움·진행 막대 전용**.
+2. **테두리 역할 분리** — 강조·선택·핵심 영역은 항상 파랑(`--miri-border-emphasis`); 신호색 테두리는 상태 표현에만.
+3. **A–D 등급 공식화** — A 안정 · B 양호 · C 주의 · D 우선 케어 = safe/watch/caution/risk의 별칭 토큰(`--miri-grade-*`). 밀집 영역 표기는 `SignalDot`(신호등 원), 고객 화면 노출 금지.
+4. **변화량은 항상 색** — ▲▼ 숫자는 `Delta` (악화 빨강 · 개선 초록 · 0은 회색).
+5. **단계 바는 `StepFlow`** — 최상단 중앙 sticky, 상태는 진행중/대기 둘뿐(초록 완료 없음).
+6. **볼드 절제** — 이름·핵심 숫자만 700+; 사유 태그는 배경 없는 색 텍스트(600).
+7. **차트 규약** — 도넛은 가운데 숫자+라벨(지름 120–170px); 추이 차트는 Y축 숫자 없이 기준선(D·C 점선)만, X축은 월 단위, **높이는 너비의 40% 이상**(≈2.2:1, 기본 340×150) — 납작하면 변화가 안 보인다; 지역 지도는 320×300, 해당 없는 구역 dim + 지역명은 호버 툴팁. 구현체: `DonutChart` · `TrendLine` · `RegionMap`(경계 데이터 `region-maps.js`).
+8. **예시 데이터 규약** — 주 타겟 외식업 소상공인(상호는 음식점만) · 담당 ≈90곳 · 고객 문의는 은행 업무 말투(상환 유예·수수료·대환) · 상담 메모는 날짜+합의+후속 약속 형식.
 
 ### Component state matrix (P1)
 Each interactive component ships explicit states — design and review against these, not just the happy path:
@@ -58,6 +70,10 @@ Each interactive component ships explicit states — design and review against t
 | Component | States |
 |---|---|
 | `Button` | default · hover · pressed · focus-visible · disabled · `loading` |
+| `SignalDot` | grade A/B/C/D (= safe/watch/caution/risk) × 라벨/`dotOnly`(자동 aria-label) |
+| `Delta` | ▲ 악화(red) · ▼ 개선(green) · ± 0(회색); `goodWhenUp`으로 반전 |
+| `StepFlow` | 단계별 진행중(파랑)/대기(회색) 2상태 · sticky |
+| `DonutChart` / `TrendLine` / `RegionMap` | 관제실 차트 규약 구현체 — 비율·축·호버 규칙 내장 |
 | `SignalBadge` | safe / watch / caution / risk × audience (customer outlined-pill vs staff dot+label); customer `risk` reframes to bank-blue "상담으로 확인" |
 | `SignalCard` | default · `compact` · `empty` · `stale` · `consentMissing` · `approvalPending` |
 | `QueueRow` | default · hover · `selected` (rail+tint) · focus · `unread` · `disabled` |
@@ -170,8 +186,8 @@ The two products share tokens but **must not share layout aesthetics**. Keep the
 - Minimal and functional. 120–160ms ease on hover/press; the detail panel uses a soft float shadow rather than a bouncy slide. **No infinite/decorative loops.** Nothing animates to create urgency.
 
 ### Hover / press states
-- Hover: subtle background tint (`surface-cool` on rows, `soft` when selected) or `brightness(0.94–0.96)` on filled buttons. Links/ghost shift to `primary-action`.
-- Press: a small `scale(0.985)` on primary buttons; filled buttons darken slightly. Selection uses a 2–3px `primary` border/left-rail, not a glow.
+- Hover: subtle background tint (`surface-cool` on rows) or `brightness(0.94–0.96)` on filled buttons. Links/ghost shift to `primary-action`.
+- Press: a small `scale(0.985)` on primary buttons; filled buttons darken slightly. **Selection uses a 2–3px `primary` left rail + 1px primary ring — no tint fill** (2026-06-10).
 
 ### Transparency & blur
 - Used sparingly: only inside the navy sidebar (`rgba(255,255,255,0.05–0.22)` for nav-active and the trust note). No backdrop blur anywhere.
