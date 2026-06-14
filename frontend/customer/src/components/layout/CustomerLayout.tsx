@@ -4,6 +4,7 @@ import PhoneFrame from './PhoneFrame'
 import BottomTabBar from './BottomTabBar'
 import FabAssistant from './FabAssistant'
 import AiSheet from '@/components/sheets/AiSheet'
+import GuidedTour from '@/components/tour/GuidedTour'
 import type { AssistantContext } from '@/api/types'
 
 /** 현재 라우트 → 미리 도우미 컨텍스트 (home / diagnosis / info(+consent) / complete, 그 외 home) */
@@ -55,6 +56,10 @@ export default function CustomerLayout() {
       <AiSheet open={aiOpen} onClose={() => setAiOpen(false)} context={contextFromPath(pathname)} />
 
       <BottomTabBar />
+
+      {/* 인앱 가이드 투어(둘러보기) — Home 앱바의 ‹둘러보기› 버튼이 시작 신호를 보낸다.
+          앱 셸(PhoneFrame) 안에 상주해 앱 내부에서만 보인다. */}
+      <GuidedTour />
     </PhoneFrame>
   )
 }

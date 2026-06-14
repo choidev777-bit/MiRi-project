@@ -409,7 +409,7 @@ function PrepWorkbench({ detail, dupCount, header }: { detail: BorrowerDetail; d
       <div className="grid grid-cols-1 items-start gap-5 lg:grid-cols-[minmax(0,1fr)_338px]">
         <div className="flex min-w-0 flex-col gap-[18px]">
           {/* ① 맞춤 금융지원 — 핵심 */}
-          <section className={`${CARD} p-5`} style={{ borderColor: 'var(--miri-border-emphasis)' }}>
+          <section className={`${CARD} p-5`} style={{ borderColor: 'var(--miri-border-emphasis)' }} data-tour="prep-finance">
             <SectionHead
               step="1"
               title="맞춤 금융지원 · 정부지원 제안"

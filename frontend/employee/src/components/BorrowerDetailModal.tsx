@@ -25,6 +25,7 @@ import { SignalDot, type SignalState } from '@/components/miri/SignalDot'
 import { Delta } from '@/components/miri/Delta'
 import { TrendLine } from '@/components/miri/TrendLine'
 import { EvidenceChip } from '@/components/miri/EvidenceChip'
+import Textarea from '@/components/forms/Textarea'
 
 const GRADE_TO_STATE: Record<Grade, SignalState> = { A: 'safe', B: 'watch', C: 'caution', D: 'risk' }
 
@@ -382,39 +383,12 @@ export function BorrowerDetailModal({ open, borrowerId, appRequest, onClose, onS
               </div>
 
               <div>
-                <SectionLabel>주요 사유</SectionLabel>
-                <ul style={{ listStyle: 'none', margin: 0, padding: 0, display: 'flex', flexDirection: 'column', gap: '7px' }}>
-                  {detail.reasons.map((r, i) => (
-                    <li
-                      key={i}
-                      style={{
-                        display: 'flex',
-                        alignItems: 'flex-start',
-                        gap: '9px',
-                        fontSize: '13.5px',
-                        lineHeight: '20px',
-                        color: 'var(--miri-ink)',
-                        wordBreak: 'keep-all',
-                      }}
-                    >
-                      <span
-                        aria-hidden="true"
-                        style={{ width: '5px', height: '5px', borderRadius: '999px', background: gm.color, flex: 'none', marginTop: '8px' }}
-                      />
-                      {r}
-                    </li>
-                  ))}
-                </ul>
-              </div>
-
-              <div>
                 <SectionLabel>근거</SectionLabel>
                 <EvGroup cat="매출" rows={detail.evidence.sales} first />
                 <EvGroup cat="상권" rows={detail.evidence.market} />
                 <EvGroup cat="금융행태" rows={detail.evidence.finance} />
                 <div style={{ display: 'flex', flexWrap: 'wrap', gap: '6px', marginTop: '8px' }}>
                   <EvidenceChip kind="source">{sources.slice(0, 4).join(' · ')}</EvidenceChip>
-                  <EvidenceChip kind="consent">고객 동의 범위 내 데이터</EvidenceChip>
                 </div>
               </div>
             </div>
@@ -486,24 +460,12 @@ export function BorrowerDetailModal({ open, borrowerId, appRequest, onClose, onS
           {/* 직원 코멘트 — 전체 폭(좁은 우측 컬럼에서 빼내 충분한 너비 확보, 내용 가림 방지) */}
           <div>
             <SectionLabel>직원 코멘트</SectionLabel>
-            <textarea
-              className="miri-focusable"
+            <Textarea
               rows={3}
               value={comment}
               onChange={(e) => setComment(e.target.value)}
               placeholder="예: 결제 집중 구간 확인 후 상환일 조정안 우선 제시."
-              style={{
-                width: '100%',
-                fontFamily: 'var(--font-ui)',
-                fontSize: '13.5px',
-                lineHeight: '20px',
-                color: 'var(--miri-ink)',
-                border: '1px solid var(--miri-hairline-strong)',
-                borderRadius: 'var(--radius-md)',
-                padding: '11px 13px',
-                resize: 'vertical',
-                background: 'var(--miri-surface)',
-              }}
+              aria-label="직원 코멘트"
             />
           </div>
         </div>

@@ -21,10 +21,10 @@
   --miri-accent-sky: #00B2FF;     /* chart selection / limited highlight only */
   --miri-accent-mint: #18A058;    /* positive accent */
 
-  /* ---- Surfaces ---- (직원 데모: 콘솔 그라운드 = 흰색) */
+  /* ---- Surfaces ---- (콘솔 그라운드 = 연회색 #F1F2F4, 카드는 흰색이 그 위에 떠 보이게) */
   --miri-surface: #FFFFFF;        /* customer cards, dashboard panels */
   --miri-surface-warm: #FFFFFF;   /* customer app ground — white */
-  --miri-surface-staff: #FFFFFF;  /* [직원 데모] 콘솔 그라운드 = 흰색 (.app surface) */
+  --miri-surface-staff: #F1F2F4;  /* 콘솔 페이지 그라운드 = 연회색 (DS surface-staff) */
   --miri-surface-cool: #F5F6F8;   /* [직원 데모] 아주 연한 구획 보조 배경 */
   --miri-soft: #EAF2FB;           /* [직원 데모] 아주 연한 블루 · 제한적 사용 */
   --miri-dashboard-navy: #16233C; /* [직원 데모] side-navy */

@@ -14,6 +14,10 @@ export interface KpiCardProps {
   delta?: string
   /** 변화량 색 톤. @default "neutral" */
   deltaTone?: 'up' | 'down' | 'neutral'
+  /** 큰 숫자 값 색 톤 — 개선=up(초록)·악화=down(빨강). @default "neutral"(잉크) */
+  valueTone?: 'up' | 'down' | 'neutral'
+  /** 메타(캡션) 색 톤. @default "neutral"(muted) */
+  metaTone?: 'up' | 'down' | 'neutral'
   /** 숫자 아래 캡션 (출처·기간…). */
   meta?: ReactNode
   /** 헤드라인 KPI용 네이비 강조 변형. */
@@ -27,7 +31,7 @@ const TONES: Record<NonNullable<KpiCardProps['deltaTone']>, string> = {
   neutral: 'var(--miri-muted)',
 }
 
-export function KpiCard({ label, value, unit, icon, delta, deltaTone = 'neutral', meta, accent = false, style }: KpiCardProps) {
+export function KpiCard({ label, value, unit, icon, delta, deltaTone = 'neutral', valueTone = 'neutral', metaTone = 'neutral', meta, accent = false, style }: KpiCardProps) {
   return (
     <div
       style={{
@@ -60,7 +64,7 @@ export function KpiCard({ label, value, unit, icon, delta, deltaTone = 'neutral'
             fontWeight: 700,
             letterSpacing: 'var(--type-kpi-tracking)',
             fontVariantNumeric: 'tabular-nums',
-            color: accent ? 'var(--miri-on-dark)' : 'var(--miri-ink)',
+            color: accent ? 'var(--miri-on-dark)' : valueTone !== 'neutral' ? TONES[valueTone] : 'var(--miri-ink)',
           }}
         >
           {value}
@@ -82,7 +86,7 @@ export function KpiCard({ label, value, unit, icon, delta, deltaTone = 'neutral'
           </span>
         )}
       </div>
-      {meta && <div style={{ fontSize: '12px', color: accent ? 'var(--miri-on-dark-soft)' : 'var(--miri-muted)' }}>{meta}</div>}
+      {meta && <div style={{ fontSize: '12px', color: accent ? 'var(--miri-on-dark-soft)' : metaTone !== 'neutral' ? TONES[metaTone] : 'var(--miri-muted)' }}>{meta}</div>}
     </div>
   )
 }
