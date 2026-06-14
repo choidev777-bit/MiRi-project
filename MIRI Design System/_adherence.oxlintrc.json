@@ -88,6 +88,18 @@
         "message": "<DataTableColumn> align must be one of 'left' | 'center' | 'right'."
       },
       {
+        "selector": "JSXOpeningElement[name.name='Delta'] > JSXAttribute > JSXIdentifier[name!=/^(?:value|goodWhenUp|size|style|key|ref|className|style|children)$/]",
+        "message": "<Delta> doesn't accept that prop. Declared props: value, goodWhenUp, size, style."
+      },
+      {
+        "selector": "JSXOpeningElement[name.name='DonutSegment'] > JSXAttribute > JSXIdentifier[name!=/^(?:value|tone|color|key|ref|className|style|children)$/]",
+        "message": "<DonutSegment> doesn't accept that prop. Declared props: value, tone, color."
+      },
+      {
+        "selector": "JSXOpeningElement[name.name='DonutSegment'] > JSXAttribute[name.name='tone'] > Literal[value!=/^(?:safe|watch|caution|risk)$/]",
+        "message": "<DonutSegment> tone must be one of 'safe' | 'watch' | 'caution' | 'risk'."
+      },
+      {
         "selector": "JSXOpeningElement[name.name='EvidenceChip'] > JSXAttribute > JSXIdentifier[name!=/^(?:kind|children|style|key|ref|className|style|children)$/]",
         "message": "<EvidenceChip> doesn't accept that prop. Declared props: kind, children, style."
       },
@@ -126,6 +138,10 @@
       {
         "selector": "JSXOpeningElement[name.name='QueueRow'] > JSXAttribute[name.name='approval'] > Literal[value!=/^(?:draft|pending|needs-review|approved|rejected|auto-blocked|held|sent)$/]",
         "message": "<QueueRow> approval must be one of 'draft' | 'pending' | 'needs-review' | 'approved' | 'rejected' | 'auto-blocked' | 'held' | 'sent'."
+      },
+      {
+        "selector": "JSXOpeningElement[name.name='RegionMapDistrict'] > JSXAttribute > JSXIdentifier[name!=/^(?:name|cx|cy|rings|pts|key|ref|className|style|children)$/]",
+        "message": "<RegionMapDistrict> doesn't accept that prop. Declared props: name, cx, cy, rings, pts."
       },
       {
         "selector": "JSXOpeningElement[name.name='SearchInput'] > JSXAttribute > JSXIdentifier[name!=/^(?:value|onChange|onSubmit|onClear|placeholder|disabled|size|id|style|key|ref|className|style|children)$/]",
@@ -168,6 +184,22 @@
         "message": "<SignalCard> variant must be one of 'default' | 'compact'."
       },
       {
+        "selector": "JSXOpeningElement[name.name='SignalDot'] > JSXAttribute > JSXIdentifier[name!=/^(?:state|grade|label|dotOnly|size|style|key|ref|className|style|children)$/]",
+        "message": "<SignalDot> doesn't accept that prop. Declared props: state, grade, label, dotOnly, size, style."
+      },
+      {
+        "selector": "JSXOpeningElement[name.name='SignalDot'] > JSXAttribute[name.name='state'] > Literal[value!=/^(?:safe|watch|caution|risk)$/]",
+        "message": "<SignalDot> state must be one of 'safe' | 'watch' | 'caution' | 'risk'."
+      },
+      {
+        "selector": "JSXOpeningElement[name.name='SignalDot'] > JSXAttribute[name.name='grade'] > Literal[value!=/^(?:A|B|C|D)$/]",
+        "message": "<SignalDot> grade must be one of 'A' | 'B' | 'C' | 'D'."
+      },
+      {
+        "selector": "JSXOpeningElement[name.name='StepFlow'] > JSXAttribute > JSXIdentifier[name!=/^(?:steps|current|sticky|style|key|ref|className|style|children)$/]",
+        "message": "<StepFlow> doesn't accept that prop. Declared props: steps, current, sticky, style."
+      },
+      {
         "selector": "JSXOpeningElement[name.name='Textarea'] > JSXAttribute > JSXIdentifier[name!=/^(?:value|onChange|placeholder|rows|maxLength|showCount|disabled|invalid|id|style|key|ref|className|style|children)$/]",
         "message": "<Textarea> doesn't accept that prop. Declared props: value, onChange, placeholder, rows, maxLength, showCount, disabled, invalid, id, style."
       },
@@ -178,6 +210,14 @@
       {
         "selector": "JSXOpeningElement[name.name='TextInput'] > JSXAttribute[name.name='size'] > Literal[value!=/^(?:sm|md)$/]",
         "message": "<TextInput> size must be one of 'sm' | 'md'."
+      },
+      {
+        "selector": "JSXOpeningElement[name.name='TrendThreshold'] > JSXAttribute > JSXIdentifier[name!=/^(?:value|label|tone|color|key|ref|className|style|children)$/]",
+        "message": "<TrendThreshold> doesn't accept that prop. Declared props: value, label, tone, color."
+      },
+      {
+        "selector": "JSXOpeningElement[name.name='TrendThreshold'] > JSXAttribute[name.name='tone'] > Literal[value!=/^(?:safe|watch|caution|risk)$/]",
+        "message": "<TrendThreshold> tone must be one of 'safe' | 'watch' | 'caution' | 'risk'."
       }
     ]
   },
@@ -205,6 +245,12 @@
       "DataTableColumn": {
         "replaces": []
       },
+      "Delta": {
+        "replaces": []
+      },
+      "DonutSegment": {
+        "replaces": []
+      },
       "EvidenceChip": {
         "replaces": []
       },
@@ -220,6 +266,9 @@
       "QueueRow": {
         "replaces": []
       },
+      "RegionMapDistrict": {
+        "replaces": []
+      },
       "SearchInput": {
         "replaces": []
       },
@@ -232,10 +281,19 @@
       "SignalCard": {
         "replaces": []
       },
+      "SignalDot": {
+        "replaces": []
+      },
+      "StepFlow": {
+        "replaces": []
+      },
       "Textarea": {
         "replaces": []
       },
       "TextInput": {
+        "replaces": []
+      },
+      "TrendThreshold": {
         "replaces": []
       }
     },
@@ -258,6 +316,7 @@
       "--layout-table-row",
       "--miri-accent-mint",
       "--miri-accent-sky",
+      "--miri-border-emphasis",
       "--miri-caution",
       "--miri-caution-bg",
       "--miri-caution-text",
@@ -266,6 +325,14 @@
       "--miri-consult-text",
       "--miri-dashboard-navy",
       "--miri-focus",
+      "--miri-grade-a",
+      "--miri-grade-a-text",
+      "--miri-grade-b",
+      "--miri-grade-b-text",
+      "--miri-grade-c",
+      "--miri-grade-c-text",
+      "--miri-grade-d",
+      "--miri-grade-d-text",
       "--miri-hairline",
       "--miri-hairline-strong",
       "--miri-ink",
@@ -392,6 +459,15 @@
       "--miri-consult": "color",
       "--miri-consult-text": "font",
       "--miri-consult-bg": "color",
+      "--miri-grade-a": "color",
+      "--miri-grade-a-text": "font",
+      "--miri-grade-b": "color",
+      "--miri-grade-b-text": "font",
+      "--miri-grade-c": "color",
+      "--miri-grade-c-text": "font",
+      "--miri-grade-d": "color",
+      "--miri-grade-d-text": "font",
+      "--miri-border-emphasis": "color",
       "--miri-focus": "color",
       "--focus-ring-width": "spacing",
       "--focus-ring-offset": "spacing",

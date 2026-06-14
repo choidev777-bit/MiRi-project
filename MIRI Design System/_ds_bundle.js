@@ -1,4 +1,4 @@
-/* @ds-bundle: {"format":3,"namespace":"MIRIDesignSystem_eb0ed5","components":[{"name":"Button","sourcePath":"components/core/Button.jsx"},{"name":"EvidenceChip","sourcePath":"components/core/EvidenceChip.jsx"},{"name":"SignalBadge","sourcePath":"components/core/SignalBadge.jsx"},{"name":"BottomSheet","sourcePath":"components/customer/BottomSheet.jsx"},{"name":"SignalCard","sourcePath":"components/customer/SignalCard.jsx"},{"name":"DataTable","sourcePath":"components/forms/DataTable.jsx"},{"name":"FormField","sourcePath":"components/forms/FormField.jsx"},{"name":"Modal","sourcePath":"components/forms/Modal.jsx"},{"name":"SearchInput","sourcePath":"components/forms/SearchInput.jsx"},{"name":"Select","sourcePath":"components/forms/Select.jsx"},{"name":"TextInput","sourcePath":"components/forms/TextInput.jsx"},{"name":"Textarea","sourcePath":"components/forms/Textarea.jsx"},{"name":"ApprovalStatus","sourcePath":"components/staff/ApprovalStatus.jsx"},{"name":"KpiCard","sourcePath":"components/staff/KpiCard.jsx"},{"name":"QueueRow","sourcePath":"components/staff/QueueRow.jsx"}],"sourceHashes":{"care-data.js":"fe41003395a2","components/core/Button.jsx":"496c4469702a","components/core/EvidenceChip.jsx":"f7f0bfee6284","components/core/SignalBadge.jsx":"eb5d0decd2b0","components/customer/BottomSheet.jsx":"4d9e30f5b045","components/customer/SignalCard.jsx":"5d728c9bc964","components/forms/DataTable.jsx":"cc73c5f6ebcf","components/forms/FormField.jsx":"c835c614587d","components/forms/Modal.jsx":"dca223756be5","components/forms/SearchInput.jsx":"220737e390f8","components/forms/Select.jsx":"c1b2b0d4cd86","components/forms/TextInput.jsx":"eaaf1b3ffca2","components/forms/Textarea.jsx":"ae77e1adea12","components/staff/ApprovalStatus.jsx":"88dfbe9fb1b5","components/staff/KpiCard.jsx":"f9e260d660fd","components/staff/QueueRow.jsx":"827ea07257e1","intervention.app.js":"d566217a7798","prep.app.js":"448b0ce9ad99","recommend.js":"644e4f423e44","record.app.js":"d51658cd6d93","region-maps.js":"f827360d008c","report.app.js":"3f8dc609f425","staff-care.app.js":"e72c8a6fc516","ui_kits/customer-app/app.jsx":"ad4592a6e704","ui_kits/customer-app/primitives.jsx":"b4933051ffde","ui_kits/customer-app/screens.jsx":"9b8f48f2e145","ui_kits/staff-dashboard/app.jsx":"8a3e4d62d1c4","ui_kits/staff-dashboard/data.jsx":"04969df73ebc","ui_kits/staff-dashboard/detail.jsx":"58e41321f0c0","ui_kits/staff-dashboard/primitives.jsx":"7efe77594fd0","ui_kits/staff-dashboard/queue.jsx":"a2a0f3251108","verification.app.js":"63bd1cf365c4"},"inlinedExternals":[],"unexposedExports":[]} */
+/* @ds-bundle: {"format":3,"namespace":"MIRIDesignSystem_eb0ed5","components":[{"name":"Button","sourcePath":"components/core/Button.jsx"},{"name":"EvidenceChip","sourcePath":"components/core/EvidenceChip.jsx"},{"name":"SignalBadge","sourcePath":"components/core/SignalBadge.jsx"},{"name":"BottomSheet","sourcePath":"components/customer/BottomSheet.jsx"},{"name":"SignalCard","sourcePath":"components/customer/SignalCard.jsx"},{"name":"DataTable","sourcePath":"components/forms/DataTable.jsx"},{"name":"FormField","sourcePath":"components/forms/FormField.jsx"},{"name":"Modal","sourcePath":"components/forms/Modal.jsx"},{"name":"SearchInput","sourcePath":"components/forms/SearchInput.jsx"},{"name":"Select","sourcePath":"components/forms/Select.jsx"},{"name":"TextInput","sourcePath":"components/forms/TextInput.jsx"},{"name":"Textarea","sourcePath":"components/forms/Textarea.jsx"},{"name":"ApprovalStatus","sourcePath":"components/staff/ApprovalStatus.jsx"},{"name":"Delta","sourcePath":"components/staff/Delta.jsx"},{"name":"DonutChart","sourcePath":"components/staff/DonutChart.jsx"},{"name":"KpiCard","sourcePath":"components/staff/KpiCard.jsx"},{"name":"QueueRow","sourcePath":"components/staff/QueueRow.jsx"},{"name":"RegionMap","sourcePath":"components/staff/RegionMap.jsx"},{"name":"SignalDot","sourcePath":"components/staff/SignalDot.jsx"},{"name":"StepFlow","sourcePath":"components/staff/StepFlow.jsx"},{"name":"TrendLine","sourcePath":"components/staff/TrendLine.jsx"}],"sourceHashes":{"care-data.js":"e7b3806599d6","components/core/Button.jsx":"496c4469702a","components/core/EvidenceChip.jsx":"f7f0bfee6284","components/core/SignalBadge.jsx":"eb5d0decd2b0","components/customer/BottomSheet.jsx":"4d9e30f5b045","components/customer/SignalCard.jsx":"f7114c1d06ba","components/forms/DataTable.jsx":"9513fc9e7754","components/forms/FormField.jsx":"c835c614587d","components/forms/Modal.jsx":"dca223756be5","components/forms/SearchInput.jsx":"220737e390f8","components/forms/Select.jsx":"c1b2b0d4cd86","components/forms/TextInput.jsx":"eaaf1b3ffca2","components/forms/Textarea.jsx":"ae77e1adea12","components/staff/ApprovalStatus.jsx":"88dfbe9fb1b5","components/staff/Delta.jsx":"f2c8f1284f44","components/staff/DonutChart.jsx":"86c708cd2ea3","components/staff/KpiCard.jsx":"f9e260d660fd","components/staff/QueueRow.jsx":"29c9a883b3df","components/staff/RegionMap.jsx":"16aac0710822","components/staff/SignalDot.jsx":"063f4041083e","components/staff/StepFlow.jsx":"0a5cf31b2746","components/staff/TrendLine.jsx":"cef6b8f5f841","intervention.app.js":"3f3376cfe681","prep.app.js":"448b0ce9ad99","recommend.js":"644e4f423e44","record.app.js":"4c213090d5c5","region-maps.js":"f827360d008c","report.app.js":"3f8dc609f425","staff-care.app.js":"f45dbc2b560a","ui_kits/customer-app/app.jsx":"74349d35a49e","ui_kits/customer-app/primitives.jsx":"b4933051ffde","ui_kits/customer-app/screens.jsx":"c719a5383830","ui_kits/staff-dashboard/app.jsx":"e6b983bfe981","ui_kits/staff-dashboard/data.jsx":"04969df73ebc","ui_kits/staff-dashboard/detail.jsx":"58e41321f0c0","ui_kits/staff-dashboard/primitives.jsx":"7efe77594fd0","ui_kits/staff-dashboard/queue.jsx":"a2a0f3251108","verification.app.js":"63bd1cf365c4"},"inlinedExternals":[],"unexposedExports":[]} */
 
 (() => {
 
@@ -24,7 +24,7 @@ try { (() => {
   {
     id: 'haeng',
     name: '행복분식',
-    owner: '오해숙',
+    owner: '박진철',
     store: '전주 덕진점',
     biz: '외식업',
     region: '전주',
@@ -606,7 +606,7 @@ try { (() => {
   // ---- 핵심 위험 사유 (카드용 1~2줄) ----
   function reasons(b) {
     var R = {
-      cashgap: ['결제·상환이 특정 주에 겹쳐 단기 자금 공백 임박', '카드매출 ' + b.delta + 'p 악화 · 정산 지연 동반'],
+      cashgap: ['결제·상환이 특정 주에 겹쳐 단기 자금 공백 임박', '카드매출 ' + b.delta + '% 악화 · 정산 지연 동반'],
       sales: ['카드매출 추세 하락(전월 −' + Math.max(6, b.delta) + '%)', '저녁·주말 매출 비중 감소'],
       cost: ['고정비(임대·인건비) 비중 상승으로 이익여력 축소', '임대 갱신 시점 임박'],
       settle: ['정산 입금 지연이 반복되어 현금흐름 변동 확대', '상환 일정과 근접'],
@@ -956,15 +956,35 @@ try { (() => {
       topic: '상환 유예 문의',
       msg: '원금 상환 유예와 연체 이자 관련해서 문의드려요.'
     },
+    baram: {
+      at: '오늘 07:50',
+      topic: '만기 연장 문의',
+      msg: '이번 달 만기 도래 건 연장이 가능한지 확인하고 싶습니다.'
+    },
     seo: {
       at: '오늘 09:03',
       topic: '중도상환 수수료 문의',
       msg: '중도상환 시 수수료가 어떻게 되는지 문의드립니다.'
     },
+    narae: {
+      at: '오늘 10:22',
+      topic: '한도 상향 문의',
+      msg: '운영자금 한도 상향 신청 절차를 안내받고 싶습니다.'
+    },
     min: {
       at: '어제 18:40',
       topic: '대환 대출 문의',
       msg: '지금 대출을 다른 상품으로 갈아탈 수 있을까요?'
+    },
+    sol: {
+      at: '어제 16:05',
+      topic: '정부지원 자금 문의',
+      msg: '소상공인 정책자금 신청 대상이 되는지 문의드립니다.'
+    },
+    park: {
+      at: '어제 14:30',
+      topic: '상환일 변경 문의',
+      msg: '매출 정산 주기에 맞춰 상환일 조정이 가능한지 문의드립니다.'
     }
   };
 
@@ -1780,8 +1800,8 @@ function SignalCard({
       fontSize: '13px',
       lineHeight: '20px',
       color: 'var(--miri-ink-soft)',
-      background: 'var(--miri-soft)',
-      border: '1px solid var(--miri-hairline)',
+      background: 'var(--miri-surface)',
+      border: '1px solid var(--miri-hairline-strong)',
       borderRadius: 'var(--radius-md)',
       padding: '12px 14px',
       textWrap: 'pretty'
@@ -2083,8 +2103,8 @@ function DataTable({
           if (!selected) e.currentTarget.style.background = 'transparent';
         },
         style: {
-          background: selected ? 'var(--miri-soft)' : 'transparent',
-          boxShadow: selected ? 'inset 3px 0 0 var(--miri-primary)' : 'none',
+          background: 'transparent',
+          boxShadow: selected ? 'inset 3px 0 0 var(--miri-primary), inset 0 0 0 1px var(--miri-primary)' : 'none',
           cursor: interactive ? 'pointer' : 'default',
           transition: 'background 120ms ease'
         }
@@ -2132,7 +2152,7 @@ function DataTable({
       padding: '8px 14px',
       fontSize: '12px',
       color: 'var(--miri-watch-text)',
-      background: 'var(--miri-watch-bg)',
+      background: 'var(--miri-surface)',
       borderBottom: '1px solid var(--miri-hairline)'
     }
   }, /*#__PURE__*/React.createElement("span", {
@@ -2922,6 +2942,139 @@ function ApprovalStatus({
 Object.assign(__ds_scope, { ApprovalStatus });
 })(); } catch (e) { __ds_ns.__errors.push({ path: "components/staff/ApprovalStatus.jsx", error: String((e && e.message) || e) }); }
 
+// components/staff/Delta.jsx
+try { (() => {
+/**
+ * MIRI Delta — 색 들어간 ▲▼ 변화량. 위험점수처럼 "오르면 나쁜" 지표가 기본
+ * (▲ = risk red, ▼ = safe green). 매출처럼 오르면 좋은 지표는 goodWhenUp.
+ * 숫자는 tabular-nums, 0이면 ± 회색.
+ */
+function Delta({
+  value = 0,
+  goodWhenUp = false,
+  size = 13,
+  style
+}) {
+  const up = value > 0,
+    flat = value === 0;
+  const improving = flat ? null : up ? goodWhenUp : !goodWhenUp;
+  const color = flat ? 'var(--miri-muted)' : improving ? 'var(--miri-safe-text)' : 'var(--miri-risk-text)';
+  return /*#__PURE__*/React.createElement("span", {
+    style: {
+      display: 'inline-flex',
+      alignItems: 'baseline',
+      gap: '1px',
+      fontFamily: 'var(--font-ui)',
+      fontSize: size + 'px',
+      fontWeight: 700,
+      color,
+      fontVariantNumeric: 'tabular-nums',
+      whiteSpace: 'nowrap',
+      ...style
+    }
+  }, /*#__PURE__*/React.createElement("span", {
+    "aria-hidden": "true"
+  }, flat ? '±' : up ? '▲' : '▼'), Math.abs(value), /*#__PURE__*/React.createElement("span", {
+    style: {
+      position: 'absolute',
+      width: 1,
+      height: 1,
+      overflow: 'hidden',
+      clip: 'rect(0 0 0 0)'
+    }
+  }, flat ? '변화 없음' : (up ? '상승' : '하락') + ' ' + Math.abs(value) + (improving ? ' (개선)' : ' (악화)')));
+}
+Object.assign(__ds_scope, { Delta });
+})(); } catch (e) { __ds_ns.__errors.push({ path: "components/staff/Delta.jsx", error: String((e && e.message) || e) }); }
+
+// components/staff/DonutChart.jsx
+try { (() => {
+/**
+ * MIRI DonutChart — 등급/구성 분포 도넛. 가운데 큰 숫자 + 그 아래 작은 라벨.
+ * 범례는 도넛 안에 넣지 않는다(밖에서 행으로). 지름 120–170px 권장 —
+ * 너무 작으면 가운데 숫자가 답답해진다.
+ */
+const TONE_COLOR = {
+  safe: 'var(--miri-safe)',
+  watch: 'var(--miri-watch)',
+  caution: 'var(--miri-caution)',
+  risk: 'var(--miri-risk)'
+};
+function DonutChart({
+  segments = [],
+  centerValue,
+  centerLabel,
+  size = 146,
+  thickness = 16,
+  style
+}) {
+  const R = 46,
+    C = 2 * Math.PI * R;
+  const total = segments.reduce((s, x) => s + (x.value || 0), 0) || 1;
+  let acc = 0;
+  return /*#__PURE__*/React.createElement("svg", {
+    viewBox: "0 0 130 130",
+    style: {
+      width: size + 'px',
+      height: size + 'px',
+      display: 'block',
+      ...style
+    },
+    "aria-hidden": "true"
+  }, /*#__PURE__*/React.createElement("circle", {
+    cx: "65",
+    cy: "65",
+    r: R,
+    fill: "none",
+    stroke: "#EEF0F2",
+    strokeWidth: thickness
+  }), /*#__PURE__*/React.createElement("g", {
+    transform: "rotate(-90 65 65)"
+  }, segments.map((seg, i) => {
+    if (!seg.value) return null;
+    const frac = seg.value / total,
+      dash = frac * C;
+    const el = /*#__PURE__*/React.createElement("circle", {
+      key: i,
+      cx: "65",
+      cy: "65",
+      r: R,
+      fill: "none",
+      stroke: seg.color || TONE_COLOR[seg.tone] || 'var(--miri-primary)',
+      strokeWidth: thickness,
+      strokeDasharray: dash + ' ' + (C - dash),
+      strokeDashoffset: -acc * C,
+      strokeLinecap: "butt"
+    });
+    acc += frac;
+    return el;
+  })), /*#__PURE__*/React.createElement("text", {
+    x: "65",
+    y: centerLabel ? 63 : 65,
+    textAnchor: "middle",
+    dominantBaseline: centerLabel ? undefined : 'central',
+    style: {
+      fontFamily: 'var(--font-number)',
+      fontSize: '31px',
+      fontWeight: 800,
+      fill: 'var(--miri-ink)',
+      letterSpacing: '-0.02em'
+    }
+  }, centerValue != null ? centerValue : total), centerLabel && /*#__PURE__*/React.createElement("text", {
+    x: "65",
+    y: "84",
+    textAnchor: "middle",
+    style: {
+      fontFamily: 'var(--font-ui)',
+      fontSize: '9.5px',
+      fontWeight: 600,
+      fill: 'var(--miri-muted)'
+    }
+  }, centerLabel));
+}
+Object.assign(__ds_scope, { DonutChart });
+})(); } catch (e) { __ds_ns.__errors.push({ path: "components/staff/DonutChart.jsx", error: String((e && e.message) || e) }); }
+
 // components/staff/KpiCard.jsx
 try { (() => {
 /**
@@ -3065,9 +3218,10 @@ function QueueRow({
       gap: '16px',
       minHeight: 'var(--layout-table-row)',
       padding: '12px 18px',
-      background: selected ? 'var(--miri-soft)' : 'var(--miri-surface)',
+      background: 'var(--miri-surface)',
       borderBottom: '1px solid var(--miri-hairline)',
       borderLeft: selected ? '3px solid var(--miri-primary)' : '3px solid transparent',
+      boxShadow: selected ? 'inset 0 0 0 1px var(--miri-primary)' : 'none',
       cursor: interactive ? 'pointer' : 'default',
       opacity: disabled ? 0.55 : 1,
       transition: 'background 120ms ease',
@@ -3163,6 +3317,355 @@ function QueueRow({
 }
 Object.assign(__ds_scope, { QueueRow });
 })(); } catch (e) { __ds_ns.__errors.push({ path: "components/staff/QueueRow.jsx", error: String((e && e.message) || e) }); }
+
+// components/staff/RegionMap.jsx
+try { (() => {
+/**
+ * MIRI RegionMap — 시·군 choropleth 지도 (관제실 차트 규약).
+ * · 값 없는 구역은 dim 회색, 값 있는 구역만 신호색.
+ * · 지역명은 지도 안에 쓰지 않는다 — 호버 시 툴팁(이름 · 건수)으로.
+ * · 구역 위에는 건수 숫자만.
+ * viewBox 320×300 (≈1.07:1) — 실제 경계 데이터는 region-maps.js 참고
+ * (전북·광주·전남: window.MIRI_REGION_MAPS, 통계청 2013 GeoJSON 근사).
+ */
+const {
+  useState: useStateRM
+} = React;
+function defaultChoro(n) {
+  return n >= 3 ? 'var(--miri-risk)' : n === 2 ? 'var(--miri-caution)' : n === 1 ? 'var(--miri-watch)' : '#EDEFF3';
+}
+function RegionMap({
+  map,
+  values = {},
+  choro = defaultChoro,
+  width = 320,
+  height = 300,
+  style
+}) {
+  const [hover, setHover] = useStateRM(null);
+  if (!map || !map.districts) return null;
+  const countOf = d => values[d.name] || 0;
+  const hd = hover ? map.districts.find(d => d.name === hover) : null;
+  return /*#__PURE__*/React.createElement("svg", {
+    viewBox: '0 0 ' + width + ' ' + height,
+    style: {
+      width: '100%',
+      height: 'auto',
+      display: 'block',
+      fontFamily: 'var(--font-ui)',
+      ...style
+    },
+    onMouseLeave: () => setHover(null),
+    role: "img",
+    "aria-label": (map.full || map.label || '') + ' 지역별 현황'
+  }, map.districts.map(d => {
+    const n = countOf(d),
+      on = n > 0,
+      isHover = hover === d.name;
+    return (d.rings || [d.pts]).map((pts, ri) => /*#__PURE__*/React.createElement("polygon", {
+      key: d.name + ri,
+      points: pts,
+      fill: on ? choro(n) : '#EDEFF3',
+      stroke: isHover ? 'rgba(17,24,39,.55)' : '#fff',
+      strokeWidth: isHover ? 1.6 : 1.2,
+      style: {
+        transition: 'fill .14s ease'
+      },
+      onMouseEnter: () => setHover(d.name)
+    }));
+  }), map.districts.map(d => {
+    const n = countOf(d);
+    if (!n || hover === d.name) return null;
+    return /*#__PURE__*/React.createElement("text", {
+      key: 'n' + d.name,
+      x: d.cx,
+      y: d.cy + 3.5,
+      textAnchor: "middle",
+      pointerEvents: "none",
+      style: {
+        fontSize: '10px',
+        fontWeight: 700,
+        fill: n >= 2 ? '#fff' : 'var(--miri-ink)',
+        fontVariantNumeric: 'tabular-nums'
+      }
+    }, n);
+  }), hd && /*#__PURE__*/React.createElement("g", {
+    pointerEvents: "none"
+  }, /*#__PURE__*/React.createElement("rect", {
+    x: hd.cx - 32,
+    y: hd.cy - 14,
+    width: "64",
+    height: "21",
+    rx: "5",
+    fill: "rgba(17,24,39,.92)"
+  }), /*#__PURE__*/React.createElement("text", {
+    x: hd.cx,
+    y: hd.cy + 0.5,
+    textAnchor: "middle",
+    dominantBaseline: "middle",
+    style: {
+      fontSize: '11px',
+      fontWeight: 700,
+      fill: '#fff',
+      fontVariantNumeric: 'tabular-nums'
+    }
+  }, hd.name, " \xB7 ", countOf(hd))));
+}
+Object.assign(__ds_scope, { RegionMap });
+})(); } catch (e) { __ds_ns.__errors.push({ path: "components/staff/RegionMap.jsx", error: String((e && e.message) || e) }); }
+
+// components/staff/SignalDot.jsx
+try { (() => {
+/**
+ * MIRI SignalDot — 신호등 원. 직원 콘솔의 밀도 높은 곳(목록·테이블 숫자 옆·
+ * 카드 헤더)에서 등급/신호를 작게 표시한다. 점은 항상 라벨 또는 aria-label과
+ * 함께 — 색만으로 상태를 말하지 않는다(라벨 생략 시 자동 aria-label).
+ *
+ * state(safe/watch/caution/risk) 또는 grade(A/B/C/D) 중 하나로 지정.
+ */
+const GRADE_TO_STATE = {
+  A: 'safe',
+  B: 'watch',
+  C: 'caution',
+  D: 'risk'
+};
+const STATE_LABEL = {
+  safe: '안정',
+  watch: '양호',
+  caution: '주의',
+  risk: '우선 케어'
+};
+function SignalDot({
+  state,
+  grade,
+  label,
+  dotOnly = false,
+  size = 10,
+  style
+}) {
+  const s = state || GRADE_TO_STATE[grade] || 'safe';
+  const text = label !== undefined ? label : grade ? grade + ' ' + STATE_LABEL[s] : STATE_LABEL[s];
+  return /*#__PURE__*/React.createElement("span", {
+    style: {
+      display: 'inline-flex',
+      alignItems: 'center',
+      gap: dotOnly ? 0 : '6px',
+      fontFamily: 'var(--font-ui)',
+      fontSize: '12.5px',
+      color: 'var(--miri-ink-soft)',
+      whiteSpace: 'nowrap',
+      ...style
+    },
+    "aria-label": dotOnly ? text : undefined,
+    title: dotOnly ? text : undefined
+  }, /*#__PURE__*/React.createElement("i", {
+    "aria-hidden": "true",
+    style: {
+      width: size + 'px',
+      height: size + 'px',
+      borderRadius: '999px',
+      flex: 'none',
+      background: 'var(--miri-' + (s === 'safe' ? 'safe' : s === 'watch' ? 'watch' : s === 'caution' ? 'caution' : 'risk') + ')'
+    }
+  }), !dotOnly && text);
+}
+Object.assign(__ds_scope, { SignalDot });
+})(); } catch (e) { __ds_ns.__errors.push({ path: "components/staff/SignalDot.jsx", error: String((e && e.message) || e) }); }
+
+// components/staff/StepFlow.jsx
+try { (() => {
+/**
+ * MIRI StepFlow — 작업 흐름 단계 바. 페이지 최상단 중앙에 sticky로 고정한다.
+ * 상태는 두 가지뿐: 진행중(파랑, 도달한 단계) / 대기(회색, 아직).
+ * 초록 '완료' 상태를 따로 두지 않는다 — 단순함이 규칙.
+ */
+function StepFlow({
+  steps = [],
+  current = 1,
+  sticky = true,
+  style
+}) {
+  return /*#__PURE__*/React.createElement("div", {
+    style: {
+      position: sticky ? 'sticky' : 'static',
+      top: 0,
+      zIndex: 30,
+      display: 'flex',
+      gap: '10px',
+      flexWrap: 'wrap',
+      justifyContent: 'center',
+      padding: '14px 30px',
+      background: 'var(--miri-surface)',
+      borderBottom: '1px solid var(--miri-hairline)',
+      fontFamily: 'var(--font-ui)',
+      ...style
+    }
+  }, steps.map((label, i) => {
+    const active = current >= i + 1;
+    return /*#__PURE__*/React.createElement("div", {
+      key: i,
+      style: {
+        display: 'inline-flex',
+        alignItems: 'center',
+        gap: '7px',
+        fontSize: '12px',
+        fontWeight: 600,
+        whiteSpace: 'nowrap',
+        color: active ? 'var(--miri-primary)' : 'var(--miri-muted)',
+        background: 'var(--miri-surface)',
+        border: '1px solid ' + (active ? 'var(--miri-primary)' : 'var(--miri-hairline)'),
+        borderRadius: '999px',
+        padding: '5px 13px 5px 6px'
+      }
+    }, /*#__PURE__*/React.createElement("span", {
+      style: {
+        width: '19px',
+        height: '19px',
+        borderRadius: '999px',
+        display: 'grid',
+        placeItems: 'center',
+        fontSize: '11px',
+        fontWeight: 700,
+        background: active ? 'var(--miri-primary)' : 'var(--miri-surface)',
+        border: '1px solid ' + (active ? 'var(--miri-primary)' : 'var(--miri-hairline-strong)'),
+        color: active ? '#fff' : 'var(--miri-ink-soft)'
+      }
+    }, i + 1), label, /*#__PURE__*/React.createElement("span", {
+      style: {
+        fontSize: '10.5px',
+        fontWeight: 700,
+        marginLeft: '3px',
+        color: active ? 'var(--miri-primary)' : 'var(--miri-muted)'
+      }
+    }, active ? '진행중' : '대기'));
+  }));
+}
+Object.assign(__ds_scope, { StepFlow });
+})(); } catch (e) { __ds_ns.__errors.push({ path: "components/staff/StepFlow.jsx", error: String((e && e.message) || e) }); }
+
+// components/staff/TrendLine.jsx
+try { (() => {
+/**
+ * MIRI TrendLine — 위험점수 추이 라인 차트 (관제실 차트 규약).
+ * · Y축 숫자 라벨 없음 — 기준선(점선 + 짧은 라벨)만.
+ * · X축은 월 단위 눈금 (마지막 점 = 이번 달).
+ * · 비율 ≈ 2.2:1 (기본 340×150). 너무 납작하면 변화가 안 보인다 —
+ *   height는 width의 40% 이상을 유지할 것.
+ */
+const TONE_COLOR = {
+  safe: 'var(--miri-safe)',
+  watch: 'var(--miri-watch)',
+  caution: 'var(--miri-caution)',
+  risk: 'var(--miri-risk)',
+  primary: 'var(--miri-primary)'
+};
+const TONE_TEXT = {
+  safe: 'var(--miri-safe-text)',
+  watch: 'var(--miri-watch-text)',
+  caution: 'var(--miri-caution-text)',
+  risk: 'var(--miri-risk-text)'
+};
+function TrendLine({
+  points = [],
+  tone = 'caution',
+  max = 100,
+  thresholds = [],
+  caption,
+  width = 340,
+  height = 150,
+  style
+}) {
+  if (points.length < 2) return null;
+  const padL = 12,
+    padR = 12,
+    padT = 12,
+    padB = 28;
+  const innerW = width - padL - padR,
+    innerH = height - padT - padB;
+  const x = i => padL + i / (points.length - 1) * innerW;
+  const y = v => padT + (1 - v / max) * innerH;
+  const line = points.map((v, i) => (i ? 'L' : 'M') + x(i).toFixed(1) + ' ' + y(v).toFixed(1)).join(' ');
+  const last = points.length - 1;
+  const now = new Date();
+  const months = points.map((_, i) => new Date(now.getFullYear(), now.getMonth() - (points.length - 1 - i), 1).getMonth() + 1);
+  const stroke = TONE_COLOR[tone] || tone;
+  return /*#__PURE__*/React.createElement("div", {
+    style: {
+      fontFamily: 'var(--font-ui)',
+      ...style
+    }
+  }, /*#__PURE__*/React.createElement("svg", {
+    viewBox: '0 0 ' + width + ' ' + height,
+    style: {
+      width: '100%',
+      height: 'auto',
+      display: 'block',
+      minHeight: Math.round(height * 0.85) + 'px'
+    },
+    preserveAspectRatio: "xMidYMid meet",
+    "aria-hidden": "true"
+  }, /*#__PURE__*/React.createElement("line", {
+    x1: padL,
+    y1: y(0),
+    x2: width - padR,
+    y2: y(0),
+    stroke: "var(--miri-hairline-strong)",
+    strokeWidth: "1"
+  }), thresholds.map((th, i) => /*#__PURE__*/React.createElement("g", {
+    key: i
+  }, /*#__PURE__*/React.createElement("line", {
+    x1: padL,
+    y1: y(th.value),
+    x2: width - padR,
+    y2: y(th.value),
+    stroke: TONE_COLOR[th.tone] || th.color || 'var(--miri-hairline-strong)',
+    strokeWidth: "1.1",
+    strokeDasharray: "4 3"
+  }), th.label && /*#__PURE__*/React.createElement("text", {
+    x: width - padR,
+    y: y(th.value) - 4,
+    textAnchor: "end",
+    style: {
+      fontSize: '8.5px',
+      fontWeight: 700,
+      fill: TONE_TEXT[th.tone] || th.color || 'var(--miri-muted)'
+    }
+  }, th.label))), /*#__PURE__*/React.createElement("path", {
+    d: line,
+    fill: "none",
+    stroke: stroke,
+    strokeWidth: "2.5",
+    strokeLinecap: "round",
+    strokeLinejoin: "round"
+  }), points.map((v, i) => /*#__PURE__*/React.createElement("circle", {
+    key: i,
+    cx: x(i),
+    cy: y(v),
+    r: i === last ? 4 : 2.3,
+    fill: i === last ? stroke : '#fff',
+    stroke: stroke,
+    strokeWidth: "1.8"
+  })), months.map((m, i) => /*#__PURE__*/React.createElement("text", {
+    key: 'm' + i,
+    x: x(i),
+    y: height - 9,
+    textAnchor: "middle",
+    style: {
+      fontSize: '8.5px',
+      fill: 'var(--miri-muted)',
+      fontVariantNumeric: 'tabular-nums'
+    }
+  }, m))), caption && /*#__PURE__*/React.createElement("div", {
+    style: {
+      fontSize: '10.5px',
+      color: 'var(--miri-muted)',
+      textAlign: 'right',
+      marginTop: '2px'
+    }
+  }, caption));
+}
+Object.assign(__ds_scope, { TrendLine });
+})(); } catch (e) { __ds_ns.__errors.push({ path: "components/staff/TrendLine.jsx", error: String((e && e.message) || e) }); }
 
 // intervention.app.js
 try { (() => {
@@ -3407,28 +3910,29 @@ try { (() => {
       CDI().addPrepRecord(rec);
       setSaved(true);
       CDI().setCase(caseId);
-      showToast(b.name + ' · 상담 기록에 저장됐어요 (상담 대기)');
+      setTimeout(() => showToast(b.name + ' · 상담 기록에 저장됐어요 (상담 대기)'), 750);
     };
     const goRecord = () => {
       var t = document.querySelector('[data-go="record"]');
       if (t) t.click();
     };
-    const stepNow = saved ? 4 : genState === 'done' ? 3 : finList.length || actCount ? 2 : 1;
+    const stepNow = saved ? 4 : genState === 'loading' ? 2 : genState === 'done' ? 3 : 1;
     const dupCount = CDI().getPrepRecords().filter(r => r.caseId === caseId).length;
     return /*#__PURE__*/React.createElement("div", {
       className: "page"
     }, /*#__PURE__*/React.createElement("div", {
       className: "ix-steps"
     }, [['금융·케어 선택'], ['AI 대본 생성'], ['저장 → 상담 대기']].map((s, i) => {
-      const active = stepNow >= i + 1;
+      const n = i + 1;
+      const state = n < stepNow ? 'done' : n === stepNow ? 'on' : 'wait';
       return /*#__PURE__*/React.createElement("div", {
-        className: 'ix-step' + (active ? ' on' : ''),
+        className: 'ix-step' + (state === 'on' ? ' on' : state === 'done' ? ' done' : ''),
         key: i
       }, /*#__PURE__*/React.createElement("span", {
         className: "ix-step-n"
-      }, i + 1), s[0], /*#__PURE__*/React.createElement("span", {
+      }, state === 'done' ? '✓' : n), s[0], /*#__PURE__*/React.createElement("span", {
         className: "ix-step-tag"
-      }, active ? '진행중' : '대기'));
+      }, state === 'done' ? '완료' : state === 'on' ? '진행중' : '대기'));
     })), /*#__PURE__*/React.createElement("div", {
       className: "pagehead ix-head"
     }, /*#__PURE__*/React.createElement("h1", null, "\uC0C1\uB2F4 \uC900\uBE44"), /*#__PURE__*/React.createElement("label", {
@@ -3534,7 +4038,8 @@ try { (() => {
         [a.key]: !s[a.key]
       }))
     })))), /*#__PURE__*/React.createElement("div", {
-      className: "card ix-card"
+      className: "card ix-card",
+      "data-tour": "ix-ai"
     }, /*#__PURE__*/React.createElement("div", {
       className: "ix-sec-h"
     }, /*#__PURE__*/React.createElement("div", {
@@ -3568,11 +4073,18 @@ try { (() => {
       className: "ix-gen-hint"
     }, "\uAE08\uC735\uC9C0\uC6D0 ", /*#__PURE__*/React.createElement("b", null, finList.length), "\uAC74 \xB7 \uCF00\uC5B4 \uC561\uC158 ", /*#__PURE__*/React.createElement("b", null, actCount), "\uAC74\uC744 \uBC18\uC601\uD569\uB2C8\uB2E4")) : /*#__PURE__*/React.createElement(React.Fragment, null, /*#__PURE__*/React.createElement("div", {
       className: "ix-field-l"
-    }, "\uC0C1\uB2F4 \uC9C4\uD589 \uB300\uBCF8"), /*#__PURE__*/React.createElement("pre", {
-      className: "ix-script"
-    }, script), /*#__PURE__*/React.createElement("div", {
+    }, "\uC0C1\uB2F4 \uC9C4\uD589 \uB300\uBCF8 ", /*#__PURE__*/React.createElement("span", {
+      className: "ix-field-hint"
+    }, "\uC9C1\uC811 \uC218\uC815\uD560 \uC218 \uC788\uC5B4\uC694")), /*#__PURE__*/React.createElement("textarea", {
+      className: "ix-script ix-script-ta",
+      rows: Math.min(16, script.split('\n').length + 1),
+      value: script,
+      onChange: e => setScript(e.target.value)
+    }), /*#__PURE__*/React.createElement("div", {
       className: "ix-field-l"
-    }, "\uACE0\uAC1D \uC548\uB0B4 \uBB38\uAD6C ", /*#__PURE__*/React.createElement("button", {
+    }, "\uACE0\uAC1D \uC548\uB0B4 \uBB38\uAD6C ", /*#__PURE__*/React.createElement("span", {
+      className: "ix-field-hint"
+    }, "\uC9C1\uC811 \uC218\uC815\uD560 \uC218 \uC788\uC5B4\uC694"), /*#__PURE__*/React.createElement("button", {
       type: "button",
       className: "ix-regen",
       onClick: generate
@@ -4544,6 +5056,8 @@ try { (() => {
     })), /*#__PURE__*/React.createElement("span", null, a))) : /*#__PURE__*/React.createElement("div", {
       className: "rec-empty-s"
     }, "\uC120\uD0DD\uB41C \uCF00\uC5B4 \uC561\uC158 \uC5C6\uC74C"))), /*#__PURE__*/React.createElement("div", {
+      className: "rec-finish"
+    }, /*#__PURE__*/React.createElement("div", {
       className: "card rec-sec rec-memo"
     }, /*#__PURE__*/React.createElement("div", {
       className: "rec-sec-h"
@@ -4584,7 +5098,7 @@ try { (() => {
       type: "button",
       className: "rec-btn primary lg",
       onClick: () => setConfirm(true)
-    }, "\uC0C1\uB2F4 \uC644\uB8CC \uCC98\uB9AC"))));
+    }, "\uC0C1\uB2F4 \uC644\uB8CC \uCC98\uB9AC")))));
   }
   function App() {
     const [records, setRecords] = useStateRec(() => CDR().getPrepRecords());
@@ -5772,6 +6286,7 @@ try { (() => {
     return /*#__PURE__*/React.createElement("button", {
       type: "button",
       className: "lrow",
+      "data-bid": b.id,
       onClick: () => onOpen(b.id)
     }, /*#__PURE__*/React.createElement("span", {
       className: "lrow-grade"
@@ -5852,12 +6367,12 @@ try { (() => {
       return el;
     })), /*#__PURE__*/React.createElement("text", {
       x: "65",
-      y: "63",
+      y: "72",
       textAnchor: "middle",
       className: "donut-c1"
     }, total), /*#__PURE__*/React.createElement("text", {
       x: "65",
-      y: "84",
+      y: "91",
       textAnchor: "middle",
       className: "donut-c2"
     }, "\uB2F4\uB2F9 \uCC28\uC8FC")));
@@ -5903,7 +6418,7 @@ try { (() => {
       className: "rmap-head"
     }, /*#__PURE__*/React.createElement("span", {
       className: "rmap-title"
-    }, "\uC9C0\uC5ED\uBCC4 \uC6B0\uC120 \uCF00\uC5B4"), /*#__PURE__*/React.createElement("div", {
+    }, "\uC9C0\uC5ED\uBCC4 \uD604\uD669"), /*#__PURE__*/React.createElement("div", {
       className: "rmap-switch"
     }, /*#__PURE__*/React.createElement("button", {
       type: "button",
@@ -6205,14 +6720,16 @@ try { (() => {
     }, p[0]), /*#__PURE__*/React.createElement("span", {
       className: "m-ff-v"
     }, p[1]))))), /*#__PURE__*/React.createElement("div", {
-      className: "m-sec"
+      className: "m-sec",
+      "data-tour": "m-trend"
     }, /*#__PURE__*/React.createElement("div", {
       className: "m-l"
     }, "\uCD5C\uADFC 12\uAC1C\uC6D4 \uC704\uD5D8\uC810\uC218 \uCD94\uC774"), /*#__PURE__*/React.createElement(TrendLine, {
       pts: b.trend,
       tone: b.gradeMeta.tone
     })), /*#__PURE__*/React.createElement("div", {
-      className: "m-sec"
+      className: "m-sec",
+      "data-tour": "m-evidence"
     }, /*#__PURE__*/React.createElement("div", {
       className: "m-l"
     }, "\uADFC\uAC70"), /*#__PURE__*/React.createElement(EvLine, {
@@ -6227,7 +6744,8 @@ try { (() => {
     }))), /*#__PURE__*/React.createElement("div", {
       className: "modal-col"
     }, b.finance.length > 0 && /*#__PURE__*/React.createElement("div", {
-      className: "m-sec"
+      className: "m-sec",
+      "data-tour": "m-finance"
     }, /*#__PURE__*/React.createElement("div", {
       className: "m-l"
     }, "\uB9DE\uCDA4 \uAE08\uC735\uC9C0\uC6D0 \uC81C\uC548 ", /*#__PURE__*/React.createElement("span", {
@@ -6300,6 +6818,7 @@ try { (() => {
     const [modalOpen, setModalOpen] = useStateC(false);
     const [statuses, setStatuses] = useStateC({});
     const [comments, setComments] = useStateC({});
+    const [reqExpanded, setReqExpanded] = useStateC(false);
     const [toast, setToast] = useStateC({
       msg: '',
       on: false
@@ -6415,6 +6934,8 @@ try { (() => {
     }, "\uB2F4\uB2F9 ", list.length, "\uACF3")), /*#__PURE__*/React.createElement("div", {
       className: "pf-2x2"
     }, /*#__PURE__*/React.createElement("div", {
+      className: "pf-left"
+    }, /*#__PURE__*/React.createElement("div", {
       className: "pf-q pf-q-donut"
     }, /*#__PURE__*/React.createElement(Donut, {
       counts: cnt,
@@ -6435,7 +6956,9 @@ try { (() => {
       className: "pf-dc"
     }, /*#__PURE__*/React.createElement("i", {
       className: "vf-ndot t-c"
-    }), "C ", cnt.C)))), /*#__PURE__*/React.createElement("div", {
+    }), "C ", cnt.C))))), /*#__PURE__*/React.createElement("div", {
+      className: "pf-right"
+    }, /*#__PURE__*/React.createElement("div", {
       className: "pf-q pf-q-legend"
     }, /*#__PURE__*/React.createElement("div", {
       className: "pf-col-h"
@@ -6447,7 +6970,7 @@ try { (() => {
       className: "pf-col-h"
     }, "\uC8FC\uC694 \uC704\uD5D8 \uC0AC\uC720 ", /*#__PURE__*/React.createElement("span", null, "C\xB7D")), /*#__PURE__*/React.createElement(RiskReasons, {
       cdList: cdList
-    })))), /*#__PURE__*/React.createElement("div", {
+    }))))), /*#__PURE__*/React.createElement("div", {
       className: "tile tile-map"
     }, /*#__PURE__*/React.createElement(RegionMap, {
       counts: regionCounts
@@ -6455,6 +6978,10 @@ try { (() => {
       const reqs = CD().getAppRequests();
       const reqList = list.filter(b => reqs[b.id]).sort((a, b) => b.score - a.score);
       if (!reqList.length) return null;
+      const BASE = 6;
+      const shown = reqExpanded ? reqList : reqList.slice(0, BASE);
+      const extra = reqList.length - BASE;
+      const canExpand = !reqExpanded && extra > 0;
       return /*#__PURE__*/React.createElement("div", {
         className: "appreq"
       }, /*#__PURE__*/React.createElement("div", {
@@ -6486,7 +7013,7 @@ try { (() => {
         className: "appreq-sub"
       }, "\uACE0\uAC1D\uC774 \uC9C1\uC811 \uC2E0\uCCAD\uD588\uC5B4\uC694 \xB7 \uBC14\uB85C \uC0C1\uB2F4\uC744 \uC900\uBE44\uD558\uC138\uC694")), /*#__PURE__*/React.createElement("div", {
         className: "appreq-list"
-      }, reqList.map(b => {
+      }, shown.map(b => {
         const q = reqs[b.id];
         return /*#__PURE__*/React.createElement("div", {
           className: "appreq-card",
@@ -6523,7 +7050,41 @@ try { (() => {
             if (btn) setTimeout(() => btn.click(), 60);
           }
         }, "\uC0C1\uB2F4 \uC900\uBE44 \u2192")));
-      })));
+      })), canExpand && /*#__PURE__*/React.createElement("div", {
+        className: "appreq-more"
+      }, /*#__PURE__*/React.createElement("button", {
+        type: "button",
+        className: "appreq-more-btn",
+        onClick: () => setReqExpanded(true)
+      }, "\uC2E0\uCCAD ", extra, "\uAC74 \uB354\uBCF4\uAE30", /*#__PURE__*/React.createElement("svg", {
+        viewBox: "0 0 24 24",
+        width: "14",
+        height: "14",
+        fill: "none",
+        stroke: "currentColor",
+        strokeWidth: "2.4",
+        strokeLinecap: "round",
+        strokeLinejoin: "round"
+      }, /*#__PURE__*/React.createElement("path", {
+        d: "M6 9l6 6 6-6"
+      })))), reqExpanded && reqList.length > BASE && /*#__PURE__*/React.createElement("div", {
+        className: "appreq-more"
+      }, /*#__PURE__*/React.createElement("button", {
+        type: "button",
+        className: "appreq-more-btn",
+        onClick: () => setReqExpanded(false)
+      }, "\uC811\uAE30", /*#__PURE__*/React.createElement("svg", {
+        viewBox: "0 0 24 24",
+        width: "14",
+        height: "14",
+        fill: "none",
+        stroke: "currentColor",
+        strokeWidth: "2.4",
+        strokeLinecap: "round",
+        strokeLinejoin: "round"
+      }, /*#__PURE__*/React.createElement("path", {
+        d: "M18 15l-6-6-6 6"
+      })))));
     })(), /*#__PURE__*/React.createElement("div", {
       className: "listwrap"
     }, /*#__PURE__*/React.createElement("div", {
@@ -6668,7 +7229,7 @@ function TopBar({
       fontSize: 12,
       opacity: 0.85
     }
-  }, "MIRI"));
+  }, "MiRi"));
 }
 function BottomTabs({
   active,
@@ -7168,7 +7729,7 @@ function ScreenOnboard({
       color: 'var(--miri-muted)',
       marginTop: 1
     }
-  }, "\uAC00\uAC8C \uCF54\uCE58 \xB7 MIRI"))), /*#__PURE__*/React.createElement("div", {
+  }, "\uAC00\uAC8C \uCF54\uCE58 \xB7 MiRi"))), /*#__PURE__*/React.createElement("div", {
     style: {
       fontSize: 24,
       fontWeight: 700,
@@ -7795,7 +8356,7 @@ function Sidebar() {
       fontSize: 11,
       color: 'var(--miri-on-dark-soft)'
     }
-  }, "\uAD00\uACC4\uAE08\uC735 \uC5C5\uBB34 \uCF58\uC194 \xB7 MIRI"))), /*#__PURE__*/React.createElement("div", {
+  }, "\uAD00\uACC4\uAE08\uC735 \uC5C5\uBB34 \uCF58\uC194 \xB7 MiRi"))), /*#__PURE__*/React.createElement("div", {
     style: {
       padding: '14px 12px',
       display: 'flex',
@@ -9379,8 +9940,20 @@ __ds_ns.Textarea = __ds_scope.Textarea;
 
 __ds_ns.ApprovalStatus = __ds_scope.ApprovalStatus;
 
+__ds_ns.Delta = __ds_scope.Delta;
+
+__ds_ns.DonutChart = __ds_scope.DonutChart;
+
 __ds_ns.KpiCard = __ds_scope.KpiCard;
 
 __ds_ns.QueueRow = __ds_scope.QueueRow;
+
+__ds_ns.RegionMap = __ds_scope.RegionMap;
+
+__ds_ns.SignalDot = __ds_scope.SignalDot;
+
+__ds_ns.StepFlow = __ds_scope.StepFlow;
+
+__ds_ns.TrendLine = __ds_scope.TrendLine;
 
 })();

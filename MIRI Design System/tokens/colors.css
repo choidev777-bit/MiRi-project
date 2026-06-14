@@ -21,7 +21,7 @@
   --miri-surface-warm: #FFFFFF;   /* customer app ground — white; sections separated by hierarchy + hairlines, not color */
   --miri-surface-staff: #F1F2F4;  /* employee console work surface (back-office gray) */
   --miri-surface-cool: #F1F2F4;   /* = staff ground; also source/consent chip fill */
-  --miri-soft: #EAF4FF;           /* soft blue fill — selected / coach surfaces */
+  --miri-soft: #EAF4FF;           /* [강등 · 2026-06-10] 차트·막대 채움 외 사용 금지 — 선택은 파랑 레일+링으로 */
   --miri-dashboard-navy: #17233C; /* employee sidebar / dark chrome */
 
   /* ---- Text ---- */
@@ -35,7 +35,11 @@
   --miri-hairline: #E5E5E5;       /* card borders, table dividers */
   --miri-hairline-strong: #D4D9E0;
 
-  /* ---- Signal: safe (좋아요 / 정상) ---- */
+  /* ---- Signal: safe (좋아요 / 정상) ----
+     [틴트 규칙 · 2026-06-10 · 시스템 전체] 각 신호의 -bg 틴트는 차트 채움·진행
+     막대 전용. 고객앱·직원 콘솔 모두 칩·배지·안내 상자·아이콘 뒤 배경으로
+     쓰지 않는다(반투명해 보이는 옅은 면 금지) — 상태는 점+라벨, 강조는 외곽선,
+     선택은 파랑 레일+1px 링. */
   --miri-safe: #18A058;
   --miri-safe-text: #0B6B3A;
   --miri-safe-bg: #EAF8F0;
@@ -63,6 +67,20 @@
   --miri-consult: #005EB0;        /* = primary-bank */
   --miri-consult-text: #0A31A8;   /* = primary-strong, readable on white */
   --miri-consult-bg: #E4EEF8;     /* calm blue tint — customer "상담으로 확인" surfaces */
+
+  /* ---- Staff grade scale A–D (2026-06-10 공식화) ----
+     직원 콘솔의 등급 표기: A 안정 · B 양호 · C 주의 · D 우선 케어.
+     4단계 신호 팔레트의 별칭(alias)이다 — 색은 동일, 이름만 직원 어휘.
+     표기는 신호등 원(SignalDot) + 라벨이 기본; 고객 화면에 A–D를 그대로 노출하지 않는다. */
+  --miri-grade-a: var(--miri-safe);     --miri-grade-a-text: var(--miri-safe-text);
+  --miri-grade-b: var(--miri-watch);    --miri-grade-b-text: var(--miri-watch-text);
+  --miri-grade-c: var(--miri-caution);  --miri-grade-c-text: var(--miri-caution-text);
+  --miri-grade-d: var(--miri-risk);     --miri-grade-d-text: var(--miri-risk-text);
+
+  /* ---- Emphasis border (2026-06-10) ----
+     강조·선택·핵심 영역의 테두리는 항상 파랑(--miri-primary).
+     신호색 테두리는 '상태'를 말할 때만(예: D등급 경고 카드) 쓴다 — 장식 금지. */
+  --miri-border-emphasis: var(--miri-primary);
 
   /* ---- Focus ring (accessibility) ----
      Every interactive element (button, clickable row, filter, checkbox) shows a

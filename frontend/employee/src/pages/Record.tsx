@@ -189,7 +189,7 @@ function RecordDetail({
       </div>
 
       {/* 금융지원 — 상담의 핵심, 최상단 강조 */}
-      <section className="rounded-md border border-miri-primary bg-miri-surface p-5">
+      <section className="rounded-md border border-miri-primary bg-miri-surface p-5" data-tour="record-finance">
         <div className="mb-3.5 flex flex-wrap items-baseline justify-between gap-2.5">
           <h2 className="flex items-center gap-2 text-sm font-extrabold text-miri-ink">
             <span aria-hidden="true" className="text-[13px] text-miri-primary-action">★</span>
@@ -408,7 +408,7 @@ export default function Record() {
 
   return (
     <section className="flex flex-col gap-5">
-      <header>
+      <header data-tour="record-head">
         <h1 className="miri-h1">상담 기록</h1>
         <p className="miri-body-sm mt-1">
           상담 준비에서 저장한 건이 여기에 쌓입니다. 고객을 선택하면 준비된 금융지원·대본을 보며 상담을 진행하고 메모를

@@ -105,6 +105,7 @@ function Detail({ rec, onMemo, onDone, onBack }) {
             </div>
           </div>
 
+          <div className="rec-finish">
           <div className="card rec-sec rec-memo">
             <div className="rec-sec-h">상담 메모 <span className="rec-sec-s">상담 중 직접 작성</span></div>
             <textarea className="rec-memo-input" value={memo} rows={8} disabled={done}
@@ -127,6 +128,7 @@ function Detail({ rec, onMemo, onDone, onBack }) {
           ) : (
             <button type="button" className="rec-btn primary lg" onClick={() => setConfirm(true)}>상담 완료 처리</button>
           )}
+          </div>
         </div>
       </div>
     </div>

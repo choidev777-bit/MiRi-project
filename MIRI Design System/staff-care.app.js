@@ -70,7 +70,7 @@ function ShapBars({ items }) {
 /* ---------- 목록 행 (DS QueueRow 정렬) ---------- */
 function ListRow({ b, onOpen }) {
   return (
-    <button type="button" className="lrow" onClick={() => onOpen(b.id)}>
+    <button type="button" className="lrow" data-bid={b.id} onClick={() => onOpen(b.id)}>
       <span className="lrow-grade"><GradeTag grade={b.grade} big /></span>
       <span className="lrow-main">
         <span className="lrow-top"><span className="lrow-name">{b.name}</span><span className="lrow-sub">{b.owner} 사장님 · {b.region} · {b.biz} · 담당 {b.rm}</span></span>
@@ -99,8 +99,8 @@ function Donut({ counts, total }) {
             acc += frac; return el;
           })}
         </g>
-        <text x="65" y="63" textAnchor="middle" className="donut-c1">{total}</text>
-        <text x="65" y="84" textAnchor="middle" className="donut-c2">담당 차주</text>
+        <text x="65" y="72" textAnchor="middle" className="donut-c1">{total}</text>
+        <text x="65" y="91" textAnchor="middle" className="donut-c2">담당 차주</text>
       </svg>
     </div>
   );
@@ -132,7 +132,7 @@ function RegionMap({ counts }) {
   return (
     <div className="rmap">
       <div className="rmap-head">
-        <span className="rmap-title">지역별 우선 케어</span>
+        <span className="rmap-title">지역별 현황</span>
         <div className="rmap-switch">
           <button type="button" onClick={() => go(-1)} aria-label="이전 지역">
             <svg viewBox="0 0 24 24" width="15" height="15" fill="none" stroke="currentColor" strokeWidth="2.4" strokeLinecap="round" strokeLinejoin="round"><path d="M15 6l-6 6 6 6" /></svg>
@@ -259,8 +259,8 @@ function DetailModal({ b, open, onClose, onConfirm, onPrep, onAction, comment, s
                   ))}
                 </div>
               </div>
-              <div className="m-sec"><div className="m-l">최근 12개월 위험점수 추이</div><TrendLine pts={b.trend} tone={b.gradeMeta.tone} /></div>
-              <div className="m-sec">
+              <div className="m-sec" data-tour="m-trend"><div className="m-l">최근 12개월 위험점수 추이</div><TrendLine pts={b.trend} tone={b.gradeMeta.tone} /></div>
+              <div className="m-sec" data-tour="m-evidence">
                 <div className="m-l">근거</div>
                 <EvLine cat="매출" items={ev.sales.map((r) => [r[0], r[1]])} />
                 <EvLine cat="상권" items={ev.market.map((r) => [r[0], r[1]])} />
@@ -269,7 +269,7 @@ function DetailModal({ b, open, onClose, onConfirm, onPrep, onAction, comment, s
             </div>
             <div className="modal-col">
               {b.finance.length > 0 && (
-                <div className="m-sec">
+                <div className="m-sec" data-tour="m-finance">
                   <div className="m-l">맞춤 금융지원 제안 <span className="m-l-mk">미리 추천</span></div>
                   <div className="m-recs">
                     {b.finance.map((r) => (
@@ -308,6 +308,7 @@ function App() {
   const [modalOpen, setModalOpen] = useStateC(false);
   const [statuses, setStatuses] = useStateC({});
   const [comments, setComments] = useStateC({});
+  const [reqExpanded, setReqExpanded] = useStateC(false);
   const [toast, setToast] = useStateC({ msg: '', on: false });
   const toastT = useRefC(null), closeT = useRefC(null);
   const showToast = (msg) => { setToast({ msg, on: true }); clearTimeout(toastT.current); toastT.current = setTimeout(() => setToast((t) => ({ ...t, on: false })), 2400); };
@@ -356,20 +357,24 @@ function App() {
         <div className="tile tile-portfolio">
           <div className="tile-h">오늘의 케어 현황 <span className="tile-hs">담당 {list.length}곳</span></div>
           <div className="pf-2x2">
-            <div className="pf-q pf-q-donut"><Donut counts={cnt} total={list.length} /></div>
-            <div className="pf-q pf-q-head">
-              <span className="pf-headline-n">{cnt.C + cnt.D}</span>
-              <span className="pf-headline-l">이번 주<br />우선 케어
-                <em className="pf-headline-dc"><span className="pf-dc"><i className="vf-ndot t-d" />D {cnt.D}</span><span className="pf-dc"><i className="vf-ndot t-c" />C {cnt.C}</span></em>
-              </span>
+            <div className="pf-left">
+              <div className="pf-q pf-q-donut"><Donut counts={cnt} total={list.length} /></div>
+              <div className="pf-q pf-q-head">
+                <span className="pf-headline-n">{cnt.C + cnt.D}</span>
+                <span className="pf-headline-l">이번 주<br />우선 케어
+                  <em className="pf-headline-dc"><span className="pf-dc"><i className="vf-ndot t-d" />D {cnt.D}</span><span className="pf-dc"><i className="vf-ndot t-c" />C {cnt.C}</span></em>
+                </span>
+              </div>
             </div>
-            <div className="pf-q pf-q-legend">
-              <div className="pf-col-h">등급 분포</div>
-              <GradeLegend counts={cnt} />
-            </div>
-            <div className="pf-q pf-q-reasons pf-reasons">
-              <div className="pf-col-h">주요 위험 사유 <span>C·D</span></div>
-              <RiskReasons cdList={cdList} />
+            <div className="pf-right">
+              <div className="pf-q pf-q-legend">
+                <div className="pf-col-h">등급 분포</div>
+                <GradeLegend counts={cnt} />
+              </div>
+              <div className="pf-q pf-q-reasons pf-reasons">
+                <div className="pf-col-h">주요 위험 사유 <span>C·D</span></div>
+                <RiskReasons cdList={cdList} />
+              </div>
             </div>
           </div>
         </div>
@@ -382,6 +387,10 @@ function App() {
         const reqs = CD().getAppRequests();
         const reqList = list.filter((b) => reqs[b.id]).sort((a, b) => b.score - a.score);
         if (!reqList.length) return null;
+        const BASE = 6;
+        const shown = reqExpanded ? reqList : reqList.slice(0, BASE);
+        const extra = reqList.length - BASE;
+        const canExpand = !reqExpanded && extra > 0;
         return (
           <div className="appreq">
             <div className="appreq-h">
@@ -392,7 +401,7 @@ function App() {
               <span className="appreq-sub">고객이 직접 신청했어요 · 바로 상담을 준비하세요</span>
             </div>
             <div className="appreq-list">
-              {reqList.map((b) => {
+              {shown.map((b) => {
                 const q = reqs[b.id];
                 return (
                   <div className="appreq-card" key={b.id}>
@@ -408,6 +417,22 @@ function App() {
                 );
               })}
             </div>
+            {canExpand && (
+              <div className="appreq-more">
+                <button type="button" className="appreq-more-btn" onClick={() => setReqExpanded(true)}>
+                  신청 {extra}건 더보기
+                  <svg viewBox="0 0 24 24" width="14" height="14" fill="none" stroke="currentColor" strokeWidth="2.4" strokeLinecap="round" strokeLinejoin="round"><path d="M6 9l6 6 6-6" /></svg>
+                </button>
+              </div>
+            )}
+            {reqExpanded && reqList.length > BASE && (
+              <div className="appreq-more">
+                <button type="button" className="appreq-more-btn" onClick={() => setReqExpanded(false)}>
+                  접기
+                  <svg viewBox="0 0 24 24" width="14" height="14" fill="none" stroke="currentColor" strokeWidth="2.4" strokeLinecap="round" strokeLinejoin="round"><path d="M18 15l-6-6-6 6" /></svg>
+                </button>
+              </div>
+            )}
           </div>
         );
       })()}

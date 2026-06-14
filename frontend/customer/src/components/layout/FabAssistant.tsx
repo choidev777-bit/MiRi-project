@@ -7,6 +7,7 @@ export default function FabAssistant({ onOpen }: { onOpen: () => void }) {
   return (
     <button
       type="button"
+      data-tour="fab"
       className="miri-focusable absolute bottom-[84px] right-[18px] z-[35] grid h-14 w-14 cursor-pointer place-items-center rounded-full border-0 bg-miri-primary"
       style={{ boxShadow: 'var(--shadow-float)' }}
       aria-label="MiRi 도우미 — 궁금한 점을 함께 확인해요"

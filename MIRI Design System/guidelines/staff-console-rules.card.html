@@ -1,0 +1,128 @@
+<!-- @dsCard group="Staff Dashboard" viewport="860x1280" name="직원 콘솔 규칙 v2 — 틴트·테두리·신호점·차트" subtitle="2026-06-10 확정: 틴트 금지(전체), 파랑 강조 테두리, SignalDot/Delta/StepFlow, DonutChart/TrendLine/RegionMap 차트 규약" -->
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="utf-8" />
+<link rel="stylesheet" href="../styles.css" />
+<style>
+  body { margin: 0; font-family: var(--font-ui); background: var(--surface-staff-ground); color: var(--miri-ink); }
+  .wrap { padding: 24px; display: flex; flex-direction: column; gap: 22px; max-width: 820px; }
+  h2 { font-size: 15px; font-weight: 700; margin: 0 0 4px; letter-spacing: -0.01em; }
+  .panel { background: #fff; border: 1px solid var(--miri-hairline); border-radius: var(--radius-md); padding: 18px 20px; }
+  .lede { font-size: 12.5px; color: var(--miri-ink-soft); line-height: 19px; margin: 0 0 14px; text-wrap: pretty; }
+  .pair { display: grid; grid-template-columns: 1fr 1fr; gap: 14px; }
+  .demo { border: 1px dashed var(--miri-hairline-strong); border-radius: var(--radius-md); padding: 14px; display: flex; flex-direction: column; gap: 10px; align-items: flex-start; }
+  .demo .tag { font-size: 10.5px; font-weight: 700; letter-spacing: 0.05em; word-break: keep-all; }
+  .demo .tag.do { color: var(--miri-safe-text); }
+  .demo .tag.dont { color: var(--miri-risk-text); }
+  .chip-bad { font-size: 11px; font-weight: 700; color: var(--miri-grade-c-text); background: #FBEEDD; border-radius: 6px; padding: 2px 8px; }
+  .chip-good { font-size: 11px; font-weight: 700; color: var(--miri-primary); background: none; border: 1px solid var(--miri-primary); border-radius: 6px; padding: 2px 8px; }
+  .box-bad { display: flex; align-items: center; gap: 8px; font-size: 12px; padding: 9px 12px; border-radius: var(--radius-md); background: #EAF4FF; border: 1px solid var(--miri-primary); }
+  .box-good { display: flex; align-items: center; gap: 8px; font-size: 12px; padding: 9px 12px; border-radius: var(--radius-md); background: #fff; border: 1px solid var(--miri-primary); }
+  .card-em { border: 1px solid var(--miri-border-emphasis); border-radius: var(--radius-md); background: #fff; padding: 10px 14px; font-size: 12.5px; }
+  .card-state { border: 1px solid var(--miri-grade-d); border-radius: var(--radius-md); background: #fff; padding: 10px 14px; font-size: 12.5px; }
+  .note { font-size: 11.5px; color: var(--miri-muted); line-height: 17px; }
+  ul.rules { margin: 0; padding-left: 18px; font-size: 12.5px; line-height: 21px; color: var(--miri-ink-soft); }
+  ul.rules b { color: var(--miri-ink); }
+  .row { display: flex; gap: 16px; align-items: center; flex-wrap: wrap; }
+  .bar-demo { display: grid; grid-template-columns: 70px 1fr 18px; gap: 8px; align-items: center; font-size: 12px; width: 280px; }
+  .bar-demo i { height: 8px; border-radius: 999px; background: var(--miri-caution-bg); position: relative; overflow: hidden; display: block; }
+  .bar-demo i::after { content: ""; position: absolute; inset: 0; width: 62%; border-radius: 999px; background: var(--miri-caution); }
+</style>
+</head>
+<body>
+  <div class="wrap">
+
+    <div class="panel">
+      <h2>① 틴트 배경 금지 (시스템 전체)</h2>
+      <p class="lede">반투명해 보이는 옅은 색 면을 칩·배지·안내 상자·아이콘 뒤에 깔지 않는다 — 고객앱·직원 콘솔 모두. 상태는 <b>점 + 라벨</b>, 강조는 <b>외곽선</b>, 선택은 <b>파랑 레일 + 1px 링</b>으로. 신호색 <code>-bg</code> 틴트는 <b>차트 채움·진행 막대 전용</b>.</p>
+      <div class="pair">
+        <div class="demo"><span class="tag dont">DON'T — 틴트 칩·틴트 상자</span>
+          <span class="chip-bad">상담 대기</span>
+          <div class="box-bad">이미 이 고객의 상담 준비 기록이 1건 있어요</div>
+        </div>
+        <div class="demo"><span class="tag do">DO — 외곽선 칩·흰 상자</span>
+          <span class="chip-good">상담 대기</span>
+          <div class="box-good">이미 이 고객의 상담 준비 기록이 1건 있어요</div>
+        </div>
+      </div>
+      <div class="note" style="margin-top: 10px;">틴트가 허용되는 유일한 곳 — 막대·차트의 트랙:</div>
+      <div class="bar-demo" style="margin-top: 6px;"><span>고정비 부담</span><i></i><b style="font-variant-numeric: tabular-nums;">5</b></div>
+    </div>
+
+    <div class="panel">
+      <h2>② 테두리 역할 — 파랑 = 강조 · 신호색 = 상태</h2>
+      <p class="lede">강조·선택·핵심 영역의 테두리는 <b>항상 파랑</b>(<code>--miri-border-emphasis</code>). 신호색 테두리는 상태를 말할 때만 쓴다. 노랑·초록 등 장식 테두리 금지.</p>
+      <div class="pair">
+        <div class="card-em"><b>맞춤 금융지원 제안</b> — 핵심 영역 강조 = 파랑</div>
+        <div class="card-state"><b>D 우선 케어</b> 경고 카드 — 상태 = 신호색</div>
+      </div>
+    </div>
+
+    <div class="panel">
+      <h2>③ SignalDot · Delta · StepFlow · 차트 3종</h2>
+      <p class="lede">밀도 높은 곳의 등급은 배지 대신 <b>신호등 원</b>. 삼각형이 붙는 변화량 숫자에는 <b>항상 색</b>(악화 빨강 · 개선 초록). 작업 흐름은 상단 중앙 sticky 단계 바, 상태는 <b>진행중/대기 둘뿐</b>. 차트는 DonutChart(가운데 숫자+라벨) · TrendLine(Y축 없음·월 단위) · RegionMap(dim+호버 툴팁).</p>
+      <div id="live-root"></div>
+    </div>
+
+    <div class="panel">
+      <h2>④ 볼드 절제 · 차트 규약</h2>
+      <ul class="rules">
+        <li><b>볼드는 중요한 곳에만</b> — 이름·핵심 숫자. 사유 태그는 배경 없는 색 텍스트(600), 본문은 400–500.</li>
+        <li><b>도넛</b> — 가운데 큰 숫자 + 그 아래 작은 라벨(예: 90 / 담당 차주). 범례는 도넛 밖에서 행으로.</li>
+        <li><b>추이 차트</b> — Y축 숫자 라벨 없음(기준선 D·C만 점선 표기), X축은 월 단위 눈금.</li>
+        <li><b>차트 높이/비율</b> — 너무 납작하면 변화가 안 보인다. 추이 차트는 <b>너비의 40% 이상 높이</b>(≈2.2:1, 기본 340×150 · 최소 높이 ≈128px), 도넛은 지름 120–170px, 지역 지도는 320×300(≈1.07:1).</li>
+        <li><b>지역 지도</b> — 해당 없는 구역은 dim 회색, 지역명은 지도 안에 쓰지 않고 호버 시 툴팁. 건수 숫자만 구역 위에.</li>
+        <li><b>제목·숫자 정렬</b> — 컬럼 제목과 내용은 같은 정렬(숫자 컬럼은 중앙), 빈 영역 없이 폭에 맞게 분배.</li>
+      </ul>
+    </div>
+
+    <div class="panel">
+      <h2>⑤ 예시 데이터 규약 (데모·프로토타입)</h2>
+      <ul class="rules">
+        <li><b>주 타겟 = 외식업 소상공인</b> — 예시 상호는 음식점만(분식·국밥·칼국수·카페…). 의류·문구·세탁 금지.</li>
+        <li><b>담당 규모 ≈ 90곳</b> — 실제 관계금융 RM 관리 규모(80–120)에 맞춘다.</li>
+        <li><b>고객 문의는 은행 업무 말투</b> — "원금 상환 유예 문의", "중도상환 수수료 문의", "대환 가능할까요". 매출 하소연형 금지.</li>
+        <li><b>상담 메모는 실무형</b> — 날짜·통화 결과·합의 사항·후속 약속 불릿.</li>
+      </ul>
+    </div>
+
+  </div>
+
+  <script src="https://unpkg.com/react@18.3.1/umd/react.development.js" integrity="sha384-hD6/rw4ppMLGNu3tX5cjIb+uRZ7UkRJ6BPkLpg4hAu/6onKUg4lLsHAs9EBPT82L" crossorigin="anonymous"></script>
+  <script src="https://unpkg.com/react-dom@18.3.1/umd/react-dom.development.js" integrity="sha384-u6aeetuaXnQ38mYT8rp6sbXaQe3NL9t+IBXmnYxwkUI2Hw4bsp2Wvmx4yRQF1uAm" crossorigin="anonymous"></script>
+  <script src="https://unpkg.com/@babel/standalone@7.29.0/babel.min.js" integrity="sha384-m08KidiNqLdpJqLq95G/LEi8Qvjl/xUYll3QILypMoQ65QorJ9Lvtp2RXYGBFj1y" crossorigin="anonymous"></script>
+  <script src="../_ds_bundle.js"></script>
+  <script src="../region-maps.js"></script>
+  <script type="text/babel">
+    const { SignalDot, Delta, StepFlow, DonutChart, TrendLine, RegionMap } = window.MIRIDesignSystem_eb0ed5;
+    function Demo() {
+      return (
+        <div style={{ display: 'flex', flexDirection: 'column', gap: '14px' }}>
+          <div style={{ display: 'flex', gap: '18px', alignItems: 'center', flexWrap: 'wrap' }}>
+            <SignalDot grade="A" /><SignalDot grade="B" /><SignalDot grade="C" /><SignalDot grade="D" />
+            <SignalDot grade="D" dotOnly /><span style={{ fontSize: '11.5px', color: 'var(--miri-muted)' }}>← dotOnly (목록·숫자 옆)</span>
+          </div>
+          <div style={{ display: 'flex', gap: '18px', alignItems: 'center' }}>
+            <span style={{ fontFamily: 'var(--font-number)', fontSize: '22px', fontWeight: 800 }}>86 <Delta value={14} /></span>
+            <span style={{ fontFamily: 'var(--font-number)', fontSize: '22px', fontWeight: 800 }}>47 <Delta value={-3} /></span>
+            <span style={{ fontFamily: 'var(--font-number)', fontSize: '22px', fontWeight: 800 }}>52 <Delta value={0} /></span>
+          </div>
+          <StepFlow steps={['금융·케어 선택', 'AI 대본 생성', '저장 → 상담 대기']} current={2} sticky={false} />
+          <div style={{ display: 'grid', gridTemplateColumns: 'auto 1fr', gap: '20px', alignItems: 'center' }}>
+            <DonutChart size={140} centerValue={90} centerLabel="담당 차주"
+              segments={[{ value: 40, tone: 'safe' }, { value: 29, tone: 'watch' }, { value: 16, tone: 'caution' }, { value: 5, tone: 'risk' }]} />
+            <TrendLine points={[38, 41, 40, 44, 47, 52, 50, 56, 61, 66, 72, 86]} tone="risk"
+              thresholds={[{ value: 75, label: 'D 75', tone: 'risk' }, { value: 55, label: 'C 55', tone: 'caution' }]}
+              caption="최근 12개월 · 월 단위" />
+          </div>
+          <div style={{ maxWidth: '250px' }}>
+            {window.MIRI_REGION_MAPS && <RegionMap map={window.MIRI_REGION_MAPS.JB} values={{ '전주': 3, '익산': 2, '군산': 1, '정읍': 2 }} />}
+          </div>
+        </div>
+      );
+    }
+    ReactDOM.createRoot(document.getElementById('live-root')).render(<Demo />);
+  </script>
+</body>
+</html>

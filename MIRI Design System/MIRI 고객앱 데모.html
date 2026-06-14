@@ -310,6 +310,43 @@
   .chart .mlabel { font-size: 11px; color: var(--muted); }
   .chart .col.on .mlabel { color: var(--ink); font-weight: 600; }
 
+  /* ===== 컨설팅 리포트 스타일 (진단) ===== */
+  .rpt-tag { display: inline-flex; align-items: center; gap: 6px; font-size: 11.5px; font-weight: 700; color: var(--primary-bank); letter-spacing: .01em; }
+  .rpt-tag svg { width: 14px; height: 14px; }
+  .cardhead { display: flex; align-items: baseline; justify-content: space-between; gap: 10px; margin-bottom: 12px; }
+  .cardhead .ch-t { font-size: 15px; font-weight: 700; color: var(--ink); letter-spacing: -.01em; }
+  .cardhead .ch-m { font-size: 12px; color: var(--muted); white-space: nowrap; }
+
+  /* 라인 차트 */
+  .linechart { width: 100%; height: auto; display: block; }
+  .lc-foot { display: flex; align-items: center; justify-content: space-between; margin-top: 10px; font-size: 12.5px; color: var(--ink-soft); }
+  .lc-foot b { font-weight: 700; color: var(--ink); }
+  .lc-delta { display: inline-flex; align-items: baseline; gap: 2px; font-weight: 700; font-variant-numeric: tabular-nums; }
+  .lc-delta.down { color: var(--caution-text); }
+  .lc-delta.up { color: var(--safe-text); }
+
+  /* 동네 약도 */
+  .hoodmap { width: 100%; height: auto; display: block; border-radius: var(--r-md); overflow: hidden; }
+  .hood-legend { display: flex; flex-wrap: wrap; gap: 10px 16px; margin-top: 12px; }
+  .hood-legend span { display: inline-flex; align-items: center; gap: 6px; font-size: 12px; color: var(--ink-soft); }
+  .hood-legend i { width: 10px; height: 10px; border-radius: 999px; flex: none; }
+  .hood-legend i.mine { background: var(--primary); }
+  .hood-legend i.comp { background: #9AA3AF; }
+  .hood-legend i.foot { background: var(--caution); }
+
+  /* 컨설턴트 체크리스트(진단 항목) — 진행바 대신 추세 화살표+코멘트 */
+  .dlist { display: flex; flex-direction: column; }
+  .ditem { display: grid; grid-template-columns: 1fr auto; gap: 4px 12px; padding: 13px 0; border-bottom: 1px solid var(--hairline); }
+  .ditem:last-child { border-bottom: 0; padding-bottom: 0; }
+  .ditem:first-child { padding-top: 0; }
+  .di-name { font-size: 15px; font-weight: 700; color: var(--ink); display: flex; align-items: center; gap: 8px; }
+  .di-trend { display: inline-flex; align-items: center; gap: 3px; font-size: 12.5px; font-weight: 700; font-variant-numeric: tabular-nums; white-space: nowrap; }
+  .di-trend.up { color: var(--safe-text); }
+  .di-trend.down { color: var(--caution-text); }
+  .di-trend.flat { color: var(--muted); }
+  .di-trend svg { width: 14px; height: 14px; }
+  .di-desc { grid-column: 1 / -1; font-size: 13px; line-height: 19px; color: var(--ink-soft); }
+
   /* Banner */
   .banner { background: var(--surface); border: 1px solid var(--hairline); border-radius: var(--r-lg); padding: 16px; display: flex; flex-direction: column; gap: 10px; }
   .banner .t { font-size: 14px; font-weight: 700; color: var(--ink); display: flex; align-items: center; gap: 7px; }
@@ -325,18 +362,18 @@
   .selcard .st { font-size: 15px; font-weight: 700; color: var(--ink); display: block; }
   .selcard .sd { font-size: 12.5px; color: var(--muted); margin-top: 3px; display: block; line-height: 17px; }
   .selcard .mark { width: 22px; height: 22px; border-radius: 999px; border: 1.5px solid var(--hairline-strong); flex: none; display: grid; place-items: center; color: #fff; font-size: 12px; }
-  .selcard[aria-pressed="true"] { border-color: var(--primary); background: var(--soft); }
+  .selcard[aria-pressed="true"] { border-color: var(--primary); background: var(--surface); box-shadow: inset 0 0 0 0.5px var(--primary); }
   .selcard[aria-pressed="true"] .mark { background: var(--primary); border-color: var(--primary); }
 
   .segs { display: flex; gap: 8px; }
   .seg { flex: 1; background: var(--surface); border: 1.5px solid var(--hairline); border-radius: var(--r-md); padding: 12px 8px; cursor: pointer;
     font-size: 13.5px; font-weight: 600; color: var(--ink-soft); text-align: center; transition: border-color .14s, background .14s, color .14s; }
-  .seg[aria-pressed="true"] { border-color: var(--primary); background: var(--soft); color: var(--primary-strong); }
+  .seg[aria-pressed="true"] { border-color: var(--primary); background: var(--surface); color: var(--primary-strong); }
 
   .timechips { display: grid; grid-template-columns: 1fr 1fr; gap: 8px; }
   .tchip { background: var(--surface); border: 1.5px solid var(--hairline); border-radius: var(--r-md); padding: 12px 14px; cursor: pointer; text-align: center;
     font-size: 13.5px; font-weight: 600; color: var(--ink-soft); transition: border-color .14s, background .14s, color .14s; }
-  .tchip[aria-pressed="true"] { border-color: var(--primary); background: var(--soft); color: var(--primary-strong); }
+  .tchip[aria-pressed="true"] { border-color: var(--primary); background: var(--surface); color: var(--primary-strong); }
 
   .field label { font-size: 13px; font-weight: 700; color: var(--ink); display: block; margin-bottom: 8px; }
   textarea.memo { width: 100%; min-height: 78px; resize: none; font-family: var(--font-ui); font-size: 14px; line-height: 21px; color: var(--ink);
@@ -389,7 +426,7 @@
 
   /* Completion */
   .done-hero { display: flex; flex-direction: column; align-items: center; text-align: center; gap: 14px; padding: 18px 0 6px; }
-  .done-check { width: 64px; height: 64px; border-radius: 999px; background: var(--soft); display: grid; place-items: center; }
+  .done-check { width: 64px; height: 64px; border-radius: 999px; background: var(--surface); border: 2px solid #005EB0; display: grid; place-items: center; }
   .done-check svg { width: 30px; height: 30px; }
   .done-title { font-size: 22px; font-weight: 700; letter-spacing: -.015em; color: var(--ink); }
   .steps { display: flex; flex-direction: column; gap: 12px; }
@@ -475,7 +512,7 @@
   .hero-title { font-size: 22px; font-weight: 700; line-height: 30px; letter-spacing: -.02em; color: var(--ink); text-wrap: pretty; }
   .hero-sub { font-size: 14px; line-height: 22px; color: var(--ink-soft); text-wrap: pretty; }
   .feat { display: flex; align-items: center; gap: 13px; background: var(--surface); border: 1px solid var(--hairline); border-radius: var(--r-xl); padding: 15px 16px; box-shadow: var(--sh-card); }
-  .feat .fi { width: 38px; height: 38px; border-radius: 10px; background: var(--soft); display: grid; place-items: center; flex: none; }
+  .feat .fi { width: 38px; height: 38px; border-radius: 10px; background: none; display: grid; place-items: center; flex: none; }
   .feat .fi svg { width: 20px; height: 20px; color: var(--primary-bank); }
   .feat .ft { font-size: 15px; font-weight: 700; color: var(--ink); }
   .feat .fd { font-size: 12.5px; color: var(--muted); margin-top: 2px; }
@@ -499,7 +536,7 @@
   .cdetail-toggle .chev { font-size: 9px; }
   .cdetail { border-top: 1px solid var(--hairline); padding-top: 2px; margin-top: 2px; }
   .selcard .mark.go { border: 0; color: var(--muted); font-size: 22px; line-height: 1; background: none; place-items: center; }
-  .selcard.link:active { border-color: var(--primary); background: var(--soft); }
+  .selcard.link:active { border-color: var(--primary); background: var(--surface-cool); }
 
   /* data connection (compact rows) */
   .conn { display: flex; align-items: center; gap: 11px; padding: 11px 0; border-bottom: 1px solid var(--hairline); min-height: 58px; }
@@ -527,7 +564,7 @@
 
   /* analyzing */
   .analyzing { display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 18px; text-align: center; padding: 40px 24px; height: 100%; }
-  .spin { width: 44px; height: 44px; border-radius: 999px; border: 3px solid var(--soft); border-top-color: var(--primary-bank); animation: spin 1s linear infinite; }
+  .spin { width: 44px; height: 44px; border-radius: 999px; border: 3px solid var(--hairline); border-top-color: var(--primary-bank); animation: spin 1s linear infinite; }
   @keyframes spin { to { transform: rotate(360deg); } }
   .an-title { font-size: 19px; font-weight: 700; color: var(--ink); letter-spacing: -.01em; }
   .an-steps { display: flex; flex-direction: column; gap: 7px; }
@@ -587,6 +624,11 @@
   .sheet .shead .st { font-size: 15px; font-weight: 700; color: var(--ink); }
   .sheet .shead .ss { font-size: 12px; color: var(--muted); }
   .sheet .shead .x { margin-left: auto; background: none; border: 0; font-size: 19px; color: var(--muted); cursor: pointer; }
+  .sheet .shead .shtitle { flex: 1; min-width: 0; }
+  .sheet .shead .sclear { margin-left: auto; background: none; border: 0; font-family: var(--font-ui); font-size: 12.5px; font-weight: 600; color: var(--primary-action); cursor: pointer; padding: 4px 2px; white-space: nowrap; }
+  .sheet .shead .shtitle ~ .sclear { margin-left: 0; }
+  .aiquick { display: flex; flex-direction: column; gap: 12px; }
+  .aiquick[hidden] { display: none; }
   .sheet .sbody { overflow-y: auto; padding: 14px 18px 20px; display: flex; flex-direction: column; gap: 12px; }
   .qbtn { text-align: left; background: var(--surface-cool); border: 1px solid var(--hairline); border-radius: var(--r-lg); padding: 12px 14px;
     font-family: var(--font-ui); font-size: 14px; font-weight: 600; color: var(--ink); cursor: pointer; }
@@ -602,10 +644,24 @@
   .sigchip b { font-weight: 600; color: var(--ink-soft); }
   .signote { display: flex; align-items: center; gap: 7px; font-size: 12px; color: var(--muted); }
   .signote i { width: 5px; height: 5px; border-radius: 999px; background: var(--hairline-strong); flex: none; }
-  .ans { background: var(--soft); border-radius: var(--r-lg); padding: 14px; display: flex; flex-direction: column; gap: 10px; }
+  .ans { background: var(--surface); border: 1px solid var(--hairline-strong); border-radius: var(--r-lg); padding: 14px; display: flex; flex-direction: column; gap: 10px; }
   .ans .at { font-size: 14px; line-height: 21px; color: var(--ink); text-wrap: pretty; }
   .ans .src { font-size: 12px; color: var(--muted); }
   .ans .src b { color: var(--ink-soft); font-weight: 600; }
+  /* 사용자가 보낸 채팅 말풍선 */
+  .umsg { align-self: flex-end; max-width: 82%; background: var(--primary); color: #fff; border-radius: 16px 16px 4px 16px;
+    padding: 10px 14px; font-size: 14px; line-height: 20px; text-wrap: pretty; }
+  /* 채팅 입력창 (시트 하단 고정) */
+  .sheet .aifoot { flex: none; display: flex; align-items: center; gap: 8px; padding: 10px 14px calc(12px + env(safe-area-inset-bottom));
+    border-top: 1px solid var(--hairline); background: var(--surface); }
+  .aifoot input { flex: 1; min-width: 0; border: 1px solid var(--hairline-strong); border-radius: 999px; padding: 11px 16px;
+    font-family: var(--font-ui); font-size: 14px; color: var(--ink); background: var(--surface-cool); }
+  .aifoot input::placeholder { color: var(--muted); }
+  .aifoot input:focus { outline: none; border-color: var(--primary); background: var(--surface); }
+  .aifoot .send { flex: none; width: 40px; height: 40px; border-radius: 999px; border: 0; background: var(--primary); color: #fff;
+    display: grid; place-items: center; cursor: pointer; }
+  .aifoot .send:disabled { opacity: .4; cursor: default; }
+  .aifoot .send:active { filter: brightness(.95); }
 
   /* Toast */
   .toast { position: absolute; left: 50%; bottom: 92px; transform: translate(-50%, 16px); z-index: 50;
@@ -697,7 +753,7 @@
   /* ===== Loading / analyzing screen (brand + sequential steps) ===== */
   .loading { display: flex; flex-direction: column; align-items: center; justify-content: center; height: 100%; padding: 36px 30px; text-align: center; }
   .load-brand { position: relative; width: 78px; height: 78px; display: grid; place-items: center; margin-bottom: 24px; }
-  .load-ring { position: absolute; inset: 0; border-radius: 999px; border: 2.5px solid var(--soft); border-top-color: var(--primary); animation: spin .9s linear infinite; }
+  .load-ring { position: absolute; inset: 0; border-radius: 999px; border: 2.5px solid var(--hairline); border-top-color: var(--primary); animation: spin .9s linear infinite; }
   .load-mark { display: grid; place-items: center; animation: loadPulse 1.7s ease-in-out infinite; }
   .load-mark svg { display: block; border-radius: 10px; box-shadow: 0 4px 12px rgba(23,105,224,.22); }
   @keyframes loadPulse { 0%,100% { transform: scale(1); } 50% { transform: scale(1.05); } }
@@ -707,7 +763,7 @@
   .load-step { display: flex; align-items: center; gap: 12px; padding: 12px 14px; border-radius: var(--r-md); border: 1px solid var(--hairline); background: var(--surface); text-align: left;
     opacity: 1; transform: translateY(4px); animation: loadStepIn .45s ease forwards; animation-delay: var(--in); }
   .load-step .lsi { position: relative; width: 18px; height: 18px; flex: none; }
-  .load-step .lsi .lsp { position: absolute; inset: 0; border-radius: 999px; border: 2px solid var(--soft); border-top-color: var(--primary);
+  .load-step .lsi .lsp { position: absolute; inset: 0; border-radius: 999px; border: 2px solid var(--hairline); border-top-color: var(--primary);
     animation: spin .8s linear infinite, loadFade .25s ease var(--d) forwards; }
   .load-step .lsi .lsc { position: absolute; inset: 0; display: grid; place-items: center; border-radius: 999px; background: var(--primary); color: #fff;
     opacity: 0; transform: scale(.5); animation: loadPop .3s cubic-bezier(.2,.7,.3,1.3) var(--d) forwards; }
@@ -747,10 +803,19 @@
     <div class="toast" id="toast"></div>
     <div class="atour" id="atour" hidden>
       <div class="atour-hl" id="atour-hl"></div>
+      <div class="atour-touch" id="atour-touch">
+        <span class="tt-ring"></span>
+        <span class="tt-finger" aria-hidden="true">
+          <svg viewBox="0 0 40 46" width="40" height="46"><path d="M15 4.5c0-1.7 1.3-3 3-3s3 1.3 3 3v14l3.4-1.2c1.3-.5 2.8-.2 3.8.8l5.2 5.2c.8.8 1.1 2 .7 3.1l-3.1 9.3c-.7 2-2.6 3.3-4.7 3.3H17.8c-1.6 0-3.1-.8-4-2.1L8 33.2c-1-1.5-.7-3.5.7-4.6 1.2-1 3-.9 4.1.2l2.2 2.2z" fill="#fff" stroke="#1a2740" stroke-width="1.6" stroke-linejoin="round"/></svg>
+        </span>
+        <span class="tt-lbl" id="atour-touch-lbl"></span>
+      </div>
+      <div class="atour-navtoast" id="atour-navtoast"></div>
       <div class="atour-card" id="atour-card" role="dialog" aria-modal="true" aria-labelledby="atour-title">
         <button class="atour-x" type="button" aria-label="닫기">×</button>
         <div class="atour-title" id="atour-title"></div>
         <div class="atour-desc"></div>
+        <a class="atour-staff" id="atour-staff" href="#" hidden>직원 화면에서 이어 보기 →</a>
         <div class="atour-foot">
           <span class="atour-count"></span>
           <div class="atour-btns">
@@ -768,7 +833,7 @@
   "use strict";
 
   /* ============ Mock data ============ */
-  var store = { name: "정읍 한식당", owner: "박진철", biz: "한식", region: "전북 정읍시", since: "2019.03" };
+  var store = { name: "행복분식", owner: "박진철", biz: "분식", region: "전주 덕진동", since: "2019.03" };
   // 상태: 안정 / 관찰 / 주의 / 집중지원 (데모는 '주의')
   var STATUS = "주의";
 
@@ -780,10 +845,10 @@
   };
 
   var assess = [
-    { name: "매출 흐름", state: "살펴볼 점", cls: "b-watch",   fill: "var(--watch)",   score: 64, desc: "최근 3개월 매출이 완만히 줄었어요." },
-    { name: "거래 지속성", state: "안정", cls: "b-safe",    fill: "var(--safe)",    score: 88, desc: "전북은행과 5년째 거래를 이어오고 있어요." },
-    { name: "상환 성실도", state: "안정", cls: "b-safe",    fill: "var(--safe)",    score: 95, desc: "대출 상환을 한 번도 늦춘 적이 없어요." },
-    { name: "현금흐름",   state: "주의", cls: "b-caution", fill: "var(--caution)", score: 56, desc: "고정비 부담이 늘어 여유가 조금 줄었어요." }
+    { name: "매출 흐름", state: "살펴볼 점", cls: "b-watch",   fill: "var(--watch)",   score: 64, dir: "down", tnote: "월 -3%", desc: "최근 3개월 매출이 완만히 줄었어요." },
+    { name: "거래 지속성", state: "안정", cls: "b-safe",    fill: "var(--safe)",    score: 88, dir: "up", tnote: "5년째", desc: "전북은행과 5년째 거래를 이어오고 있어요." },
+    { name: "상환 성실도", state: "안정", cls: "b-safe",    fill: "var(--safe)",    score: 95, dir: "flat", tnote: "지연 0회", desc: "대출 상환을 한 번도 늦춘 적이 없어요." },
+    { name: "현금흐름",   state: "주의", cls: "b-caution", fill: "var(--caution)", score: 56, dir: "down", tnote: "여유 ↓", desc: "고정비 부담이 늘어 여유가 조금 줄었어요." }
   ];
 
   var sales6 = [ {m:"1월",v:1520},{m:"2월",v:1480},{m:"3월",v:1510},{m:"4월",v:1390},{m:"5월",v:1350},{m:"6월",v:1280} ];
@@ -881,17 +946,17 @@
       '<div class="payfeed enter">' +
         '<div class="pf-head"><span class="pf-title">방금 들어온 결제</span>' +
           '<button class="pf-all" data-action="go" data-arg="diagnosis">전체 내역<span class="hc">›</span></button></div>' +
-        payRow("오후 8:42", "방금 전", "신한", "신한카드", "#1B4D9B", "23,000", true) +
-        payRow("오후 8:30", "12분 전", "삼성", "삼성카드", "#1428A0", "41,500", false) +
-        payRow("오후 8:04", "38분 전", "KB", "KB국민", "#9A7B12", "11,000", false) +
-        payRow("오후 7:42", "1시간 전", "현금", "현금 결제", "#5B6472", "9,000", false) +
+        payRow("오후 8:42", "방금 전", "JB", "전북은행 체크", "#005EB0", "23,000", true) +
+        payRow("오후 8:30", "12분 전", "신한", "신한카드", "#1B4D9B", "41,500", false) +
+        payRow("오후 8:04", "38분 전", "JB", "전북은행 BC카드", "#005EB0", "11,000", false) +
+        payRow("오후 7:42", "1시간 전", "삼성", "삼성카드", "#1428A0", "9,000", false) +
       '</div>';
 
     // 3) 이번 주 좋은 소식 — 강점을 칭찬하듯 (긍정)
     var good =
       '<div class="goodnews enter">' +
-        '<div class="gn-head"><span class="gn-ic"><svg viewBox="0 0 24 24" width="15" height="15" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M3 17l6-6 4 4 8-8"/><path d="M21 7v5M21 7h-5"/></svg></span><span class="gn-title">이번 주, 잘하고 계세요</span></div>' +
-        goodRow("단골 재방문", "64%", "동네 한식당 평균(52%)보다 높아요") +
+        '<div class="gn-head"><span class="gn-ic"><svg viewBox="0 0 24 24" width="15" height="15" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M3 17l6-6 4 4 8-8"/><path d="M21 7v5M21 7h-5"/></svg></span><span class="gn-title">사장님, 이번 주 이런 점이 빛났어요</span></div>' +
+        goodRow("단골 재방문", "64%", "동네 분식집 평균(52%)보다 높아요") +
         goodRow("이번 주 손님", "312명", "지난주보다 18명 늘었어요") +
         goodRow("점심 매출", "꾸준", "최근 2주 안정적으로 유지돼요") +
       '</div>';
@@ -982,48 +1047,114 @@
       '</div></div>';
   }
 
-  function screenDiagnosis() {
-    var maxv = Math.max.apply(null, sales6.map(function (d) { return d.v; }));
-    var bars = sales6.map(function (d, i) {
-      var on = i === sales6.length - 1;
-      var h = Math.round((d.v / maxv) * 86) + 6;
-      return '<div class="col' + (on ? ' on' : '') + '"><div class="bar" style="height:' + h + 'px"></div><div class="mlabel">' + d.m + '</div></div>';
+  // 라인 차트 — 매출 추이 (막대 대신, 컨설팅 리포트 느낌)
+  function lineChart(data) {
+    var W = 300, H = 140, padX = 10, padT = 16, padB = 26;
+    var iW = W - padX * 2, iH = H - padT - padB;
+    var vals = data.map(function (d) { return d.v; });
+    var mx = Math.max.apply(null, vals), mn = Math.min.apply(null, vals);
+    var span = (mx - mn) || 1, pad = span * 0.35;
+    var lo = mn - pad, hi = mx + pad;
+    var x = function (i) { return padX + i / (data.length - 1) * iW; };
+    var y = function (v) { return padT + (1 - (v - lo) / (hi - lo)) * iH; };
+    var pts = data.map(function (d, i) { return [x(i), y(d.v)]; });
+    var line = pts.map(function (p, i) { return (i ? "L" : "M") + p[0].toFixed(1) + " " + p[1].toFixed(1); }).join(" ");
+    var area = line + " L" + x(data.length - 1).toFixed(1) + " " + (padT + iH) + " L" + padX + " " + (padT + iH) + " Z";
+    var last = data.length - 1;
+    var dots = pts.map(function (p, i) {
+      var r = i === last ? 4.5 : 2.6;
+      return '<circle cx="' + p[0].toFixed(1) + '" cy="' + p[1].toFixed(1) + '" r="' + r + '" fill="' + (i === last ? "var(--primary-bank)" : "#fff") + '" stroke="var(--primary-bank)" stroke-width="1.8"/>';
     }).join("");
+    var labels = data.map(function (d, i) {
+      return '<text x="' + x(i).toFixed(1) + '" y="' + (H - 8) + '" text-anchor="middle" font-size="10.5" fill="' + (i === last ? "var(--ink)" : "var(--muted)") + '" font-weight="' + (i === last ? 700 : 400) + '">' + d.m + '</text>';
+    }).join("");
+    return '<svg class="linechart" viewBox="0 0 ' + W + ' ' + H + '" preserveAspectRatio="xMidYMid meet">' +
+      '<defs><linearGradient id="lcfill" x1="0" y1="0" x2="0" y2="1">' +
+        '<stop offset="0" stop-color="var(--primary-bank)" stop-opacity="0.14"/>' +
+        '<stop offset="1" stop-color="var(--primary-bank)" stop-opacity="0"/>' +
+      '</linearGradient></defs>' +
+      '<path d="' + area + '" fill="url(#lcfill)"/>' +
+      '<path d="' + line + '" fill="none" stroke="var(--primary-bank)" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/>' +
+      dots + labels +
+    '</svg>';
+  }
+
+  // 동네 약도 — 추상형. 내 매장 핑 + 주변 경쟁 점 + 유동인구 점(가상)
+  function hoodMap() {
+    var W = 300, H = 188;
+    // 추상 도로(곡선 몇 개)
+    var roads =
+      '<path d="M-5 70 C 80 50, 150 95, 320 64" stroke="#E2E5EA" stroke-width="12" fill="none" stroke-linecap="round"/>' +
+      '<path d="M120 -5 C 110 70, 150 120, 135 200" stroke="#E2E5EA" stroke-width="12" fill="none" stroke-linecap="round"/>' +
+      '<path d="M210 -5 C 205 60, 230 130, 215 200" stroke="#EBEDF1" stroke-width="9" fill="none" stroke-linecap="round"/>' +
+      '<path d="M-5 140 C 90 130, 200 160, 320 138" stroke="#EBEDF1" stroke-width="9" fill="none" stroke-linecap="round"/>';
+    // 유동인구 점(가상, 옅은 주황)
+    var foot = [[60,40],[88,52],[150,30],[178,48],[235,40],[70,160],[100,150],[160,150],[250,120],[40,100],[265,165],[200,95]]
+      .map(function (p, i) { return '<circle cx="' + p[0] + '" cy="' + p[1] + '" r="' + (3 + (i % 3)) + '" fill="var(--caution)" opacity="0.28"/>'; }).join("");
+    // 경쟁 매장 점(회색)
+    var comp = [[80,95],[175,75],[225,150],[95,55],[250,85]]
+      .map(function (p) { return '<circle cx="' + p[0] + '" cy="' + p[1] + '" r="5" fill="#fff" stroke="#9AA3AF" stroke-width="2"/>'; }).join("");
+    // 내 매장 핑(파랑, 강조)
+    var mine = '<g>' +
+      '<circle cx="150" cy="100" r="17" fill="var(--primary)" opacity="0.12"/>' +
+      '<path d="M150 86 c-6.6 0-12 5.2-12 11.6 0 8.4 12 18.4 12 18.4 s12-10 12-18.4 c0-6.4-5.4-11.6-12-11.6 Z" fill="var(--primary)"/>' +
+      '<circle cx="150" cy="97.5" r="4.2" fill="#fff"/>' +
+      '<text x="150" y="132" text-anchor="middle" font-size="11" font-weight="700" fill="var(--primary-strong)">내 매장</text>' +
+    '</g>';
+    return '<svg class="hoodmap" viewBox="0 0 ' + W + ' ' + H + '" preserveAspectRatio="xMidYMid slice" role="img" aria-label="주변 상권 약도">' +
+      '<rect width="' + W + '" height="' + H + '" fill="#F6F7F9"/>' + roads + foot + comp + mine +
+    '</svg>';
+  }
+
+  function trendIcon(dir) {
+    if (dir === "up") return '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"><path d="M5 17l6-6 4 4 5-7"/><path d="M20 8v4M20 8h-4"/></svg>';
+    if (dir === "down") return '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"><path d="M5 7l6 6 4-4 5 7"/><path d="M20 16v-4M20 16h-4"/></svg>';
+    return '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14"/></svg>';
+  }
+
+  function screenDiagnosis() {
+    var firstV = sales6[0].v, lastV = sales6[sales6.length - 1].v;
+    var pct = Math.round((lastV - firstV) / firstV * 100);
+    var dcls = pct < 0 ? "down" : "up";
+    var darrow = pct < 0 ? "▼" : "▲";
 
     var items = assess.map(function (a) {
-      return '<div class="assess">' +
-        '<div class="row1"><span class="name">' + a.name + '</span>' +
-        '<span class="badge ' + a.cls + ' sm"><i></i>' + a.state + '</span></div>' +
-        '<div class="track"><i style="width:' + a.score + '%;--fill:' + a.fill + '"></i></div>' +
-        '<div class="desc">' + a.desc + '</div>' +
+      return '<div class="ditem">' +
+        '<div class="di-name">' + a.name + '</div>' +
+        '<span class="di-trend ' + a.dir + '">' + trendIcon(a.dir) + a.tnote + '</span>' +
+        '<div class="di-desc">' + a.desc + '</div>' +
       '</div>';
     }).join("");
 
-    return appbar({ title: "가게 흐름 점검", sub: store.name + " · 이번 달 가게 흐름 정리", bell: true }) +
+    return appbar({ title: "가게 흐름 점검", sub: store.name + " · 이번 달 컨설팅 리포트", bell: true }) +
       '<div class="scroll"><div class="stack">' +
         '<div class="card soft enter">' +
-          '<div style="display:flex;align-items:center;gap:8px;margin-bottom:8px">' + badge(STATUS) + '</div>' +
-          '<div class="lead">매출과 비용 흐름을 함께 점검해볼 시점이에요</div>' +
+          '<div class="rpt-tag"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 5h16M4 12h16M4 19h10"/></svg>미리 컨설팅 리포트 · 오늘 09:20</div>' +
+          '<div style="display:flex;align-items:center;gap:8px;margin:10px 0 0">' + badge(STATUS) + '</div>' +
+          '<div class="lead" style="margin-top:8px">매출과 비용 흐름을 함께 점검해볼 시점이에요</div>' +
           '<div class="para" style="margin-top:8px">지난달보다 매출은 낮아지고 고정비 부담은 조금 커졌어요. 다만 거래·상환 관계는 탄탄해서, 지금 점검하면 충분히 대비할 수 있어요.</div>' +
         '</div>' +
 
-        '<div class="card">' +
-          '<div class="seclabel" style="margin:0 0 4px">함께 살펴본 항목</div>' + items +
+        '<div class="card enter" data-tour="diag-trend">' +
+          '<div class="cardhead"><span class="ch-t">최근 6개월 매출 추이</span><span class="ch-m">단위 · 만원</span></div>' +
+          lineChart(sales6) +
+          '<div class="lc-foot"><span>6개월 전 대비</span>' +
+            '<span class="lc-delta ' + dcls + '">' + darrow + ' ' + Math.abs(pct) + '%</span></div>' +
+        '</div>' +
+
+        '<div class="card enter" data-tour="diag-hood">' +
+          '<div class="cardhead"><span class="ch-t">주변 상권 한눈에 보기</span><span class="ch-m">전주 · 분식 기준</span></div>' +
+          hoodMap() +
+          '<div class="hood-legend">' +
+            '<span><i class="mine"></i>내 매장</span>' +
+            '<span><i class="comp"></i>주변 같은 업종</span>' +
+            '<span><i class="foot"></i>유동인구 밀집</span>' +
+          '</div>' +
+          '<div class="meta" style="margin-top:10px">주변 한식 매장과 유동인구 흐름을 함께 본 거예요. 위치·시간대 강점을 살리는 데 참고돼요.</div>' +
         '</div>' +
 
         '<div class="card">' +
-          '<div style="display:flex;align-items:center;justify-content:space-between;margin-bottom:2px">' +
-            '<div class="seclabel" style="margin:0">최근 6개월 매출</div>' +
-            '<span class="meta">단위 · 만원</span>' +
-          '</div>' +
-          '<div class="chart">' + bars + '</div>' +
-        '</div>' +
-
-        '<div class="card">' +
-          '<div style="display:flex;align-items:center;justify-content:space-between;margin-bottom:10px">' +
-            '<div class="seclabel" style="margin:0">주변 상권 비교</div>' +
-            '<span class="meta">정읍 · 한식 기준</span>' +
-          '</div>' +
+          '<div class="cardhead" style="margin-bottom:10px"><span class="ch-t">주변과 비교하면</span><span class="ch-m">내 매장 vs 주변 평균</span></div>' +
           '<div class="cmp-head"><span></span><span class="cmp-mine">내 매장</span><span class="cmp-area">주변 평균</span></div>' +
           areaCompare.map(function (c) {
             return '<div class="cmp-row">' +
@@ -1033,7 +1164,11 @@
               '<span class="cmp-note">' + c.note + '</span>' +
             '</div>';
           }).join("") +
-          '<div class="meta" style="margin-top:10px">잘잘못을 따지는 게 아니라, 주변 흐름과 함께 보기 위한 참고예요.</div>' +
+        '</div>' +
+
+        '<div class="card">' +
+          '<div class="cardhead" style="margin-bottom:4px"><span class="ch-t">함께 살펴본 항목</span></div>' +
+          '<div class="dlist">' + items + '</div>' +
         '</div>' +
 
         '<div class="card">' +
@@ -1356,7 +1491,7 @@
     return obHead(2, true) +
       '<div class="scroll onb"><div class="stack">' +
         '<div style="margin-top:6px"><div class="hero-title" style="font-size:22px;line-height:30px">함께 살펴볼 매장을<br>확인해 주세요</div>' +
-        '<div class="hero-sub" style="margin-top:8px;font-size:14px">전북은행에 등록된 사업자 정보를 불러왔어요.</div></div>' +
+        '<div class="hero-sub" style="margin-top:8px;font-size:14px">홈택스에 등록된 사업자 정보를 불러왔어요.</div></div>' +
         '<div class="card">' + rows + '</div>' +
         '<button class="check" aria-checked="' + ob.storeOk + '" data-action="ob-storeok">' +
           '<span class="box">' + checkSVG(13) + '</span><span class="ct" style="font-weight:600">이 매장 정보가 맞습니다</span></button>' +
@@ -1507,16 +1642,30 @@
     el("sheet").innerHTML =
       '<div class="grab"></div>' +
       '<div class="shead"><span class="av"><i></i></span>' +
-        '<div><div class="st">미리 도우미</div><div class="ss">사장님 상황을 함께 보고 답해요</div></div>' +
+        '<div class="shtitle"><div class="st">미리 도우미</div><div class="ss">사장님 상황을 함께 보고 답해요</div></div>' +
+        '<button class="sclear" id="aiClear" data-action="ai-clear" hidden>대화 지우기</button>' +
         '<button class="x" data-action="ai-close" aria-label="닫기">✕</button></div>' +
       '<div class="sbody" id="sbody">' +
-        '<div class="meta">이런 걸 물어볼 수 있어요</div>' +
-        qs.map(function (item, i) { return '<button class="qbtn" data-action="ai-ask" data-arg="' + i + '">' + item.q + '</button>'; }).join("") +
+        '<div class="aiquick" id="aiQuick">' +
+          '<div class="meta">이런 걸 물어볼 수 있어요</div>' +
+          qs.map(function (item, i) { return '<button class="qbtn" data-action="ai-ask" data-arg="' + i + '">' + item.q + '</button>'; }).join("") +
+        '</div>' +
+      '</div>' +
+      '<div class="aifoot">' +
+        '<input id="aiInput" type="text" placeholder="미리에게 물어보기" autocomplete="off" enterkeyhint="send" />' +
+        '<button class="send" id="aiSend" data-action="ai-send" aria-label="보내기" disabled>' +
+          '<svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h13M13 6l6 6-6 6"></path></svg>' +
+        '</button>' +
       '</div>';
     el("sheet").__qs = qs;
     el("sheet").setAttribute("aria-hidden", "false");
     el("sheet").classList.add("on");
     el("scrim").classList.add("on");
+    var inp = el("aiInput");
+    if (inp) {
+      inp.addEventListener("input", function () { el("aiSend").disabled = !inp.value.trim(); });
+      inp.addEventListener("keydown", function (e) { if (e.key === "Enter") { e.preventDefault(); aiSend(); } });
+    }
   }
   function closeAI() {
     el("sheet").classList.remove("on");
@@ -1545,19 +1694,56 @@
     el("sheet").classList.add("on");
     el("scrim").classList.add("on");
   }
+  // 채팅을 시작하면 예시 질문을 숨기고 대화 지우기 버튼을 노출
+  function aiStartChat() {
+    var quick = el("aiQuick"); if (quick) quick.hidden = true;
+    var clr = el("aiClear"); if (clr) clr.hidden = false;
+  }
+  function aiPushUser(text) {
+    var u = document.createElement("div");
+    u.className = "umsg enter";
+    u.textContent = text;
+    el("sbody").appendChild(u);
+  }
   function aiAsk(i) {
     var qs = el("sheet").__qs || [];
     var item = qs[i]; if (!item) return;
     var body = el("sbody");
-    // remove suggestion buttons after first ask, keep conversation tidy
+    aiStartChat();
+    aiPushUser(item.q);
     var ans = document.createElement("div");
     ans.className = "ans enter";
-    ans.innerHTML = '<div class="at"><b style="font-weight:700">' + esc(item.q) + '</b></div>' +
-      '<div class="at">' + esc(item.a) + '</div>' +
+    ans.innerHTML = '<div class="at">' + esc(item.a) + '</div>' +
       '<div class="src">확인한 근거 · <b>' + esc(item.src) + '</b></div>' +
       '<button class="btn btn--primary sm" style="width:100%" data-action="ai-go" data-arg="' + item.go + '">' + item.goLabel + '</button>';
     body.appendChild(ans);
     body.scrollTop = body.scrollHeight;
+  }
+  // 직접 입력한 질문 보내기
+  function aiSend() {
+    var inp = el("aiInput"); if (!inp) return;
+    var text = (inp.value || "").trim(); if (!text) return;
+    inp.value = "";
+    el("aiSend").disabled = true;
+    var body = el("sbody");
+    aiStartChat();
+    aiPushUser(text);
+    var ans = document.createElement("div");
+    ans.className = "ans enter";
+    ans.innerHTML = '<div class="at">동의하신 매출·정산 데이터를 기준으로 함께 살펴볼게요. 정확한 조건과 한도는 전북은행 직원이 확인 후 안내드려요.</div>' +
+      '<div class="src">확인한 근거 · <b>카드매출·정산 동의 범위</b></div>' +
+      '<button class="btn btn--primary sm" style="width:100%" data-action="ai-go" data-arg="consult">상담으로 같이 확인</button>';
+    body.appendChild(ans);
+    body.scrollTop = body.scrollHeight;
+  }
+  // 대화를 모두 지우면 예시 질문을 다시 보여준다
+  function aiClear() {
+    var body = el("sbody"); if (!body) return;
+    Array.prototype.forEach.call(body.querySelectorAll(".ans, .umsg"), function (n) { n.parentNode.removeChild(n); });
+    var quick = el("aiQuick"); if (quick) quick.hidden = false;
+    var clr = el("aiClear"); if (clr) clr.hidden = true;
+    var inp = el("aiInput"); if (inp) { inp.value = ""; el("aiSend").disabled = true; }
+    body.scrollTop = 0;
   }
 
   /* ============ Toast ============ */
@@ -1615,6 +1801,8 @@
     if (action === "sig-open") { openSignalSheet(); return; }
     if (action === "ai-close") { closeAI(); return; }
     if (action === "ai-ask") { aiAsk(parseInt(arg, 10)); return; }
+    if (action === "ai-send") { aiSend(); return; }
+    if (action === "ai-clear") { aiClear(); return; }
     if (action === "ai-go") { closeAI(); go(arg); return; }
 
     if (action === "pick-purpose") { form.purpose = (form.purpose === arg ? null : arg); render(); return; }
@@ -1691,18 +1879,85 @@
   #atour-card .atour-back { background: var(--surface); border: 1px solid var(--hairline-strong); color: var(--ink-soft); font-size: 14px; padding: 9px 14px; }
   #atour-card .atour-next { background: var(--primary); border: 1px solid transparent; color: #fff; font-size: 14px; padding: 9px 18px; }
   #atour-card .atour-next:active { filter: brightness(.96); }
+  #atour-card .atour-next:disabled { opacity: .45; cursor: default; filter: none; }
   #atour-card .atour-back[hidden] { display: none; }
+  #atour-card .atour-staff { display: flex; align-items: center; justify-content: center; gap: 6px; margin-top: 15px;
+    height: 44px; border-radius: 11px; background: var(--primary); color: #fff; text-decoration: none;
+    font-family: var(--font-ui); font-size: 14.5px; font-weight: 700; letter-spacing: -.01em; }
+  #atour-card .atour-staff:active { filter: brightness(.96); }
+  #atour-card .atour-staff[hidden] { display: none; }
+  #atour.intro #atour-hl { border-color: transparent; background: transparent; }
+  /* Hide the ring + card while the page animates between steps, so the eye
+     follows the scrolling content (user naturally sees the other menus). */
+  #atour.ascrolling #atour-hl, #atour.ascrolling #atour-card { opacity: 0; transition: opacity .16s ease; }
+  /* Finger-tap indicator: a hand presses the spot, a ring pulses out, a label says what it taps. */
+  .atour-touch { position: absolute; width: 0; height: 0; z-index: 62; pointer-events: none; opacity: 0; }
+  .atour-touch.on { opacity: 1; }
+  .atour-touch .tt-ring { position: absolute; left: 0; top: 0; width: 38px; height: 38px; margin: -19px 0 0 -19px;
+    border-radius: 999px; border: 2.5px solid var(--primary); background: rgba(23,105,224,.18); opacity: 0; }
+  .atour-touch.on .tt-ring { animation: ttRing .72s ease-out; }
+  @keyframes ttRing { 0% { opacity: .9; transform: scale(.4); } 70% { opacity: .5; } 100% { opacity: 0; transform: scale(2); } }
+  .atour-touch .tt-finger { position: absolute; left: 0; top: 0; transform: translate(-6px, -4px) scale(.5); transform-origin: 6px 4px; opacity: 0;
+    filter: drop-shadow(0 3px 5px rgba(15,23,42,.4)); }
+  .atour-touch .tt-finger svg { display: block; }
+  .atour-touch.on .tt-finger { animation: ttFinger 1.05s ease-out; }
+  @keyframes ttFinger { 0% { opacity: 0; transform: translate(4px, 10px) scale(.5); } 22% { opacity: 1; transform: translate(-6px, -4px) scale(.92); }
+    34% { transform: translate(-3px, 0) scale(.82); } 50% { transform: translate(-6px, -4px) scale(.92); } 82% { opacity: 1; } 100% { opacity: 0; transform: translate(-6px, -4px) scale(.92); } }
+  .atour-touch .tt-lbl { position: absolute; left: 0; top: 0; transform: translate(-50%, -190%); white-space: nowrap;
+    background: var(--ink); color: #fff; font: 700 11.5px/1 var(--font-ui); padding: 6px 10px; border-radius: 999px; opacity: 0; }
+  .atour-touch .tt-lbl:empty { display: none; }
+  .atour-touch.on .tt-lbl { animation: ttLbl 1.15s ease-out; }
+  @keyframes ttLbl { 0% { opacity: 0; transform: translate(-50%, -150%); } 22% { opacity: 1; transform: translate(-50%, -200%); } 82% { opacity: 1; transform: translate(-50%, -200%); } 100% { opacity: 0; transform: translate(-50%, -210%); } }
+  /* Screen-transition announcement — a centered pill confirming the screen changed. */
+  .atour-navtoast { position: absolute; left: 50%; top: 92px; transform: translateX(-50%); z-index: 63; pointer-events: none;
+    display: inline-flex; align-items: center; gap: 7px; max-width: 86%; white-space: nowrap;
+    background: rgba(15,23,42,.92); color: #fff; font: 700 13.5px/1 var(--font-ui); letter-spacing: -.01em;
+    padding: 11px 16px; border-radius: 12px; box-shadow: 0 8px 22px rgba(15,23,42,.3); opacity: 0; }
+  .atour-navtoast::before { content: ''; width: 14px; height: 14px; flex: none;
+    background: no-repeat center/contain url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%23fff' stroke-width='2.6' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M5 12h14M13 6l6 6-6 6'/%3E%3C/svg%3E"); }
+  .atour-navtoast.on { animation: navToastIn 1.45s ease; }
+  @keyframes navToastIn { 0% { opacity: 0; transform: translateX(-50%) translateY(-6px); } 16% { opacity: 1; transform: translateX(-50%) translateY(0); } 80% { opacity: 1; } 100% { opacity: 0; transform: translateX(-50%) translateY(-4px); } }
 </style>
 <script>
   (function () {
+    function openSheet() {
+      var s = document.getElementById('sheet');
+      if (s && !s.classList.contains('on')) {
+        var f = document.getElementById('fab');
+        if (f) { tapAt(f, '미리 도우미'); setTimeout(function () { f.click(); }, 560); }
+      }
+    }
+    function closeSheet() {
+      var s = document.getElementById('sheet');
+      if (s && s.classList.contains('on')) { var x = s.querySelector('[data-action="ai-close"]'); if (x) x.click(); else s.classList.remove('on'); }
+      var scr = document.getElementById('scrim'); if (scr) scr.classList.remove('on');
+    }
+    function fillConsult() {
+      var pick = function (sel) { var b = document.querySelector(sel); if (b && b.getAttribute('aria-pressed') !== 'true') b.click(); };
+      pick('#app [data-action="pick-purpose"][data-arg="상환조정"]');
+      pick('#app [data-action="pick-method"][data-arg="전화"]');
+      pick('#app [data-action="pick-time"]');
+    }
+    function submitConsult() {
+      var b = document.querySelector('#app [data-action="submit"]');
+      if (b && !b.disabled) { tapAt(b); b.click(); }
+    }
     var STEPS = [
-      { sel: '#app .todaysale', title: '오늘 매출, 바로 확인', desc: '가게 문 열면 오늘 매출과 어제 비교를 실시간으로 보여드려요.' },
-      { sel: '#app .payfeed', title: '방금 들어온 결제', desc: '몇 시에 어떤 카드로 얼마가 결제됐는지 바로바로 확인할 수 있어요.' },
-      { sel: '#tabbar', title: '아래 메뉴로 이동', desc: '홈·진단·상담·내정보를 여기서 오갑니다. 지금 보는 화면이 파랗게 표시돼요.' },
-      { sel: '#fab', title: '미리 도우미', desc: '궁금한 게 있으면 눌러 바로 물어보세요. 동의한 데이터만 안전하게 함께 살펴봐요.' }
+      { screen: 'home', intro: true, title: '미리에 오신 걸 환영해요', desc: '박진철 사장님, 안녕하세요! 미리가 가게 상황을 어떻게 살펴드리는지, 상담까지 어떻게 이어지는지 한 바퀴 함께 둘러볼까요?' },
+      { screen: 'home', sel: '#app .todaysale', title: '오늘 매출, 바로 확인', desc: '가게 문을 열면 오늘 매출과 어제 비교를 실시간으로 보여드려요. 매일 아침 가장 먼저 확인하는 화면이에요.' },
+      { screen: 'home', sel: '#app .payfeed', title: '방금 들어온 결제', desc: '카드·간편결제가 들어오는 대로 바로 쌓여요. 오늘 장사가 어떻게 흘러가는지 흐름이 한눈에 보여요.' },
+      { screen: 'home', sel: '#app .headsup', title: '미리 신호', desc: '이번 주 살펴보면 좋은 점을 미리가 먼저 짚어줘요. 부담이 커지기 전에 차분하게 알려드려요.' },
+      { screen: 'diagnosis', sel: '[data-tour="diag-trend"]', title: '가게 흐름 점검', desc: '하단 ‘진단’ 탭으로 들어왔어요. 최근 6개월 매출 흐름을 한눈에 보고, 어디서 달라졌는지 확인해요.' },
+      { screen: 'diagnosis', sel: '[data-tour="diag-hood"]', title: '주변 상권과 비교', desc: '내 매장과 주변 같은 업종·유동인구를 함께 봐요. 우리 가게만의 변화인지, 상권 전체 흐름인지 구분할 수 있어요.' },
+      { screen: 'home', sel: '#fab', title: '미리 도우미 열기', desc: '다시 홈으로 왔어요. 화면 오른쪽 아래 버튼을 누르면 언제든 미리에게 물어볼 수 있어요.', before: function () {}, gate: 'fab' },
+      { screen: 'home', sel: '#sheet', before: openSheet, gate: 'sheet', title: '미리 도우미', desc: '동의한 데이터로 바로 묻고 답해요. 답을 보고 필요하면 상담으로 자연스럽게 이어집니다.' },
+      { screen: 'consult', sel: '#app .selectgrid', before: fillConsult, gate: 'consult', title: '상담 신청', desc: '하단 ‘상담’ 탭이에요. 어떤 도움이 필요한지 고르면 신청 준비가 시작돼요. 필요한 정보만 담아 신청해요.' },
+      { screen: 'consult', sel: '#app .segs', title: '상담 방식·시간 선택', desc: '전화·지점·비대면 중 편한 방식과 시간을 골라요. 사장님 사정에 맞춰 부담 없이 정할 수 있어요.' },
+      { screen: 'consult', sel: '#app [data-action="submit"]', title: '담당 직원에게 전송', desc: '‘상담 신청하기’를 누르면 이 내용이 전북은행 담당 직원에게 그대로 전달돼요.' },
+      { screen: 'complete', sel: '#app .done-hero', nav: submitConsult, last: true, title: '상담 신청 접수', desc: '접수가 끝났어요. 이제 같은 신청이 직원 화면에 어떻게 도착하는지 이어서 볼까요?' }
     ];
     var DONE_KEY = 'miri_app_tour_done_v1';
-    var i = 0, autoShown = false;
+    var i = 0, autoShown = false, rseq = 0;
     var atour = document.getElementById('atour');
     var hl = document.getElementById('atour-hl');
     var card = document.getElementById('atour-card');
@@ -1713,48 +1968,164 @@
     var bNext = card.querySelector('.atour-next');
     var bSkip = card.querySelector('.atour-skip');
     var bX = card.querySelector('.atour-x');
+    var bStaff = document.getElementById('atour-staff');
     var device = document.getElementById('device');
+    var navIv = null;
+    var aScrollT = null;
+    // Smoothly animate a scroll container so the user sees the page move.
+    function animScroll(sc, to, dur, done) {
+      if (aScrollT) { clearTimeout(aScrollT); aScrollT = null; }
+      var start = sc.scrollTop, dist = to - start, t0 = Date.now();
+      if (Math.abs(dist) < 2) { done && done(); return; }
+      (function tick() {
+        var p = Math.min(1, (Date.now() - t0) / (dur || 480));
+        sc.scrollTop = start + dist * (1 - Math.pow(1 - p, 3));
+        if (p < 1) aScrollT = setTimeout(tick, 16);
+        else { aScrollT = null; done && done(); }
+      })();
+    }
 
     function isHome() { return !!document.querySelector('#app .todaysale'); }
     function target(step) { try { return document.querySelector(step.sel); } catch (e) { return null; } }
 
-    function place(step) {
-      var t = target(step);
-      if (!t) { next(); return; }
+    function curScreen() {
+      if (document.querySelector('#app .done-hero')) return 'complete';
+      if (document.querySelector('#app .timechips')) return 'consult';
+      if (document.querySelector('[data-tour="diag-trend"]')) return 'diagnosis';
+      if (document.querySelector('#app .todaysale')) return 'home';
+      return null;
+    }
+    function tapAt(elem, label) {
+      if (!elem) return;
       var dr = device.getBoundingClientRect();
       var scale = (dr.width / 402) || 1;
-      var r = t.getBoundingClientRect();
-      var pad = 7;
-      var top = (r.top - dr.top) / scale - pad;
-      var left = (r.left - dr.left) / scale - pad;
-      var w = r.width / scale + pad * 2;
-      var h = r.height / scale + pad * 2;
-      if (left < 6) { w += left - 6; left = 6; }
-      if (left + w > 396) w = 396 - left;
-      hl.style.top = top + 'px'; hl.style.left = left + 'px';
-      hl.style.width = w + 'px'; hl.style.height = h + 'px';
-      // Anchor the card NEAR the highlight: just above a bottom-half target,
-      // just below a top-half target — clamped so it never leaves the phone.
-      var hlTop = top, hlBottom = top + h;          // logical px within device
-      var ch = card.offsetHeight || 168;
-      var gap = 16, topSafe = 70, botSafe = 88;     // keep clear of status bar / tab bar
-      var cy = hlTop + h / 2;
-      var cardTop;
-      if (cy >= 437) {
-        // target in bottom half → card above it
-        cardTop = hlTop - gap - ch;
-        if (cardTop < topSafe) cardTop = topSafe;
-      } else {
-        // target in top half → card below it
-        cardTop = hlBottom + gap;
-        var maxTop = 874 - botSafe - ch;
-        if (cardTop > maxTop) cardTop = maxTop;
+      var r = elem.getBoundingClientRect();
+      if (!r.width) return;
+      var x = (r.left - dr.left) / scale + r.width / scale / 2;
+      var y = (r.top - dr.top) / scale + r.height / scale / 2;
+      var t = document.getElementById('atour-touch');
+      var lbl = document.getElementById('atour-touch-lbl');
+      if (lbl) lbl.textContent = label || '';
+      t.style.left = x + 'px'; t.style.top = y + 'px';
+      t.classList.remove('on'); void t.offsetWidth; t.classList.add('on');
+      clearTimeout(t._hideT); t._hideT = setTimeout(function () { t.classList.remove('on'); }, 1180);
+    }
+    function tapTab(screen, label) {
+      var id = (screen === 'complete' || screen === 'support') ? 'consult' : screen;
+      tapAt(document.querySelector('#tabbar [data-arg="' + id + '"]'), label);
+    }
+    function screenName(s) { return ({ home: '홈', diagnosis: '진단', consult: '상담', complete: '완료' })[s] || s; }
+    function navToast(text) {
+      var t = document.getElementById('atour-navtoast');
+      if (!t) return;
+      t.textContent = text;
+      t.classList.remove('on'); void t.offsetWidth; t.classList.add('on');
+      clearTimeout(t._hideT); t._hideT = setTimeout(function () { t.classList.remove('on'); }, 1500);
+    }
+    function ensureScreen(screen, cb) {
+      if (navIv) { clearInterval(navIv); navIv = null; }
+      if (!screen || curScreen() === screen) { cb(); return; }
+      // Show a finger pressing the bottom-nav tab, THEN switch screens and announce it.
+      tapTab(screen, screenName(screen) + ' 탭');
+      setTimeout(function () {
+        if (location.hash !== '#' + screen) location.hash = screen;
+        navToast(screenName(screen) + ' 화면으로 이동했어요');
+        var t = 0;
+        navIv = setInterval(function () {
+          if (curScreen() === screen || ++t > 30) { clearInterval(navIv); navIv = null; setTimeout(cb, 260); }
+        }, 60);
+      }, 780);
+    }
+
+    function place(step, tries, onPlaced) {
+      tries = tries || 0;
+      // 미리 도우미 sheet: a bottom sheet that slides up. Wait for it to open, then
+      // size the spotlight from its LAYOUT box (offsetHeight ignores the slide
+      // transform, so this is correct even mid-animation) and float the card
+      // cleanly ABOVE the sheet so it never covers the questions inside.
+      if (step.sel === '#sheet') {
+        var sheetEl = document.getElementById('sheet');
+        if (!sheetEl || !sheetEl.classList.contains('on')) {
+          if (tries < 60) setTimeout(function () { place(step, tries + 1, onPlaced); }, 70);
+          return;
+        }
+        var sh = sheetEl.offsetHeight || 351;
+        var sTop = Math.max(120, 874 - sh);          // open-position top
+        var pad = 6;
+        var hTop = Math.max(8, sTop - pad);
+        hl.style.top = hTop + 'px';
+        hl.style.left = '6px';
+        hl.style.width = (402 - 12) + 'px';
+        hl.style.height = (874 - hTop - 6) + 'px';
+        var chS = card.offsetHeight || 177;
+        var cTop = sTop - 14 - chS;
+        if (cTop < 64) cTop = 64;
+        card.style.top = cTop + 'px';
+        card.style.bottom = 'auto';
+        if (onPlaced) onPlaced();
+        return;
       }
-      card.style.top = cardTop + 'px';
-      card.style.bottom = 'auto';
+      var t = target(step);
+      if (!t || t.getBoundingClientRect().width === 0) {
+        if (tries < 60) setTimeout(function () { place(step, tries + 1, onPlaced); }, 70);
+        return;
+      }
+      // Scroll the app content so a below-the-fold target (e.g. 미리 신호) is fully
+      // in view — placed at ~38% from the top. Animate the scroll so the user sees
+      // the page move and naturally notices the other content along the way.
+      var finish = function () {
+        var dr = device.getBoundingClientRect();
+        var scale = (dr.width / 402) || 1;
+        var r = t.getBoundingClientRect();
+        var pad = 7;
+        var top = (r.top - dr.top) / scale - pad;
+        var left = (r.left - dr.left) / scale - pad;
+        var w = r.width / scale + pad * 2;
+        var h = r.height / scale + pad * 2;
+        if (left < 6) { w += left - 6; left = 6; }
+        if (left + w > 396) w = 396 - left;
+        hl.style.top = top + 'px'; hl.style.left = left + 'px';
+        hl.style.width = w + 'px'; hl.style.height = h + 'px';
+        // Anchor the card NEAR the highlight: just above a bottom-half target,
+        // just below a top-half target — clamped so it never leaves the phone.
+        var hlTop = top, hlBottom = top + h;          // logical px within device
+        var ch = card.offsetHeight || 168;
+        var gap = 16, topSafe = 70, botSafe = 88;     // keep clear of status bar / tab bar
+        var cy = hlTop + h / 2;
+        var cardTop;
+        if (cy >= 437) {
+          cardTop = hlTop - gap - ch;
+          if (cardTop < topSafe) cardTop = topSafe;
+        } else {
+          cardTop = hlBottom + gap;
+          var maxTop = 874 - botSafe - ch;
+          if (cardTop > maxTop) cardTop = maxTop;
+        }
+        card.style.top = cardTop + 'px';
+        card.style.bottom = 'auto';
+        atour.classList.remove('ascrolling');
+        if (onPlaced) onPlaced();
+      };
+      if (step.sel !== '#sheet') {
+        var sc = t.closest && t.closest('.scroll');
+        if (sc && sc.scrollHeight > sc.clientHeight + 4) {
+          var er0 = t.getBoundingClientRect(), cr0 = sc.getBoundingClientRect();
+          var elTop = er0.top - cr0.top + sc.scrollTop;
+          var want = elTop - sc.clientHeight * 0.34;
+          want = Math.max(0, Math.min(want, sc.scrollHeight - sc.clientHeight));
+          if (Math.abs(sc.scrollTop - want) > 8) {
+            atour.classList.add('ascrolling');     // hide ring/card so the eye follows the page
+            animScroll(sc, want, 540, finish);
+            return;
+          }
+        }
+      }
+      finish();
     }
 
     function render() {
+      rseq++;
+      var mySeq = rseq;
       var step = STEPS[i];
       elTitle.textContent = step.title;
       elDesc.textContent = step.desc;
@@ -1762,11 +2133,37 @@
       bBack.hidden = i === 0;
       bNext.textContent = i === STEPS.length - 1 ? '완료' : '다음';
       bSkip.style.visibility = i === STEPS.length - 1 ? 'hidden' : 'visible';
-      place(step);
+      if (bStaff) { bStaff.hidden = !step.last; if (step.last) bStaff.setAttribute('href', 'MIRI%20%EC%A7%81%EC%9B%90%20%EB%8D%B0%EB%AA%A8.html?tour=1'); }
+      if (step.sel !== '#sheet') closeSheet();
+      // Greeting / rest card — a centered welcome with full dim, no spotlight.
+      // (The tour only opens once we're already on home, so no screen nav needed.)
+      if (step.intro) {
+        atour.classList.add('intro');
+        placeIntro();
+        bNext.disabled = false;
+        return;
+      }
+      atour.classList.remove('intro');
+      if (step.nav) step.nav();
+      // Gate 다음 until the screen transition + any action (sheet, fill) finished
+      // and the highlight is actually placed — so users see each step play out.
+      bNext.disabled = true;
+      ensureScreen(step.screen, function () {
+        if (mySeq !== rseq) return;
+        if (step.before) step.before();
+        place(step, 0, function () { if (mySeq === rseq) bNext.disabled = false; });
+      });
     }
-    function open() { if (!isHome()) return; i = 0; atour.hidden = false; render(); setTimeout(function () { place(STEPS[i]); }, 40); }
-    function close() { atour.hidden = true; try { localStorage.setItem(DONE_KEY, '1'); } catch (e) {} }
-    function next() { if (i < STEPS.length - 1) { i++; render(); } else close(); }
+    function placeIntro() {
+      hl.style.width = '0px'; hl.style.height = '0px';
+      hl.style.left = '201px'; hl.style.top = '437px';
+      var ch = card.offsetHeight || 180;
+      card.style.top = Math.round((874 - ch) / 2) + 'px';
+      card.style.bottom = 'auto';
+    }
+    function open() { i = 0; atour.hidden = false; render(); }
+    function close() { atour.hidden = true; closeSheet(); if (navIv) { clearInterval(navIv); navIv = null; } try { localStorage.setItem(DONE_KEY, '1'); } catch (e) {} }
+    function next() { if (bNext.disabled) return; if (i < STEPS.length - 1) { i++; render(); } else close(); }
     function back() { if (i > 0) { i--; render(); } }
 
     bNext.addEventListener('click', next);
@@ -1782,17 +2179,21 @@
       else if (e.key === 'ArrowRight') next();
       else if (e.key === 'ArrowLeft') back();
     });
-    window.addEventListener('resize', function () { if (!atour.hidden) place(STEPS[i]); });
+    window.addEventListener('resize', function () { if (!atour.hidden && !STEPS[i].intro) place(STEPS[i]); });
 
-    // Auto-start once the home screen first appears, if the tour hasn't run.
-    var seen = false; try { seen = localStorage.getItem(DONE_KEY) === '1'; } catch (e) {}
-    if (!seen) {
-      var obs = new MutationObserver(function () {
-        if (!autoShown && atour.hidden && isHome()) { autoShown = true; setTimeout(open, 450); }
-      });
-      obs.observe(document.getElementById('app'), { childList: true, subtree: true });
-      if (isHome()) { autoShown = true; setTimeout(open, 600); }
-    }
+    // Don't skip onboarding — let the user walk the intro screens (시작하기 → …)
+    // and start the tour with a greeting the moment they land on the home screen.
+    (function autoStart() {
+      var opened = false;
+      function maybe() {
+        if (opened) return;
+        var seen = false; try { seen = localStorage.getItem(DONE_KEY) === '1'; } catch (e) {}
+        if (seen) { opened = true; return; }
+        if (isHome() && atour.hidden) { opened = true; setTimeout(function () { if (atour.hidden && isHome()) open(); }, 520); }
+      }
+      setInterval(maybe, 250);
+      window.addEventListener('hashchange', maybe);
+    })();
   })();
 </script>
 <script>

@@ -103,7 +103,7 @@ export function DataTable({
           onKeyDown={interactive ? (e) => { if (e.key === 'Enter' || e.key === ' ') { e.preventDefault(); onRowClick(row); } } : undefined}
           onMouseEnter={(e) => { if (interactive && !selected) e.currentTarget.style.background = 'var(--miri-surface-cool)'; }}
           onMouseLeave={(e) => { if (!selected) e.currentTarget.style.background = 'transparent'; }}
-          style={{ background: selected ? 'var(--miri-soft)' : 'transparent', boxShadow: selected ? 'inset 3px 0 0 var(--miri-primary)' : 'none', cursor: interactive ? 'pointer' : 'default', transition: 'background 120ms ease' }}>
+          style={{ background: 'transparent', boxShadow: selected ? 'inset 3px 0 0 var(--miri-primary), inset 0 0 0 1px var(--miri-primary)' : 'none', cursor: interactive ? 'pointer' : 'default', transition: 'background 120ms ease' }}>
           {selectable && (
             <td style={{ ...tdBase, width: '40px' }} onClick={(e) => e.stopPropagation()}>
               <input type="checkbox" aria-label="행 선택" checked={selected} onChange={() => toggleOne(id)} style={{ width: '15px', height: '15px', accentColor: 'var(--miri-primary)', cursor: 'pointer' }} />
@@ -118,7 +118,7 @@ export function DataTable({
   return (
     <div style={{ fontFamily: 'var(--font-ui)', border: '1px solid var(--miri-hairline)', borderRadius: 'var(--radius-md)', overflow: 'hidden', background: 'var(--miri-surface)', ...style }}>
       {state === 'stale' && (
-        <div style={{ display: 'flex', alignItems: 'center', gap: '7px', padding: '8px 14px', fontSize: '12px', color: 'var(--miri-watch-text)', background: 'var(--miri-watch-bg)', borderBottom: '1px solid var(--miri-hairline)' }}>
+        <div style={{ display: 'flex', alignItems: 'center', gap: '7px', padding: '8px 14px', fontSize: '12px', color: 'var(--miri-watch-text)', background: 'var(--miri-surface)', borderBottom: '1px solid var(--miri-hairline)' }}>
           <span aria-hidden="true">↻</span>업데이트 지연{staleNote ? ' · ' + staleNote : ''}
         </div>
       )}

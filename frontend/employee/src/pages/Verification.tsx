@@ -218,21 +218,22 @@ export default function Verification() {
       ) : (
         <>
           {/* KPI 요약 — RESULT_META 라벨 */}
-          <div className="grid grid-cols-2 gap-3.5 md:grid-cols-3 xl:grid-cols-6">
+          <div className="grid grid-cols-2 gap-3.5 md:grid-cols-3 xl:grid-cols-6" data-tour="verify-kpi">
             <KpiCard label="개입 케이스" value={data.kpi.intervened} unit="건" meta="최근 90일" />
             <KpiCard
               label={RESULT_META.better.label}
               value={data.kpi.better}
               unit="건"
-              delta={`${pct}%`}
-              deltaTone="up"
-              meta="개입 케이스 대비"
+              valueTone="up"
+              meta={`${pct}% 개선`}
+              metaTone="up"
             />
             <KpiCard label={RESULT_META.progress.label} value={data.kpi.progress} unit="건" meta="상담 진행 단계" />
-            <KpiCard label={RESULT_META.worse.label} value={data.kpi.worse} unit="건" meta="에스컬레이션 대상" />
+            <KpiCard label={RESULT_META.worse.label} value={data.kpi.worse} unit="건" valueTone="down" meta="에스컬레이션 대상" />
             <KpiCard
               label="평균 위험점수 변화"
               value={`${data.kpi.avgChange > 0 ? '+' : ''}${data.kpi.avgChange}`}
+              valueTone={data.kpi.avgChange > 0 ? 'down' : data.kpi.avgChange < 0 ? 'up' : 'neutral'}
               meta="개입 전 대비 · 음수면 개선"
             />
             <KpiCard label="모델 AUC" value={data.kpi.auc.toFixed(2)} meta="조기경보 판별력" />

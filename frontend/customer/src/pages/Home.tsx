@@ -54,7 +54,21 @@ export default function Home() {
   return (
     <div className="flex flex-col gap-[13px]">
       {/* 인사말 — 시간대별 + 사장님명 (데모 .home-appbar .titlerow) */}
-      <header className="pt-1">
+      <header className="relative pt-1">
+        {/* 둘러보기 — 가이드 투어 시작(데모 .appbar .tourlink, 우상단 눈 아이콘).
+            GuidedTour는 CustomerLayout에 상주하므로 커스텀 이벤트로 시작 신호를 보낸다. */}
+        <button
+          type="button"
+          onClick={() => window.dispatchEvent(new CustomEvent('miri:tour-start'))}
+          aria-label="앱 둘러보기"
+          className="miri-focusable absolute right-0 top-1 inline-flex h-[34px] cursor-pointer items-center gap-1 rounded-[9px] px-[9px] text-[12px] font-semibold text-miri-primary active:bg-miri-surface-cool"
+        >
+          <svg viewBox="0 0 24 24" width="15" height="15" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true">
+            <path d="M2 12s3.6-7 10-7 10 7 10 7-3.6 7-10 7-10-7-10-7Z" />
+            <circle cx="12" cy="12" r="3" />
+          </svg>
+          둘러보기
+        </button>
         <div className="text-[14px] font-bold text-miri-primary">{greeting()}</div>
         <h1 className="miri-h1 mt-[2px]">{me ? `${me.store.owner} 사장님` : '사장님'}</h1>
         <div className="mt-[3px] text-[13px] text-miri-muted">오늘 가게 흐름, MiRi가 함께 보고 있어요</div>
@@ -63,6 +77,7 @@ export default function Home() {
       {/* 1) 오늘 매출 — 히어로. 탭하면 진단으로 (데모 .todaysale) */}
       <section
         {...pressable(() => navigate('/diagnosis'))}
+        data-tour="today-sales"
         aria-label="오늘 매출 — 자세한 가게 흐름 점검 보기"
         className="miri-focusable cursor-pointer rounded-xl border border-miri-hairline bg-miri-surface px-[18px] pb-[15px] pt-[17px] active:bg-miri-surface-cool"
       >
@@ -107,7 +122,7 @@ export default function Home() {
       </section>
 
       {/* 2) 방금 들어온 결제 — 시각·카드사·금액 4행 (데모 .payfeed) */}
-      <section className="rounded-xl border border-miri-hairline bg-miri-surface px-4 pb-[10px] pt-1">
+      <section data-tour="pay-feed" className="rounded-xl border border-miri-hairline bg-miri-surface px-4 pb-[10px] pt-1">
         <div className="flex items-center justify-between px-[2px] pb-[10px] pt-[15px]">
           <span className="text-[15px] font-bold tracking-[-0.01em] text-miri-ink">방금 들어온 결제</span>
           <button

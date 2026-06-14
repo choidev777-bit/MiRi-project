@@ -394,7 +394,7 @@ export default function Onboarding() {
                 <br />
                 확인해 주세요
               </h1>
-              <p className="mt-2 text-sm leading-[22px] text-miri-ink-soft">전북은행에 등록된 사업자 정보를 불러왔어요.</p>
+              <p className="mt-2 text-sm leading-[22px] text-miri-ink-soft">홈택스에 등록된 사업자 정보를 불러왔어요.</p>
             </div>
 
             {!me ? (

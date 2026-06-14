@@ -9,7 +9,7 @@
   // ---- 차주 seed (score: 위험점수 0~100, 높을수록 위험 / delta: 최근 1개월 변화, +면 악화) ----
   var SEED = [
     // D — 우선 케어 대상
-    { id: 'haeng', name: '행복분식', owner: '오해숙', store: '전주 덕진점', biz: '외식업', region: '전주', score: 86, delta: 14, rm: '박과장', arche: 'cashgap', status: 'new' },
+    { id: 'haeng', name: '행복분식', owner: '박진철', store: '전주 덕진점', biz: '외식업', region: '전주', score: 86, delta: 14, rm: '박과장', arche: 'cashgap', status: 'new' },
     { id: 'baram', name: '바람커피', owner: '신우람', store: '익산 모현점', biz: '외식업', region: '익산', score: 82, delta: 9, rm: '이주임', arche: 'sales', status: 'new' },
     { id: 'narae', name: '나래국밥', owner: '문나래', store: '군산 수송점', biz: '외식업', region: '군산', score: 78, delta: 7, rm: '박과장', arche: 'cost', status: 'reopen' },
     { id: 'sol', name: '솔밭삼겹살', owner: '한정수', store: '정읍 시내점', biz: '외식업', region: '정읍', score: 76, delta: 5, rm: '정대리', arche: 'settle', status: 'preparing' },
@@ -142,7 +142,7 @@
   // ---- 핵심 위험 사유 (카드용 1~2줄) ----
   function reasons(b) {
     var R = {
-      cashgap: ['결제·상환이 특정 주에 겹쳐 단기 자금 공백 임박', '카드매출 ' + b.delta + 'p 악화 · 정산 지연 동반'],
+      cashgap: ['결제·상환이 특정 주에 겹쳐 단기 자금 공백 임박', '카드매출 ' + b.delta + '% 악화 · 정산 지연 동반'],
       sales:   ['카드매출 추세 하락(전월 −' + Math.max(6, b.delta) + '%)', '저녁·주말 매출 비중 감소'],
       cost:    ['고정비(임대·인건비) 비중 상승으로 이익여력 축소', '임대 갱신 시점 임박'],
       settle:  ['정산 입금 지연이 반복되어 현금흐름 변동 확대', '상환 일정과 근접'],
@@ -327,8 +327,12 @@
   // ---- 고객앱에서 들어온 상담 신청 (앱 ↔ 관제실 연결) ----
   var APP_REQUESTS = {
     haeng: { at: '오늘 08:12', topic: '상환 유예 문의', msg: '원금 상환 유예와 연체 이자 관련해서 문의드려요.' },
+    baram: { at: '오늘 07:50', topic: '만기 연장 문의', msg: '이번 달 만기 도래 건 연장이 가능한지 확인하고 싶습니다.' },
     seo:   { at: '오늘 09:03', topic: '중도상환 수수료 문의', msg: '중도상환 시 수수료가 어떻게 되는지 문의드립니다.' },
-    min:   { at: '어제 18:40', topic: '대환 대출 문의', msg: '지금 대출을 다른 상품으로 갈아탈 수 있을까요?' }
+    narae: { at: '오늘 10:22', topic: '한도 상향 문의', msg: '운영자금 한도 상향 신청 절차를 안내받고 싶습니다.' },
+    min:   { at: '어제 18:40', topic: '대환 대출 문의', msg: '지금 대출을 다른 상품으로 갈아탈 수 있을까요?' },
+    sol:   { at: '어제 16:05', topic: '정부지원 자금 문의', msg: '소상공인 정책자금 신청 대상이 되는지 문의드립니다.' },
+    park:  { at: '어제 14:30', topic: '상환일 변경 문의', msg: '매출 정산 주기에 맞춰 상환일 조정이 가능한지 문의드립니다.' }
   };
 
   // ---- 상담 준비 완료 기록 store (localStorage 지속) ----

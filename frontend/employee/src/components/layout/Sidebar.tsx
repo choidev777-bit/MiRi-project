@@ -61,7 +61,7 @@ export default function Sidebar() {
       </div>
 
       {/* 메뉴 */}
-      <nav className="flex flex-1 flex-col gap-0.5 px-3 py-2" aria-label="주 메뉴">
+      <nav className="flex flex-1 flex-col gap-0.5 px-3 py-2" aria-label="주 메뉴" data-tour="nav-flow">
         <div className="px-3 pt-3 pb-1.5 text-[10.5px] font-bold tracking-[0.06em] text-miri-on-dark/70">고객 케어 운영</div>
         {SIDEBAR_ITEMS.map((it) => (
           <NavLink

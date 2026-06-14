@@ -19,7 +19,7 @@ function TopBar({ title }) {
         <span style={{ fontSize: 12, opacity: 0.8 }}>›</span>
         <span style={{ fontSize: 14, fontWeight: 600, opacity: 0.95 }}>{title}</span>
       </div>
-      <span style={{ fontSize: 12, opacity: 0.85 }}>MIRI</span>
+      <span style={{ fontSize: 12, opacity: 0.85 }}>MiRi</span>
     </div>
   );
 }

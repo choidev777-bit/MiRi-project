@@ -21,6 +21,7 @@ export default function BottomTabBar() {
     <nav
       role="tablist"
       aria-label="주요 화면"
+      data-tour="tabbar"
       className="z-30 flex flex-none border-t border-miri-hairline bg-miri-surface pb-[env(safe-area-inset-bottom,0px)]"
     >
       {TABS.map(({ to, label, Icon, match }) => {

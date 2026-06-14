@@ -3,6 +3,7 @@ import { Outlet, useLocation } from 'react-router-dom'
 import Sidebar from '@/components/layout/Sidebar'
 import { SIDEBAR_ITEMS } from '@/components/layout/sidebarItems'
 import PageLoader from '@/components/ui/PageLoader'
+import GuidedTour from '@/components/tour/GuidedTour'
 
 /**
  * MIRI 직원 콘솔 셸 — 좌측 240px 네이비 사이드바 + 우측 작업면.
@@ -35,6 +36,9 @@ export default function AppShell() {
     window.setTimeout(() => setRefreshing(false), 700)
   }
 
+  // 가이드 투어(둘러보기) — 상단바 버튼으로 시작.
+  const [tourOpen, setTourOpen] = useState(false)
+
   return (
     <div className="flex h-full overflow-hidden bg-miri-surface-staff text-miri-ink">
       <Sidebar />
@@ -54,6 +58,30 @@ export default function AppShell() {
             )}
           </nav>
           <div className="flex flex-none items-center gap-3">
+            <button
+              type="button"
+              onClick={() => setTourOpen(true)}
+              className="miri-focusable inline-flex items-center gap-1.5 rounded-md border border-miri-hairline-strong bg-miri-surface px-2.5 py-1 text-[12.5px] font-semibold text-miri-ink-soft transition-colors hover:border-miri-primary hover:text-miri-primary"
+            >
+              <svg
+                aria-hidden="true"
+                viewBox="0 0 24 24"
+                width="15"
+                height="15"
+                fill="none"
+                stroke="currentColor"
+                strokeWidth="1.9"
+                strokeLinecap="round"
+                strokeLinejoin="round"
+              >
+                <path d="M2 12s3.6-7 10-7 10 7 10 7-3.6 7-10 7-10-7-10-7Z" />
+                <circle cx="12" cy="12" r="3" />
+              </svg>
+              둘러보기
+            </button>
+            <span aria-hidden="true" className="text-[11px] text-miri-hairline-strong">
+              ·
+            </span>
             <div className="flex items-center gap-1.5">
               <span className="text-[11px] text-miri-muted">업데이트</span>
               <span className="text-[12.5px] font-bold tabular-nums text-miri-ink">{fmtTime(updatedAt)}</span>
@@ -105,6 +133,8 @@ export default function AppShell() {
           </div>
         </main>
       </div>
+
+      <GuidedTour open={tourOpen} onClose={() => setTourOpen(false)} />
     </div>
   )
 }
