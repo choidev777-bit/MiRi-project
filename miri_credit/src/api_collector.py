@@ -17,10 +17,10 @@ API_KEY = os.getenv("DATA_GO_KR_API_KEY", "")
 BASE_URL = "https://apis.data.go.kr/B553077/api/open/sdsc2"
 
 FOOD_SERVICE_CODES = {
-    "Q": "음식",  # 업종 대분류 Q = 음식
+    "I2": "음식",  # 업종 대분류 I2 = 음식
 }
 
-JEONBUK_CODES = ["45"]   # 전라북도 시도코드
+JEONBUK_CODES = ["52"]   # 전라북도 시도코드
 JEONNAM_CODES = ["46"]   # 전라남도 시도코드
 
 
@@ -31,9 +31,9 @@ def fetch_business_list(sido_code: str, page_no: int = 1, num_of_rows: int = 100
         "serviceKey": API_KEY,
         "pageNo": page_no,
         "numOfRows": num_of_rows,
-        "divId": "adongCd",
+        "divId": "ctprvnCd",
         "key": sido_code,
-        "indsLclsCd": "Q",  # 음식업종
+        "indsLclsCd": "I2",  # 음식업종
         "type": "json",
     }
     resp = requests.get(url, params=params, timeout=15)
@@ -42,13 +42,13 @@ def fetch_business_list(sido_code: str, page_no: int = 1, num_of_rows: int = 100
 
 
 def fetch_area_info(lat: float, lon: float, radius: int = 500) -> dict:
-    """반경 내 음식업소 목록 조회 (대분류 Q)"""
+    """반경 내 음식업소 목록 조회 (대분류 I2)"""
     url = f"{BASE_URL}/storeListInRadius"
     params = {
         "serviceKey": API_KEY,
         "pageNo": 1,
         "numOfRows": 1000,
-        "indsLclsCd": "Q",
+        "indsLclsCd": "I2",
         "cx": lon,
         "cy": lat,
         "radius": radius,
