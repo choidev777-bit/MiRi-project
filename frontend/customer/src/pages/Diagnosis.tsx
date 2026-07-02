@@ -1,9 +1,7 @@
-import { useNavigate } from 'react-router-dom'
 import { useAsync } from '@/hooks/useAsync'
 import { getDiagnosis, getMe } from '@/api/customer'
 import { SignalBadge } from '@/components/miri/SignalBadge'
 import { EvidenceChip } from '@/components/miri/EvidenceChip'
-import { Button } from '@/components/ui/button'
 import PageLoader from '@/components/ui/PageLoader'
 import Sales6Chart from '@/components/charts/Sales6Chart'
 import { cn } from '@/lib/utils'
@@ -62,7 +60,6 @@ function HoodMap() {
  * 점수·등급 원값 비노출(데모 동일) — 상태는 점+라벨.
  */
 export default function Diagnosis() {
-  const navigate = useNavigate()
   const { data, loading } = useAsync(getDiagnosis)
   const { data: me } = useAsync(getMe)
 
@@ -205,17 +202,6 @@ export default function Diagnosis() {
         </div>
       </section>
 
-      {/* 다음 단계 (데모 .infobox) */}
-      <section className="rounded-xl border border-miri-hairline bg-miri-surface p-4">
-        <div className="mb-[6px] text-[13px] font-bold text-miri-primary-strong">다음 단계</div>
-        <p className="text-[14.5px] leading-[22px] text-miri-ink-soft" style={{ textWrap: 'pretty' }}>
-          대출보다 먼저 부담을 줄이는 방법을 함께 확인해요. 전북은행 담당자와 사장님 상황에 맞춰 상담할 수 있어요.
-        </p>
-      </section>
-
-      <Button fullWidth onClick={() => navigate('/support')}>
-        부담 줄이는 방법 보기
-      </Button>
       <p className="miri-caption pb-1 text-center" style={{ fontSize: '12.5px' }}>
         실제 지원 가능 여부는 상담을 통해 함께 확인해요
       </p>
