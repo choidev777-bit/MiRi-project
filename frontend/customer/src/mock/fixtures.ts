@@ -233,8 +233,8 @@ export const HOME_SUMMARY: HomeSummary = {
     { time: '오후 7:42', rel: '1시간 전', brandShort: '삼성', card: '삼성카드', brandColor: '#1428A0', amount: 9000, fresh: false },
   ],
   goodNews: [
-    { k: '단골 재방문', v: '64%', desc: '동네 한식당 평균(52%)보다 높아요' },
-    { k: '이번 주 손님', v: '312명', desc: '지난주보다 18명 늘었어요' },
+    { k: '주변과 비교', v: '64%', desc: '동네 한식당 평균(52%)보다 높아요' },
+    { k: '이번 주 결제 건수', v: '312건', desc: '지난주보다 18건 늘었어요' },
     { k: '점심 매출', v: '꾸준', desc: '최근 2주 안정적으로 유지돼요' },
   ],
 }

@@ -42,7 +42,9 @@ export default function Support() {
         <>
           {/* 상황 요약 리드 — 데모 card.soft(배경 없는 텍스트 블록) */}
           <section>
-            <p className="text-[19px] font-bold leading-[27px] tracking-[-0.01em] text-miri-ink">{data.lead}</p>
+            <p className="whitespace-pre-line text-[19px] font-bold leading-[27px] tracking-[-0.01em] text-miri-ink">
+              {data.lead.replace(/, /, ',\n')}
+            </p>
             <p className="mt-2 text-[14.5px] leading-[22px] text-miri-ink-soft">
               심사나 판정이 아니라, 사장님 상황에서 부담을 낮출 수 있는 방향을 함께 살펴보는 단계예요.
             </p>

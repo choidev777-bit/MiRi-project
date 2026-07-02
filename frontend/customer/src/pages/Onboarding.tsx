@@ -116,10 +116,10 @@ function StepDots({ step }: { step: number }) {
 }
 
 /** 하단 고정 CTA 영역 — 콘텐츠가 아래로 스크롤되며 사라지는 그라데이션 (데모 onbcta) */
-function CtaZone({ children }: { children: React.ReactNode }) {
+function CtaZone({ children, className }: { children: React.ReactNode; className?: string }) {
   return (
     <div
-      className="absolute inset-x-0 bottom-0 z-30 flex flex-col gap-2.5 px-5 pb-4 pt-3"
+      className={cn('absolute inset-x-0 bottom-0 z-30 flex flex-col gap-2.5 px-5 pb-4 pt-3', className)}
       style={{ background: 'linear-gradient(transparent, var(--miri-surface) 32%)' }}
     >
       {children}
@@ -247,8 +247,6 @@ export default function Onboarding() {
   const { data: consent } = useAsync(getConsent)
 
   const [step, setStep] = useState(1)
-  const [storeOk, setStoreOk] = useState(false)
-  const [storeNotice, setStoreNotice] = useState(false)
   /** 온보딩은 첫 동의 맥락 — 모든 그룹 미체크로 시작 (없는 키 = false) */
   const [agreed, setAgreed] = useState<Record<string, boolean>>({})
   const [opened, setOpened] = useState<Record<string, boolean>>({})
@@ -394,48 +392,17 @@ export default function Onboarding() {
             {!me ? (
               <PageLoader />
             ) : (
-              <>
-                <div className="rounded-xl border border-miri-hairline bg-miri-surface px-4 py-1">
-                  {storeRows.map(([k, v]) => (
-                    <div
-                      key={k}
-                      className="flex items-center justify-between gap-3.5 border-b border-miri-hairline py-[11px] text-sm last:border-b-0"
-                    >
-                      <span className="flex-none text-miri-muted">{k}</span>
-                      <span className="text-right font-semibold text-miri-ink">{v}</span>
-                    </div>
-                  ))}
-                </div>
-
-                <button
-                  type="button"
-                  role="checkbox"
-                  aria-checked={storeOk}
-                  onClick={() => setStoreOk((v) => !v)}
-                  className="miri-focusable flex w-full items-start gap-[11px] py-[11px] text-left"
-                >
-                  <span
-                    className={cn(
-                      'mt-px grid h-[22px] w-[22px] flex-none place-items-center rounded-[7px] border transition-colors',
-                      storeOk
-                        ? 'border-miri-primary bg-miri-primary text-miri-on-dark'
-                        : 'border-miri-hairline-strong bg-miri-surface text-transparent',
-                    )}
+              <div className="rounded-xl border border-miri-hairline bg-miri-surface px-4 py-1">
+                {storeRows.map(([k, v]) => (
+                  <div
+                    key={k}
+                    className="flex items-center justify-between gap-3.5 border-b border-miri-hairline py-[11px] text-sm last:border-b-0"
                   >
-                    <CheckIcon size={13} />
-                  </span>
-                  <span className="text-sm font-semibold leading-5 text-miri-ink">이 매장 정보가 맞습니다</span>
-                </button>
-
-                <Button variant="ghost" fullWidth className="h-11 text-sm" onClick={() => setStoreNotice(true)}>
-                  정보가 달라요
-                </Button>
-                {storeNotice && (
-                  <p className="miri-caption text-center" role="status">
-                    등록된 사업자 정보를 먼저 확인해 주세요
-                  </p>
-                )}
-              </>
+                    <span className="flex-none text-miri-muted">{k}</span>
+                    <span className="text-right font-semibold text-miri-ink">{v}</span>
+                  </div>
+                ))}
+              </div>
             )}
           </div>
         )}
@@ -448,7 +415,7 @@ export default function Onboarding() {
                 정보 이용에 동의해 주세요
               </h1>
               <p className="mt-1.5 text-[13.5px] leading-[21px] text-miri-ink-soft">
-                서비스 이용에 필요한 최소한의 동의예요. 동의한 목적 안에서만 사용해요.
+                서비스 이용에 필요한 최소한의 동의에요. 동의한 목적 안에서만 사용해요.
               </p>
             </div>
 
@@ -602,18 +569,11 @@ export default function Onboarding() {
 
       {/* ===== 하단 CTA ===== */}
       {step === 1 && (
-        <CtaZone>
+        <CtaZone className="pb-6">
           <StepDots step={1} />
           <Button fullWidth onClick={() => setStep(2)}>
             시작하기
           </Button>
-          <button
-            type="button"
-            onClick={finish}
-            className="miri-focusable self-center p-1 text-[13px] text-miri-muted"
-          >
-            먼저 둘러볼게요
-          </button>
         </CtaZone>
       )}
 
@@ -629,7 +589,7 @@ export default function Onboarding() {
             >
               이전
             </Button>
-            <Button className="flex-1" disabled={!storeOk || !me} onClick={() => setStep(3)}>
+            <Button className="flex-1" disabled={!me} onClick={() => setStep(3)}>
               맞아요, 다음으로
             </Button>
           </div>
