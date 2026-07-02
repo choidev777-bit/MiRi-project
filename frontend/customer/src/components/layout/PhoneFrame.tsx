@@ -11,6 +11,12 @@ function measureIsDevice(): boolean {
   return vw <= 480
 }
 
+/** 데스크톱 시연 상태바용 현재 시각 "H:MM" (iOS 스타일: 24h·시 앞자리 0 없음). 실기기에선 상태바 미렌더. */
+function formatClock(): string {
+  const d = new Date()
+  return `${d.getHours()}:${String(d.getMinutes()).padStart(2, '0')}`
+}
+
 /**
  * MIRI PhoneFrame — 두 가지 모드.
  *  - 실기기(뷰포트 폭 ≤480px): 고정 캔버스/스케일/가짜 상태바 없이 뷰포트를 꽉 채운다(h-dvh).
@@ -21,6 +27,16 @@ function measureIsDevice(): boolean {
 export default function PhoneFrame({ children }: { children: React.ReactNode }) {
   const deviceRef = React.useRef<HTMLDivElement>(null)
   const [isDevice, setIsDevice] = React.useState(measureIsDevice)
+  // 데스크톱 시연 상태바 시계 — 실시간. 문자열(분 단위)이 바뀔 때만 setState가 실제 재렌더를 유발하므로
+  // 10초 틱이어도 자식(앱 전체) 트리는 분당 1회만 재렌더된다.
+  const [clock, setClock] = React.useState(formatClock)
+
+  React.useEffect(() => {
+    const tick = () => setClock(formatClock())
+    tick()
+    const id = window.setInterval(tick, 10_000)
+    return () => window.clearInterval(id)
+  }, [])
 
   React.useEffect(() => {
     const fit = () => {
@@ -77,7 +93,7 @@ export default function PhoneFrame({ children }: { children: React.ReactNode }) 
             className="flex h-11 flex-none items-center justify-between pl-[30px] pr-[26px] text-[15px] font-bold text-miri-ink"
             style={{ letterSpacing: '-0.01em' }}
           >
-            <span className="tabular-nums">9:41</span>
+            <span className="tabular-nums">{clock}</span>
             <span className="flex items-center gap-[7px]">
               <svg width="18" height="11" viewBox="0 0 18 11" fill="currentColor">
                 <rect x="0" y="7" width="3" height="4" rx="1" />
