@@ -1,4 +1,3 @@
-import { useState, type KeyboardEvent } from 'react'
 import { useNavigate } from 'react-router-dom'
 import { useAsync } from '@/hooks/useAsync'
 import { getMe, getHomeSignal } from '@/api/customer'
@@ -6,7 +5,6 @@ import { HOME_SUMMARY } from '@/mock/fixtures'
 import { EvidenceChip } from '@/components/miri/EvidenceChip'
 import { Button } from '@/components/ui/button'
 import { cn } from '@/lib/utils'
-import SignalSheet from '@/components/sheets/SignalSheet'
 
 const fmt = (n: number) => n.toLocaleString('ko-KR')
 
@@ -20,30 +18,14 @@ function greeting() {
   return '편안한 저녁 보내세요'
 }
 
-/** 카드 전체 탭 + 키보드(Enter/Space) 접근 */
-function pressable(fn: () => void) {
-  return {
-    role: 'button' as const,
-    tabIndex: 0,
-    onClick: fn,
-    onKeyDown: (e: KeyboardEvent) => {
-      if (e.key === 'Enter' || e.key === ' ') {
-        e.preventDefault()
-        fn()
-      }
-    },
-  }
-}
-
 /**
  * 홈 — 데모 screenHome과 동일 흐름:
- * 인사 → 오늘 매출(히어로, 탭→진단) → 방금 들어온 결제 → 이번 주 빛난 점
- * → 미리 챙기면 좋은 점(탭→시그널 시트) → 직원 검토 안내.
+ * 인사 → 오늘 매출(히어로) → 방금 들어온 결제 → 이번 주 빛난 점
+ * → 미리 챙기면 좋은 점 → 직원 검토 안내.
  * SYS-03: 점수·등급·경고 어휘 없음 — 해요체 코칭 톤.
  */
 export default function Home() {
   const navigate = useNavigate()
-  const [sheetOpen, setSheetOpen] = useState(false)
   const { data: me } = useAsync(getMe)
   const { data: signal } = useAsync(getHomeSignal)
   const { todaySales, payFeed, goodNews } = HOME_SUMMARY
@@ -74,12 +56,10 @@ export default function Home() {
         <div className="mt-[3px] text-[13px] text-miri-muted">오늘 가게 흐름, MiRi가 함께 보고 있어요</div>
       </header>
 
-      {/* 1) 오늘 매출 — 히어로. 탭하면 진단으로 (데모 .todaysale) */}
+      {/* 1) 오늘 매출 — 히어로(표시 전용, 클릭 없음) (데모 .todaysale) */}
       <section
-        {...pressable(() => navigate('/diagnosis'))}
         data-tour="today-sales"
-        aria-label="오늘 매출 — 자세한 가게 흐름 점검 보기"
-        className="miri-focusable cursor-pointer rounded-xl border border-miri-hairline bg-miri-surface px-[18px] pb-[15px] pt-[17px] active:bg-miri-surface-cool"
+        className="rounded-xl border border-miri-hairline bg-miri-surface px-[18px] pb-[15px] pt-[17px]"
       >
         <div className="flex items-center justify-between">
           <span className="text-[13.5px] font-bold text-miri-ink-soft">오늘 매출</span>
@@ -125,14 +105,9 @@ export default function Home() {
       <section data-tour="pay-feed" className="rounded-xl border border-miri-hairline bg-miri-surface px-4 pb-[10px] pt-1">
         <div className="flex items-center justify-between px-[2px] pb-[10px] pt-[15px]">
           <span className="text-[15px] font-bold tracking-[-0.01em] text-miri-ink">방금 들어온 결제</span>
-          <button
-            type="button"
-            className="miri-focusable inline-flex cursor-pointer items-center gap-px text-[12.5px] font-semibold text-miri-muted"
-            // TODO: 실제 카드 전체 내역 화면 연결 예정 — 진단(가게 흐름 점검)과 무관하므로 현재는 동작 없음
-            onClick={() => {}}
-          >
+          <span className="inline-flex items-center gap-px text-[12.5px] font-semibold text-miri-muted">
             전체 내역<span className="text-[15px]">›</span>
-          </button>
+          </span>
         </div>
         {payFeed.map((p) => (
           <div key={`${p.time}-${p.card}`} className="flex items-center gap-[13px] border-t border-miri-hairline px-[2px] py-3">
@@ -185,14 +160,10 @@ export default function Home() {
         ))}
       </section>
 
-      {/* 4) 미리 챙기면 좋은 점 — 도움 신호. 탭하면 시그널 시트 (데모 .headsup, 틴트 금지로 플랫 카드) */}
+      {/* 4) 미리 챙기면 좋은 점 — 도움 신호(표시 전용, 클릭 없음). (데모 .headsup, 틴트 금지로 플랫 카드) */}
       {signal && (
-        <section
-          {...pressable(() => setSheetOpen(true))}
-          aria-label={`${signal.headsup.label} — 자세히 보기`}
-          className="miri-focusable cursor-pointer rounded-xl border border-miri-hairline bg-miri-surface p-4 active:bg-miri-surface-cool"
-        >
-          <div className="mb-[9px] flex items-center gap-2">
+        <section className="rounded-xl border border-miri-hairline bg-miri-surface p-4">
+          <div className="mb-[9px] flex flex-wrap items-center gap-2">
             <span
               aria-hidden="true"
               className="grid h-6 w-6 flex-none place-items-center rounded-full border border-miri-hairline text-miri-primary"
@@ -203,7 +174,7 @@ export default function Home() {
                 <path d="M3.5 12a8.5 8.5 0 1 1 17 0 8.5 8.5 0 0 1-17 0Z" />
               </svg>
             </span>
-            <span className="min-w-0 truncate text-[13px] font-bold text-miri-primary-bank">{signal.headsup.label}</span>
+            <span className="whitespace-nowrap text-[13px] font-bold text-miri-primary-bank">{signal.headsup.label}</span>
             <EvidenceChip kind="updated" style={{ marginLeft: 'auto' }}>
               {signal.headsup.updatedAt}
             </EvidenceChip>
@@ -214,28 +185,16 @@ export default function Home() {
           <div className="mt-[5px] text-[13.5px] leading-5 text-miri-ink-soft" style={{ textWrap: 'pretty' }}>
             {signal.headsup.desc}
           </div>
-          <div className="mt-[14px] flex items-center gap-2">
+          <div className="mt-[14px]">
             <Button
               variant="primary"
               size="md"
-              className="h-11 flex-1"
-              onClick={(e) => {
-                e.stopPropagation()
-                navigate('/support')
-              }}
+              fullWidth
+              className="h-11"
+              onClick={() => navigate('/support')}
             >
               부담 줄이는 방법 보기
             </Button>
-            <button
-              type="button"
-              className="miri-focusable flex-none cursor-pointer whitespace-nowrap rounded-md px-3 py-2 text-sm font-bold text-miri-primary"
-              onClick={(e) => {
-                e.stopPropagation()
-                navigate('/consult')
-              }}
-            >
-              상담 연결
-            </button>
           </div>
         </section>
       )}
@@ -243,9 +202,6 @@ export default function Home() {
       <p className="miri-caption pb-1 text-center" style={{ fontSize: '12.5px' }}>
         전북은행 직원 검토를 거쳐 도움을 안내해요
       </p>
-
-      {/* 시그널 BottomSheet — Esc/스크림/핸들 닫기, CTA → 상담 */}
-      <SignalSheet open={sheetOpen} onClose={() => setSheetOpen(false)} />
     </div>
   )
 }
