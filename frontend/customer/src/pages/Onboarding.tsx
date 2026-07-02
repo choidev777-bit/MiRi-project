@@ -90,7 +90,7 @@ function ObHeader() {
           </span>
         </span>
         <span className="whitespace-nowrap text-sm font-bold tracking-tight text-miri-primary-bank">
-          전북은행 소상공인 지원
+          전북은행 · MiRi
         </span>
       </div>
     </div>
@@ -325,13 +325,7 @@ export default function Onboarding() {
         {/* ===== 1단계 — 소개 ===== */}
         {step === 1 && (
           <div className="flex flex-col gap-4">
-            <div className="mt-2 flex items-center gap-2.5">
-              <MiriMark size={40} />
-              <span className="text-lg font-bold tracking-tight text-miri-primary">
-                MiRi
-              </span>
-            </div>
-            <div>
+            <div className="mt-1">
               <h1 className="text-[22px] font-bold leading-[30px] tracking-[-0.02em] text-miri-ink">
                 사장님 가게 상황을
                 <br />
