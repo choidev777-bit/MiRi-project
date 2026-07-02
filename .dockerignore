@@ -1,0 +1,21 @@
+# 백엔드 이미지에 불필요/대용량 — 빌드 컨텍스트에서 제외
+frontend
+MIRI Design System
+uiux-draft
+
+# 파이썬/노드 빌드 산출물·가상환경
+**/.venv
+**/node_modules
+**/dist
+**/__pycache__
+*.pyc
+
+# VCS·로컬 시크릿
+.git
+.gitignore
+**/.env
+**/.env.local
+
+# 재생성되는 산출물(이미지 빌드 단계에서 새로 만듦)
+miri_credit/artifacts
+backend/miri.db
