@@ -271,10 +271,6 @@ export default function ConsentDetail() {
         ))}
       </section>
 
-      {/* 안내 캡션 ⬜ */}
-      <p className="py-0.5 text-center text-[12.5px] text-miri-muted">
-        동의 변경·철회는 전북은행 상담으로 도와드려요
-      </p>
     </div>
   )
 }

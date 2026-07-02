@@ -1,3 +1,4 @@
+import { useState } from 'react'
 import { useNavigate } from 'react-router-dom'
 import { useAsync } from '@/hooks/useAsync'
 import { getMe, getConsultHistory, getConsent } from '@/api/customer'
@@ -49,6 +50,7 @@ export default function Info() {
   const { data: me, loading } = useAsync(getMe)
   const { data: consults } = useAsync(getConsultHistory)
   const { data: consent } = useAsync(getConsent)
+  const [shownConsults, setShownConsults] = useState(3)
 
   if (loading || !me) return <PageLoader />
 
@@ -101,16 +103,6 @@ export default function Info() {
         >
           {me.store.owner} 사장님, 오래 믿고 거래해 주셔서 고맙습니다. 더 가까이에서 챙겨드릴게요.
         </div>
-        <div className="mt-[15px] flex flex-wrap gap-x-[18px] gap-y-2">
-          {['관계금융 우대 상담', '전담 담당자 연결'].map((perk) => (
-            <span key={perk} className="inline-flex items-center gap-[7px] text-[13px] font-semibold">
-              <i className="inline-flex flex-none items-center justify-center not-italic">
-                <CheckIcon size={9} />
-              </i>
-              {perk}
-            </span>
-          ))}
-        </div>
       </section>
 
       {/* ② 매장 정보 — 데모 .inforow */}
@@ -137,7 +129,7 @@ export default function Info() {
         <div className="mb-2.5 px-0.5 text-[13px] font-bold text-miri-ink">상담 내역</div>
         {consults && consults.history.length > 0 ? (
           <div className="flex flex-col gap-2">
-            {consults.history.map((h) => {
+            {consults.history.slice(0, shownConsults).map((h) => {
               const tone = CONSULT_TONE[h.status] ?? CONSULT_TONE.received
               return (
                 <div
@@ -164,6 +156,15 @@ export default function Info() {
                 </div>
               )
             })}
+            {consults.history.length > shownConsults && (
+              <button
+                type="button"
+                onClick={() => setShownConsults((n) => n + 5)}
+                className="miri-focusable mt-0.5 rounded-lg py-2.5 text-center text-[13.5px] font-semibold text-miri-primary"
+              >
+                더보기 ({consults.history.length - shownConsults}개 더)
+              </button>
+            )}
           </div>
         ) : (
           <div className="py-5 text-center text-[13px] text-miri-muted">아직 신청한 상담이 없어요.</div>

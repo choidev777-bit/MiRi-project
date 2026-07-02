@@ -163,7 +163,7 @@ export default function Home() {
       {/* 4) 미리 챙기면 좋은 점 — 도움 신호(표시 전용, 클릭 없음). (데모 .headsup, 틴트 금지로 플랫 카드) */}
       {signal && (
         <section className="rounded-xl border border-miri-hairline bg-miri-surface p-4">
-          <div className="mb-[9px] flex flex-wrap items-center gap-2">
+          <div className="mb-[9px] flex items-center gap-2">
             <span
               aria-hidden="true"
               className="grid h-6 w-6 flex-none place-items-center rounded-full border border-miri-hairline text-miri-primary"
@@ -175,7 +175,7 @@ export default function Home() {
               </svg>
             </span>
             <span className="whitespace-nowrap text-[13px] font-bold text-miri-primary-bank">{signal.headsup.label}</span>
-            <EvidenceChip kind="updated" style={{ marginLeft: 'auto' }}>
+            <EvidenceChip kind="updated" style={{ marginLeft: 'auto', fontSize: '11px', padding: '3px 8px', gap: '5px' }}>
               {signal.headsup.updatedAt}
             </EvidenceChip>
           </div>
@@ -193,7 +193,7 @@ export default function Home() {
               className="h-11"
               onClick={() => navigate('/support')}
             >
-              부담 줄이는 방법 보기
+              지원 확인하기
             </Button>
           </div>
         </section>

@@ -598,16 +598,7 @@ export default function Onboarding() {
 
       {step === 3 && (
         <CtaZone>
-          <div className="flex flex-col gap-[7px]">
-            <div className="flex items-center justify-between gap-2.5 whitespace-nowrap text-xs">
-              <span className="font-bold text-miri-ink">3/4 정보 동의·연결</span>
-              <span className="text-miri-muted">다음 · 분석 시작</span>
-            </div>
-            <div className="h-1 overflow-hidden rounded-full bg-miri-hairline">
-              <span className="block h-full w-3/4 rounded-full bg-miri-primary" />
-            </div>
-          </div>
-          <p className="miri-caption text-center">동의한 데이터만 함께 살펴볼 때 사용해요</p>
+          <StepDots step={3} />
           <div className="flex items-center gap-2.5">
             <Button
               variant="secondary"
