@@ -52,8 +52,12 @@ export default function AiSheet({ open, onClose, context }: AiSheetProps) {
   // 창을 닫으면 대화 내역·입력을 초기화 — 다시 열면 처음부터 시작한다.
   React.useEffect(() => {
     if (!open) {
+      // 닫히면(스크림·Esc·드래그·× 또는 라우트 변경 등 외부 경로 포함) 대화·입력을 초기화 →
+      // 다시 열면 처음부터. 외부 상태(open)와의 의도된 동기화라 effect 내 setState가 맞다.
+      /* eslint-disable react-hooks/set-state-in-effect */
       setChat([])
       setInput('')
+      /* eslint-enable react-hooks/set-state-in-effect */
     }
   }, [open])
 
@@ -183,39 +187,62 @@ export default function AiSheet({ open, onClose, context }: AiSheetProps) {
         </>
       )}
 
-      {/* 대화 누적 — 데모 .ans 답변 카드 */}
+      {/* 대화 누적 — 말풍선 대화식 (사장님=우측 / 미리 도우미=좌측+아바타) */}
       {chat.map((c) => (
-        <div
-          key={c.id}
-          className="flex flex-col gap-2.5 rounded-lg border border-miri-hairline-strong bg-miri-surface p-3.5"
-        >
-          <div className="text-sm font-bold leading-[21px] text-miri-ink" style={{ textWrap: 'pretty' }}>
-            {c.q}
+        <React.Fragment key={c.id}>
+          {/* 사장님 말풍선 */}
+          <div className="flex justify-end">
+            <div
+              className="max-w-[82%] break-words rounded-2xl rounded-br-md bg-miri-primary px-3.5 py-2.5 text-sm leading-[21px] text-miri-on-dark"
+              style={{ textWrap: 'pretty' }}
+            >
+              {c.q}
+            </div>
           </div>
 
-          {c.pending ? (
-            <div className="flex items-center gap-2 text-[13px] text-miri-muted" role="status">
-              <span className="miri-spin" aria-hidden="true" />
-              사장님 상황을 함께 살펴보고 있어요…
-            </div>
-          ) : (
-            <>
-              <div className="text-sm leading-[21px] text-miri-ink" style={{ textWrap: 'pretty' }}>
-                {c.answer}
-              </div>
-              {!c.failed && c.evidence && (
-                <div>
-                  <EvidenceChip kind="evidence">{c.evidence}</EvidenceChip>
+          {/* 미리 도우미 말풍선 + 워치풀 닷 아바타 */}
+          <div className="flex items-start gap-2">
+            <span
+              aria-hidden="true"
+              className="mt-0.5 grid h-[26px] w-[26px] flex-none place-items-center rounded-full bg-miri-primary-bank"
+            >
+              <span className="block h-[9px] w-[9px] rounded-full bg-miri-on-dark" />
+            </span>
+            <div className="flex min-w-0 flex-1 flex-col items-start gap-2">
+              {c.pending ? (
+                <div
+                  className="inline-flex items-center gap-2 rounded-2xl rounded-bl-md border border-miri-hairline bg-miri-surface-cool px-3.5 py-2.5 text-[13px] text-miri-muted"
+                  role="status"
+                >
+                  <span className="miri-spin" aria-hidden="true" />
+                  사장님 상황을 함께 살펴보고 있어요…
                 </div>
+              ) : (
+                <>
+                  <div
+                    className="max-w-[90%] break-words rounded-2xl rounded-bl-md border border-miri-hairline bg-miri-surface-cool px-3.5 py-2.5 text-sm leading-[21px] text-miri-ink"
+                    style={{ textWrap: 'pretty' }}
+                  >
+                    {c.answer}
+                  </div>
+                  {!c.failed && c.evidence && (
+                    <EvidenceChip
+                      kind="evidence"
+                      style={{ whiteSpace: 'normal', alignItems: 'flex-start', maxWidth: '100%' }}
+                    >
+                      {c.evidence}
+                    </EvidenceChip>
+                  )}
+                  {!c.failed && c.cta && (
+                    <Button size="sm" className="self-start" onClick={() => goCta(c.cta!)}>
+                      {c.cta.label}
+                    </Button>
+                  )}
+                </>
               )}
-              {!c.failed && c.cta && (
-                <Button size="sm" fullWidth onClick={() => goCta(c.cta!)}>
-                  {c.cta.label}
-                </Button>
-              )}
-            </>
-          )}
-        </div>
+            </div>
+          </div>
+        </React.Fragment>
       ))}
 
       <div ref={endRef} aria-hidden="true" />
