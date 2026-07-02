@@ -1,7 +1,6 @@
 import * as React from 'react'
 import { useNavigate } from 'react-router-dom'
 import { BottomSheet } from '@/components/miri/BottomSheet'
-import { EvidenceChip } from '@/components/miri/EvidenceChip'
 import { Button } from '@/components/ui/button'
 import { postAssistant } from '@/api/customer'
 import { ASSISTANT_FAQ } from '@/mock/fixtures'
@@ -33,6 +32,12 @@ export interface AiSheetProps {
   context: AssistantContext
 }
 
+/** 근거 라벨 정리 — LLM이 장황하게 줄 때 대비: 부연설명(' — …') 제거 + 최대 2개 근거만 */
+function shortEvidence(ev: string): string {
+  const head = ev.split(' — ')[0].trim()
+  return head.split(' · ').slice(0, 2).join(' · ')
+}
+
 export default function AiSheet({ open, onClose, context }: AiSheetProps) {
   const navigate = useNavigate()
   const inputId = React.useId()
@@ -49,18 +54,8 @@ export default function AiSheet({ open, onClose, context }: AiSheetProps) {
     if (open) endRef.current?.scrollIntoView({ block: 'nearest' })
   }, [open, chat])
 
-  // 창을 닫으면 대화 내역·입력을 초기화 — 다시 열면 처음부터 시작한다.
-  React.useEffect(() => {
-    if (!open) {
-      // 닫히면(스크림·Esc·드래그·× 또는 라우트 변경 등 외부 경로 포함) 대화·입력을 초기화 →
-      // 다시 열면 처음부터. 외부 상태(open)와의 의도된 동기화라 effect 내 setState가 맞다.
-      /* eslint-disable react-hooks/set-state-in-effect */
-      setChat([])
-      setInput('')
-      /* eslint-enable react-hooks/set-state-in-effect */
-    }
-  }, [open])
-
+  // 대화는 세션 내 유지 — 닫아도(스크림·×·라우트 변경) 초기화하지 않는다.
+  // 사용자가 헤더의 '대화 지우기'를 눌러야만 비운다.
   const ask = (question: string) => {
     const q = question.trim()
     if (!q || busy) return
@@ -226,12 +221,10 @@ export default function AiSheet({ open, onClose, context }: AiSheetProps) {
                     {c.answer}
                   </div>
                   {!c.failed && c.evidence && (
-                    <EvidenceChip
-                      kind="evidence"
-                      style={{ whiteSpace: 'normal', alignItems: 'flex-start', maxWidth: '100%' }}
-                    >
-                      {c.evidence}
-                    </EvidenceChip>
+                    <div className="flex items-start gap-1.5 px-1 text-[11.5px] leading-[16px] text-miri-muted">
+                      <span className="mt-px flex-none font-semibold text-miri-ink-soft">근거</span>
+                      <span className="min-w-0 break-words">{shortEvidence(c.evidence)}</span>
+                    </div>
                   )}
                   {!c.failed && c.cta && (
                     <Button size="sm" className="self-start" onClick={() => goCta(c.cta!)}>
