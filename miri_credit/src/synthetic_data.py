@@ -54,6 +54,30 @@ rng = np.random.default_rng(SEED)
 _PROC = Path(__file__).resolve().parent.parent / "data" / "processed"
 BENCHMARK_PATH = _PROC / "seoul_benchmark.csv"        # (area_type × 업종)
 BENCHMARK_GU_PATH = _PROC / "seoul_benchmark_gu.csv"  # (자치구 × 업종) ⭐ v7
+# ── 전북·전남 실주소·밀집도 위치풀 (build_jeonla_locations.py 산출) ──
+#   census 65k에서 업소수 비율대로 뽑은 5000개 실업소 위치 + 반경500m 9업종별 근접 업소수.
+#   차주 city 배정 + 밀집도(same/diff)를 '실측'으로 주입. 없으면 city 균등추출 + Poisson 폴백.
+LOCATION_POOL_PATH = _PROC / "jeonla_borrower_locations.csv"
+# synthetic 업종명 → 위치풀 밀집도 컬럼 키 (build_jeonla_locations.SUBTYPE_CAT와 동일)
+_SUBTYPE_DENSITY_KEY = {
+    "한식음식점": "han", "중식음식점": "jung", "일식음식점": "il", "양식음식점": "yang",
+    "패스트푸드점": "fast", "분식전문점": "bunsik", "커피-음료": "coffee",
+    "치킨전문점": "chicken", "호프-간이주점": "hof",
+}
+
+
+def _load_location_pool():
+    if not LOCATION_POOL_PATH.exists():
+        print(f"[경고] 위치풀 없음({LOCATION_POOL_PATH.name}) → city 균등추출 + Poisson 밀집도 폴백. "
+              f"실측 주입하려면 'uv run python src/build_jeonla_census.py' 후 "
+              f"'uv run python src/build_jeonla_locations.py' 실행.")
+        return None
+    df = pd.read_csv(LOCATION_POOL_PATH, encoding="utf-8-sig")
+    print(f"[위치풀] 실측 주입: {len(df)}개 실업소 위치 (업소수 비율 배정 + 반경500m 밀집도)")
+    return df
+
+
+LOCATION_POOL = _load_location_pool()
 
 
 def _load_benchmark():
@@ -200,13 +224,11 @@ def _is_franchise(subtype, area_type):
 
 def _category_density(area_type):
     """
-    반경 500m 내 음식업소 밀집도 [설계] — 실데이터는 소진공 '반경내 상가업소 조회' API.
-    동종(same: 같은 소분류코드) / 이종(diff: 음식 대분류 중 다른 소분류) 분리.
+    반경 500m 내 음식업소 밀집도 (LOCATION_POOL 없을 때 폴백).
+    동종(same: 같은 세부업종) / 이종(diff: 음식 대분류 중 다른 세부업종) 분리.
+    실측은 generate()가 LOCATION_POOL(실주소 census)에서 직접 주입하고, 이 함수는
+    위치풀 부재 시에만 쓰는 area_type 기반 Poisson 근사(기존 v3 방식).
     Poisson 분포 = '개수 세기' 데이터의 표준 분포(평균=분산).
-    total_base(상권별 음식점 평균 수) [설계]: 역세권48>상업35>관광28>주거16>공단10.
-      상권 활성도(유동인구) 위계와 정합.
-    same = total*0.18 [설계]: 같은 세부업종(예: 치킨집)은 전체 음식점의 ~18% 가정.
-      (10개 세부업종이 균등하면 10%, 인기업종 쏠림 감안해 18%로 상향.)
     """
     # 상권구분별 음식점 평균 수 [설계/서울근사]: 발달·관광 밀집, 골목 희박.
     total_base = {"관광특구": 50, "발달상권": 45, "전통시장": 30, "골목상권": 20}[area_type]
@@ -357,17 +379,24 @@ def _population_trend(city):
 def _review_signals(transfer_health, popularity, ops_health, sales_quality, diff_density):
     """리뷰 0/1 신호의 월별평균(0~1) proxy. [D7 modest]
     기존 잠재변수에서 파생 → '리뷰는 같은 distress를 비추는 또 다른 관측'(순환논리 아님).
-    sigmoid로 0~1, 약한 신호. 정상점은 대부분 0 근처(희소성 유지 — 별점급락과 동급)."""
+    v9 희소화: 베이스라인을 낮추고(평균가게 sig≈0.08~0.12) + 임계컷(0.15)으로 정상점은 0.0 강제.
+      실제 리뷰는 대부분 달에 해당 언급이 없다(=0) — fixed_cost_arrears(≈71% 0)와 동급 희소성.
+      위기점(latent 크게 악화)만 임계를 넘어 신호가 뜬다."""
     def sig(x):
         return float(1.0 / (1.0 + np.exp(-x)))
-    # 음의 latent(=악화)일수록 위험신호↑. 계수 작게(0.6~0.9) + 노이즈로 희소·약하게.
-    portion = sig(-transfer_health * 0.9 - 0.8) * rng.uniform(0.5, 1.0)   # 현금경색
-    quality = sig(-popularity * 0.7 - 1.0) * rng.uniform(0.4, 1.0)        # 매출위기
-    traffic = sig(-sales_quality * 0.7 - 1.0) * rng.uniform(0.4, 1.0)     # 매출위기
-    compete = sig(min(diff_density, 60) * 0.03 - 1.6) * rng.uniform(0.4, 1.0)  # 입지(과밀)
-    revisit = sig(popularity * 0.8 - 0.6) * rng.uniform(0.5, 1.0)         # 완화(긍정)
-    return (round(quality, 4), round(portion, 4), round(traffic, 4),
-            round(compete, 4), round(revisit, 4))
+
+    def sparse(raw, cutoff=0.15):
+        return round(raw, 4) if raw > cutoff else 0.0
+
+    # 음의 latent(=악화)일수록 위험신호↑. 베이스라인 대폭 하향(-0.8~-1.6 → -2.2~-2.6)
+    #   + 임계컷으로 평균가게(latent=0)는 거의 전부 0이 되고, 위기점만 신호가 남는다.
+    portion = sig(-transfer_health * 1.1 - 2.3) * rng.uniform(0.5, 1.0)   # 현금경색
+    quality = sig(-popularity * 0.9 - 2.4) * rng.uniform(0.4, 1.0)        # 매출위기
+    traffic = sig(-sales_quality * 0.9 - 2.4) * rng.uniform(0.4, 1.0)     # 매출위기
+    compete = sig(min(diff_density, 300) * 0.006 - 2.6) * rng.uniform(0.4, 1.0)  # 입지(과밀)
+    revisit = sig(popularity * 1.0 - 2.2) * rng.uniform(0.5, 1.0)         # 완화(긍정)
+    return (sparse(quality), sparse(portion), sparse(traffic),
+            sparse(compete), sparse(revisit))
 
 
 def _default_probability(
@@ -457,11 +486,11 @@ def _default_probability(
     #   0.35. ops_health가 hiring_post_freq(알바공고 빈도)와 부실을 동시 구동.
     score -= ops_health * 0.35
     # [동종 집적] 같은 업종 모이면 '먹자골목' 집객효과 → 보호 [실증: 약한 +효과]
-    #   0.03/개, 최대 10개까지만(min) → 최대 -0.30. 효과 작아 계수 작게.
-    score -= min(same_density, 10) * 0.03
+    #   실측 raw 스케일(동종 0~120대)에 맞춰 캡60, 최대 -0.30 유지(포화 방지·효과 보존).
+    score -= min(same_density, 60) * 0.005
     # [이종 과포화] 음식점 전반 과밀 → 한정수요 경쟁 → 위험 [실증: 약한 -효과]
-    #   0.008/개, 최대 60개까지 → 최대 +0.48. 개수 많아 계수는 더 작게.
-    score += min(diff_density, 60) * 0.008
+    #   실측 raw 스케일(이종 0~640)에 맞춰 캡300, 최대 +0.48 유지.
+    score += min(diff_density, 300) * 0.0016
 
     # ── 상권·외부 인과 (v3 추가: 기존 노이즈 피처 → 유효 피처화) ──
     # [상권 폐업률] 폐업률 높은 상권일수록 부실↑ [통계: 상권쇠퇴=동반부실]
@@ -488,8 +517,13 @@ def generate(n: int = 5000) -> pd.DataFrame:
     records = []
     all_cities = JEONBUK_CITIES + JEONNAM_CITIES
 
-    for _ in range(n):
-        city = rng.choice(all_cities)   # 전북·전남 36개 시군 균등 추출
+    # 위치풀 있으면 차주별 실업소 위치를 미리 추출(업소수 비율 배정). 없으면 city 균등추출.
+    pool_rows = (LOCATION_POOL.iloc[rng.integers(0, len(LOCATION_POOL), size=n)].reset_index(drop=True)
+                 if LOCATION_POOL is not None else None)
+
+    for i in range(n):
+        loc = pool_rows.iloc[i] if pool_rows is not None else None
+        city = loc["city"] if loc is not None else rng.choice(all_cities)  # 실측=업소수 비율 / 폴백=균등
         # 상권구분 비중 [서울 proxy 실측]: 골목53%·발달31%·전통14%·관광2% (2025 셀 분포).
         area_type = rng.choice(AREA_TYPES, p=[0.53, 0.31, 0.14, 0.02])
         # 업종 비중 [설계/서울근사]: 한식 최다, 커피 다수(점포많음). 합=1.
@@ -512,7 +546,12 @@ def generate(n: int = 5000) -> pd.DataFrame:
         overdue_hist = _overdue_history(0.15)
         fixed_cost_arrears = _fixed_cost_arrears_count(transfer_health)
         is_fr = _is_franchise(subtype, area_type)
-        same_density, diff_density = _category_density(area_type)
+        if loc is not None:
+            # 실측: 이 위치 반경500m의 '차주 업종' 근접수 = 동종, 나머지 = 이종
+            same_density = int(loc[f"n_{_SUBTYPE_DENSITY_KEY[subtype]}"])
+            diff_density = int(max(0, loc["n_total"] - same_density))
+        else:
+            same_density, diff_density = _category_density(area_type)
         rating_drop_flag, rating_drop_mag = _delivery_rating_drop(popularity)
         hiring_post_freq = _hiring_post_freq(ops_health)
         rv_quality, rv_portion, rv_traffic, rv_compete, rv_revisit = _review_signals(

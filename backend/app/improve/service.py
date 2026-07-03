@@ -18,9 +18,10 @@ from app import config
 from app import miri_credit_bridge as mc
 from app.db.database import get_connection
 from app.improve.compare import compare_accumulation
-from app.improve.datasource import get_source
+from app.improve.datasource import FrameSource, get_source
 from app.improve.retrain import retrain
 from app.improve.schemas import (
+    GatedRetrainResult,
     HorizonMetric,
     ImproveStatus,
     ModelCard,
@@ -152,6 +153,47 @@ def run_retrain(
     logger.info("재학습 완료: run=%s · 12m AUC=%s · saved=%s",
                 result.runId, result.auc12m, result.savedTo)
     return result
+
+
+def run_gated_retrain(
+    *, n_folds: int | None = None, sample_n: int | None = None,
+    promote: bool = False, source_name: str | None = None,
+) -> GatedRetrainResult:
+    """검증 게이트 재학습(개선루프 1 ②): 홀드아웃 분리 → 재학습 → 4과목 판정 → 승격.
+
+    흐름(전부 이재용 모듈 wrap — 점수·게이트 로직 재구현 0):
+      1) seam에서 프레임 로드(real이면 label_store 성숙분 + 개입 마스킹이 이미 적용됨)
+      2) 홀드아웃(IMPROVE_GATE_EVAL_FRAC, seed 42) 분리 — 학습에 안 쓴 데이터로 판정
+      3) 나머지로 재학습 → 후보 아티팩트 저장(IMPROVE_GATE_CANDIDATE_OUT)
+      4) mc.model_gate.evaluate_gate(후보 vs 상주 model_latest) 4과목 판정
+      5) 통과 + promote=True 일 때만 mc.model_gate.promote(원자 교체 + *_prev 백업)
+    ⚠️ 승격 시 상주 ScoreService는 재기동/리로드 후 새 모델을 읽는다(메모리 상주 1회 로드 설계).
+    이력은 model_runs에 gate 판정 note와 함께 기록(감사 추적).
+    """
+    source = get_source(source_name)
+    with _span("miri.improve.gated_retrain", data_source=source.name, promote=promote):
+        frame = source.load_training_frame(sample_n=sample_n)
+        eval_df = frame.sample(frac=config.IMPROVE_GATE_EVAL_FRAC, random_state=42)
+        train_df = frame.drop(eval_df.index).reset_index(drop=True)
+        eval_df = eval_df.reset_index(drop=True)
+
+        result = retrain(
+            FrameSource(train_df, name=source.name),
+            n_folds=n_folds, save=True, out_dir=config.IMPROVE_GATE_CANDIDATE_OUT,
+        )
+        report = mc.model_gate.evaluate_gate(
+            config.IMPROVE_GATE_CANDIDATE_OUT, config.ARTIFACTS_DIR, eval_df,
+        )
+        promoted = False
+        if report.passed and promote:
+            mc.model_gate.promote(config.IMPROVE_GATE_CANDIDATE_OUT, config.ARTIFACTS_DIR)
+            promoted = True
+
+    note = f"gate={'pass' if report.passed else 'fail'}" + (" · promoted" if promoted else "")
+    _record_run(result, note=note)
+    logger.info("게이트 재학습: run=%s · 판정=%s · promoted=%s",
+                result.runId, report.passed, promoted)
+    return GatedRetrainResult(retrain=result, gate=report.model_dump(), promoted=promoted)
 
 
 def run_compare(*, n_folds: int = 3, sample_n: int | None = None,

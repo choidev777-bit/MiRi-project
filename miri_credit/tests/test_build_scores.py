@@ -84,10 +84,10 @@ class BuildScoresTest(unittest.TestCase):
         self.assertEqual(us[0]["v"], 1)            # keep first
         self.assertEqual(len(ush), 2)
 
-    # 6) 시계열 반영 — 박진철 12개월 score_12m이 상수가 아님(개입 곡선의 전제)
+    # 6) 시계열 반영 — 박진철 24개월 score_12m이 상수가 아님(개입 곡선의 전제)
     def test_hero_timeseries_varies(self):
         hero = [r for r in self.scores if r["borrower_id"] == "B-HERO-001"]
-        self.assertEqual(len(hero), 12)            # 12개월
+        self.assertEqual(len(hero), 24)            # 24개월(2026-07-01 밀집도 작업에서 12→24 확장)
         vals = {round(r["score_12m"], 3) for r in hero}
         self.assertGreater(len(vals), 1)           # 월별로 변함
 

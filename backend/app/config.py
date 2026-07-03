@@ -163,6 +163,17 @@ IMPROVE_RETRAIN_FOLDS = int(os.getenv("MIRI_IMPROVE_RETRAIN_FOLDS", "5"))
 IMPROVE_ARTIFACTS_OUT = Path(
     os.getenv("MIRI_IMPROVE_ARTIFACTS_OUT", str(MIRI_CREDIT_ROOT / "artifacts" / "model_retrain"))
 )
+#   본선 라벨 적재소(label_store) — 실데이터 커넥터(real seam)가 소비하는 스냅샷·이벤트 보관소.
+#   적재는 이재용 label_store.append_snapshots/ingest_outcomes, 소비는 datasource가 담당.
+LABEL_STORE_DIR = Path(
+    os.getenv("MIRI_LABEL_STORE_DIR", str(MIRI_CREDIT_ROOT / "data" / "label_store"))
+)
+#   검증 게이트(개선루프 1): 평가 홀드아웃 비율(학습에 안 쓴 데이터로 판정) · 후보 저장 경로.
+IMPROVE_GATE_EVAL_FRAC = float(os.getenv("MIRI_IMPROVE_GATE_EVAL_FRAC", "0.2"))
+IMPROVE_GATE_CANDIDATE_OUT = Path(
+    os.getenv("MIRI_IMPROVE_GATE_CANDIDATE_OUT",
+              str(MIRI_CREDIT_ROOT / "artifacts" / "model_candidate"))
+)
 
 # ── 리뷰 하이브리드 (STAGE 7 · 팀 재검토 안건) ─────────────────────────
 #   교수 2차 피드백. rv_* 5신호를 **모델 밖 별도 '비정형 신호 레이어'**로 노출(모델 동결 원칙).
