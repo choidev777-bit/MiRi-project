@@ -108,34 +108,43 @@ function EvGroup({ cat, rows, first = false }: { cat: string; rows: EvidenceRow[
 function ShapBars({ items }: { items: ShapFactor[] }) {
   const max = Math.max(...items.map((d) => d.impact), 1)
   return (
-    <div style={{ display: 'flex', flexDirection: 'column', gap: '10px' }}>
-      {items.map((d, i) => (
-        <div key={i} style={{ display: 'grid', gridTemplateColumns: '1fr 84px 42px', alignItems: 'center', gap: '11px' }}>
-          <span style={{ fontSize: '13px', color: 'var(--miri-ink)' }}>{d.name}</span>
-          <span style={{ height: '8px', borderRadius: '3px', background: 'var(--miri-surface-cool)', overflow: 'hidden' }}>
-            <span
-              style={{
-                display: 'block',
-                height: '100%',
-                borderRadius: '3px',
-                width: `${(d.impact / max) * 100}%`,
-                background: d.dir === 'down' ? 'var(--miri-safe)' : 'var(--miri-caution)',
-              }}
-            />
-          </span>
-          <span
-            style={{
-              fontSize: '12px',
-              fontWeight: 700,
-              textAlign: 'right',
-              fontVariantNumeric: 'tabular-nums',
-              color: d.dir === 'down' ? 'var(--miri-safe-text)' : 'var(--miri-caution-text)',
-            }}
-          >
-            {d.dir === 'down' ? '보호' : `+${d.impact}`}
-          </span>
-        </div>
-      ))}
+    <div style={{ display: 'flex', flexDirection: 'column', gap: '12px' }}>
+      {items.map((d, i) => {
+        const protect = d.dir === 'down'
+        return (
+          <div key={i} style={{ display: 'flex', flexDirection: 'column', gap: '5px' }}>
+            {/* 라벨 · 값 한 줄 — 라벨이 줄 전체 폭을 쓰므로 좁은 칸에서도 막대와 안 겹친다 */}
+            <div style={{ display: 'flex', alignItems: 'baseline', justifyContent: 'space-between', gap: '10px' }}>
+              <span style={{ fontSize: '13px', lineHeight: '17px', color: 'var(--miri-ink)', minWidth: 0, wordBreak: 'keep-all' }}>
+                {d.name}
+              </span>
+              <span
+                style={{
+                  fontSize: '12px',
+                  fontWeight: 700,
+                  flex: 'none',
+                  fontVariantNumeric: 'tabular-nums',
+                  color: protect ? 'var(--miri-safe-text)' : 'var(--miri-caution-text)',
+                }}
+              >
+                {protect ? '보호' : `+${d.impact}`}
+              </span>
+            </div>
+            {/* 막대 — 줄 전체 폭 */}
+            <span style={{ display: 'block', height: '8px', borderRadius: '3px', background: 'var(--miri-surface-cool)', overflow: 'hidden' }}>
+              <span
+                style={{
+                  display: 'block',
+                  height: '100%',
+                  borderRadius: '3px',
+                  width: `${(d.impact / max) * 100}%`,
+                  background: protect ? 'var(--miri-safe)' : 'var(--miri-caution)',
+                }}
+              />
+            </span>
+          </div>
+        )
+      })}
     </div>
   )
 }

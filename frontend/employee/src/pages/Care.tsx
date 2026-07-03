@@ -23,6 +23,9 @@ import BorrowerDetailModal from '@/components/BorrowerDetailModal'
 
 const GRADE_LIST: Grade[] = ['A', 'B', 'C', 'D']
 
+/** 고객앱 상담신청 자동 반영 — 케어 홈이 이 주기(ms)마다 조용히 재조회(수동 새로고침 불필요) */
+const REQ_POLL_MS = 10000
+
 /** '주목' 필터 — api/staff.ts attn 정의와 동일 (수치 일관성) */
 function isAttn(b: BorrowerSummary): boolean {
   return b.grade === 'C' || b.grade === 'D' || b.delta >= 6 || b.status === 'reopen'
@@ -115,7 +118,7 @@ export default function Care() {
   const toastTimer = useRef<ReturnType<typeof setTimeout> | null>(null)
 
   const borrowers = useAsync(() => getBorrowers(), [reload])
-  const requests = useAsync(() => getAppRequests(), [])
+  const requests = useAsync(() => getAppRequests(), [], REQ_POLL_MS)
 
   const items = useMemo(() => borrowers.data?.items ?? [], [borrowers.data])
 
