@@ -198,6 +198,11 @@ export function BorrowerDetailModal({ open, borrowerId, appRequest, onClose, onS
         new Set([...detail.evidence.sales, ...detail.evidence.market, ...detail.evidence.finance].map((r) => r[2])),
       )
     : []
+  // 출처가 길면 한 칩(nowrap)이 좌측 컬럼을 넘쳐 잘린다 → 최대 4개를 두 그룹으로 나눠 칩 2개로
+  // (첫 칩만 '출처' 라벨) 렌더 → flexWrap로 길면 자연히 두 줄로 흐른다.
+  const shownSources = sources.slice(0, 4)
+  const srcMid = Math.ceil(shownSources.length / 2)
+  const sourceGroups = [shownSources.slice(0, srcMid), shownSources.slice(srcMid)].filter((g) => g.length > 0)
 
   return (
     <Modal
@@ -397,7 +402,11 @@ export function BorrowerDetailModal({ open, borrowerId, appRequest, onClose, onS
                 <EvGroup cat="상권" rows={detail.evidence.market} />
                 <EvGroup cat="금융행태" rows={detail.evidence.finance} />
                 <div style={{ display: 'flex', flexWrap: 'wrap', gap: '6px', marginTop: '8px' }}>
-                  <EvidenceChip kind="source">{sources.slice(0, 4).join(' · ')}</EvidenceChip>
+                  {sourceGroups.map((g, i) => (
+                    <EvidenceChip key={i} kind="source" hideLabel={i > 0}>
+                      {g.join(' · ')}
+                    </EvidenceChip>
+                  ))}
                 </div>
               </div>
             </div>
