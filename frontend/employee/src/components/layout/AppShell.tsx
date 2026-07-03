@@ -1,4 +1,4 @@
-import { Suspense, useState } from 'react'
+import { Suspense, useEffect, useState } from 'react'
 import { Outlet, useLocation } from 'react-router-dom'
 import Sidebar from '@/components/layout/Sidebar'
 import { SIDEBAR_ITEMS } from '@/components/layout/sidebarItems'
@@ -35,6 +35,12 @@ export default function AppShell() {
     setRefreshing(true)
     window.setTimeout(() => setRefreshing(false), 700)
   }
+
+  // 시간 자동 최신화 — 수동 '업데이트' 없이 현재 시각을 주기적으로 반영(라이브 표시).
+  useEffect(() => {
+    const id = window.setInterval(() => setUpdatedAt(new Date()), 15000)
+    return () => window.clearInterval(id)
+  }, [])
 
   // 가이드 투어(둘러보기) — 상단바 버튼으로 시작.
   const [tourOpen, setTourOpen] = useState(false)

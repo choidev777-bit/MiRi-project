@@ -13,6 +13,9 @@ import type { ConnectionState, ConsultStatus } from '@/api/types'
  * ⑥ 변경 안내 캡션. 상태는 항상 점+라벨 — 색 단독 전달 금지.
  */
 
+/** 상담내역 자동 반영 — 직원이 '상담 완료' 처리하면 새로고침 없이 이 주기(ms)로 반영 */
+const CONSULT_POLL_MS = 10000
+
 /** 상담 상태 → 점+라벨 톤 (done=안정 초록, 진행중=차분한 은행 블루) */
 const CONSULT_TONE: Record<ConsultStatus, { dot: string; text: string }> = {
   received: { dot: 'var(--miri-consult)', text: 'var(--miri-consult-text)' },
@@ -48,7 +51,7 @@ function CheckIcon({ size = 9 }: { size?: number }) {
 export default function Info() {
   const navigate = useNavigate()
   const { data: me, loading } = useAsync(getMe)
-  const { data: consults } = useAsync(getConsultHistory)
+  const { data: consults } = useAsync(getConsultHistory, [], CONSULT_POLL_MS)
   const { data: consent } = useAsync(getConsent)
   const [shownConsults, setShownConsults] = useState(3)
 
