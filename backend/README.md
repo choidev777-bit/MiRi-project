@@ -4,9 +4,7 @@ JB금융그룹 Fin:AI Challenge 출품작 「미리」의 FastAPI 통합 허브 
 이재용 `miri_credit/`(판단·행동 결정엔진)을 **wrap**하고, 그 위에 오케스트레이터·RAG·
 거버넌스·검증/개선·스키마 어댑터를 얹는다. **점수 로직은 재구현하지 않는다.**
 
-> 설계 문서: [docs/시스템아키텍처](../docs/시스템아키텍처_최연준.md) ·
-> [docs/백엔드_작업로드맵](../docs/백엔드_작업로드맵_최연준.md) ·
-> [docs/RAG구현](../docs/RAG구현_아키텍처_최연준.md)
+> 구조 지도: [docs/ARCHITECTURE.md](../docs/ARCHITECTURE.md) (구 설계문서 3종은 2026-07-03 정리 — 이력은 git에 보존)
 
 ## STAGE 0 — 서버 틀
 
