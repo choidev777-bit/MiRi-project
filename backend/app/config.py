@@ -39,7 +39,7 @@ FEATURE_STORE_CSV = Path(
     )
 )
 # 데모 today = 2025-10 (B-HERO-001 위기피크 D 0.90 · 현금경색, 28피처 재고정). 이 월 이후 행을 잘라
-#   서빙이 앵커월을 '최신'으로 보게 함. (팀장 확정 2026-06-11: 로드맵 §8 SHAP top3
+#   서빙이 앵커월을 '최신'으로 보게 함. (팀장 확정 2026-06-11: docs/ARCHITECTURE.md SHAP top3
 #   '평잔 55만원·고정비 미납 4건'은 실제 2025-10 행을 묘사 → D 피크가 앵커. 2026-02는
 #   회복 구간 C라 '위기발견' 서사가 깨져 2025-10로 이동.)
 ANCHOR_MONTH = os.getenv("MIRI_ANCHOR_MONTH", "2025-10")
@@ -134,7 +134,7 @@ PRECOMPUTE_CONCURRENCY = int(os.getenv("MIRI_PRECOMPUTE_CONCURRENCY", "4"))
 DETAIL_LLM_DEADLINE = float(os.getenv("MIRI_DETAIL_DEADLINE", "1.0"))
 
 # ── RAG (STAGE 2 · 행동) ──────────────────────────────────────────────
-#   임베딩 백엔드(RAG구현 문서 §3 결정 = 로컬 bge-m3, 단 LLM_ENABLED와 같은 'degrade'
+#   임베딩 백엔드(docs/ARCHITECTURE.md 결정 = 로컬 bge-m3, 단 LLM_ENABLED와 같은 'degrade'
 #   철학을 임베딩에도 적용). 'auto'=sentence-transformers 설치돼 있으면 bge-m3, 아니면
 #   의존성 0 결정적 lexical 폴백(오프라인 데모 항상 동작). 'st'=강제 bge-m3, 'lexical'=강제 폴백.
 RAG_EMBEDDINGS = os.getenv("MIRI_RAG_EMBEDDINGS", "auto")     # auto | st | lexical

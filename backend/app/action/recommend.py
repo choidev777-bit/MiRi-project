@@ -1,6 +1,6 @@
 """recommend — 행동(Act) 오케스트레이션: 결정적 후보 → Top2~3 압축 → (LLM grounding) 사유.
 
-흐름(roadmap STAGE 2 · 시스템아키텍처 §6-3):
+흐름(STAGE 2 · docs/ARCHITECTURE.md):
   1) assess_borrower(결정적 판단) → 데이터 부족이면 안전 종료(available=False).
   2) funding_plan(위기유형) → 자금용도. matcher로 노출 후보(정렬)+차단 후보(직원 투명성).
   3) Top2~3 압축(결정적 상위 절단) → FinanceCard. 사유는 결정적 템플릿(항상) +
@@ -65,7 +65,7 @@ def prime_reco_cache(items: list[dict]) -> int:
             continue
     return n
 
-# ── 위기유형 → care 행동(관계·관리). 시스템아키텍처 careActions 대응. ──
+# ── 위기유형 → care 행동(관계·관리). docs/ARCHITECTURE.md careActions 대응. ──
 _CARE_BY_CRISIS: dict[str, tuple[str, str, str]] = {
     # crisis: (key, title, desc)
     "현금경색": ("cashflow", "현금흐름 점검", "주계좌 잔고·결제 집중 시점을 함께 정리해 부담을 분산합니다."),
@@ -150,7 +150,7 @@ def _care_actions(crisis: list[str]) -> list[CareAction]:
 
 
 def _follow_ups(candidates: list, crisis: list[str]) -> list[str]:
-    """후속 액션 분기(roadmap): 상담예약·서류안내·알림."""
+    """후속 액션 분기(docs/ARCHITECTURE.md): 상담예약·서류안내·알림."""
     ups = ["상담 일정 제안 및 담당 RM 연락"]
     docs: list[str] = []
     for p in candidates[:_TOP_N]:

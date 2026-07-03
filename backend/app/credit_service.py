@@ -64,7 +64,7 @@ def build_score_service() -> "mc.ScoreService":
     """아티팩트 로드 + (heroes 앵커월 + 포트폴리오 스냅샷) 피처스토어 결합한 ScoreService(상주).
 
     상세/추천 라이브 경로를 **전 차주(heroes 5 + 포트폴리오 90+)에서 동작**시키려고 둘을 합친다
-    (시스템아키텍처 §4: 목록=배치 서빙, 상세=실시간). heroes는 데모 서사상 앵커월(2025-10)에
+    (docs/ARCHITECTURE.md: 목록=배치 서빙, 상세=실시간). heroes는 데모 서사상 앵커월(2025-10)에
     고정, 포트폴리오는 각자의 단일 스냅샷(2026-06)에서 산출 — borrower_id로 분기되어 상호 무영향.
     """
     if not config.ARTIFACTS_DIR.exists():

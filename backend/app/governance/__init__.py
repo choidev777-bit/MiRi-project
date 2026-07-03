@@ -1,6 +1,6 @@
 """거버넌스 레이어 (STAGE 6) — 동의·감사·마스킹/정보차단벽의 가로축.
 
-시스템아키텍처 §7·로드맵 STAGE 6 정합:
+docs/ARCHITECTURE.md·STAGE 6 정합:
   · GovernanceService(service.py): 동의 체크 → 감사로그 → (마스킹) 단일 관문. app.state 상주 +
     MiriDeps 주입.
   · consent.py: consents 테이블 위 fail-closed 판정. **필수 동의 철회 → 서비스 중단**(service_stop),

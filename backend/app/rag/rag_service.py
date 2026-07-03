@@ -1,4 +1,4 @@
-"""rag_service — 에이전트가 보는 유일한 검색 면(RAG구현 §6·§7).
+"""rag_service — 에이전트가 보는 유일한 검색 면(docs/ARCHITECTURE.md).
 
 두 용도(§1)만 한다:
   - 용도 A(grounding): 룰 엔진이 고른 상품의 원문을 product_id로 **조회**(get_document).

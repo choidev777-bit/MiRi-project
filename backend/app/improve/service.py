@@ -1,6 +1,6 @@
 """개선 서비스 (STAGE 5) — 모델 카드·재학습·비교를 묶고 이력(model_runs)·관측(Logfire)에 연결.
 
-연결점(로드맵 STAGE 5):
+연결점(STAGE 5):
   · 모델 카드 = manifest.json(검증뷰 ⑦ kpi.auc와 **동일 원천**) → AUC 전후 비교의 기준선.
   · 재학습 1회 = model_runs 1행(배관의 '배관' 증거) + Logfire span(AUC 자동 계측).
   · 저장(save=True) 시 별도 디렉터리 → 검증뷰가 읽는 manifest를 깨지 않음(데모 안전).

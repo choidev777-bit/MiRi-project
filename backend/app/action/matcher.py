@@ -1,8 +1,8 @@
 """matcher — 이재용 결정적 매칭엔진 wrap + fail-closed 차단 surface.
 
-원칙(roadmap §0·시스템아키텍처 §8): 점수·자격·차단 결정을 **재구현하지 않는다**. matching.py의
+원칙(docs/ARCHITECTURE.md): 점수·자격·차단 결정을 **재구현하지 않는다**. matching.py의
 eligibility_filter / triage_gate / rank를 그대로 호출하고, 그 결과를 ①노출 후보 ②차단 후보로
-가른다. '차단됨'은 직원 화면 투명성(roadmap STAGE 2) — 차단 사유는 엔진의 룰을 그대로 설명할 뿐
+가른다. '차단됨'은 직원 화면 투명성(STAGE 2) — 차단 사유는 엔진의 룰을 그대로 설명할 뿐
 새로 판정하지 않는다.
 """
 from __future__ import annotations
@@ -37,7 +37,7 @@ def _block_reason(triage: str, p) -> str | None:
       1) D + new_debt           → D등급 신규대출 자동권유 차단(fail-closed, 안전규칙) ★헤드라인
       2) triage ∈ blocked_triage → 등급 비권유 정책
     순서 이유: 신규대출 차단은 설빈이 blocked_triage를 빠뜨려도 작동해야 하는 방어선이므로,
-    new_debt면 그 사유를 우선 노출해 '왜 막혔나'를 투명히 보인다(roadmap STAGE 2 데모 포인트).
+    new_debt면 그 사유를 우선 노출해 '왜 막혔나'를 투명히 보인다(STAGE 2 데모 포인트).
     (customer_visible 필터는 직원엔 미적용 — 직원은 차단분까지 투명하게 본다.)
     """
     t = str(triage).strip().upper()

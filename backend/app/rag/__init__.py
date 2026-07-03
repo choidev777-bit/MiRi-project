@@ -1,6 +1,6 @@
 """RAG 레이어 (STAGE 2 · 행동) — grounding·제도 Q&A 전용.
 
-RAG구현_아키텍처_최연준.md 정합:
+docs/ARCHITECTURE.md 정합:
 - 역할 경계(§0): RAG는 '매처'가 아니다. 무엇을 추천/차단할지는 **결정적 룰 엔진**(matching)이
   최종 결정한다. RAG는 ①룰이 고른 상품의 추천사유 grounding(용도 A) ②고객 자유질문 제도검색
   (용도 B)에만 쓴다. 자격·차단 판단을 RAG가 침범하지 않는다(fail-closed 보존).
