@@ -51,3 +51,9 @@ logfire*
 
 # Vite cache
 .vite/
+
+# Hephaestus ontology code map (generated, local-only)
+.agentlas/
+
+# graphify structural code map (generated, local)
+graphify-out/

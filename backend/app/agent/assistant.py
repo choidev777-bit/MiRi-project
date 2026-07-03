@@ -16,6 +16,7 @@ from pydantic_ai import Agent
 
 from app import config
 from app import miri_credit_bridge as mc
+from app.action.matcher import borrower_row
 from app.agent.feature_labels import feature_label
 from app.governance.masking import has_score_leak
 
@@ -36,6 +37,8 @@ _SYSTEM = (
     "2) 절대 금지: 점수(숫자)·등급(A/B/C/D·triage)·'부실/연체 확률' 노출. 어기면 반려된다.\n"
     "3) '위험'이 아니라 '미리 챙기면 좋은 점/지원이 필요한 신호'로 프레이밍한다.\n"
     "4) 겁주지 말고 '지금 점검하면 충분히 대비할 수 있다'는 안심 톤으로, 다음 행동을 안내한다.\n"
+    "5) 맥락의 '가게 데이터'에 실제 값(매출·고정비·평잔 등)이 있으면 그 값을 인용해 구체적으로 답한다. "
+    "값이 있는데도 '앱에서 확인해 보세요'로 미루지 마라 — 사장님 본인 데이터다.\n"
 )
 
 _assistant = Agent(
@@ -66,17 +69,49 @@ def derive_cta(context: str, question: str) -> dict:
     return {"go": go, "label": label}
 
 
-def _context_block(assessment) -> tuple[str, str]:
-    """차주 위기 맥락(고객 안전) → (프롬프트 맥락, 기본 evidence 라벨)."""
+# 고객이 자기 화면(진단·홈)에서 이미 보는 운영 지표 — 챗봇이 '실제 값'으로 답하도록 맥락에 싣는다.
+# 점수·등급·부실확률이 아니라 매출·고정비·평잔 등 사장님 본인 데이터라 정보차단벽 대상이 아니다.
+_CUSTOMER_SIGNAL_FEATURES = (
+    "monthly_sales_10k",         # 월매출
+    "sales_growth_yoy_pct",      # 전년比 매출
+    "sales_vs_area_pct",         # 동네평균 대비 매출
+    "fixed_cost_arrears_count",  # 고정비 미납
+    "avg_account_balance_10k",   # 주계좌 평잔(현금여력)
+)
+
+
+def _store_data_lines(feature_row) -> list[str]:
+    """차주 실제 피처값 → 값이 박힌 신호 문장. REASON_TEMPLATES(이재용 SSOT)를 재사용해
+    feature_label이 떼어낸 수치를 **유지**한다 — LLM이 구체 값으로 답하고 회피하지 않도록.
+    값 산출 실패·결측 피처는 생략한다(지어내지 않음)."""
+    lines: list[str] = []
+    for feat in _CUSTOMER_SIGNAL_FEATURES:
+        try:
+            val = float(feature_row[feat])
+        except (KeyError, TypeError, IndexError, ValueError):
+            continue
+        if val != val:                      # NaN(결측) 방어
+            continue
+        line = mc.model._format_reason(feat, val)
+        if line:
+            lines.append(line)
+    return lines
+
+
+def _context_block(assessment, feature_row) -> tuple[str, str]:
+    """차주 위기 맥락 + 실제 가게 데이터(값) → (프롬프트 맥락, 기본 evidence 라벨)."""
     if isinstance(assessment, mc.DataUnavailable) or assessment is None:
         return "가게 신호 맥락: 특이 신호 없음(일반 경영 점검).", "운영 점검"
     crisis = "·".join(assessment.crisis_type) if assessment.crisis_type else "특이 위기 없음"
     risks = [feature_label(it.feature) for it in assessment.shap_top_n if it.direction == "위험"][:3]
+    data_lines = _store_data_lines(feature_row)
+    data_block = "\n".join(f"  · {ln}" for ln in data_lines) or "  · (연결된 운영 데이터 없음)"
     block = (
         f"가게 신호 맥락(고객 안전 요약):\n"
         f"- 미리 챙기면 좋은 영역: {crisis}\n"
         f"- 관련 신호 라벨: {', '.join(risks) or '없음'}\n"
-        "(주의: 점수·등급은 맥락에 포함하지 않는다. 절대 답변에 쓰지 마라.)"
+        f"- 사장님 가게 데이터(실제 값 — 이 수치 안에서 구체적으로 답하라):\n{data_block}\n"
+        "(주의: 점수·등급·부실확률은 맥락에 없으니 답변에도 쓰지 마라. 위 가게 데이터 수치는 사장님 본인 것이라 사용해도 된다.)"
     )
     evidence = "·".join(risks[:2]) if risks else "운영·매출"
     return block, evidence
@@ -113,7 +148,8 @@ async def answer_question(score_service, borrower_id: str, context: str, questio
         answer, evidence = _fallback(assessment)
         return {"answer": answer, "evidence": evidence, "cta": cta}
 
-    block, default_ev = _context_block(assessment)
+    feature_row = borrower_row(score_service, borrower_id)
+    block, default_ev = _context_block(assessment, feature_row)
     prompt = f"{block}\n\n[현재 화면] {context}\n[사장님 질문] {question}\n\n맥락 안에서 안심 톤으로 답하라."
     try:
         result = await _assistant.run(prompt)
