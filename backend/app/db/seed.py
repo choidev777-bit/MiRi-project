@@ -166,10 +166,10 @@ def seed_demo_care(conn) -> int:
     kst = timezone(timedelta(hours=9))
     now = datetime.now(kst)
 
+    # 박진철(B-HERO-001) 본인 상담신청은 시드하지 않는다 — 고객 상담내역은 '완전 빈 상태'로
+    # 시작하고, 시연 중 고객이 직접 신청한 건부터 쌓이게 한다(양방향 루프 라이브 재현).
+    # 직원 큐가 비지 않도록 다른 차주(B-PORT-002/003) 신청분만 남긴다.
     app_reqs = [
-        ("REQ-DEMO-001", "B-HERO-001", "상환조정", "전화", "내일 오전",
-         "상환 일정 조정 문의", "이번 달 결제가 몰려서 상환 일정을 조정할 수 있을지 문의드립니다.",
-         (now - timedelta(minutes=29)).isoformat()),
         ("REQ-DEMO-002", "B-PORT-002", "정책자금", "비대면", "이번 주 중",
          "정책자금 가능성 문의", "업종·지역 기준으로 신청 가능한 정책자금이 있는지 알고 싶어요.",
          (now - timedelta(hours=1)).isoformat()),
