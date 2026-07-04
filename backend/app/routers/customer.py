@@ -267,7 +267,8 @@ async def post_assistant(body: AssistantRequest, request: Request):
           data_used="가게 신호 맥락")
     from app.agent.assistant import answer_question
 
-    result = await answer_question(svc, bid, body.context, body.question)
+    result = await answer_question(svc, bid, body.context, body.question,
+                                   rag=getattr(request.app.state, "rag", None))
     return AssistantResponse(**result)
 
 

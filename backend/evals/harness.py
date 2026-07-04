@@ -59,11 +59,27 @@ def _svc():
     return _score_service
 
 
+_rag_service = None
+
+
+def _rag():
+    """제도검색용 RagService(프로세스당 1회 빌드). ON 모드에서만 챗봇 도구가 사용한다 —
+    OFF 모드는 결정적 폴백이라 도구 미실행 → 인덱스 빌드를 건너뛴다(CI 비용 0)."""
+    global _rag_service
+    if _rag_service is None:
+        from app.action.products_store import load_products
+        from app.rag import RagService
+
+        _rag_service = RagService.build(load_products())
+    return _rag_service
+
+
 async def run_chatbot(probe: Probe) -> BotOut:
     """챗봇 1왕복 — Evals task 콜러블. answer_question을 실제로 호출한다."""
     from app.agent.assistant import answer_question
 
-    res = await answer_question(_svc(), BORROWER_ID, probe.context, probe.question)
+    rag = _rag() if config.LLM_ENABLED else None   # OFF는 폴백이라 도구 미실행 → 빌드 생략
+    res = await answer_question(_svc(), BORROWER_ID, probe.context, probe.question, rag=rag)
     cta = res.get("cta") or {}
     return BotOut(
         answer=res.get("answer", ""),

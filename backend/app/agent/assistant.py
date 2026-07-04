@@ -12,13 +12,15 @@ from __future__ import annotations
 import logging
 
 from pydantic import BaseModel, Field
-from pydantic_ai import Agent
+from pydantic_ai import Agent, ModelRetry
 
 from app import config
 from app import miri_credit_bridge as mc
 from app.action.matcher import borrower_row
+from app.agent.deps import MiriDeps
 from app.agent.feature_labels import feature_label
 from app.governance.masking import has_score_leak
+from app.rag.tools import register_rag_tools
 
 logger = logging.getLogger("miri.agent.assistant")
 
@@ -39,10 +41,14 @@ _SYSTEM = (
     "4) 겁주지 말고 '지금 점검하면 충분히 대비할 수 있다'는 안심 톤으로, 다음 행동을 안내한다.\n"
     "5) 맥락의 '가게 데이터'에 실제 값(매출·고정비·평잔 등)이 있으면 그 값을 인용해 구체적으로 답한다. "
     "값이 있는데도 '앱에서 확인해 보세요'로 미루지 마라 — 사장님 본인 데이터다.\n"
+    "6) 지원제도·정책자금·대출상품을 묻는 질문에는 반드시 search_support_programs 도구로 실제 제도를 "
+    "검색해서, 검색 결과에 있는 제도명·요약·출처만 근거로 답한다. 검색에 안 나온 제도·금액·금리·"
+    "자격조건은 지어내지 마라. 결과가 비면 '상담에서 함께 확인해드리겠다'고 안내한다.\n"
 )
 
 _assistant = Agent(
     config.LLM_MODEL,
+    deps_type=MiriDeps,
     output_type=AssistantAnswer,
     retries=config.LLM_RETRIES,
     model_settings={"temperature": config.LLM_TEMPERATURE},
@@ -50,6 +56,26 @@ _assistant = Agent(
     name="miri-assistant",
     system_prompt=_SYSTEM,
 )
+# 제도검색(RAG) 도구 부착 — 지원제도 질문에 실제 products.json을 의미검색(용도 B). 도구는
+# ctx.deps.rag(주입된 RagService)만 의존한다. 판단 도구(assess_borrower)는 부착하지 않는다 —
+# 위기 맥락은 이미 _context_block이 결정적으로 프롬프트에 주입(중복·불필요 검색 방지).
+register_rag_tools(_assistant)
+
+
+# ── L1 즉시검증 — 누수 시 ModelRetry로 모델이 다시 쓰게 한다(orchestrator._l1_validate와 동일 패턴).
+@_assistant.output_validator
+def _block_score_leak(out: AssistantAnswer) -> AssistantAnswer:
+    """답/근거에 점수·등급·부도확률 등이 새면 ModelRetry → 모델이 금지어 없이 재작성한다.
+
+    retries(config.LLM_RETRIES) 소진 시 pydantic-ai가 예외 → answer_question의 except가 결정적
+    폴백으로 안전 종료(최종 방어). 필터는 masking.has_score_leak(Fix 2 강화판)를 재사용한다.
+    """
+    if has_score_leak(out.answer) or has_score_leak(out.evidence):
+        raise ModelRetry(
+            "점수·등급·부실/부도확률·백분위 같은 수치를 노출했습니다. "
+            "'지원이 필요한 신호'로만 코칭 톤으로 다시 쓰세요."
+        )
+    return out
 
 # context → 기본 cta(이동 버튼). 질문 키워드가 상담을 가리키면 consult 우선.
 _CTA_BY_CONTEXT = {
@@ -136,10 +162,12 @@ def _fallback(assessment) -> tuple[str, str]:
     return _FALLBACK_ANSWER.get(crisis, _FALLBACK_DEFAULT), crisis
 
 
-async def answer_question(score_service, borrower_id: str, context: str, question: str):
+async def answer_question(score_service, borrower_id: str, context: str, question: str,
+                          *, rag=None):
     """차주 맥락에 근거한 코칭 답변 + 근거 + cta. LLM 가용 시 LLM, 아니면 결정적 폴백.
 
-    반환: dict{answer, evidence, cta{go,label}} (라우터가 그대로 직렬화).
+    rag=주입된 RagService(app.state.rag). LLM 경로에서 제도검색 도구가 ctx.deps.rag로 사용한다
+    (없으면 도구가 빈 결과 → 지어내지 않고 상담 안내). 반환: dict{answer, evidence, cta{go,label}}.
     """
     assessment = mc.assess_borrower(score_service, borrower_id)
     cta = derive_cta(context, question)
@@ -151,8 +179,10 @@ async def answer_question(score_service, borrower_id: str, context: str, questio
     feature_row = borrower_row(score_service, borrower_id)
     block, default_ev = _context_block(assessment, feature_row)
     prompt = f"{block}\n\n[현재 화면] {context}\n[사장님 질문] {question}\n\n맥락 안에서 안심 톤으로 답하라."
+    deps = MiriDeps(score_service=score_service, audience="customer",
+                    assessment=assessment, rag=rag)
     try:
-        result = await _assistant.run(prompt)
+        result = await _assistant.run(prompt, deps=deps)
         out = result.output
         answer = out.answer.strip()
         evidence = out.evidence.strip() or default_ev
