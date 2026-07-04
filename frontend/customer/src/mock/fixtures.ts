@@ -212,22 +212,24 @@ export interface HomeSummary {
 
 export const HOME_SUMMARY: HomeSummary = {
   todaySales: {
-    amount: 874000,
-    vsYesterdayPct: 12,
-    count: 23,
-    avgTicket: 38000,
-    spark: [42, 55, 48, 61, 52, 67, 71],
+    // 박진철 규모(진단 최근 월매출 ≈1,150만원 ÷ 30 ≈ 38만원). Home이 백엔드 연결 시 실데이터로 덮어씀.
+    amount: 383000,
+    vsYesterdayPct: 0, // 미사용(체크포인트 톤 — 어제와 비슷 표기)
+    count: 21,
+    avgTicket: 18000, // 한식 객단가 ≈1.8만원
+    spark: [40, 37, 41, 36, 39, 35, 38], // 최근 7일(상대) — 완만
   },
   payFeed: [
-    { time: '오후 8:42', rel: '방금 전', brandShort: 'JB', card: '전북은행 체크', brandColor: 'var(--miri-primary-bank)', amount: 23000, fresh: true },
-    { time: '오후 8:30', rel: '12분 전', brandShort: '신한', card: '신한카드', brandColor: '#1B4D9B', amount: 41500, fresh: false },
-    { time: '오후 8:04', rel: '38분 전', brandShort: 'JB', card: '전북은행 BC카드', brandColor: 'var(--miri-primary-bank)', amount: 11000, fresh: false },
-    { time: '오후 7:42', rel: '1시간 전', brandShort: '삼성', card: '삼성카드', brandColor: '#1428A0', amount: 9000, fresh: false },
+    // 오후 7~8시 결제 3건, 상대시각 미표기(rel=''), 한식 객단가 기반
+    { time: '오후 7:52', rel: '', brandShort: 'JB', card: '전북은행 체크', brandColor: 'var(--miri-primary-bank)', amount: 21000, fresh: true },
+    { time: '오후 7:36', rel: '', brandShort: '삼성', card: '삼성카드', brandColor: '#1428A0', amount: 16000, fresh: false },
+    { time: '오후 7:11', rel: '', brandShort: 'BC', card: '전북은행 BC카드', brandColor: 'var(--miri-primary-bank)', amount: 24000, fresh: false },
   ],
   goodNews: [
-    { k: '주변과 비교', v: '64%', desc: '동네 한식당 평균(52%)보다 높아요' },
-    { k: '이번 주 결제 건수', v: '312건', desc: '지난주보다 18건 늘었어요' },
-    { k: '점심 매출', v: '꾸준', desc: '최근 2주 안정적으로 유지돼요' },
+    // "이번 주 체크포인트" — 박진철(집중지원)은 빛난 점보다 함께 살펴볼 점. 코칭 톤(SYS-03).
+    { k: '매출 흐름', v: '관찰', desc: '최근 몇 달 완만히 줄고 있어요' },
+    { k: '주변 상권', v: '둔화', desc: '인근 한식 상권도 함께 느려졌어요' },
+    { k: '거래 신뢰', v: '5년', desc: '상환을 한 번도 늦춘 적 없어요' },
   ],
 }
 

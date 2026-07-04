@@ -1,6 +1,6 @@
 import { useNavigate } from 'react-router-dom'
 import { useAsync } from '@/hooks/useAsync'
-import { getMe, getHomeSignal } from '@/api/customer'
+import { getMe, getHomeSignal, getDiagnosis } from '@/api/customer'
 import { HOME_SUMMARY } from '@/mock/fixtures'
 import { EvidenceChip } from '@/components/miri/EvidenceChip'
 import { Button } from '@/components/ui/button'
@@ -28,7 +28,18 @@ export default function Home() {
   const navigate = useNavigate()
   const { data: me } = useAsync(getMe)
   const { data: signal } = useAsync(getHomeSignal)
-  const { todaySales, payFeed, goodNews } = HOME_SUMMARY
+  const { data: diag } = useAsync(getDiagnosis)
+  const { payFeed, goodNews } = HOME_SUMMARY
+
+  // 오늘 매출 = 진단의 최근 월매출 ÷ 30 (백엔드 연결 시 실데이터, 아니면 fixture 규모).
+  const amount = diag?.sales6?.length
+    ? Math.round((diag.sales6[diag.sales6.length - 1].v * 10000) / 30 / 1000) * 1000
+    : HOME_SUMMARY.todaySales.amount
+  const todaySales = {
+    ...HOME_SUMMARY.todaySales,
+    amount,
+    count: Math.max(1, Math.round(amount / HOME_SUMMARY.todaySales.avgTicket)),
+  }
 
   const sparkMax = Math.max(...todaySales.spark, 1)
   const avgTicketMan = (todaySales.avgTicket / 10000).toLocaleString('ko-KR', { maximumFractionDigits: 1 })
@@ -73,12 +84,7 @@ export default function Home() {
           <span className="ml-px text-[18px] font-bold">원</span>
         </div>
         <div className="mt-3 flex flex-wrap items-center gap-[9px]">
-          <span className="inline-flex items-center gap-1 text-[14px] font-extrabold tracking-[-0.01em] text-miri-safe-text">
-            <svg viewBox="0 0 24 24" width="14" height="14" fill="none" stroke="currentColor" strokeWidth="2.8" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true">
-              <path d="M6 14l6-6 6 6" />
-            </svg>
-            어제 이맘때보다 {todaySales.vsYesterdayPct}%
-          </span>
+          <span className="text-[13px] font-semibold text-miri-ink-soft">어제 이맘때와 비슷해요</span>
           <span className="text-[12.5px] text-miri-muted">
             결제 {todaySales.count}건 · 객단가 {avgTicketMan}만원
           </span>
@@ -122,7 +128,7 @@ export default function Home() {
             <span className="flex min-w-0 flex-1 flex-col gap-[2px]">
               <span className="text-[15px] font-bold tracking-[-0.01em] text-miri-ink">{p.card}</span>
               <span className={cn('text-xs tabular-nums', p.fresh ? 'font-semibold text-miri-primary' : 'text-miri-muted')}>
-                {p.time} · {p.rel}
+                {p.time}{p.rel ? ` · ${p.rel}` : ''}
               </span>
             </span>
             <span className="whitespace-nowrap text-base font-extrabold tabular-nums tracking-[-0.02em] text-miri-ink">
@@ -133,29 +139,28 @@ export default function Home() {
         ))}
       </section>
 
-      {/* 3) 이번 주 이런 점이 빛났어요 — 강점 3행 (데모 .goodnews) */}
+      {/* 3) 이번 주 체크포인트 — 함께 살펴볼 점 3행 (데모 .goodnews 재활용, 코칭 톤) */}
       <section className="rounded-xl border border-miri-hairline bg-miri-surface px-4 pb-2 pt-[15px]">
         <div className="mb-[6px] flex items-center gap-[9px]">
-          <span className="flex flex-none items-center text-miri-safe-text" aria-hidden="true">
-            <svg viewBox="0 0 24 24" width="15" height="15" fill="none" stroke="currentColor" strokeWidth="2.2" strokeLinecap="round" strokeLinejoin="round">
-              <path d="M3 17l6-6 4 4 8-8" />
-              <path d="M21 7v5M21 7h-5" />
+          <span className="flex flex-none items-center text-miri-primary-bank" aria-hidden="true">
+            <svg viewBox="0 0 24 24" width="15" height="15" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round">
+              <rect x="5" y="5" width="14" height="16" rx="2" />
+              <path d="M9 5V4a1 1 0 0 1 1-1h4a1 1 0 0 1 1 1v1" />
+              <path d="M9 13l2 2 4-4" />
             </svg>
           </span>
-          <span className="text-[14.5px] font-bold text-miri-ink">사장님, 이번 주 이런 점이 빛났어요</span>
+          <span className="text-[14.5px] font-bold text-miri-ink">사장님, 이번 주 체크포인트</span>
         </div>
         {goodNews.map((g) => (
           <div key={g.k} className="flex items-center gap-[11px] border-b border-miri-hairline py-[11px] last:border-b-0">
-            <span className="flex flex-none items-center justify-center text-miri-safe-text" aria-hidden="true">
-              <svg viewBox="0 0 24 24" width="13" height="13" fill="none" stroke="currentColor" strokeWidth="2.6" strokeLinecap="round" strokeLinejoin="round">
-                <path d="M5 12.5l4.4 4.4L19 7" />
-              </svg>
+            <span aria-hidden="true" className="flex h-[13px] w-[13px] flex-none items-center justify-center">
+              <span className="h-[6px] w-[6px] rounded-full bg-miri-primary-bank" />
             </span>
             <span className="flex min-w-0 flex-1 flex-col gap-px">
               <span className="text-sm font-semibold text-miri-ink">{g.k}</span>
               <span className="text-xs text-miri-muted">{g.desc}</span>
             </span>
-            <span className="text-[15px] font-extrabold tracking-[-0.01em] text-miri-safe-text">{g.v}</span>
+            <span className="text-[14px] font-bold tracking-[-0.01em] text-miri-ink-soft">{g.v}</span>
           </div>
         ))}
       </section>
