@@ -37,6 +37,19 @@ def _llm_off(monkeypatch):
     monkeypatch.setattr(config, "LLM_ENABLED", False)
 
 
+@pytest.fixture(scope="session", autouse=True)
+def _lexical_rag():
+    """RAG 임베딩을 lexical로 강제(세션 1회) — 헤르메틱·결정적.
+
+    auto 모드는 bge-m3가 로컬에 다운로드된 머신에서만 ST 백엔드를 골라 테스트 소요·결과가
+    머신마다 달라진다(같은 스위트가 어디서나 같게 돌아야 한다는 conftest 철학 위반).
+    """
+    mp = pytest.MonkeyPatch()
+    mp.setattr(config, "RAG_EMBEDDINGS", "lexical")
+    yield
+    mp.undo()
+
+
 @pytest.fixture(scope="session")
 def products():
     from app.action.products_store import load_products

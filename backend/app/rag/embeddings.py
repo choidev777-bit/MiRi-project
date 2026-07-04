@@ -95,11 +95,29 @@ class _SentenceTransformerBackend:
     def embed(self, texts: list[str]) -> np.ndarray:
         if not texts:
             return np.zeros((0, self.dim or 1), dtype=np.float32)
-        result = self._embedder.embed_documents_sync(list(texts))
+        result = self._embed_documents_sync_safe(list(texts))
         mat = np.asarray(list(result.embeddings), dtype=np.float32)
         if self.dim == 0:
             self.dim = int(mat.shape[1])
         return _l2_normalize(mat)
+
+    def _embed_documents_sync_safe(self, texts: list[str]):
+        """pydantic_ai 동기 API를 실행 중 이벤트루프 안에서도 안전하게 호출.
+
+        RagService.build는 lifespan(async) 안에서 불린다 — embed_documents_sync가 내부에서
+        이벤트루프를 돌리므로 러닝 루프 위에서 직접 부르면 'event loop is already running'으로
+        기동이 죽는다(bge-m3 설치 환경에서만 발현하는 잠복 버그). 러닝 루프가 감지되면
+        전용 스레드(루프 없음)에서 실행한다.
+        """
+        import asyncio
+        import concurrent.futures
+
+        try:
+            asyncio.get_running_loop()
+        except RuntimeError:                      # 루프 없음 — 그대로 동기 호출
+            return self._embedder.embed_documents_sync(texts)
+        with concurrent.futures.ThreadPoolExecutor(max_workers=1) as ex:
+            return ex.submit(self._embedder.embed_documents_sync, texts).result()
 
 
 def _make_backend():
