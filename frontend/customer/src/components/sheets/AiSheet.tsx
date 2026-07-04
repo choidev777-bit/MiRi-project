@@ -9,15 +9,14 @@ import type { AssistantContext, AssistantCta } from '@/api/types'
 /**
  * 미리 도우미 시트 — FAB(✦)에서 열리는 BottomSheet 기반 대화 표면.
  * 데모 HTML openAI()/aiAsk() 재현: 컨텍스트별 추천 질문(qbtn) → 답변 카드(.ans)
- * + 확인한 근거(EvidenceChip) + 딥링크 CTA. 자유 질문 입력은 footer에 고정.
- * 대화는 세션 내 누적(컴포넌트는 레이아웃에 상주 — 닫아도 유지), AI 답변에는 항상 근거 동반.
+ * + 딥링크 CTA. 자유 질문 입력은 footer에 고정.
+ * 대화는 세션 내 누적(컴포넌트는 레이아웃에 상주 — 닫아도 유지).
  */
 
 interface ChatItem {
   id: number
   q: string
   answer?: string
-  evidence?: string
   cta?: AssistantCta
   /** 답변 대기 중 (.miri-spin) */
   pending: boolean
@@ -30,12 +29,6 @@ export interface AiSheetProps {
   onClose: () => void
   /** 현재 라우트에서 파생된 도우미 컨텍스트 */
   context: AssistantContext
-}
-
-/** 근거 라벨 정리 — LLM이 장황하게 줄 때 대비: 부연설명(' — …') 제거 + 최대 2개 근거만 */
-function shortEvidence(ev: string): string {
-  const head = ev.split(' — ')[0].trim()
-  return head.split(' · ').slice(0, 2).join(' · ')
 }
 
 export default function AiSheet({ open, onClose, context }: AiSheetProps) {
@@ -67,7 +60,7 @@ export default function AiSheet({ open, onClose, context }: AiSheetProps) {
         setChat((prev) =>
           prev.map((c) =>
             c.id === id
-              ? { ...c, pending: false, answer: res.answer, evidence: res.evidence, cta: res.cta }
+              ? { ...c, pending: false, answer: res.answer, cta: res.cta }
               : c,
           ),
         ),
@@ -220,12 +213,6 @@ export default function AiSheet({ open, onClose, context }: AiSheetProps) {
                   >
                     {c.answer}
                   </div>
-                  {!c.failed && c.evidence && (
-                    <div className="flex items-start gap-1.5 px-1 text-[11.5px] leading-[16px] text-miri-muted">
-                      <span className="mt-px flex-none font-semibold text-miri-ink-soft">근거</span>
-                      <span className="min-w-0 break-words">{shortEvidence(c.evidence)}</span>
-                    </div>
-                  )}
                   {!c.failed && c.cta && (
                     <Button size="sm" className="self-start" onClick={() => goCta(c.cta!)}>
                       {c.cta.label}
