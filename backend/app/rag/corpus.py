@@ -50,6 +50,7 @@ def _metadata(p) -> dict[str, Any]:
     return {
         "product_id": p.product_id,
         "name": p.name,
+        "keywords": list(p.keywords),   # 이름 정확일치 pre-pass 재료(rag_service)
         "product_type": p.product_type,
         "debt_category": p.debt_category,
         "fund_purpose": list(p.fund_purpose),
