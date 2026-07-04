@@ -1,6 +1,6 @@
 """corpus — 정규화된 상품(canonical Product) → RagDocument[].
 
-RAG구현 §2-1 코퍼스 설계:
+docs/ARCHITECTURE.md 코퍼스 설계:
 - 상품 1건 = 문서(chunk) 1개. **검색 본문**(임베딩 대상)과 **메타데이터**(필터·grounding)를 분리.
 - 임베딩 본문 = name + support_type_label + customer_summary + eligibility_text_raw + keywords.
   → `eligibility_text_raw`는 products.py:9 주석이 명시한 RAG 임베딩 대상 원문.

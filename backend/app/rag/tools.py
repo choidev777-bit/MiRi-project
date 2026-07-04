@@ -1,4 +1,4 @@
-"""tools — RAG를 @agent.tool로 오케스트레이터에 연결하는 등록부(RAG구현 §6·§7).
+"""tools — RAG를 @agent.tool로 오케스트레이터에 연결하는 등록부(docs/ARCHITECTURE.md).
 
 용도 B(제도 Q&A): 고객 자유질문 → 의미검색. 오케스트레이터는 RagService가 무엇인지 모르고
 ctx.deps.rag.retrieve만 호출한다(§4 추상화). 반환 전 거버넌스/표시정책은 호출부·미들웨어가

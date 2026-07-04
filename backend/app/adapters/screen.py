@@ -1,7 +1,7 @@
 """직원 화면 어댑터 — RiskAssessment(+Recommendation+narration) → BorrowerSummary/Detail.
 
 judge(판단)와 recommendation(행동)을 **하나로 합쳐** 프론트 `BorrowerDetail` 계약을 만든다
-(API정합표 §3 ★최대 작업). 점수·차단은 이재용 결정엔진이 산출한 값을 옮길 뿐 재판정하지 않는다.
+(docs/ARCHITECTURE.md ★최대 작업). 점수·차단은 이재용 결정엔진이 산출한 값을 옮길 뿐 재판정하지 않는다.
 """
 from __future__ import annotations
 

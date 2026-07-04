@@ -1,4 +1,4 @@
-"""위기유형 6종 → arche 8종 매핑 (API정합표 §6 SSOT).
+"""위기유형 6종 → arche 8종 매핑 (docs/ARCHITECTURE.md SSOT).
 
 방향: 모델 crisis_type을 SSOT로, 화면 arche(types.ts union 고정)로 단방향 흡수.
 화면에 신규 arche 추가 ❌ — 어댑터가 매핑만 부담(라벨 텍스트는 김민기 협의 여지).

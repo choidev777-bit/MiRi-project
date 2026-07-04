@@ -1,6 +1,6 @@
 """판단 오케스트레이터 에이전트 (STAGE 1).
 
-설계(시스템아키텍처 §3·§5 정합):
+설계(docs/ARCHITECTURE.md 정합):
 - '결정적 코어 + LLM 가장자리'. 점수·triage·위기유형·SHAP는 이재용 결정엔진이 산출하고
   (assess_borrower 도구), LLM은 그 결과를 케어 톤으로 **설명만** 한다(결정 금지·환각 금지).
 - L1 즉시검증(output_validator): 고객 트랙 점수/등급 노출 차단·폴백 일관성 → 위반 시 ModelRetry.

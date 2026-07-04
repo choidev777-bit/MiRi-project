@@ -1,6 +1,6 @@
 """동의 체크 로직 (STAGE 6) — consents 테이블 위의 결정적 판정.
 
-fail-closed 핵심(시스템아키텍처 §7·49):
+fail-closed 핵심(docs/ARCHITECTURE.md):
   · **필수 동의가 명시적으로 철회(granted=0)되면 서비스 중단**(service_stop).
   · ⚠️ '동의 기록 부재(미온보딩)'는 철회와 **구분**한다 — 부재는 차단하지 않고 unverified로
     통과시키되 감사로그에 남긴다(데모 관용 · 실제 철회만 hard-stop). config.GOVERNANCE_ENFORCE로

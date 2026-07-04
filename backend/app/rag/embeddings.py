@@ -1,6 +1,6 @@
 """embeddings — 임베딩 모델 1회 상주 + degrade 폴백.
 
-RAG구현 §3 결정 = 로컬 `BAAI/bge-m3`(정보차단벽: 차주·상품 텍스트가 외부로 안 나감).
+docs/ARCHITECTURE.md 결정 = 로컬 `BAAI/bge-m3`(정보차단벽: 차주·상품 텍스트가 외부로 안 나감).
 단 백엔드 전체 철학(LLM_ENABLED·Logfire if-token-present)과 동일하게 **의존성/모델이 없어도
 데모는 굴러간다**:
 

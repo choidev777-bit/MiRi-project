@@ -19,10 +19,13 @@ CUSTOMER_BLOCKED_KEYS = frozenset({
     "expected_default_time", "horizon", "shap", "shap_top_n", "delta",
     "before", "after", "auc",
 })
-# 자연어에 섞여 나오면 안 되는 금지 토큰(누수 검증용 — orchestrator와 동일 철학).
-_CUSTOMER_BANNED_TOKENS = ("triage", "부실확률", "연체확률", "등급")
-_SCORE_PAT = re.compile(r"\d{1,3}\s*점")
-_PROB_PAT = re.compile(r"\d{1,3}\s*%\s*(?:부실|연체|위험)")
+# 자연어에 섞여 나오면 안 되는 금지 어휘(고객이 봐선 안 될 모델 내부 표현 — 숫자 없이도 누수).
+#   substring 판정 유지: 고객 트랙엔 '부실확률' 같은 단어 자체가 나와선 안 됨(test_stage6 고정).
+_CUSTOMER_BANNED_TOKENS = ("triage", "부실확률", "연체확률", "부도확률", "신용점수", "등급")
+_SCORE_PAT = re.compile(r"\d{1,3}\s*점")                        # 점수값(예: 83점)
+_PROB_PAT = re.compile(r"\d{1,3}\s*%\s*(?:부실|연체|위험|부도)")  # % 뒤 위험개념(부도 추가)
+_PCTL_PAT = re.compile(r"상위\s*\d{1,3}\s*%")                   # 백분위(등급 대체표현: 상위 15%)
+_PD_PAT = re.compile(r"\bPD\b", re.IGNORECASE)                 # probability of default 약어
 
 
 def mask_business_no(value: str | None) -> str | None:
@@ -79,10 +82,18 @@ def strip_internal_fields(payload: dict) -> dict:
 
 
 def has_score_leak(text: str) -> bool:
-    """자연어에 점수·등급·부실확률이 새는지 검사(True=누수). 고객 응답 후검증용."""
+    """자연어에 점수·등급·부실/부도확률·백분위가 새는지 검사(True=누수). 고객 응답 후검증용.
+
+    두 층: (1) 금지 어휘 substring — 숫자 없이도 누수(고객이 봐선 안 될 모델 내부 표현),
+    (2) 값 패턴 — 점수(83점)·'% 위험개념'·상위 백분위(상위 15%)·PD 약어.
+    orchestrator L1과 동일 철학의 강화판(부도확률·신용점수·상위%·PD를 추가로 잡는다).
+    """
     if not text:
         return False
     low = text.lower()
     if any(tok.lower() in low for tok in _CUSTOMER_BANNED_TOKENS):
         return True
-    return bool(_SCORE_PAT.search(text) or _PROB_PAT.search(text))
+    return bool(
+        _SCORE_PAT.search(text) or _PROB_PAT.search(text)
+        or _PCTL_PAT.search(text) or _PD_PAT.search(text)
+    )

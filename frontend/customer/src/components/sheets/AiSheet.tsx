@@ -20,7 +20,7 @@ interface ChatItem {
   cta?: AssistantCta
   /** 답변 대기 중 (.miri-spin) */
   pending: boolean
-  /** 응답 실패 — 코칭 톤 안내만 표시(근거·CTA 없음) */
+  /** 응답 실패 — 코칭 톤 안내만 표시(CTA 없음) */
   failed?: boolean
 }
 
@@ -31,6 +31,24 @@ export interface AiSheetProps {
   context: AssistantContext
 }
 
+/**
+ * 답변 마크다운 기호 정리 — 이 앱엔 마크다운 렌더러가 없어 **·#·`·목록 기호가 화면에 그대로 노출된다.
+ * 볼드/코드/헤딩/불릿 기호만 벗기고 글자와 줄바꿈(\n)은 보존한다(정보차단벽·코칭 톤 불변).
+ * 음수(-30%)는 하이픈+공백이 아니라 불릿으로 오인하지 않는다(^\s*[-•]\s+ 만 매칭).
+ */
+function cleanAnswer(text: string): string {
+  return text
+    .replace(/\*\*(.+?)\*\*/g, '$1') // **강조** → 강조
+    .replace(/\*\*/g, '') // 짝 안 맞는 ** 잔여 제거
+    .replace(/`([^`]+)`/g, '$1') // `코드` → 코드
+    .replace(/^#{1,6}\s+/gm, '') // ## 헤딩 → 헤딩
+    .replace(/^\s*[-•]\s+/gm, '') // - 불릿 → 제거
+    .trim()
+}
+
+/** 세션 첫 응답에만 앞에 붙이는 MiRi 인사말 — 한 대화에서 처음 답할 때 딱 한 번. */
+const MIRI_GREETING = '안녕하세요! 전북은행 MiRi입니다.😊'
+
 export default function AiSheet({ open, onClose, context }: AiSheetProps) {
   const navigate = useNavigate()
   const inputId = React.useId()
@@ -38,6 +56,9 @@ export default function AiSheet({ open, onClose, context }: AiSheetProps) {
   const endRef = React.useRef<HTMLDivElement>(null)
   const [chat, setChat] = React.useState<ChatItem[]>([])
   const [input, setInput] = React.useState('')
+  // 멀티턴 세션 id — 이 대화 동안 유지(닫아도 chat처럼 유지), '대화 지우기'로 새 대화 시작 시 재발급.
+  // useState 지연초기화 → 마운트당 1회만 생성(렌더 중 ref 접근 회피, react-hooks/refs 정합).
+  const [sessionId, setSessionId] = React.useState(() => crypto.randomUUID())
 
   const busy = chat.some((c) => c.pending)
   const faq = ASSISTANT_FAQ[context] ?? ASSISTANT_FAQ.home
@@ -55,15 +76,19 @@ export default function AiSheet({ open, onClose, context }: AiSheetProps) {
     const id = ++idRef.current
     setChat((prev) => [...prev, { id, q, pending: true }])
     setInput('')
-    postAssistant({ context, question: q })
+    postAssistant({ context, question: q, sessionId })
       .then((res) =>
-        setChat((prev) =>
-          prev.map((c) =>
+        setChat((prev) => {
+          // 세션 첫 응답에만 인사말을 앞에 붙인다 — chat은 새 세션('대화 지우기'·새로고침)마다
+          // 비므로, 이전 성공 답변이 없으면(=이 대화의 첫 답) 인사로 시작한다. 실패(.catch)는 미포함.
+          const isFirstReply = !prev.some((c) => c.answer && !c.failed)
+          const answer = isFirstReply ? `${MIRI_GREETING}\n\n${res.answer}` : res.answer
+          return prev.map((c) =>
             c.id === id
-              ? { ...c, pending: false, answer: res.answer, cta: res.cta }
+              ? { ...c, pending: false, answer, cta: res.cta }
               : c,
-          ),
-        ),
+          )
+        }),
       )
       .catch(() =>
         setChat((prev) =>
@@ -114,6 +139,7 @@ export default function AiSheet({ open, onClose, context }: AiSheetProps) {
               onClick={() => {
                 setChat([])
                 setInput('')
+                setSessionId(crypto.randomUUID()) // 새 대화 = 새 세션
               }}
               className="miri-focusable flex-none whitespace-nowrap rounded-md px-2 py-1 text-xs font-semibold text-miri-primary disabled:opacity-50"
             >
@@ -208,10 +234,10 @@ export default function AiSheet({ open, onClose, context }: AiSheetProps) {
               ) : (
                 <>
                   <div
-                    className="max-w-[90%] break-words rounded-2xl rounded-bl-md border border-miri-hairline bg-miri-surface-cool px-3.5 py-2.5 text-sm leading-[21px] text-miri-ink"
+                    className="max-w-[90%] whitespace-pre-line break-words rounded-2xl rounded-bl-md border border-miri-hairline bg-miri-surface-cool px-3.5 py-2.5 text-sm leading-[21px] text-miri-ink"
                     style={{ textWrap: 'pretty' }}
                   >
-                    {c.answer}
+                    {cleanAnswer(c.answer ?? '')}
                   </div>
                   {!c.failed && c.cta && (
                     <Button size="sm" className="self-start" onClick={() => goCta(c.cta!)}>
