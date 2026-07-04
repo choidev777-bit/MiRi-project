@@ -1,4 +1,6 @@
 /* 미리(Miri) 고객 앱 mock 픽스처 — 박진철(정읍 한식당) 히어로 기준.
+   백엔드 앵커월(2025-10, 위기 피크 D→고객표현 '집중지원') 실서빙 값과 정밀 정합 — 2021-04 개업,
+   현금경색(평잔·고정비 미납), 매출 5~10월 1580→920. 수치 변경 시 backend adapters/customer_screen.py와 동시 협의.
    §2 예시 응답은 "API명세_고객화면_v1.md" 그대로,
    홈 전용 데이터(HOME_SUMMARY)·AI 추천 질문(ASSISTANT_FAQ)·상담 선택지(CONSULT_OPTIONS)는
    "MIRI 고객앱 데모.html"의 데이터와 일치시켰다.
@@ -25,51 +27,49 @@ export const ME: CustomerMe = {
     owner: '박진철',
     biz: '한식',
     region: '전북 정읍시',
-    since: '2019.03',
-    bizNoMasked: '123-**-****',
-    addrMasked: '전북 정읍시 수성동 ***',
+    since: '2021.04',
+    bizNoMasked: '402-**-****',
+    addrMasked: '전라북도 정읍시 ***',
   },
-  loyalty: { years: 5, sinceYear: '2019' },
+  loyalty: { years: 5, sinceYear: '2021' },
   connections: [
     { id: 'bank', name: '전북은행 대출·계좌 정보', desc: '대출·계좌·상환 정보', state: 'done' },
     { id: 'sales', name: '운영·매출 데이터', desc: '월매출·원가·순익 흐름', state: 'done' },
     { id: 'area', name: '상권·공공 데이터', desc: '상권·인구 변화', state: 'done' },
-    { id: 'ext', name: '리뷰·채용 등 공개 운영 신호', desc: '공개 정보 있을 때만 참고', state: 'none' },
+    { id: 'ext', name: '리뷰·채용 등 공개 운영 신호', desc: '공개 정보 있을 때만 참고', state: 'done' },
   ],
 }
 
 /* ===== ② 진단 ===== */
 export const DIAGNOSIS: Diagnosis = {
-  status: 'caution',
-  statusLine: '부담이 커지기 전에 점검해볼 시점이에요',
+  status: 'consult',
+  statusLine: '지금 한 번 꼼꼼히 챙기면 좋은 시점이에요',
   lead: '매출과 비용 흐름을 함께 점검해볼 시점이에요',
-  summary:
-    '지난달보다 매출은 낮아지고 고정비 부담은 조금 커졌어요. 다만 거래·상환 관계는 탄탄해서, 지금 점검하면 충분히 대비할 수 있어요.',
+  summary: '지금 점검하면 충분히 대비할 수 있어요. 담당자와 함께 살펴볼 수 있어요.',
   assess: [
-    { key: 'sales', name: '매출 흐름', state: 'watch', score: 64, desc: '최근 3개월 매출이 완만히 줄었어요.' },
-    { key: 'tenure', name: '거래 지속성', state: 'safe', score: 88, desc: '전북은행과 5년째 거래를 이어오고 있어요.' },
-    { key: 'repay', name: '상환 성실도', state: 'safe', score: 95, desc: '대출 상환을 한 번도 늦춘 적이 없어요.' },
-    { key: 'cashflow', name: '현금흐름', state: 'caution', score: 56, desc: '고정비 부담이 늘어 여유가 조금 줄었어요.' },
+    { key: 'sales', name: '매출 흐름', state: 'watch', score: 68, desc: '최근 매출이 완만히 줄어드는 흐름이에요.' },
+    { key: 'tenure', name: '거래 지속성', state: 'safe', score: 88, desc: '전북은행과 오랜 거래를 꾸준히 이어오고 있어요.' },
+    { key: 'repay', name: '상환 성실도', state: 'watch', score: 72, desc: '상환 흐름은 대체로 양호한 편이에요.' },
+    { key: 'cashflow', name: '현금흐름', state: 'caution', score: 52, desc: '고정비 부담이 늘어 여유가 조금 줄었어요.' },
   ],
   sales6: [
-    { m: '1월', v: 1520 },
-    { m: '2월', v: 1480 },
-    { m: '3월', v: 1510 },
-    { m: '4월', v: 1390 },
-    { m: '5월', v: 1350 },
-    { m: '6월', v: 1280 },
+    { m: '5월', v: 1580 },
+    { m: '6월', v: 1420 },
+    { m: '7월', v: 1260 },
+    { m: '8월', v: 1120 },
+    { m: '9월', v: 980 },
+    { m: '10월', v: 920 },
   ],
   salesUnit: '만원',
   areaCompare: [
-    { k: '월매출 흐름', mine: '-8%', area: '-5%', note: '주변도 함께 둔화되는 흐름' },
-    { k: '고정비 비중', mine: '38%', area: '31%', note: '내 매장이 조금 높은 편' },
-    { k: '단골 재방문', mine: '41%', area: '36%', note: '단골이 탄탄한 편이에요' },
+    { k: '상권 대비 매출', mine: '-54%', area: '동종 평균', note: '동네 평균보다 낮은 편' },
+    { k: '배후 인구 추세', mine: '-1.4%', area: '상권', note: '배후 인구 완만히 감소' },
+    { k: '상권 폐업률', mine: '4.9%', area: '상권 평균', note: '상권 변동 살펴볼 시점' },
   ],
   areaScope: '정읍 · 한식 기준',
   why: [
-    { tag: '매출', lead: '최근 6개월 완만히 감소', detail: '월 평균 약 3%씩 줄어들었어요.' },
-    { tag: '고정비', lead: '비중이 늘어났어요', detail: '임대료·재료비 등이 매출 대비 높아졌어요.' },
-    { tag: '상권', lead: '주변도 함께 둔화', detail: '인근 한식 상권이 전반적으로 완만한 흐름이에요.' },
+    { tag: '고정비', lead: '비중이 늘었어요', detail: '임대료·재료비 등이 매출 대비 높아졌어요.' },
+    { tag: '매출', lead: '최근 완만히 감소', detail: '월 매출이 조금씩 줄어드는 흐름이에요.' },
   ],
   whyFoot: { evidence: '카드매출·정산·상권', scope: '매출·상권' },
 }
@@ -79,16 +79,16 @@ export const HOME_SIGNAL: HomeSignal = {
   headsup: {
     label: '미리 챙기면 좋은 점',
     updatedAt: '오늘 09:20',
-    title: '6월 넷째 주에 결제가 몰려 있어요',
-    desc: '식자재·인건비·상환일이 같은 주에 겹쳐요. 미리 보면 부담을 줄일 수 있어요.',
+    title: '결제가 한 주에 몰리는 시점이 보여요',
+    desc: '식자재·인건비·상환일이 같은 주에 겹칠 수 있어요. 미리 보면 부담을 줄일 수 있어요.',
   },
   signalSheet: {
     intro:
       '고정비와 결제일이 겹쳐 이번 주 현금흐름이 빡빡해질 수 있어요. 부담이 커지기 전에 함께 살펴보면 좋아요.',
     rows: [
-      { k: '카드매출', v: '지난달 대비 -8%' },
-      { k: '고정비', v: '부담 증가 · 6월 넷째 주 집중' },
-      { k: '거래 신뢰', v: '5년 · 정산 지연 없음' },
+      { k: '카드매출', v: '동종 대비 -54%' },
+      { k: '고정비', v: '부담 증가 · 결제 집중 주의' },
+      { k: '거래 신뢰', v: '정산 지연 없이 거래 유지' },
     ],
     chips: { 출처: '카드매출·정산', '동의 범위': '운영·매출 분석', '최근 업데이트': '오늘 09:20' },
   },
@@ -225,9 +225,9 @@ export const HOME_SUMMARY: HomeSummary = {
     { time: '오후 7:42', rel: '1시간 전', brandShort: '삼성', card: '삼성카드', brandColor: '#1428A0', amount: 9000, fresh: false },
   ],
   goodNews: [
-    { k: '주변과 비교', v: '64%', desc: '동네 한식당 평균(52%)보다 높아요' },
-    { k: '이번 주 결제 건수', v: '312건', desc: '지난주보다 18건 늘었어요' },
-    { k: '점심 매출', v: '꾸준', desc: '최근 2주 안정적으로 유지돼요' },
+    { k: '단골 재방문', v: '41%', desc: '동네 한식당 평균(36%)보다 높아요' },
+    { k: '거래 신뢰', v: '5년', desc: '전북은행과 꾸준히 거래를 이어오고 있어요' },
+    { k: '점심 매출', v: '꾸준', desc: '점심 시간대는 안정적으로 유지돼요' },
   ],
 }
 

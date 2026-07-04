@@ -28,13 +28,14 @@ import type {
 // ---- 차주 seed (score: 위험점수 0~100, 높을수록 위험 / delta: 최근 1개월 변화, +면 악화) ----
 const FIXED_SEED: BorrowerSeed[] = [
   // D — 우선 케어 대상
+  // 앵커 차주(박진철·B-HERO-001): 백엔드 모델 산출과 정합 — D·점수≈90(0.90×100)·현금경색(cashgap)·RM 최연준
+  { id: 'park', name: '정읍 한식당', owner: '박진철', store: '정읍 본점', biz: '외식업', region: '정읍', score: 90, delta: 6, rm: '최연준', arche: 'cashgap', status: 'preparing' },
   { id: 'haeng', name: '행복분식', owner: '오해숙', store: '전주 덕진점', biz: '외식업', region: '전주', score: 86, delta: 14, rm: '박과장', arche: 'cashgap', status: 'new' },
   { id: 'baram', name: '바람커피', owner: '신우람', store: '익산 모현점', biz: '외식업', region: '익산', score: 82, delta: 9, rm: '이주임', arche: 'sales', status: 'new' },
   { id: 'eunyoung', name: '은영치킨', owner: '최은영', store: '전주 효자점', biz: '외식업', region: '전주', score: 80, delta: 9, rm: '김상담', arche: 'sales', status: 'new' },
   { id: 'narae', name: '나래국밥', owner: '문나래', store: '군산 수송점', biz: '외식업', region: '군산', score: 78, delta: 7, rm: '박과장', arche: 'cost', status: 'reopen' },
   { id: 'sol', name: '솔밭삼겹살', owner: '한정수', store: '정읍 시내점', biz: '외식업', region: '정읍', score: 76, delta: 5, rm: '정대리', arche: 'settle', status: 'preparing' },
   // C — 주의
-  { id: 'park', name: '정읍 한식당', owner: '박진철', store: '정읍 본점', biz: '외식업', region: '정읍', score: 72, delta: 6, rm: '김상담', arche: 'cost', status: 'preparing' },
   { id: 'min', name: '민들레칼국수', owner: '강민들', store: '군산 수송점', biz: '외식업', region: '군산', score: 70, delta: 8, rm: '박과장', arche: 'seasonal', status: 'new' },
   { id: 'doori', name: '두리김밥', owner: '서두리', store: '김제 요촌점', biz: '외식업', region: '김제', score: 67, delta: 4, rm: '이주임', arche: 'card', status: 'confirmed' },
   { id: 'seo', name: '서가커피', owner: '서가람', store: '익산 영등점', biz: '외식업', region: '익산', score: 63, delta: 5, rm: '이주임', arche: 'newstore', status: 'new' },
@@ -254,6 +255,13 @@ export function financeRecs(b: BorrowerSeed): FinanceRec[] {
     add('policy', b.biz + '·' + b.region + ' 기준 신청 가능한 정책자금 안내')
     return out
   }
+  // D 등급 게이트 — 백엔드 triage_gate(fail-closed)와 정합: 일반 신규대출 차단, 부담완화 우선
+  if (g === 'D') {
+    add('extend', 'D 구간 · 신규대출 대신 만기연장·거치 전환으로 월 부담 축소', true)
+    add('policy', '정책자금으로 이자 부담 완화 · 운영 숨통 확보')
+    if (b.score >= 82) add('restart', '악화 지속 시 채무조정·재기지원 연계 검토')
+    return out
+  }
   switch (b.arche) {
     case 'cashgap':
       add('bridge', '자금 공백 ' + riskHorizon(b) + ' 예상 · 단기 브릿지로 메움', true)
@@ -287,7 +295,6 @@ export function financeRecs(b: BorrowerSeed): FinanceRec[] {
     default:
       add('policy', b.biz + '·' + b.region + ' 정책자금 매칭', true)
   }
-  if (g === 'D' && b.score >= 82) add('restart', '악화 지속 시 채무조정·재기지원 연계 검토')
   return out
 }
 
@@ -356,13 +363,29 @@ export function toSummary(b: BorrowerSeed, dThresh?: number): BorrowerSummary {
     grade: gradeOf(b.score, dThresh),
     arche: b.arche,
     status: b.status,
-    reasonLead: reasons(b)[0],
+    reasonLead: b.id === 'park' ? HERO_PARK.reasonLead! : reasons(b)[0],
     action: primaryAction(b),
   }
 }
 
+// ── 앵커 차주(박진철·B-HERO-001) 정밀 정합 오버라이드 ──
+// 백엔드 앵커월(2025-10) 모델 산출과 일치: SHAP top3 = 고정비 미납 4건 · 리뷰 양·메뉴 축소 · 평잔 55만원,
+// 예상시점 3개월 내(모델 expected_default_time 어휘). tryApi 폴백 시에도 백엔드와 같은 화면이 나오도록.
+const HERO_PARK: Partial<BorrowerDetail> = {
+  horizon: '3개월 내',
+  reasonLead: '주계좌 평잔 55만원 · 고정비 미납 4건 (현금여력 소진)',
+  reasons: ['주계좌 평잔 55만원 · 고정비 미납 4건 (현금여력 소진)', '월매출 920만원 · 동네평균 대비 -54%'],
+  shap: [
+    { name: '고정비 미납 4건', impact: 84, dir: 'up' },
+    { name: '리뷰: 양·메뉴 축소 (현금경색 신호)', impact: 79, dir: 'up' },
+    { name: '주계좌 평잔 55만원 (현금여력)', impact: 78, dir: 'up' },
+    { name: '동네평균 대비 매출 -54%', impact: 33, dir: 'up' },
+    { name: '거래 지속기간 (업력 5년)', impact: 28, dir: 'down' },
+  ],
+}
+
 export function enrich(b: BorrowerSeed, dThresh?: number): BorrowerDetail {
-  return {
+  const d: BorrowerDetail = {
     ...toSummary(b, dThresh),
     forecast: forecast(b),
     trend: trend12(b),
@@ -376,6 +399,7 @@ export function enrich(b: BorrowerSeed, dThresh?: number): BorrowerDetail {
     draft: draftMessage(b),
     checklist: verifyChecklist(b),
   }
+  return b.id === 'park' ? { ...d, ...HERO_PARK } : d
 }
 
 export function list(dThresh?: number): BorrowerDetail[] {
@@ -425,16 +449,16 @@ export function seedPrepRecords(): PrepRecord[] {
   const now = Date.now()
   return [
     {
-      id: 'rec_seed_park', caseId: 'park', name: '정읍 한식당', owner: '박진철', region: '정읍', biz: '외식업', rm: '김상담',
-      grade: 'C', score: 72, horizon: '5~7개월 내',
-      reasons: ['고정비(임대·인건비) 비중 상승으로 이익여력 축소', '임대 갱신 시점 임박'],
-      actions: ['상담 일정 제안', '매출 회복 관리 포인트 정리', '비용 구조 점검'],
+      // 백엔드 seed.py rec_demo_hero 미러 — 값 변경 시 backend/app/db/seed.py와 동시 협의
+      id: 'rec_seed_park', caseId: 'park', name: '정읍 한식당', owner: '박진철', region: '정읍', biz: '외식업', rm: '최연준',
+      grade: 'D', score: 83, horizon: '3개월 내',
+      reasons: ['주계좌 평잔 부담 가중 · 고정비 미납'],
+      actions: ['상담 일정 제안', '상환 일정 조정 검토'],
       finance: [
-        { title: '기존 대출 만기연장 · 거치 전환', type: 'extend', org: '전북은행', limit: '기존 잔액 유지', rate: '기존 금리 유지', term: '6~12개월 거치', reason: '고정비 부담 구간 · 만기연장으로 월 상환 부담 축소', lead: true },
-        { title: '소상공인 경영안정자금', type: 'gov', org: '중소벤처기업부 · 소진공', limit: '최대 7,000만원', rate: '연 2.0%대(정책)', term: '5년(2년 거치)', reason: '정책자금으로 이자 부담 완화 · 비용 구조 숨통', lead: false },
+        { title: '개인사업자대출119', type: 'extend', org: '서민금융진흥원', limit: '기존 잔액 유지', rate: '저리 전환', term: '6~12개월', reason: '현금경색 구간 부담완화 · 신규대출 아님', lead: true },
       ],
-      script: '① 인사 · 흐름 공유 — "박진철 사장님, 최근 가게 흐름을 함께 살펴봤습니다."\n② 상황 짚기 — 고정비(임대·인건비) 비중 상승으로 이익여력 축소\n③-1 케어 — 비용 구조 점검: 고정비 비중과 이익여력을 같이 점검합니다.\n④ 금융지원 안내 — 만기연장 · 경영안정자금\n⑤ 마무리 — 후속 연락 일정 합의 · 필요 서류 안내',
-      draft: '박진철 사장님, 안녕하세요. 전북은행 김상담입니다. 임대 갱신 시점이 가까워 비용 구조를 함께 점검해보면 좋겠습니다. 만기연장이나 정책자금으로 월 부담을 낮출 방법을 준비했어요.',
+      script: '① 인사 · 흐름 공유\n② 상황 짚기 — 결제 집중으로 단기 자금 공백\n③ 부담완화 안내\n④ 마무리',
+      draft: '박진철 사장님, 안녕하세요. 전북은행 최연준입니다. 결제가 한 주에 몰리는 시점이라 함께 살펴보면 좋겠습니다.',
       memo: '', status: 'ready', completedAt: now - 1000 * 60 * 26,
     },
     {
@@ -478,7 +502,7 @@ export interface SignalRecommendation {
 }
 
 export const SIGNALS: Record<string, BorrowerSignals> = {
-  park: { biz: '외식업', region: '정읍', cashGapDate: '6/14', cashGapDays: 9, repayDate: '6/25', repayNearPayPeak: true, salesTrendPct: -8, settlementDelays: 0, cardUtilPct: 58, seasonalDip: false },
+  park: { biz: '외식업', region: '정읍', cashGapDate: '6/14', cashGapDays: 9, repayDate: '6/25', repayNearPayPeak: true, salesTrendPct: -30, settlementDelays: 0, cardUtilPct: 58, seasonalDip: false },
   haeng: { biz: '외식업', region: '전주', cashGapDate: '6/10', cashGapDays: 5, repayDate: '6/20', repayNearPayPeak: true, salesTrendPct: -16, settlementDelays: 2, cardUtilPct: 71, seasonalDip: false },
   min: { biz: '서비스업', region: '군산', cashGapDate: null, cashGapDays: null, repayDate: '6/28', repayNearPayPeak: false, salesTrendPct: -7, settlementDelays: 0, cardUtilPct: 83, seasonalDip: true },
   woori: { biz: '소매업', region: '익산', cashGapDate: null, cashGapDays: null, repayDate: '6/30', repayNearPayPeak: false, salesTrendPct: -4, settlementDelays: 0, cardUtilPct: 49, seasonalDip: false },
