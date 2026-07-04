@@ -1,0 +1,13 @@
+﻿crisis_type,product_id,n,avg_delta_12m,outcome_counts,case_ids
+매출위기,duru_nuri_social_insurance_2026,12,-0.3317,deteriorating:2|partial_recovery:4|recovered:6,IMP-002|IMP-004|IMP-014|IMP-020|IMP-026|IMP-028|IMP-044|IMP-056|IMP-058|IMP-062|IMP-080|IMP-086
+매출위기,jbbank_sunshine_loan_handling_2026,7,-0.0275,deteriorating:3|partial_recovery:4,IMP-032|IMP-038|IMP-064|IMP-068|IMP-074|IMP-088|IMP-100
+매출위기,jeonbuk_marketing_delivery_support_2026,2,-0.3065,partial_recovery:1|recovered:1,IMP-023|IMP-041
+매출위기,semas_general_management_2026,10,-0.1241,deteriorating:4|partial_recovery:3|recovered:3,IMP-008|IMP-016|IMP-022|IMP-034|IMP-040|IMP-050|IMP-077|IMP-082|IMP-092|IMP-098
+부채과다,kamco_new_start_fund_2026,8,-0.1842,deteriorating:2|partial_recovery:4|recovered:2,IMP-021|IMP-027|IMP-039|IMP-045|IMP-057|IMP-060|IMP-075|IMP-093
+부채과다,loan119_private_business_2026,8,-0.0741,deteriorating:2|partial_recovery:4|recovered:2,IMP-003|IMP-009|IMP-015|IMP-033|IMP-063|IMP-069|IMP-081|IMP-087
+입지위기,semas_retry_special_2026,1,0.1949,deteriorating:1,IMP-096
+현금경색,duru_nuri_social_insurance_2026,41,-0.2349,deteriorating:10|partial_recovery:19|recovered:12,IMP-001|IMP-006|IMP-007|IMP-010|IMP-011|IMP-012|IMP-013|IMP-017|IMP-019|IMP-024|IMP-025|IMP-030|IMP-031|IMP-035|IMP-036|IMP-037|IMP-042|IMP-043|IMP-047|IMP-048|IMP-049|IMP-051|IMP-052|IMP-053|IMP-054|IMP-055|IMP-059|IMP-061|IMP-065|IMP-067|IMP-070|IMP-073|IMP-076|IMP-078|IMP-079|IMP-083|IMP-084|IMP-085|IMP-091|IMP-095|IMP-097
+현금경색,jbbank_sunshine_loan_handling_2026,4,-0.1577,deteriorating:1|partial_recovery:2|recovered:1,IMP-018|IMP-046|IMP-066|IMP-099
+현금경색,jeonbuk_marketing_delivery_support_2026,1,0.0479,deteriorating:1,IMP-071
+현금경색,kamco_new_start_fund_2026,2,0.0901,deteriorating:2,IMP-072|IMP-090
+현금경색,semas_general_management_2026,4,-0.1845,deteriorating:2|recovered:2,IMP-005|IMP-029|IMP-089|IMP-094
