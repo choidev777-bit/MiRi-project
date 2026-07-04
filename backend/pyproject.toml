@@ -28,5 +28,6 @@ package = false
 
 [dependency-groups]
 dev = [
+    "pydantic-evals==1.107.0",
     "pytest>=9.0.3",
 ]
