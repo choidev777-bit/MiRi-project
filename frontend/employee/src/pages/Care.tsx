@@ -9,8 +9,8 @@ import { useMemo, useRef, useState } from 'react'
 import type { CSSProperties } from 'react'
 import { useNavigate } from 'react-router-dom'
 import { useAsync } from '@/hooks/useAsync'
-import { CURRENT_RM, getAppRequests, getBorrowers, postBorrowerStatus } from '@/api/staff'
-import type { AppRequest, BorrowerFilter, BorrowerStatus, BorrowerSummary, Grade } from '@/api/types'
+import { CURRENT_RM, getAppRequests, getBorrowers, postAnalyze, postBorrowerStatus } from '@/api/staff'
+import type { AnalyzeResponse, AppRequest, BorrowerFilter, BorrowerStatus, BorrowerSummary, Grade } from '@/api/types'
 import { ARCHE_LABEL, GRADE_META, STATUS_META } from '@/lib/labels'
 import { REGION_GROUP_ORDER, REGION_MAPS } from '@/mock/regionMaps'
 import { SignalDot } from '@/components/miri/SignalDot'
@@ -240,29 +240,63 @@ export default function Care() {
     navigate(`/prep?case=${id}`)
   }
 
-  // ── 분석 연출 핸들러 ───────────────────────────────────────
+  // ── 분석 핸들러 ────────────────────────────────────────────
   // 상담 신청 카드 클릭 → 근거 팝업. 차주별 첫 클릭만 2초 오버레이, 이후 즉시.
   const openEvidence = (id: string) => {
     if (analyzing) return
     if (evidenceSeen.current.has(id)) setOpenId(id)
     else setAnalyzing({ kind: 'evidence', id })
   }
-  // MiRi 분석하기 버튼 → 표 점수·케어 일괄 공개(최초 1회).
+  // MiRi 분석하기 — 실 백엔드 POST /api/staff/analyze 호출(ML 배치 + 상위 위험 LLM 에이전트
+  // 라이브). 오버레이 최소 2초 + API 완료가 모두 충족될 때 표를 공개한다. 백엔드 부재 시
+  // postAnalyze의 mock 폴백(2초)이 기존 연출과 동일하게 동작.
+  const tableApiDone = useRef(false)
+  const tableOverlayMin = useRef(false)
+  const analyzeRes = useRef<AnalyzeResponse | null>(null)
+
+  const finishTableAnalysis = () => {
+    if (!tableApiDone.current || !tableOverlayMin.current) return
+    setTableAnalyzed(true)
+    setReload((n) => n + 1) // 재빌드된 패널 기준으로 목록 재조회
+    const res = analyzeRes.current
+    if (res) {
+      const liveCnt = res.live.filter((l) => l.llmLive).length
+      // 에이전트가 배치 도구를 실행했으면 에이전트 총평을, 아니면 기존 요약 문구를 띄운다.
+      showToast(
+        res.agentToolCalled && res.brief?.headline
+          ? `AI 에이전트 분석 완료 · ${res.brief.headline}`
+          : res.llmEnabled && liveCnt > 0
+            ? `MiRi 분석 완료 · ${res.analyzed}명 평가 · AI 진단 ${liveCnt}건 생성`
+            : `MiRi 분석 완료 · ${res.analyzed}명 평가`,
+      )
+    }
+    setAnalyzing(null)
+  }
+
   const runTableAnalysis = () => {
     if (analyzing || tableAnalyzed) return
+    tableApiDone.current = false
+    tableOverlayMin.current = false
+    analyzeRes.current = null
     setAnalyzing({ kind: 'table' })
+    void postAnalyze().then((res) => {
+      analyzeRes.current = res
+      tableApiDone.current = true
+      finishTableAnalysis()
+    })
   }
-  // 오버레이 2초 완료 → 결과 공개(팝업 오픈 / 표 공개). 오버레이 내림과 같은 배치.
+  // 오버레이 2초 완료 → 근거 팝업은 즉시 공개, 표는 API 완료와 합류 후 공개.
   const handleAnalyzeDone = () => {
     const cur = analyzing
     if (!cur) return
     if (cur.kind === 'evidence') {
       evidenceSeen.current.add(cur.id)
       setOpenId(cur.id)
-    } else {
-      setTableAnalyzed(true)
+      setAnalyzing(null)
+      return
     }
-    setAnalyzing(null)
+    tableOverlayMin.current = true
+    finishTableAnalysis()
   }
 
   const initialLoading = borrowers.loading && !borrowers.data
@@ -650,7 +684,8 @@ export default function Care() {
               </button>
             )
           })}
-          {/* MiRi 분석하기 — 필터 칩과 같은 줄, 우측 정렬. 최초 1회 클릭 시 2초 오버레이 후 위험점수·추천 케어 일괄 공개. 색은 상담 준비와 동일(primary). */}
+          {/* MiRi 분석하기 — 필터 칩과 같은 줄, 우측 정렬. 최초 1회 클릭 시 백엔드 분석
+              (ML 배치 + LLM 에이전트 라이브)을 실행하고 완료 후 위험점수·추천 케어 일괄 공개. */}
           <Button variant="primary" size="sm" onClick={runTableAnalysis} disabled={tableAnalyzed || analyzing !== null} style={{ marginLeft: 'auto' }}>
             {tableAnalyzed ? '분석 완료' : 'MiRi 분석하기'}
           </Button>
@@ -683,7 +718,7 @@ export default function Care() {
         onStatusChanged={handleStatusChanged}
       />
 
-      {/* ── MiRi 분석 중 오버레이(시연) — 근거 팝업/표 공개 직전 2초 연출 ── */}
+      {/* ── MiRi 분석 중 오버레이 — 근거 팝업은 2초 연출, 표 분석은 백엔드 완료까지 유지 ── */}
       {analyzing !== null && <AnalyzingOverlay onDone={handleAnalyzeDone} />}
 
       {/* 토스트 (확인 완료 피드백) */}

@@ -72,13 +72,15 @@ DB_PATH = Path(os.getenv("MIRI_DB_PATH", str(BACKEND_DIR / "miri.db")))
 
 # ── CORS (프론트 라이브 연동) ─────────────────────────────────────────
 #   안치수 PWA(고객/직원) dev 서버에서 백엔드 호출 허용. env로 오버라이드(콤마구분).
-#   기본 = Vite dev(5173/5174) + preview(4173) localhost·127.0.0.1.
+#   기본 = Vite dev(5173/5174) + preview(4173) + launch.json 고정 포트(직원 5180/고객 5181).
 CORS_ORIGINS = [
     o.strip()
     for o in os.getenv(
         "MIRI_CORS_ORIGINS",
         "http://localhost:5173,http://localhost:5174,http://localhost:4173,"
-        "http://127.0.0.1:5173,http://127.0.0.1:5174,http://127.0.0.1:4173",
+        "http://127.0.0.1:5173,http://127.0.0.1:5174,http://127.0.0.1:4173,"
+        "http://localhost:5180,http://localhost:5181,"
+        "http://127.0.0.1:5180,http://127.0.0.1:5181",
     ).split(",")
     if o.strip()
 ]
@@ -131,6 +133,10 @@ PRECOMPUTE_CONCURRENCY = int(os.getenv("MIRI_PRECOMPUTE_CONCURRENCY", "4"))
 #   즉시 응답해 3초 천장을 보장한다(오버헤드 ~1.4s + 데드라인 → 총 <3s). 스냅샷이 완비되면
 #   전 차주 캐시 히트라 미발동(순수 안전망). 본선 실시간이면 올려도 됨.
 DETAIL_LLM_DEADLINE = float(os.getenv("MIRI_DETAIL_DEADLINE", "1.0"))
+#   'MiRi 분석 시작' 트리거(POST /api/staff/analyze)에서 LLM 에이전트를 라이브로 태울 상위
+#   위험(C/D) 차주 수. 전 차주는 ML 배치(~1s)로 재평가하고, 이 N명만 narration 캐시를 비워
+#   오케스트레이터가 assess_borrower 도구를 실제 호출하게 한다(차주당 ~13s, 병렬 실행).
+ANALYZE_LIVE_TOP_N = int(os.getenv("MIRI_ANALYZE_LIVE_TOP_N", "3"))
 
 # ── RAG (STAGE 2 · 행동) ──────────────────────────────────────────────
 #   임베딩 백엔드(RAG구현 문서 §3 결정 = 로컬 bge-m3, 단 LLM_ENABLED와 같은 'degrade'

@@ -10,6 +10,7 @@
 from __future__ import annotations
 
 import asyncio
+import time
 
 from fastapi import APIRouter, Depends, HTTPException, Request
 from pydantic import BaseModel
@@ -19,12 +20,16 @@ from app.action.matcher import borrower_row
 from app.adapters import crisis_arche, portfolio_batch, profiles, screen
 from app.adapters.portfolio_batch import assessment_from_panel
 from app.adapters.schemas_screen import (
+    AnalyzeBrief,
+    AnalyzeLive,
+    AnalyzeResponse,
     BorrowerDetail,
     BorrowerListResponse,
     BorrowerSummary,
     StatusChangeResponse,
 )
-from app.agent.runner import run_judge
+from app.agent.portfolio import run_portfolio_analysis
+from app.agent.runner import evict_narration, has_cached_narration, run_judge
 from app.db.database import get_connection
 from app.governance import guard_and_audit
 from app import assess_cache
@@ -172,3 +177,75 @@ def change_status(borrower_id: str, body: StatusRequest, request: Request):
                         action="status_change", related_screen="E3", default_role="rm",
                         data_used=f"상태={status}")
     return StatusChangeResponse(id=borrower_id, status=status)
+
+
+# ── ④ MiRi 분석 트리거 ────────────────────────────────────────────────
+@router.post("/analyze", response_model=AnalyzeResponse)
+async def run_analysis(request: Request):
+    """'MiRi 분석 시작' — ① 포트폴리오 에이전트 run: LLM이 assess_portfolio 도구를
+    호출해 전 차주 ML 배치(LightGBM 1패스)를 실행하고 총평(brief)을 서술 ② 상위
+    위험(C/D) N명은 narration 캐시를 비우고 판단 에이전트를 라이브 실행해 LLM이
+    assess_borrower 도구를 실제 호출하게 한다(시연 실증). LLM OFF/실패 시 두 단계
+    모두 결정적 폴백으로 강등되므로 오프라인에서도 200이다. 동의 차단 차주는 라이브
+    대상에서 제외."""
+    t0 = time.perf_counter()
+    svc = _svc(request)
+    gov = getattr(request.app.state, "governance", None)
+
+    conn = get_connection()
+    try:
+        profs = profiles.load_profiles(conn)
+    finally:
+        conn.close()
+
+    # ① 배치 — 에이전트가 assess_portfolio 도구로 실행(LLM). 폴백이어도 패널은 항상 생성.
+    brief, panel, tool_called = await run_portfolio_analysis(svc, profs)
+    request.app.state.portfolio_panel = panel
+
+    # ② 라이브 대상 선정 — C/D를 위험점수 내림차순 상위 N명(프로필 있는 차주만).
+    candidates = sorted(
+        (rec for bid, rec in panel.by_id.items() if rec["triage"] in ("C", "D") and bid in profs),
+        key=lambda r: r["default_score"], reverse=True,
+    )[: config.ANALYZE_LIVE_TOP_N]
+
+    async def _live(rec: dict) -> AnalyzeLive | None:
+        bid = rec["borrower_id"]
+        if gov is not None:
+            try:
+                guard_and_audit(gov, request, borrower_id=bid, purpose="judge",
+                                action="analyze_live", related_screen="E2", default_role="rm",
+                                data_used="차주 시계열 피처, 판단 서술(라이브)")
+            except HTTPException:
+                return None                      # 동의 차단 — 라이브 제외(배치는 유지)
+        # LLM 활성일 때만 캐시를 비워 라이브 재생성을 강제한다. 비활성이면 사전계산
+        # 스냅샷 서술을 보존(evict하면 결정적 폴백으로 모달 품질만 떨어진다).
+        if config.LLM_ENABLED:
+            evict_narration(bid, "staff")
+        assessment = assess_cache.get(svc, bid)
+        if isinstance(assessment, mc.DataUnavailable):
+            return None
+        judge = await run_judge(svc, bid, audience="staff", governance=gov,
+                                assessment=assessment)
+        narration = judge.narration
+        return AnalyzeLive(
+            id=bid,
+            name=profs.get(bid, {}).get("name", ""),
+            grade=rec["triage"],
+            score=round(rec["default_score"] * 100),
+            headline=narration.headline if narration else "",
+            # evict 직후 재적재 = 이번 호출에서 LLM이 도구를 호출해 생성했다는 증거
+            # (run_judge는 LLM 성공분만 캐시). LLM OFF면 스냅샷 히트와 무관하게 False.
+            llmLive=config.LLM_ENABLED and has_cached_narration(bid, "staff"),
+        )
+
+    live_results = await asyncio.gather(*(_live(rec) for rec in candidates))
+    live = [x for x in live_results if x is not None]
+
+    return AnalyzeResponse(
+        analyzed=len(panel.by_id),
+        llmEnabled=config.LLM_ENABLED,
+        agentToolCalled=tool_called,
+        brief=AnalyzeBrief(headline=brief.headline, summary=brief.summary, fallback=brief.fallback),
+        live=live,
+        elapsedMs=round((time.perf_counter() - t0) * 1000),
+    )

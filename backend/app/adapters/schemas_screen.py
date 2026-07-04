@@ -112,6 +112,33 @@ class StatusChangeResponse(BaseModel):
     status: str
 
 
+# ── MiRi 분석 트리거(⑧ POST /analyze) ────────────────────────────────
+class AnalyzeLive(BaseModel):
+    """분석 트리거에서 LLM 에이전트를 라이브로 태운 차주 1명의 실행 증거."""
+    id: str
+    name: str = ""
+    grade: str = ""
+    score: int = 0
+    headline: str = ""              # 에이전트가 생성한 진단 헤드라인
+    llmLive: bool = False           # 이번 호출에서 LLM이 assess_borrower 도구를 호출해 생성했는가
+
+
+class AnalyzeBrief(BaseModel):
+    """포트폴리오 에이전트 총평. fallback=true면 LLM 없이 결정적으로 생성."""
+    headline: str = ""
+    summary: str = ""
+    fallback: bool = True
+
+
+class AnalyzeResponse(BaseModel):
+    analyzed: int                   # ML 배치로 평가된 차주 수
+    llmEnabled: bool                # 키 없으면 False — live는 결정적 폴백 서술
+    agentToolCalled: bool = False   # LLM 에이전트가 assess_portfolio 도구로 배치를 실행했는가
+    brief: AnalyzeBrief | None = None
+    live: list[AnalyzeLive] = Field(default_factory=list)
+    elapsedMs: int = 0
+
+
 # ── 검증뷰 모델성능(⑦ model{}) ────────────────────────────────────────
 class ModelStats(BaseModel):
     auc: float

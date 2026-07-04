@@ -63,6 +63,38 @@ def test_status_change_and_reflect(client):
                        json={"status": "bogus"}).status_code == 400
 
 
+# ── ④ MiRi 분석 트리거 ────────────────────────────────────────────────
+def test_analyze_trigger_batch_and_live(client):
+    """POST /analyze: ML 배치 재빌드 + C/D 상위 N명 라이브 판단. LLM OFF → 결정적 폴백."""
+    r = client.post("/api/staff/analyze")
+    assert r.status_code == 200
+    body = r.json()
+    assert body["analyzed"] >= 90                     # 전 차주 배치 평가
+    assert body["llmEnabled"] is False                # conftest가 LLM OFF 강제
+    assert body["agentToolCalled"] is False           # LLM OFF → 도구 호출 아님(정직 보고)
+    brief = body["brief"]
+    assert brief and brief["fallback"] is True        # 결정적 총평
+    assert brief["headline"] and brief["summary"]     # 총평은 폴백에도 채워진다
+    live = body["live"]
+    assert 1 <= len(live) <= 3                        # ANALYZE_LIVE_TOP_N 기본 3
+    for x in live:
+        assert x["grade"] in ("C", "D")               # 상위 위험만 라이브
+        assert x["headline"]                          # 폴백 서술도 헤드라인은 채워진다
+        assert x["llmLive"] is False                  # LLM OFF → 라이브 생성 아님(정직 보고)
+    assert body["elapsedMs"] >= 0
+
+
+def test_analyze_keeps_anchor_consistent(client):
+    """분석(패널 재빌드) 후에도 목록 점수·앵커 서사(B-HERO-001=D)가 그대로다."""
+    before = {b["id"]: b["score"] for b in client.get("/api/staff/borrowers").json()["items"]}
+    assert client.post("/api/staff/analyze").status_code == 200
+    items = client.get("/api/staff/borrowers").json()["items"]
+    hero = next(b for b in items if b["id"] == "B-HERO-001")
+    assert hero["grade"] == "D" and 85 <= hero["score"] <= 95
+    after = {b["id"]: b["score"] for b in items}
+    assert before == after                            # 재빌드 = 같은 피처스토어 SSOT → 동일 점수
+
+
 # ── ⑥ 상담준비 기록 CRUD ──────────────────────────────────────────────
 def test_prep_records_crud(client):
     rec = {

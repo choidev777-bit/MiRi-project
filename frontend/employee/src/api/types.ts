@@ -166,6 +166,32 @@ export interface StatusChangeResponse {
   status: BorrowerStatus
 }
 
+// ── ④+ MiRi 분석 트리거 — POST /api/staff/analyze ───────────
+// ML 배치(전 차주 재평가) + 상위 위험 N명 LLM 에이전트 라이브 실행(assess_borrower tool).
+export interface AnalyzeLive {
+  id: string
+  name: string
+  grade: Grade | ''
+  score: number
+  headline: string
+  llmLive: boolean // 이번 호출에서 LLM이 도구를 호출해 서술을 새로 생성했는가
+}
+
+export interface AnalyzeBrief {
+  headline: string
+  summary: string
+  fallback: boolean // true면 LLM 없이 결정적으로 생성된 총평
+}
+
+export interface AnalyzeResponse {
+  analyzed: number
+  llmEnabled: boolean
+  agentToolCalled: boolean // LLM 에이전트가 assess_portfolio 도구로 배치를 실행했는가
+  brief?: AnalyzeBrief | null
+  live: AnalyzeLive[]
+  elapsedMs: number
+}
+
 // ── ⑤ AI 상담 대본 생성 — POST /api/staff/script:generate ──
 export interface ScriptRequest {
   caseId: string

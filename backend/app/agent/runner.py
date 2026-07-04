@@ -31,6 +31,17 @@ def clear_narration_cache() -> None:
     _NARRATION_CACHE.clear()
 
 
+def evict_narration(borrower_id: str, audience: str = "staff") -> bool:
+    """(차주, 트랙) 캐시 1건 제거 — 분석 트리거가 라이브 LLM 재생성을 강제할 때 사용."""
+    return _NARRATION_CACHE.pop((borrower_id, audience), None) is not None
+
+
+def has_cached_narration(borrower_id: str, audience: str = "staff") -> bool:
+    """캐시 보유 여부. run_judge는 LLM 성공분만 캐시하므로(폴백 미캐시), evict 직후
+    run_judge → 이 값이 True면 '이번 호출에서 LLM이 도구를 호출해 생성했다'는 증거다."""
+    return (borrower_id, audience) in _NARRATION_CACHE
+
+
 def narration_cache_items() -> list[dict]:
     """캐시 → 직렬화 리스트(스냅샷 저장용). [{borrower_id, audience, narration}]."""
     return [

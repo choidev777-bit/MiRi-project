@@ -4,6 +4,7 @@
 
 import { tryApi, delay, LLM_TIMEOUT_MS } from './http'
 import type {
+  AnalyzeResponse,
   AppRequestsResponse,
   BorrowerDetail,
   BorrowerListResponse,
@@ -99,6 +100,22 @@ export function postBorrowerStatus(id: string, status: BorrowerStatus): Promise<
       return { id, status }
     },
     { method: 'POST', body: JSON.stringify({ status }) },
+  )
+}
+
+// ── ④+ MiRi 분석 트리거 (포트폴리오 에이전트 배치 + 상위 위험 개별 LLM — 2단 LLM) ──
+// 백엔드 예산이 단계당 20s(배치 총평 → 개별 판단)라 최악 ~40s+오버헤드 — 전용 타임아웃.
+const ANALYZE_TIMEOUT_MS = 50000
+
+export function postAnalyze(): Promise<AnalyzeResponse> {
+  return tryApi(
+    '/api/staff/analyze',
+    async () => {
+      await delay(2000) // 백엔드 부재 시 기존 2초 연출과 동일한 호흡
+      return { analyzed: SEED.length, llmEnabled: false, agentToolCalled: false, live: [], elapsedMs: 2000 }
+    },
+    { method: 'POST' },
+    ANALYZE_TIMEOUT_MS,
   )
 }
 
