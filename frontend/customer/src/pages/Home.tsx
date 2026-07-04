@@ -149,7 +149,7 @@ export default function Home() {
               <path d="M9 13l2 2 4-4" />
             </svg>
           </span>
-          <span className="text-[14.5px] font-bold text-miri-ink">사장님, 이번 주 체크포인트</span>
+          <span className="text-[14.5px] font-bold text-miri-ink">이번 주 체크포인트</span>
         </div>
         {goodNews.map((g) => (
           <div key={g.k} className="flex items-center gap-[11px] border-b border-miri-hairline py-[11px] last:border-b-0">
@@ -179,7 +179,7 @@ export default function Home() {
                 <path d="M3.5 12a8.5 8.5 0 1 1 17 0 8.5 8.5 0 0 1-17 0Z" />
               </svg>
             </span>
-            <span className="whitespace-nowrap text-[13px] font-bold text-miri-primary-bank">{signal.headsup.label}</span>
+            <span className="whitespace-nowrap text-[13px] font-bold text-miri-primary-bank">미리 챙기면 좋은 정보</span>
             <EvidenceChip kind="updated" style={{ marginLeft: 'auto', fontSize: '11px', padding: '3px 8px', gap: '5px' }}>
               {signal.headsup.updatedAt}
             </EvidenceChip>
@@ -188,7 +188,7 @@ export default function Home() {
             {signal.headsup.title}
           </div>
           <div className="mt-[5px] text-[13.5px] leading-5 text-miri-ink-soft" style={{ textWrap: 'pretty' }}>
-            {signal.headsup.desc}
+            부담을 낮출 수 있도록 받을 수 있는 지원을 확인해보았어요.
           </div>
           <div className="mt-[14px]">
             <Button

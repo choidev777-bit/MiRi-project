@@ -2,7 +2,7 @@ import { useAsync } from '@/hooks/useAsync'
 import { getDiagnosis, getMe } from '@/api/customer'
 import { SignalBadge } from '@/components/miri/SignalBadge'
 import { EvidenceChip } from '@/components/miri/EvidenceChip'
-import PageLoader from '@/components/ui/PageLoader'
+import AnalyzingLoader from '@/components/miri/AnalyzingLoader'
 import Sales6Chart from '@/components/charts/Sales6Chart'
 import { cn } from '@/lib/utils'
 
@@ -63,7 +63,7 @@ export default function Diagnosis() {
   const { data, loading } = useAsync(getDiagnosis)
   const { data: me } = useAsync(getMe)
 
-  if (loading) return <PageLoader />
+  if (loading) return <AnalyzingLoader />
   if (!data) return null
 
   const badgeState = data.status === 'consult' ? 'risk' : data.status
