@@ -3,6 +3,8 @@ import { BrowserRouter, Routes, Route, Navigate } from 'react-router-dom'
 import CustomerLayout from '@/components/layout/CustomerLayout'
 import PhoneFrame from '@/components/layout/PhoneFrame'
 import PageLoader from '@/components/ui/PageLoader'
+import ChunkErrorBoundary from '@/components/ChunkErrorBoundary'
+import UpdateBanner from '@/components/UpdateBanner'
 
 // 라우트 레벨 코드 스플리팅 — Recharts 포함 페이지가 별도 청크로 분리됨
 const Onboarding = lazy(() => import('@/pages/Onboarding'))
@@ -23,6 +25,8 @@ function RootRedirect() {
 export default function App() {
   return (
     <BrowserRouter>
+      <UpdateBanner />
+      <ChunkErrorBoundary>
       <Suspense fallback={<PageLoader />}>
         <Routes>
           {/* 온보딩 — 탭바 없음, PhoneFrame만 */}
@@ -52,6 +56,7 @@ export default function App() {
           <Route path="*" element={<RootRedirect />} />
         </Routes>
       </Suspense>
+      </ChunkErrorBoundary>
     </BrowserRouter>
   )
 }

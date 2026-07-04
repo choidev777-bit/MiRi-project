@@ -4,6 +4,8 @@ import Sidebar from '@/components/layout/Sidebar'
 import { SIDEBAR_ITEMS } from '@/components/layout/sidebarItems'
 import PageLoader from '@/components/ui/PageLoader'
 import GuidedTour from '@/components/tour/GuidedTour'
+import ChunkErrorBoundary from '@/components/ChunkErrorBoundary'
+import UpdateBanner from '@/components/UpdateBanner'
 
 /**
  * MIRI 직원 콘솔 셸 — 좌측 240px 네이비 사이드바 + 우측 작업면.
@@ -40,6 +42,7 @@ export default function AppShell() {
 
   return (
     <div className="flex h-full overflow-hidden bg-miri-surface-staff text-miri-ink">
+      <UpdateBanner />
       <Sidebar />
 
       <div className="flex min-w-0 flex-1 flex-col">
@@ -98,9 +101,11 @@ export default function AppShell() {
         {/* 작업면 */}
         <main className="min-h-0 flex-1 overflow-y-auto">
           <div className="mx-auto w-full max-w-[var(--layout-content-max)] px-6 py-5">
-            <Suspense fallback={<PageLoader />}>
-              <Outlet />
-            </Suspense>
+            <ChunkErrorBoundary>
+              <Suspense fallback={<PageLoader />}>
+                <Outlet />
+              </Suspense>
+            </ChunkErrorBoundary>
           </div>
         </main>
       </div>
