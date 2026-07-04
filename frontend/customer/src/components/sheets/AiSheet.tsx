@@ -62,6 +62,9 @@ export default function AiSheet({ open, onClose, context }: AiSheetProps) {
 
   const busy = chat.some((c) => c.pending)
   const faq = ASSISTANT_FAQ[context] ?? ASSISTANT_FAQ.home
+  // '맞춤 상담 신청' 버튼은 상담(consult) 관련 답변 중 '맨 처음' 하나에만 붙인다.
+  // 상담과 무관한 답변(홈·진단·지원 등)은 건너뛰고, 첫 consult 답변에만 표시 → 그 이후로는 없음.
+  const firstConsultId = chat.find((c) => !c.failed && c.cta?.go === 'consult')?.id
 
   // 새 질문·답변이 쌓이면 항상 마지막 말풍선이 보이도록 스크롤
   React.useEffect(() => {
@@ -106,9 +109,9 @@ export default function AiSheet({ open, onClose, context }: AiSheetProps) {
       )
   }
 
-  const goCta = (cta: AssistantCta) => {
+  const goConsult = () => {
     onClose()
-    navigate(`/${cta.go}`)
+    navigate('/consult')
   }
 
   return (
@@ -239,9 +242,9 @@ export default function AiSheet({ open, onClose, context }: AiSheetProps) {
                   >
                     {cleanAnswer(c.answer ?? '')}
                   </div>
-                  {!c.failed && c.cta && (
-                    <Button size="sm" className="self-start" onClick={() => goCta(c.cta!)}>
-                      {c.cta.label}
+                  {c.id === firstConsultId && (
+                    <Button size="sm" className="self-start" onClick={goConsult}>
+                      맞춤 상담 신청
                     </Button>
                   )}
                 </>
