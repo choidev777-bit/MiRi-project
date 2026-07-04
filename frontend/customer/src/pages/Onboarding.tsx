@@ -278,12 +278,12 @@ export default function Onboarding() {
   const toggleGroup = (id: string) => setAgreed((m) => ({ ...m, [id]: !m[id] }))
   const toggleOpen = (id: string) => setOpened((m) => ({ ...m, [id]: !m[id] }))
 
-  /** 3단계 CTA — 동의 상태를 거버넌스 API(⑧)에 반영하고 분석 단계로 */
+  /** 2단계 CTA — 동의 상태를 거버넌스 API(⑧)에 반영하고 매장 확인(3단계)으로 */
   const submitConsent = () => {
     groups.forEach((g) => {
       void patchConsent({ id: g.id, agreed: !!agreed[g.id] }).catch(() => {})
     })
-    setStep(4)
+    setStep(3)
   }
 
   /* ----- 4단계: 분석 중 (헤더·CTA 없음) ----- */
@@ -377,8 +377,8 @@ export default function Onboarding() {
           </div>
         )}
 
-        {/* ===== 2단계 — 내 매장 확인 ===== */}
-        {step === 2 && (
+        {/* ===== 3단계 — 내 매장 확인 ===== */}
+        {step === 3 && (
           <div className="flex flex-col gap-4">
             <div className="mt-1.5">
               <h1 className="text-[22px] font-bold leading-[30px] tracking-[-0.02em] text-miri-ink">
@@ -407,8 +407,8 @@ export default function Onboarding() {
           </div>
         )}
 
-        {/* ===== 3단계 — 데이터 동의·연결 ===== */}
-        {step === 3 && (
+        {/* ===== 2단계 — 데이터 동의·연결 ===== */}
+        {step === 2 && (
           <div className="flex flex-col gap-3">
             <div className="mt-1">
               <h1 className="text-[21px] font-bold leading-[29px] tracking-[-0.02em] text-miri-ink">
@@ -577,25 +577,6 @@ export default function Onboarding() {
         </CtaZone>
       )}
 
-      {step === 2 && (
-        <CtaZone>
-          <StepDots step={2} />
-          <div className="flex items-center gap-2.5">
-            <Button
-              variant="secondary"
-              className="flex-[0_0_32%] text-miri-muted"
-              aria-label="이전 단계"
-              onClick={() => setStep(1)}
-            >
-              이전
-            </Button>
-            <Button className="flex-1" disabled={!me} onClick={() => setStep(3)}>
-              맞아요, 다음으로
-            </Button>
-          </div>
-        </CtaZone>
-      )}
-
       {step === 3 && (
         <CtaZone>
           <StepDots step={3} />
@@ -605,6 +586,25 @@ export default function Onboarding() {
               className="flex-[0_0_32%] text-miri-muted"
               aria-label="이전 단계"
               onClick={() => setStep(2)}
+            >
+              이전
+            </Button>
+            <Button className="flex-1" disabled={!me} onClick={() => setStep(4)}>
+              맞아요, 다음으로
+            </Button>
+          </div>
+        </CtaZone>
+      )}
+
+      {step === 2 && (
+        <CtaZone>
+          <StepDots step={2} />
+          <div className="flex items-center gap-2.5">
+            <Button
+              variant="secondary"
+              className="flex-[0_0_32%] text-miri-muted"
+              aria-label="이전 단계"
+              onClick={() => setStep(1)}
             >
               이전
             </Button>

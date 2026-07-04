@@ -56,7 +56,7 @@ export default function Sidebar() {
         </span>
         <div>
           <div className="text-[15px] font-bold tracking-[-0.01em] text-miri-on-dark">전북은행</div>
-          <div className="mt-px text-[11px] text-miri-on-dark-soft">관계금융 관제실 · MIRI</div>
+          <div className="mt-px text-[11px] text-miri-on-dark-soft">MiRi</div>
         </div>
       </div>
 
@@ -104,8 +104,7 @@ export default function Sidebar() {
           </svg>
         </span>
         <div>
-          <div className="text-[12.5px] font-semibold text-miri-on-dark">담당자: 김상담</div>
-          <div className="mt-px text-[10.5px] text-miri-on-dark-soft">덕진지점 · 관계금융팀</div>
+          <div className="text-[12.5px] font-semibold text-miri-on-dark">담당자: 최연준</div>
         </div>
       </div>
     </aside>

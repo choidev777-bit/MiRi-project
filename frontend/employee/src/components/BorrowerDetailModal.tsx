@@ -108,34 +108,43 @@ function EvGroup({ cat, rows, first = false }: { cat: string; rows: EvidenceRow[
 function ShapBars({ items }: { items: ShapFactor[] }) {
   const max = Math.max(...items.map((d) => d.impact), 1)
   return (
-    <div style={{ display: 'flex', flexDirection: 'column', gap: '10px' }}>
-      {items.map((d, i) => (
-        <div key={i} style={{ display: 'grid', gridTemplateColumns: '1fr 84px 42px', alignItems: 'center', gap: '11px' }}>
-          <span style={{ fontSize: '13px', color: 'var(--miri-ink)' }}>{d.name}</span>
-          <span style={{ height: '8px', borderRadius: '3px', background: 'var(--miri-surface-cool)', overflow: 'hidden' }}>
-            <span
-              style={{
-                display: 'block',
-                height: '100%',
-                borderRadius: '3px',
-                width: `${(d.impact / max) * 100}%`,
-                background: d.dir === 'down' ? 'var(--miri-safe)' : 'var(--miri-caution)',
-              }}
-            />
-          </span>
-          <span
-            style={{
-              fontSize: '12px',
-              fontWeight: 700,
-              textAlign: 'right',
-              fontVariantNumeric: 'tabular-nums',
-              color: d.dir === 'down' ? 'var(--miri-safe-text)' : 'var(--miri-caution-text)',
-            }}
-          >
-            {d.dir === 'down' ? '보호' : `+${d.impact}`}
-          </span>
-        </div>
-      ))}
+    <div style={{ display: 'flex', flexDirection: 'column', gap: '12px' }}>
+      {items.map((d, i) => {
+        const protect = d.dir === 'down'
+        return (
+          <div key={i} style={{ display: 'flex', flexDirection: 'column', gap: '5px' }}>
+            {/* 라벨 · 값 한 줄 — 라벨이 줄 전체 폭을 쓰므로 좁은 칸에서도 막대와 안 겹친다 */}
+            <div style={{ display: 'flex', alignItems: 'baseline', justifyContent: 'space-between', gap: '10px' }}>
+              <span style={{ fontSize: '13px', lineHeight: '17px', color: 'var(--miri-ink)', minWidth: 0, wordBreak: 'keep-all' }}>
+                {d.name}
+              </span>
+              <span
+                style={{
+                  fontSize: '12px',
+                  fontWeight: 700,
+                  flex: 'none',
+                  fontVariantNumeric: 'tabular-nums',
+                  color: protect ? 'var(--miri-safe-text)' : 'var(--miri-caution-text)',
+                }}
+              >
+                {protect ? '보호' : `+${d.impact}`}
+              </span>
+            </div>
+            {/* 막대 — 줄 전체 폭 */}
+            <span style={{ display: 'block', height: '8px', borderRadius: '3px', background: 'var(--miri-surface-cool)', overflow: 'hidden' }}>
+              <span
+                style={{
+                  display: 'block',
+                  height: '100%',
+                  borderRadius: '3px',
+                  width: `${(d.impact / max) * 100}%`,
+                  background: protect ? 'var(--miri-safe)' : 'var(--miri-caution)',
+                }}
+              />
+            </span>
+          </div>
+        )
+      })}
     </div>
   )
 }
@@ -189,6 +198,11 @@ export function BorrowerDetailModal({ open, borrowerId, appRequest, onClose, onS
         new Set([...detail.evidence.sales, ...detail.evidence.market, ...detail.evidence.finance].map((r) => r[2])),
       )
     : []
+  // 출처가 길면 한 칩(nowrap)이 좌측 컬럼을 넘쳐 잘린다 → 최대 4개를 두 그룹으로 나눠 칩 2개로
+  // (첫 칩만 '출처' 라벨) 렌더 → flexWrap로 길면 자연히 두 줄로 흐른다.
+  const shownSources = sources.slice(0, 4)
+  const srcMid = Math.ceil(shownSources.length / 2)
+  const sourceGroups = [shownSources.slice(0, srcMid), shownSources.slice(srcMid)].filter((g) => g.length > 0)
 
   return (
     <Modal
@@ -388,7 +402,11 @@ export function BorrowerDetailModal({ open, borrowerId, appRequest, onClose, onS
                 <EvGroup cat="상권" rows={detail.evidence.market} />
                 <EvGroup cat="금융행태" rows={detail.evidence.finance} />
                 <div style={{ display: 'flex', flexWrap: 'wrap', gap: '6px', marginTop: '8px' }}>
-                  <EvidenceChip kind="source">{sources.slice(0, 4).join(' · ')}</EvidenceChip>
+                  {sourceGroups.map((g, i) => (
+                    <EvidenceChip key={i} kind="source" hideLabel={i > 0}>
+                      {g.join(' · ')}
+                    </EvidenceChip>
+                  ))}
                 </div>
               </div>
             </div>

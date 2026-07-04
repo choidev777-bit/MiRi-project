@@ -117,5 +117,8 @@
     @apply bg-background text-foreground;
     font-family: var(--font-ui);
     -webkit-font-smoothing: antialiased;
+    /* 한국어 어절이 중간에 쪼개지지 않게 — 공백(어절 경계)에서만 줄바꿈. 아주 긴 토큰만 예외 분리 */
+    word-break: keep-all;
+    overflow-wrap: break-word;
   }
 }

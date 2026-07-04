@@ -3,7 +3,7 @@
 ★핵심 추상화(RAG VectorStore Protocol과 동일 철학): 재학습 코드(retrain.py)는 '데이터가
 어디서 오는지' 모른다. `DataSource.load_training_frame()`만 안다 →
   · 예선 = FixedSnapshotSource (이재용 고정 학습 CSV = synthetic_food_jeonbuk_jeonnam_proxy)
-  · 본선 = RealDataConnectorSource (여신협회·홈택스·마이데이터 커넥터 — 미구현 stub)
+  · 본선 = RealDataConnectorSource (label_store 성숙 라벨 + 개입 마스킹 — 2026-07 구현)
 교체 시 retrain/compare/service 코드는 **무수정**(seam만 바꾼다).
 
 ⚠️ 점수로직·피처셋은 동결. seam이 바꾸는 건 '수집 출처'뿐(miri_credit CLAUDE.md 실데이터 전환 원칙).
@@ -55,22 +55,55 @@ class FixedSnapshotSource:
 
 
 class RealDataConnectorSource:
-    """본선 실데이터 커넥터 — seam placeholder. 연결 전 호출 시 명확히 NotImplemented.
+    """본선 실데이터 커넥터 — 라벨 적재소(label_store) 성숙분 + 개입 마스킹(인과 분리).
 
-    실데이터 전환(여신협회 통합조회·홈택스·배달정산·공공 마이데이터)은 동일 스키마로 이 메서드만
-    구현하면 retrain/compare/service가 무수정 동작한다(miri_credit `preprocess_raw.py` 골격 연계).
+    적재(쓰기)는 수집 파이프라인이 이재용 `label_store.append_snapshots/ingest_outcomes`로
+    수행하고(여신협회·홈택스·마이데이터 → preprocess_raw → 스냅샷), 본 소스는 그 적재분을
+    **성숙 라벨(t+12M 경과)만** 읽어 학습 프레임으로 공급한다(개선루프 1 ③라벨 적재기).
+    공급 직전 개입받은 차주를 제외한다(①인과 분리 — 개입 성공이 경보를 무디게 하는
+    treatment leakage 차단, intervention_mask 재사용).
     """
 
     name = "real"
 
     def available(self) -> bool:
-        return False
+        return (config.LABEL_STORE_DIR / "snapshots.csv").exists()
 
     def load_training_frame(self, *, sample_n: int | None = None) -> pd.DataFrame:
-        raise NotImplementedError(
-            "본선 실데이터 커넥터 미구현(seam placeholder). 여신협회·홈택스·마이데이터 연동 후 "
-            "동일 스키마 DataFrame을 반환하도록 구현하면 재학습 배관이 무수정 동작한다."
+        import pandas as _pd
+
+        today = _pd.Timestamp.now().strftime("%Y-%m")
+        labeled = mc.label_store.mature(config.LABEL_STORE_DIR, today=today)
+        if labeled.empty:
+            raise RuntimeError(
+                f"라벨 적재소에 성숙(t+12M 경과) 학습행이 없음: {config.LABEL_STORE_DIR} — "
+                "label_store.append_snapshots/ingest_outcomes로 적재 후 성숙을 기다려야 한다."
+            )
+        masked = mc.intervention_mask.exclude_intervened(
+            labeled, mc.intervention_mask.load_intervened_ids()
         )
+        if masked.attrs.get("masked_rows"):
+            logger.info("개입 차주 마스킹(인과 분리): %d행 제외", masked.attrs["masked_rows"])
+        if sample_n and sample_n < len(masked):
+            masked = masked.sample(n=sample_n, random_state=42).reset_index(drop=True)
+        return masked
+
+
+class FrameSource:
+    """메모리 프레임을 그대로 공급하는 DataSource — 게이트용 홀드아웃 분리 후 재학습에 사용."""
+
+    def __init__(self, frame: pd.DataFrame, name: str = "frame"):
+        self._frame = frame
+        self.name = name
+
+    def available(self) -> bool:
+        return not self._frame.empty
+
+    def load_training_frame(self, *, sample_n: int | None = None) -> pd.DataFrame:
+        df = self._frame
+        if sample_n and sample_n < len(df):
+            df = df.sample(n=sample_n, random_state=42).reset_index(drop=True)
+        return df
 
 
 def get_source(name: str | None = None) -> DataSource:

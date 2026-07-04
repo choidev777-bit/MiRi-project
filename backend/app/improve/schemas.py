@@ -73,6 +73,19 @@ class SnapshotComparison(BaseModel):
     disclaimer: str = MVP_DISCLAIMER
 
 
+class GatedRetrainResult(BaseModel):
+    """게이트 재학습 1회 결과 — 홀드아웃 분리 → 재학습 → 4과목 판정 → (통과+요청 시) 승격.
+
+    gate는 miri_credit model_gate.GateReport의 dump(스키마 소유권 = 이재용 — dict 투과).
+    promoted=True는 model_latest가 교체됐다는 뜻(기존은 *_prev 백업, 서비스 재기동 시 반영).
+    """
+
+    retrain: RetrainResult
+    gate: dict
+    promoted: bool = False
+    disclaimer: str = MVP_DISCLAIMER
+
+
 class ModelRun(BaseModel):
     """재학습 이력 1건(model_runs 테이블). 배관의 '배관' 증거(언제·소스·표본·AUC)."""
 

@@ -45,6 +45,7 @@ class LookupIntegrityTest(unittest.TestCase):
                 "is_franchise", "floor_area_sqm", "employee_count",
                 "same_category_density_500m", "diff_category_density_500m",
                 "province", "city", "area_type", "food_subtype",
+                "rv_positive_revisit",  # 완화 요인이라 의도적 미매핑(crisis_type.py:60 주석)
             },
             unmapped,
         )

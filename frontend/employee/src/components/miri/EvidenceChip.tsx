@@ -11,6 +11,8 @@ export interface EvidenceChipProps {
   /** 값 텍스트, 예: "카드매출, 배달정산, 리뷰 24건". */
   children: ReactNode
   style?: CSSProperties
+  /** 라벨(예: "출처")을 숨기고 값만 표시 — 긴 목록을 여러 칩으로 이어 붙일 때 2번째부터 라벨 중복 방지 */
+  hideLabel?: boolean
 }
 
 const LABELS: Record<NonNullable<EvidenceChipProps['kind']>, string> = {
@@ -22,7 +24,7 @@ const LABELS: Record<NonNullable<EvidenceChipProps['kind']>, string> = {
   review: '직원 검토',
 }
 
-export function EvidenceChip({ kind = 'source', children, style }: EvidenceChipProps) {
+export function EvidenceChip({ kind = 'source', children, style, hideLabel = false }: EvidenceChipProps) {
   const label = LABELS[kind] ?? LABELS.source
 
   return (
@@ -45,7 +47,7 @@ export function EvidenceChip({ kind = 'source', children, style }: EvidenceChipP
       }}
     >
       <span aria-hidden="true" style={{ width: '4px', height: '4px', borderRadius: '999px', background: 'var(--miri-hairline-strong)', flex: 'none' }} />
-      <span style={{ fontWeight: 600, color: 'var(--miri-ink-soft)' }}>{label}</span>
+      {!hideLabel && <span style={{ fontWeight: 600, color: 'var(--miri-ink-soft)' }}>{label}</span>}
       <span>{children}</span>
     </span>
   )

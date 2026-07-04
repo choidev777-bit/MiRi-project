@@ -5,8 +5,9 @@ intended_triage(데모 의도등급) ↔ scores.csv(모델 월별 등급) 정합
 - 핵심 보증: D 위기 히어로(박진철·최은영)의 intended D 가 **어느 한 달엔 실제 모델 D**로 재현된다
   → '프로필 D vs 최신월 C'는 버그가 아니라 시점 차이임을 코드로 못박음.
 - 계약: reconcile 가 프로필 전 행을 처리하고 각 레코드 키가 고정된다.
-- known mismatch 고정: 이성호(003)는 intended B 가 어느 달에도 미재현(전부 A) → status='mismatch'.
-  데이터 합의 후 김설빈이 시나리오/프로필을 고치면 이 테스트가 바뀌며 변경을 강제 노출한다.
+- known mismatch 고정(현재 비어있음): 이성호(003) intended B 미재현 이슈는 2026-07-02 데이터
+  갱신(24개월 확장·밀집도 재학습)으로 해소됨(A·B 둘 다 재현) → KNOWN_MISMATCH={}. 향후 새로운
+  불일치가 생기면 이 딕셔너리에 등록하고, 데이터 합의로 해소되면 다시 비워 변경을 강제 노출한다.
 
 실 산출물(scores.csv·heroes_profile.csv) 의존 → 없으면 skip.
 실행: uv run python -m unittest tests.test_reconcile_intended_triage
@@ -29,7 +30,7 @@ RECORD_KEYS = {
 }
 # D 위기 히어로 — 회복으로 최신월은 C지만 위기 피크월엔 모델도 D여야 한다.
 CRISIS_D_HEROES = {"B-HERO-001", "B-HERO-004"}
-KNOWN_MISMATCH = {"B-HERO-003": "B"}   # intended B 인데 전 기간 A (franchise watch)
+KNOWN_MISMATCH = {}   # 2026-07-02: B-HERO-003(intended B) 불일치는 24개월 확장·밀집도 재학습으로 해소됨(A·B 둘 다 재현)
 
 
 @unittest.skipUnless(HAS_INPUTS, "scores.csv / heroes_profile.csv 산출물 필요")

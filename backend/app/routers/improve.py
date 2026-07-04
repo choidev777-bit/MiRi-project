@@ -12,8 +12,13 @@ from __future__ import annotations
 from fastapi import APIRouter
 from pydantic import BaseModel, Field
 
-from app.improve import run_compare, run_retrain
-from app.improve.schemas import ImproveStatus, RetrainResult, SnapshotComparison
+from app.improve import run_compare, run_gated_retrain, run_retrain
+from app.improve.schemas import (
+    GatedRetrainResult,
+    ImproveStatus,
+    RetrainResult,
+    SnapshotComparison,
+)
 from app.improve.service import improve_status
 
 router = APIRouter(prefix="/api/staff/improve", tags=["improve"])
@@ -38,6 +43,26 @@ def post_retrain(body: RetrainRequest | None = None):
     body = body or RetrainRequest()
     return run_retrain(n_folds=body.nFolds, sample_n=body.sampleN, save=body.save,
                        source_name=body.source)
+
+
+class GatedRetrainRequest(BaseModel):
+    nFolds: int | None = Field(default=None, description="CV fold 수(미지정=config). 빠른 데모는 2~3.")
+    sampleN: int | None = Field(default=None, description="학습 표본 축소(빠른 시연). 미지정=전체.")
+    promote: bool = Field(default=False,
+                          description="게이트 통과 시 model_latest 교체 여부(기존은 *_prev 백업). "
+                                      "기본 false=판정만(상주 모델 보존).")
+    source: str | None = Field(default=None, description="데이터소스 seam(fixed|real). 미지정=config.")
+
+
+@router.post("/retrain:gated", response_model=GatedRetrainResult)
+def post_gated_retrain(body: GatedRetrainRequest | None = None):
+    """검증 게이트 재학습(개선루프 1) — 홀드아웃 분리 → 재학습 → 4과목 판정 → (옵션) 승격.
+
+    real seam이면 label_store 성숙 라벨 + 개입 마스킹(인과 분리)이 자동 적용된다.
+    """
+    body = body or GatedRetrainRequest()
+    return run_gated_retrain(n_folds=body.nFolds, sample_n=body.sampleN,
+                             promote=body.promote, source_name=body.source)
 
 
 class CompareRequest(BaseModel):

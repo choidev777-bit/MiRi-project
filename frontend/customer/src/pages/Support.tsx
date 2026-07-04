@@ -83,15 +83,6 @@ export default function Support() {
 
           {/* 참고 문구 ⬜ */}
           <p className="py-0.5 text-center text-[12.5px] text-miri-muted">{data.note}</p>
-
-          {/* 보조 링크 — 홈으로 */}
-          <button
-            type="button"
-            onClick={() => navigate('/home')}
-            className="miri-focusable mx-auto rounded-md px-2 py-1 text-[13px] font-semibold text-miri-primary-action"
-          >
-            홈으로
-          </button>
         </>
       )}
     </div>

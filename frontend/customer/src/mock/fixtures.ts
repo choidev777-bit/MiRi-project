@@ -124,17 +124,9 @@ export const CONSULT_RESPONSE_EXAMPLE: ConsultResponse = {
   ],
 }
 
-/* ===== ⑥ 상담 내역 — 명세 예시 1건 (localStorage 누적분과 합쳐 반환) ===== */
-export const CONSULT_HISTORY_SEED: ConsultHistoryItem[] = [
-  {
-    id: 'REQ-20260412',
-    purpose: '비용절감 컨설팅',
-    method: '지점 방문',
-    date: '2026.04.12',
-    status: 'done',
-    statusLabel: '상담 완료',
-  },
-]
+/* ===== ⑥ 상담 내역 — 빈 상태로 시작(시연: 고객이 직접 신청한 건부터 누적).
+        백엔드 미가동(mock 폴백) 시 localStorage 누적분만 반환한다. ===== */
+export const CONSULT_HISTORY_SEED: ConsultHistoryItem[] = []
 
 /** 상담 상태 enum → 고객 표시 라벨 */
 export const CONSULT_STATUS_LABEL: Record<'received' | 'assigned' | 'done', string> = {

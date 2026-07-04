@@ -151,6 +151,16 @@ def patch_prep_record(record_id: str, patch: dict, request: Request):
                 WHERE id = ?""",
             (merged.model_dump_json(), merged.memo, merged.status, merged.completedAt, record_id),
         )
+        # 직원 "상담 완료 처리"(prep status=done) → 같은 차주(case_id=borrower_id)의 고객
+        # 상담신청(app_requests)도 '상담 완료'로 연동. 고객 상담내역(get_consult_history)은
+        # app_requests를 읽으므로, 이 연쇄가 없으면 직원이 완료해도 고객 화면은 '접수됨'에
+        # 머문다 — 양방향 상담 루프(고객 신청 → 직원 완료 → 고객 확인)의 마지막 고리.
+        if merged.status == "done":
+            conn.execute(
+                "UPDATE app_requests SET status = 'done' "
+                "WHERE borrower_id = ? AND status != 'done'",
+                (merged.caseId,),
+            )
         conn.commit()
     finally:
         conn.close()

@@ -27,8 +27,11 @@ import assessment  # noqa: E402
 import borrower_adapter  # noqa: E402
 import crisis_type  # noqa: E402
 import funding  # noqa: E402
+import intervention_mask  # noqa: E402  (개선루프 1 — 재학습 인과 분리: 개입 차주 학습셋 제외)
+import label_store  # noqa: E402  (개선루프 1 — 라벨 적재기: 스냅샷·이벤트 → 성숙 학습셋)
 import matching  # noqa: E402
 import model  # noqa: E402  (REASON_TEMPLATES 등 라벨 SSOT 재사용 — STAGE 1 grounding)
+import model_gate  # noqa: E402  (개선루프 1 — 검증 게이트: 4과목 판정 + promote)
 import persist  # noqa: E402  (STAGE 5 재학습 산출물 저장/로드 — save_artifacts/load_artifacts)
 import score_service  # noqa: E402
 from assessment import RiskAssessment, assess_borrower, assess_dataframe  # noqa: E402
@@ -40,8 +43,11 @@ __all__ = [
     "borrower_adapter",
     "crisis_type",
     "funding",
+    "intervention_mask",
+    "label_store",
     "matching",
     "model",
+    "model_gate",
     "persist",
     "score_service",
     # 핵심 진입점·계약

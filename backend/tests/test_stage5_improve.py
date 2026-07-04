@@ -36,18 +36,25 @@ def test_fixed_source_available():
     assert isinstance(src, FixedSnapshotSource) and src.name == "fixed" and src.available()
 
 
-def test_real_source_is_stub():
+def test_real_source_unavailable_without_store(tmp_path, monkeypatch):
+    """본선 커넥터(2026-07 구현): 라벨 적재소가 비어 있으면 불가용 + 명확한 안내 에러."""
+    from app import config
+
+    monkeypatch.setattr(config, "LABEL_STORE_DIR", tmp_path / "no_store")
     src = get_source("real")
     assert isinstance(src, RealDataConnectorSource) and src.available() is False
-    with pytest.raises(NotImplementedError):
+    with pytest.raises(RuntimeError):
         src.load_training_frame()
 
 
-def test_real_source_error_propagates_through_span():
-    """run_retrain(real)이 Logfire _span을 통과하며 NotImplementedError를 그대로 전파.
+def test_real_source_error_propagates_through_span(tmp_path, monkeypatch):
+    """run_retrain(real)이 Logfire _span을 통과하며 적재소 부재 RuntimeError를 그대로 전파.
 
-    회귀 방지: _span이 본문 예외를 삼키고 RuntimeError로 가리던 이중-yield 버그를 잡는다."""
-    with pytest.raises(NotImplementedError):
+    회귀 방지: _span이 본문 예외를 삼키고 다른 RuntimeError로 가리던 이중-yield 버그를 잡는다."""
+    from app import config
+
+    monkeypatch.setattr(config, "LABEL_STORE_DIR", tmp_path / "no_store")
+    with pytest.raises(RuntimeError, match="성숙|적재"):
         run_retrain(source_name="real", sample_n=10, n_folds=2)
 
 

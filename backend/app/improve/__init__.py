@@ -14,6 +14,7 @@ from __future__ import annotations
 
 from app.improve.datasource import DataSource, FixedSnapshotSource, get_source
 from app.improve.schemas import (
+    GatedRetrainResult,
     ImproveStatus,
     ModelCard,
     RetrainResult,
@@ -23,6 +24,7 @@ from app.improve.service import (
     improve_status,
     model_card,
     run_compare,
+    run_gated_retrain,
     run_retrain,
     seam_status,
 )
@@ -31,6 +33,7 @@ __all__ = [
     "DataSource",
     "FixedSnapshotSource",
     "get_source",
+    "GatedRetrainResult",
     "ImproveStatus",
     "ModelCard",
     "RetrainResult",
@@ -39,5 +42,6 @@ __all__ = [
     "model_card",
     "seam_status",
     "run_retrain",
+    "run_gated_retrain",
     "run_compare",
 ]
