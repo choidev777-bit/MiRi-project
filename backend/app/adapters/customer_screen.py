@@ -238,7 +238,7 @@ def _area_compare(row) -> list[AreaCompareRow]:
 
 # ── 홈 신호(③) ────────────────────────────────────────────────────────
 def build_home_signal(assessment, narration, feature_row, *, updated_at: str = "오늘 09:20") -> HomeSignal:
-    """위기유형 1건 → 코칭 톤 홈 신호. '−180만원 예측' 식 단정 금지(로드맵 §8)."""
+    """위기유형 1건 → 코칭 톤 홈 신호. '−180만원 예측' 식 단정 금지(docs/ARCHITECTURE.md)."""
     crisis = assessment.crisis_type[0] if assessment.crisis_type else None
     title = _HEADSUP_TITLE.get(crisis, "이번 주 흐름을 미리 챙겨보면 좋아요")
     desc = _HEADSUP_DESC.get(crisis, "매출·비용 흐름을 미리 보면 부담을 줄일 수 있어요.")

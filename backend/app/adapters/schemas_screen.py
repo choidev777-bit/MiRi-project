@@ -1,6 +1,6 @@
 """화면 스키마(Pydantic) — 안치수 프론트 `employee/src/api/types.ts` 미러(직원 트랙).
 
-이게 **어댑터의 확정 타깃 계약**이다(API정합표). 백엔드는 코드값(enum)만 보내고 표시 라벨은
+이게 **어댑터의 확정 타깃 계약**이다(docs/ARCHITECTURE.md). 백엔드는 코드값(enum)만 보내고 표시 라벨은
 프론트 상수(`@/lib/labels`)가 매핑한다. score = 위험점수 0~100(높을수록 위험).
 """
 from __future__ import annotations

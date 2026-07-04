@@ -181,6 +181,8 @@ export interface ConsultHistory {
 export interface AssistantRequest {
   context: AssistantContext
   question: string
+  /** 멀티턴 대화 세션 id — 같은 대화의 직전 맥락을 백엔드가 잇도록. 미전송 시 스테이트리스. */
+  sessionId?: string
 }
 
 export interface AssistantCta {

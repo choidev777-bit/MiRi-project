@@ -1,6 +1,6 @@
 """감사로그 writer/reader (STAGE 6) — append-only, 누가·언제·왜·무엇을.
 
-방침(시스템아키텍처 §7):
+방침(docs/ARCHITECTURE.md):
   · 모든 데이터 접근/도구 호출은 감사로그를 남긴다(audit_log 테이블, append-only).
   · **best-effort**: 감사 기록 실패가 본 흐름(판단·추천)을 막지 않는다(degrade 철학 — Logfire와 동일).
   · 시각은 KST(데이터 CSV가 +09:00). log_id는 uuid로 충돌 없이 생성(seed의 LOG-0001 순번과 무관).

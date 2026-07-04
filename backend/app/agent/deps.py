@@ -20,3 +20,5 @@ class MiriDeps:
     assessment: Any = None              # 사전계산 RiskAssessment | DataUnavailable (대상 차주)
     governance: Any = None              # STAGE 6 GovernanceService 예약
     rag: Any = None                     # STAGE 2 RagService 예약
+    # 챗봇 동적 지시문(#8) — 요청별 가게 맥락. instructions로 주입돼 message_history에 안 쌓임(이력 정결).
+    instructions_context: str | None = None

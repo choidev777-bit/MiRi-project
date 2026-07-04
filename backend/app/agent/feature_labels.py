@@ -7,7 +7,7 @@ SSOT = 이재용 `model.REASON_TEMPLATES`(reason code 템플릿). 라벨을 백�
   "주계좌 평잔 {v:.0f}만원(현금여력)" → "주계좌 평잔(현금여력)"
   "대출 {v:.0f}건(다중채무)"        → "대출(다중채무)"
 
-※ 로드맵 §4-3의 adapters/feature_labels.py 역할을 STAGE 1 grounding용으로 선반영.
+※ docs/ARCHITECTURE.md의 adapters/feature_labels.py 역할을 STAGE 1 grounding용으로 선반영.
    STAGE 4 화면 어댑터도 이 함수를 공유한다(중복 라벨표 금지).
 """
 from __future__ import annotations

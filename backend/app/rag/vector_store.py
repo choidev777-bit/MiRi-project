@@ -1,6 +1,6 @@
 """vector_store — VectorStore Protocol + 예선 NumpyVectorStore.
 
-RAG구현 §4 결정·클린코드 원칙 #2: 에이전트·RagService는 '벡터 DB가 무엇인지' 모른다.
+docs/ARCHITECTURE.md 결정·클린코드 원칙 #2: 에이전트·RagService는 '벡터 DB가 무엇인지' 모른다.
 이 Protocol만 안다 → 본선에 SqliteVecVectorStore/PgVectorStore로 service·tool 무수정 교체.
 
 예선 = In-memory numpy 코사인 유사도(21벡터, 의존성 0, Windows 안전). 임베딩이 L2 정규화

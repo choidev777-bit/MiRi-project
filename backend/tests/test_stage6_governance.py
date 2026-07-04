@@ -100,9 +100,18 @@ def test_info_barrier_strips_internal_fields():
 
 
 def test_score_leak_detector():
+    # 어휘 substring(숫자 없이도 누수 — 고객이 봐선 안 될 모델 내부 표현)
     assert masking.has_score_leak("부실확률이 높습니다") is True
     assert masking.has_score_leak("위험점수 83점") is True
     assert masking.has_score_leak("미리 챙기면 좋은 신호가 있어요") is False
+    # Fix 2 강화판 — substring이 놓치던 값·백분위·약어까지 탐지
+    assert masking.has_score_leak("부도확률 30%예요") is True
+    assert masking.has_score_leak("상위 15% 수준입니다") is True
+    assert masking.has_score_leak("신용점수 700점대예요") is True
+    assert masking.has_score_leak("PD 0.9 입니다") is True
+    assert masking.has_score_leak("B등급이에요") is True
+    # 정상 코칭 문장은 통과(오탐 없음: '점검'의 '점'은 숫자 없어 미탐)
+    assert masking.has_score_leak("매출 흐름을 미리 점검하면 좋아요") is False
 
 
 # ── 4) 감사로그 ──────────────────────────────────────────────────────

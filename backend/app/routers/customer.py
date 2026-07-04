@@ -245,6 +245,7 @@ def post_consult(body: ConsultRequest, request: Request):
 class AssistantRequest(BaseModel):
     context: str                    # home | diagnosis | info | complete
     question: str
+    session_id: str | None = None   # 멀티턴 대화 세션(클라이언트 생성). 없으면 스테이트리스.
 
 
 class AssistantCta(BaseModel):
@@ -267,7 +268,9 @@ async def post_assistant(body: AssistantRequest, request: Request):
           data_used="가게 신호 맥락")
     from app.agent.assistant import answer_question
 
-    result = await answer_question(svc, bid, body.context, body.question)
+    result = await answer_question(svc, bid, body.context, body.question,
+                                   rag=getattr(request.app.state, "rag", None),
+                                   session_id=body.session_id)
     return AssistantResponse(**result)
 
 
