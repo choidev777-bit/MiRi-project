@@ -1,0 +1,257 @@
+<!doctype html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>미리 what-if 튜닝 대시보드</title>
+<style>
+  :root {
+    --surface-1: #fcfcfb; --page: #f9f9f7;
+    --ink-1: #0b0b0b; --ink-2: #52514e; --muted: #898781;
+    --grid: #e1e0d9; --axis: #c3c2b7; --border: rgba(11,11,11,.10);
+    --series-1: #2a78d6;
+    --st-good: #0ca30c; --st-warn: #fab219; --st-serious: #ec835a; --st-critical: #d03b3b;
+    --band-op: .10;
+  }
+  @media (prefers-color-scheme: dark) {
+    :root {
+      --surface-1: #1a1a19; --page: #0d0d0d;
+      --ink-1: #ffffff; --ink-2: #c3c2b7; --muted: #898781;
+      --grid: #2c2c2a; --axis: #383835; --border: rgba(255,255,255,.10);
+      --series-1: #3987e5; --band-op: .16;
+    }
+  }
+  * { box-sizing: border-box; }
+  body { margin: 0; background: var(--page); color: var(--ink-1);
+         font: 14px/1.5 system-ui, -apple-system, "Segoe UI", sans-serif; }
+  .wrap { max-width: 1100px; margin: 0 auto; padding: 20px 16px 48px; }
+  h1 { font-size: 17px; margin: 0; }
+  .sub { color: var(--ink-2); font-size: 12.5px; margin: 2px 0 0; }
+  .bar { display: flex; gap: 8px; align-items: center; flex-wrap: wrap; margin: 14px 0; }
+  select, button {
+    font: inherit; padding: 5px 12px; border-radius: 8px;
+    border: 1px solid var(--border); background: var(--surface-1); color: var(--ink-1);
+    cursor: pointer;
+  }
+  button.primary { background: var(--series-1); color: #fff; border-color: transparent; }
+  button:disabled { opacity: .5; cursor: default; }
+  #status { color: var(--muted); font-size: 12.5px; margin-left: 4px; }
+  .card { background: var(--surface-1); border: 1px solid var(--border);
+          border-radius: 12px; padding: 14px 16px; margin-bottom: 14px; }
+  .card h2 { font-size: 13px; color: var(--ink-2); font-weight: 600; margin: 0 0 8px; }
+  #chartbox { position: relative; }
+  #tip { position: absolute; pointer-events: none; display: none; z-index: 5;
+         background: var(--surface-1); border: 1px solid var(--border); border-radius: 8px;
+         box-shadow: 0 4px 14px rgba(0,0,0,.18); padding: 7px 10px; font-size: 12px;
+         color: var(--ink-2); white-space: nowrap; }
+  #tip b { color: var(--ink-1); }
+  table { border-collapse: collapse; width: 100%; font-size: 12.5px; }
+  th, td { padding: 4px 8px; text-align: right; border-bottom: 1px solid var(--grid);
+           font-variant-numeric: tabular-nums; }
+  th { color: var(--muted); font-weight: 500; }
+  th:first-child, td:first-child { text-align: left; position: sticky; left: 0;
+                                   background: var(--surface-1); }
+  .scroll { overflow-x: auto; }
+  td.reason { text-align: left; white-space: nowrap; color: var(--ink-2); }
+  .chip { display: inline-flex; align-items: center; gap: 5px; font-weight: 600; }
+  .chip i { width: 9px; height: 9px; border-radius: 50%; display: inline-block; }
+  input.cell { width: 68px; font: inherit; font-size: 12.5px; text-align: right;
+               font-variant-numeric: tabular-nums; padding: 2px 5px;
+               border: 1px solid var(--grid); border-radius: 6px;
+               background: transparent; color: var(--ink-1); }
+  input.cell:focus { outline: 2px solid var(--series-1); border-color: transparent; }
+  input.cell.dirty { border-color: var(--series-1); }
+  .note { color: var(--muted); font-size: 12px; margin-top: 8px; }
+</style>
+</head>
+<body>
+<div class="wrap">
+  <h1>미리 what-if 튜닝 대시보드</h1>
+  <p class="sub">아래 표의 숫자를 고치면 학습된 모델(artifacts/model_latest)이 즉시 다시 채점합니다.
+     rv_* 리뷰신호는 리뷰 파일이 원천이라 CSV 저장에서 제외됩니다.</p>
+
+  <div class="bar">
+    <select id="borrower"></select>
+    <button class="primary" id="btnScore">다시 채점</button>
+    <button id="btnReload">원본 리로드</button>
+    <button id="btnSave">CSV에 저장</button>
+    <span id="status"></span>
+  </div>
+
+  <div class="card" id="chartbox">
+    <h2>score_12m 추이 — triage 밴드 (A 정상 &lt;0.15 · B 관찰 &lt;0.40 · C 주의 &lt;0.65 · D 위험)</h2>
+    <svg id="chart" width="100%" viewBox="0 0 980 300" role="img"
+         aria-label="월별 12개월 부실확률 추이 라인차트"></svg>
+    <div id="tip"></div>
+  </div>
+
+  <div class="card">
+    <h2>월별 채점 결과</h2>
+    <div class="scroll"><table id="results"></table></div>
+  </div>
+
+  <div class="card">
+    <h2>피처 편집 (행=피처 · 열=월)</h2>
+    <div class="scroll"><table id="grid"></table></div>
+    <p class="note">셀 수정 후 0.8초 뒤 자동 재채점됩니다. 파란 테두리 = 원본과 달라진 값.</p>
+  </div>
+</div>
+
+<script>
+const HEROES = ["B-HERO-001","B-HERO-002","B-HERO-003","B-HERO-004","B-HERO-005"];
+const TRIAGE = {
+  A: { label: "A 정상", color: "var(--st-good)",     hex: "#0ca30c" },
+  B: { label: "B 관찰", color: "var(--st-warn)",     hex: "#fab219" },
+  C: { label: "C 주의", color: "var(--st-serious)",  hex: "#ec835a" },
+  D: { label: "D 위험", color: "var(--st-critical)", hex: "#d03b3b" },
+};
+const BANDS = [ ["A",0,.15], ["B",.15,.40], ["C",.40,.65], ["D",.65,1] ];
+let state = { rows: [], orig: [], editable: [], results: [], timer: null };
+
+const $ = id => document.getElementById(id);
+const fmt = v => (typeof v === "number" ? +v.toFixed(4) : v);
+
+async function loadRows() {
+  const b = $("borrower").value;
+  setStatus("원본 로드 중...");
+  const r = await fetch(`/api/rows?borrower=${b}`).then(x => x.json());
+  state.rows = r.rows; state.orig = JSON.parse(JSON.stringify(r.rows));
+  state.editable = r.editable;
+  renderGrid();
+  await score();
+}
+
+async function score() {
+  setStatus("모델 채점 중...");
+  const r = await fetch("/api/score", { method: "POST",
+    headers: {"Content-Type":"application/json"},
+    body: JSON.stringify({ rows: state.rows }) }).then(x => x.json());
+  if (r.error) { setStatus("오류: " + r.error); return; }
+  state.results = r.results;
+  renderChart(); renderResults();
+  setStatus(`채점 완료 · ${new Date().toLocaleTimeString()}`);
+}
+
+async function save() {
+  const b = $("borrower").value;
+  if (!confirm(`${b}의 편집값을 heroes_timeseries.csv에 덮어씁니다. 계속할까요?`)) return;
+  const r = await fetch("/api/save", { method: "POST",
+    headers: {"Content-Type":"application/json"},
+    body: JSON.stringify({ borrower: b, rows: state.rows }) }).then(x => x.json());
+  setStatus(r.error ? "저장 실패: " + r.error : `저장 완료 (${r.saved}행)`);
+  if (!r.error) state.orig = JSON.parse(JSON.stringify(state.rows));
+  renderGrid();
+}
+
+function setStatus(t) { $("status").textContent = t; }
+
+/* ── 편집 그리드: 행=피처, 열=월 ─────────────────────────────── */
+function renderGrid() {
+  const months = state.rows.map(r => r.as_of_month);
+  let h = "<tr><th>피처 \\ 월</th>" + months.map(m => `<th>${m.slice(2)}</th>`).join("") + "</tr>";
+  for (const e of state.editable) {
+    h += `<tr><td>${e.label}</td>` + state.rows.map((r, i) => {
+      const dirty = state.orig[i] && +state.orig[i][e.col] !== +r[e.col] ? " dirty" : "";
+      return `<td><input class="cell${dirty}" type="number" step="any"
+                data-i="${i}" data-col="${e.col}" value="${fmt(r[e.col])}"></td>`;
+    }).join("") + "</tr>";
+  }
+  $("grid").innerHTML = h;
+  $("grid").querySelectorAll("input").forEach(inp => {
+    inp.addEventListener("input", () => {
+      state.rows[+inp.dataset.i][inp.dataset.col] = +inp.value;
+      inp.classList.toggle("dirty",
+        +state.orig[+inp.dataset.i][inp.dataset.col] !== +inp.value);
+      clearTimeout(state.timer);
+      state.timer = setTimeout(score, 800);
+    });
+  });
+}
+
+/* ── 결과 테이블 ────────────────────────────────────────────── */
+function renderResults() {
+  let h = `<tr><th>월</th><th>3m</th><th>6m</th><th>12m</th><th>등급</th>
+           <th>예상시점</th><th>위기유형</th><th style="text-align:left">위험사유 (SHAP top3)</th></tr>`;
+  for (const r of state.results) {
+    const t = TRIAGE[r.triage] || { label: r.triage, color: "var(--muted)" };
+    h += `<tr><td>${r.as_of_month}</td>
+      <td>${r.score_3m.toFixed(3)}</td><td>${r.score_6m.toFixed(3)}</td>
+      <td><b>${r.score_12m.toFixed(3)}</b></td>
+      <td style="text-align:left"><span class="chip"><i style="background:${t.color}"></i>${t.label}</span></td>
+      <td>${r.expected_default}</td>
+      <td style="text-align:left">${(r.crisis_type||[]).join("·") || "—"}</td>
+      <td class="reason">${r.risk_reasons}</td></tr>`;
+  }
+  $("results").innerHTML = h;
+}
+
+/* ── 라인차트 (SVG) ─────────────────────────────────────────── */
+function renderChart() {
+  const W = 980, H = 300, L = 46, R = 96, T = 14, B = 30;
+  const iw = W - L - R, ih = H - T - B;
+  const data = state.results;
+  const x = i => L + (data.length < 2 ? iw / 2 : i * iw / (data.length - 1));
+  const y = v => T + (1 - v) * ih;
+  let s = "";
+
+  for (const [g, lo, hi] of BANDS) {           // triage 밴드(상태색 워시 + 라벨 — 색 단독 금지)
+    const t = TRIAGE[g];
+    s += `<rect x="${L}" y="${y(hi)}" width="${iw}" height="${y(lo)-y(hi)}"
+           fill="${t.hex}" opacity="var(--band-op)"/>
+          <text x="${L+iw+10}" y="${(y(lo)+y(hi))/2+4}" font-size="12" font-weight="600"
+           fill="${t.hex}">${t.label}</text>`;
+  }
+  for (const v of [0, .15, .40, .65, 1]) {     // 헤어라인 그리드 + 눈금
+    s += `<line x1="${L}" x2="${L+iw}" y1="${y(v)}" y2="${y(v)}" stroke="var(--grid)" stroke-width="1"/>
+          <text x="${L-8}" y="${y(v)+4}" font-size="11" text-anchor="end"
+           fill="var(--muted)" style="font-variant-numeric:tabular-nums">${v.toFixed(2)}</text>`;
+  }
+  s += `<line x1="${L}" x2="${L+iw}" y1="${y(0)}" y2="${y(0)}" stroke="var(--axis)" stroke-width="1"/>`;
+  data.forEach((d, i) => {                     // x 라벨(월)
+    s += `<text x="${x(i)}" y="${H-8}" font-size="11" text-anchor="middle"
+           fill="var(--muted)">${d.as_of_month.slice(2)}</text>`;
+  });
+  if (data.length) {                           // 라인 2px + 마커(표면 링 2px)
+    s += `<polyline fill="none" stroke="var(--series-1)" stroke-width="2"
+           points="${data.map((d,i)=>`${x(i)},${y(d.score_12m)}`).join(" ")}"/>`;
+    data.forEach((d, i) => {
+      s += `<circle cx="${x(i)}" cy="${y(d.score_12m)}" r="4" fill="var(--series-1)"
+             stroke="var(--surface-1)" stroke-width="2"/>`;
+    });
+  }
+  s += `<line id="xhair" y1="${T}" y2="${T+ih}" stroke="var(--axis)" stroke-width="1" visibility="hidden"/>
+        <rect id="hover" x="${L}" y="${T}" width="${iw}" height="${ih}" fill="transparent"/>`;
+  $("chart").innerHTML = s;
+
+  const svg = $("chart"), tip = $("tip"), xh = svg.querySelector("#xhair");
+  svg.querySelector("#hover").onmousemove = ev => {
+    const pt = svg.createSVGPoint(); pt.x = ev.clientX; pt.y = ev.clientY;
+    const p = pt.matrixTransform(svg.getScreenCTM().inverse());
+    const i = Math.max(0, Math.min(data.length - 1,
+      Math.round((p.x - L) / (iw / Math.max(1, data.length - 1)))));
+    const d = data[i], t = TRIAGE[d.triage] || {label: d.triage, hex: "#888"};
+    xh.setAttribute("x1", x(i)); xh.setAttribute("x2", x(i)); xh.setAttribute("visibility", "visible");
+    tip.style.display = "block";
+    const box = svg.getBoundingClientRect(), px = box.left + x(i) * box.width / W;
+    tip.innerHTML = `<b>${d.as_of_month}</b> · <b style="color:${t.hex}">${t.label}</b><br>
+      3m ${d.score_3m.toFixed(3)} · 6m ${d.score_6m.toFixed(3)} · <b>12m ${d.score_12m.toFixed(3)}</b><br>
+      ${(d.crisis_type||[]).join("·") || "위기유형 없음"}<br>${d.risk_reasons}`;
+    const bw = $("chartbox").getBoundingClientRect();
+    tip.style.left = Math.min(px - bw.left + 14, bw.width - tip.offsetWidth - 8) + "px";
+    tip.style.top = "42px";
+  };
+  svg.querySelector("#hover").onmouseleave = () => {
+    tip.style.display = "none"; xh.setAttribute("visibility", "hidden");
+  };
+}
+
+/* ── init ──────────────────────────────────────────────────── */
+$("borrower").innerHTML = HEROES.map(h => `<option>${h}</option>`).join("");
+$("borrower").onchange = loadRows;
+$("btnScore").onclick = score;
+$("btnReload").onclick = loadRows;
+$("btnSave").onclick = save;
+loadRows();
+</script>
+</body>
+</html>
