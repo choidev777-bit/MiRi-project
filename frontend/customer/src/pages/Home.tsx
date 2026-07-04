@@ -185,9 +185,6 @@ export default function Home() {
             </EvidenceChip>
           </div>
           <div className="text-base font-bold leading-[23px] tracking-[-0.01em] text-miri-ink" style={{ textWrap: 'pretty' }}>
-            {signal.headsup.title}
-          </div>
-          <div className="mt-[5px] text-[13.5px] leading-5 text-miri-ink-soft" style={{ textWrap: 'pretty' }}>
             부담을 낮출 수 있도록 받을 수 있는 지원을 확인해보았어요.
           </div>
           <div className="mt-[14px]">
