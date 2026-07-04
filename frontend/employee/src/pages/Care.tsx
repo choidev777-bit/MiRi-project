@@ -618,18 +618,12 @@ export default function Care() {
 
       {/* ── ④ 오늘 먼저 볼 고객 ─────────────────────────────── */}
       <section aria-label="오늘 먼저 볼 고객" data-tour="care-queue">
-        <div style={{ display: 'flex', alignItems: 'center', justifyContent: 'space-between', gap: '12px', flexWrap: 'wrap', marginBottom: '14px' }}>
-          <div style={{ display: 'flex', alignItems: 'baseline', gap: '11px' }}>
-            <h2 style={{ margin: 0, fontSize: '18px', fontWeight: 800, letterSpacing: '-0.01em', color: 'var(--miri-ink)' }}>오늘 먼저 볼 고객</h2>
-            <span style={{ fontSize: '13px', fontWeight: 600, color: 'var(--miri-muted)' }}>{focus.length}곳</span>
-          </div>
-          {/* MiRi 분석하기 — 최초 1회 클릭 시 2초 오버레이 후 표의 위험점수·추천 케어 일괄 공개. 색은 상담 준비와 동일(primary). */}
-          <Button variant="primary" size="sm" onClick={runTableAnalysis} disabled={tableAnalyzed || analyzing !== null}>
-            {tableAnalyzed ? '분석 완료' : 'MiRi 분석하기'}
-          </Button>
+        <div style={{ display: 'flex', alignItems: 'baseline', gap: '11px', marginBottom: '14px' }}>
+          <h2 style={{ margin: 0, fontSize: '18px', fontWeight: 800, letterSpacing: '-0.01em', color: 'var(--miri-ink)' }}>오늘 먼저 볼 고객</h2>
+          <span style={{ fontSize: '13px', fontWeight: 600, color: 'var(--miri-muted)' }}>{focus.length}곳</span>
         </div>
 
-        <div style={{ display: 'flex', flexWrap: 'wrap', gap: '8px', marginBottom: '13px' }}>
+        <div style={{ display: 'flex', flexWrap: 'wrap', alignItems: 'center', gap: '8px', marginBottom: '13px' }}>
           {FILTERS.map(([key, label]) => {
             const on = filter === key
             return (
@@ -663,6 +657,10 @@ export default function Care() {
               </button>
             )
           })}
+          {/* MiRi 분석하기 — 필터 칩과 같은 줄, 우측 정렬. 최초 1회 클릭 시 2초 오버레이 후 위험점수·추천 케어 일괄 공개. 색은 상담 준비와 동일(primary). */}
+          <Button variant="primary" size="sm" onClick={runTableAnalysis} disabled={tableAnalyzed || analyzing !== null} style={{ marginLeft: 'auto' }}>
+            {tableAnalyzed ? '분석 완료' : 'MiRi 분석하기'}
+          </Button>
         </div>
 
         <DataTable<BorrowerSummary>
