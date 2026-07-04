@@ -19,12 +19,24 @@ dependencies = [
     "shap>=0.51.0",
     "scikit-learn>=1.9.0",
     "joblib>=1.5.0",
+    # RAG 실전 임베딩 — 경량 다국어 MiniLM(로컬 의미검색). torch는 CPU 휠(아래 index)로 고정.
+    "sentence-transformers>=3.0",
+    "torch>=2.4",
 ]
 
 [tool.uv]
 # 백엔드는 자체 venv. miri_credit은 코드 0줄 수정 원칙 → sys.path 부트스트랩으로 import
 #   (app/miri_credit_bridge.py). 패키지 의존이 아니라 경로 의존.
 package = false
+
+# torch는 CPU 전용 휠로 고정 — Windows 기본 PyPI 휠은 CUDA 동봉(~2.5GB)이라 CPU(~200MB)로.
+[[tool.uv.index]]
+name = "pytorch-cpu"
+url = "https://download.pytorch.org/whl/cpu"
+explicit = true
+
+[tool.uv.sources]
+torch = { index = "pytorch-cpu" }
 
 [dependency-groups]
 dev = [
