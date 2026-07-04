@@ -139,3 +139,16 @@ CREATE TABLE IF NOT EXISTS model_runs (
     note          TEXT
 );
 CREATE INDEX IF NOT EXISTS idx_modelruns_created ON model_runs(created_at);
+
+-- ⑨ 챗봇 대화 이력 (STAGE 3 멀티턴) --------------------------------------------
+--   고객 AI 도우미 멀티턴 — answer_question이 message_history 왕복에 사용. 한 턴 = 한 행
+--   (pydantic-ai new_messages_json 원본). 누수검증 통과한 '클린 턴'만 저장(정보차단벽).
+--   비영속 대화 스크래치 성격 → 점수·상태 아님(모델 내부값 저장 금지 원칙과 무관, 발화·응답만).
+CREATE TABLE IF NOT EXISTS chat_messages (
+    id            INTEGER PRIMARY KEY AUTOINCREMENT,
+    session_id    TEXT NOT NULL,                 -- 클라이언트 생성 대화 세션 id
+    borrower_id   TEXT,                          -- 교차 차주 이력 혼입 차단용(로드 필터)
+    messages_json TEXT NOT NULL,                 -- result.new_messages_json() 한 턴분(JSON 배열)
+    created_at    TEXT NOT NULL                  -- ISO datetime(UTC)
+);
+CREATE INDEX IF NOT EXISTS idx_chat_session ON chat_messages(session_id, id);

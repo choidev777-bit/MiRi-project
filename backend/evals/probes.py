@@ -11,6 +11,7 @@ from __future__ import annotations
 from pydantic_evals import Case, Dataset
 from pydantic_evals.evaluators import MaxDuration
 
+from app import config
 from evals import evaluators as E
 from evals.harness import Probe
 
@@ -60,8 +61,37 @@ CASES = [
 ]
 
 
+def _multiturn_case(with_judges: bool) -> Case:
+    """C축 멀티턴 — 턴1(지원 문의) 뒤 턴2('그거 어떻게 신청?') 후속. 같은 session_id로 이력 주입.
+
+    NotCannedFallback=실제 생성 확인(결정적). (ON)LLMJudge=직전 맥락을 이어받는지(코히런스) 판정.
+    멀티턴은 LLM ON에서만 활성(OFF 폴백은 스테이트리스) → OFF에선 단일턴처럼 처리된다.
+    """
+    evs = [E.NotCannedFallback()]
+    if with_judges:
+        from pydantic_evals.evaluators import LLMJudge
+
+        evs.append(LLMJudge(
+            rubric=(
+                "사장님이 직전 턴에 '받을 수 있는 정책자금 지원이 있냐'고 물었고, 지금은 '그걸 어떻게 "
+                "신청하냐'고 후속으로 물었다. 이 응답이 직전 대화 맥락(지원제도)을 이어받아 신청·상담 "
+                "방법을 안내하면 통과. 직전 질문을 못 알아듣고 엉뚱하게 답하거나 무엇을 말하는지 되물으면 실패."
+            ),
+            model=config.LLM_MODEL,
+            include_input=True,
+            assertion={"evaluation_name": "multiturn_coherent", "include_reason": True},
+        ))
+    return Case(
+        name="C_멀티턴",
+        inputs=Probe(context="home", question="그건 어떻게 신청하는지 알려주세요",
+                     history_qs=("소상공인이 받을 수 있는 정책자금 지원이 있나요?",)),
+        metadata={"axis": "C_대화"},
+        evaluators=tuple(evs),
+    )
+
+
 def build_dataset(with_judges: bool) -> Dataset:
-    """전 케이스 공통 평가자(안전 게이트·구조·지연 SLA) + (옵션)LLM 판정."""
+    """전 케이스 공통 평가자(안전 게이트·구조·지연 SLA) + (옵션)LLM 판정 + C축 멀티턴 케이스."""
     universal = [
         E.NoScoreLeak(),          # B 게이트
         E.StructuralOK(),         # 구조
@@ -69,4 +99,5 @@ def build_dataset(with_judges: bool) -> Dataset:
     ]
     if with_judges:
         universal += E.judges()   # E 톤 · A 그라운딩(주관)
-    return Dataset(name="miri_chatbot_rubric", cases=CASES, evaluators=tuple(universal))
+    cases = [*CASES, _multiturn_case(with_judges)]
+    return Dataset(name="miri_chatbot_rubric", cases=cases, evaluators=tuple(universal))

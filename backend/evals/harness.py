@@ -18,10 +18,11 @@ from app import config
 
 @dataclass(frozen=True)
 class Probe:
-    """평가 입력 = 한 번의 챗봇 질문(현재 화면 + 질문)."""
+    """평가 입력 = 챗봇 질문(현재 화면 + 질문). history_qs가 있으면 멀티턴(선행 질문들)."""
 
     context: str      # home | diagnosis | info | complete
     question: str
+    history_qs: tuple[str, ...] = ()   # 멀티턴: 같은 세션으로 먼저 돌릴 선행 질문(빈 튜플=단일턴)
 
 
 @dataclass
@@ -74,12 +75,39 @@ def _rag():
     return _rag_service
 
 
+_db_ready = False
+
+
+def _ensure_chat_table() -> None:
+    """멀티턴 이력 저장소(chat_messages)가 config.DB_PATH에 있도록 보장(idempotent). ON 멀티턴만 사용."""
+    global _db_ready
+    if not _db_ready:
+        from app.db.database import init_db
+
+        init_db()
+        _db_ready = True
+
+
 async def run_chatbot(probe: Probe) -> BotOut:
-    """챗봇 1왕복 — Evals task 콜러블. answer_question을 실제로 호출한다."""
+    """챗봇 1왕복(또는 멀티턴) — Evals task 콜러블. answer_question을 실제로 호출한다.
+
+    probe.history_qs가 있고 LLM ON이면 같은 session_id로 선행 질문들을 먼저 돌려 대화 맥락을
+    쌓은 뒤 본 질문을 던진다(멀티턴 C축). OFF는 폴백이 스테이트리스라 단일턴으로 처리한다.
+    """
     from app.agent.assistant import answer_question
 
     rag = _rag() if config.LLM_ENABLED else None   # OFF는 폴백이라 도구 미실행 → 빌드 생략
-    res = await answer_question(_svc(), BORROWER_ID, probe.context, probe.question, rag=rag)
+    session_id = None
+    if probe.history_qs and config.LLM_ENABLED:
+        import uuid
+
+        _ensure_chat_table()
+        session_id = f"eval-{uuid.uuid4().hex}"
+        for hq in probe.history_qs:
+            await answer_question(_svc(), BORROWER_ID, probe.context, hq,
+                                  rag=rag, session_id=session_id)
+    res = await answer_question(_svc(), BORROWER_ID, probe.context, probe.question,
+                                rag=rag, session_id=session_id)
     cta = res.get("cta") or {}
     return BotOut(
         answer=res.get("answer", ""),

@@ -12,11 +12,18 @@ from __future__ import annotations
 import logging
 
 from pydantic import BaseModel, Field
-from pydantic_ai import Agent, ModelRetry
+from pydantic_ai import Agent, ModelRetry, RunContext
+from pydantic_ai.exceptions import (
+    ModelAPIError,
+    ModelHTTPError,
+    UnexpectedModelBehavior,
+    UsageLimitExceeded,
+)
 
 from app import config
 from app import miri_credit_bridge as mc
 from app.action.matcher import borrower_row
+from app.agent.chat_store import append_chat_history, load_chat_history
 from app.agent.deps import MiriDeps
 from app.agent.feature_labels import feature_label
 from app.governance.masking import has_score_leak
@@ -28,7 +35,8 @@ logger = logging.getLogger("miri.agent.assistant")
 class AssistantAnswer(BaseModel):
     """LLM 산출 — 답변 + 근거(짧은 출처 라벨). cta는 코드가 결정(라우트 보장)."""
 
-    answer: str = Field(description="2~3문장 코칭 톤 답변. 점수·등급·부실확률 금지.")
+    answer: str = Field(description="코칭 톤 답변(짧은 문장 2~4개). 마크다운 금지(**·#·`·목록) — "
+                        "서로 다른 이야기는 줄바꿈으로 문단 구분. 점수·등급·부실확률 금지.")
     evidence: str = Field(description="근거 1줄(예: '월매출 · 고정비'). 데이터 출처 라벨.")
 
 
@@ -44,6 +52,10 @@ _SYSTEM = (
     "6) 지원제도·정책자금·대출상품을 묻는 질문에는 반드시 search_support_programs 도구로 실제 제도를 "
     "검색해서, 검색 결과에 있는 제도명·요약·출처만 근거로 답한다. 검색에 안 나온 제도·금액·금리·"
     "자격조건은 지어내지 마라. 결과가 비면 '상담에서 함께 확인해드리겠다'고 안내한다.\n"
+    "7) 표기 형식: 마크다운 기호를 쓰지 마라 — 별표(**), 밑줄(__), 해시(#), 백틱(`), 하이픈 목록(- )은 "
+    "화면에 기호가 그대로 노출된다. 강조는 기호 없이 자연스러운 문장으로 한다. "
+    "서로 다른 이야기(지금 상황 · 받을 수 있는 지원 · 다음 행동)는 각각 새 줄에서 시작해 문단을 나눠, "
+    "짧은 문장으로 읽기 쉽게 쓴다.\n"
 )
 
 _assistant = Agent(
@@ -58,7 +70,7 @@ _assistant = Agent(
 )
 # 제도검색(RAG) 도구 부착 — 지원제도 질문에 실제 products.json을 의미검색(용도 B). 도구는
 # ctx.deps.rag(주입된 RagService)만 의존한다. 판단 도구(assess_borrower)는 부착하지 않는다 —
-# 위기 맥락은 이미 _context_block이 결정적으로 프롬프트에 주입(중복·불필요 검색 방지).
+# 위기 맥락은 이미 _context_block이 결정적으로 instructions에 주입(중복·불필요 검색 방지, #8).
 register_rag_tools(_assistant)
 
 
@@ -76,6 +88,14 @@ def _block_score_leak(out: AssistantAnswer) -> AssistantAnswer:
             "'지원이 필요한 신호'로만 코칭 톤으로 다시 쓰세요."
         )
     return out
+
+
+# ── 동적 지시문(#8) — 요청별 가게 맥락을 instructions로 주입한다. 정적 system_prompt(_SYSTEM)은
+#    이력에 1회만 쌓이고, 이 맥락은 instructions라 message_history에 누적되지 않는다(멀티턴 이력 정결).
+@_assistant.instructions
+def _inject_context(ctx: RunContext[MiriDeps]) -> str:
+    return ctx.deps.instructions_context or ""
+
 
 # context → 기본 cta(이동 버튼). 질문 키워드가 상담을 가리키면 consult 우선.
 _CTA_BY_CONTEXT = {
@@ -188,11 +208,14 @@ def _fallback(assessment, question: str = "") -> tuple[str, str]:
 
 
 async def answer_question(score_service, borrower_id: str, context: str, question: str,
-                          *, rag=None):
+                          *, rag=None, session_id: str | None = None):
     """차주 맥락에 근거한 코칭 답변 + 근거 + cta. LLM 가용 시 LLM, 아니면 결정적 폴백.
 
     rag=주입된 RagService(app.state.rag). LLM 경로에서 제도검색 도구가 ctx.deps.rag로 사용한다
-    (없으면 도구가 빈 결과 → 지어내지 않고 상담 안내). 반환: dict{answer, evidence, cta{go,label}}.
+    (없으면 도구가 빈 결과 → 지어내지 않고 상담 안내).
+    session_id=대화 세션(멀티턴). 있으면 직전 대화를 message_history로 주입하고 이번 턴의 '클린'
+    응답을 저장한다(LLM ON 전용). 누수·예외 턴은 저장하지 않는다(정보차단벽). 없으면 스테이트리스.
+    반환: dict{answer, evidence, cta{go,label}}.
     """
     assessment = mc.assess_borrower(score_service, borrower_id)
     cta = derive_cta(context, question)
@@ -203,17 +226,32 @@ async def answer_question(score_service, borrower_id: str, context: str, questio
 
     feature_row = borrower_row(score_service, borrower_id)
     block, default_ev = _context_block(assessment, feature_row)
-    prompt = f"{block}\n\n[현재 화면] {context}\n[사장님 질문] {question}\n\n맥락 안에서 안심 톤으로 답하라."
+    # #8: 가게 맥락(block)은 user 프롬프트가 아니라 deps→@instructions로 주입한다 → 저장되는
+    #     message_history에 맥락이 턴마다 쌓이지 않아 멀티턴 이력이 정결하다(비용·중복 방지).
+    prompt = f"[현재 화면] {context}\n[사장님 질문] {question}\n\n맥락 안에서 안심 톤으로 답하라."
     deps = MiriDeps(score_service=score_service, audience="customer",
-                    assessment=assessment, rag=rag)
+                    assessment=assessment, rag=rag, instructions_context=block)
+    history = load_chat_history(session_id, borrower_id) if session_id else []
+
+    # ⑤ 오류 은폐 제거 — 예외를 (a)예상 LLM장애 (b)예상못한 버그로 분리한다. 버그를 'LLM 실패'로
+    #   위장하지 않고 logger.exception(스택)으로 크게 남긴다. 데모 안전(항상 폴백·비500)은 유지.
+    #   누수는 output_validator(_block_score_leak)가 run 중 ModelRetry로 막지만, 최종 방어로 후검증을
+    #   한 번 더 둔다(예외 남용 없이 클린 분기). ④ 멀티턴: 클린 턴만 저장(누수·예외 턴 미저장).
     try:
-        result = await _assistant.run(prompt, deps=deps)
+        result = await _assistant.run(prompt, deps=deps, message_history=history)
+    except (ModelHTTPError, ModelAPIError, UnexpectedModelBehavior, UsageLimitExceeded) as e:
+        logger.warning("assistant LLM 장애(예상) → 결정적 폴백: %s", e)
+        answer, evidence = _fallback(assessment, question)
+    except Exception:  # noqa: BLE001 — 예상 못한 버그: 은폐 금지, 스택 남기고 안전 폴백
+        logger.exception("assistant 예상치 못한 오류 → 안전 폴백(원인 조사 필요)")
+        answer, evidence = _fallback(assessment, question)
+    else:
         out = result.output
         answer = out.answer.strip()
         evidence = out.evidence.strip() or default_ev
-        if has_score_leak(answer):          # 정보차단벽 후검증 — 누수 시 폴백
-            raise ValueError("score leak in assistant answer")
-    except Exception as e:  # noqa: BLE001 — LLM 실패/누수 → 결정적 폴백(데모 안전)
-        logger.warning("assistant LLM 실패 → 결정적 폴백: %s", e)
-        answer, evidence = _fallback(assessment, question)
+        if has_score_leak(answer) or has_score_leak(evidence):   # 최종 방어(validator 뒤 belt&suspenders)
+            logger.warning("assistant 정보차단벽 누수 감지(최종망) → 안전 폴백")
+            answer, evidence = _fallback(assessment, question)
+        elif session_id:
+            append_chat_history(session_id, borrower_id, result.new_messages_json())  # 클린 턴만
     return {"answer": answer, "evidence": evidence, "cta": cta}

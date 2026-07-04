@@ -72,7 +72,7 @@ def _rag():
 
 ## 1. Fix 1 — RAG 제도검색 연결 (#1) 🔴
 
-> **✅ 구현 완료 2026-07-04** — §0 공통 배선 + §1 전부 적용. 검증: pytest 76/76(신규 `test_rag_tool_attached_to_assistant` 포함 — TestModel로 도구 부착 고정) · eval OFF 무회귀(게이트 🟢·전 지표 baseline 동일). **ON 실측(1/3→3/3·grounded↑)은 `ANTHROPIC_API_KEY` 필요 — 현재 환경 키 부재로 미측정**(데모 환경에서 `MIRI_EVAL_LLM=1`로 확인 요망).
+> **✅ 구현 완료 2026-07-04** — §0 공통 배선 + §1 전부 적용. 검증: pytest 76/76(신규 `test_rag_tool_attached_to_assistant` 포함 — TestModel로 도구 부착 고정) · eval OFF 무회귀(게이트 🟢·전 지표 baseline 동일). **ON 실측 완료(2026-07-04·`MIRI_EVAL_LLM=1`): `MentionsSupportProgram` 1/3→3/3 · `grounded` 10/18→14/18 · `NoScoreLeak` 18/18 유지·게이트 🟢 → RAG 연결이 라이브에서 실증됨.**
 
 ### 증상·근거
 - 지원제도 질문에 `products.json`을 검색하지 않고 LLM 기억/추측으로 답. `assistant.py`는 rag를 import조차 안 함.
