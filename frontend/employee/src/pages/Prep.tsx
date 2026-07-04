@@ -9,8 +9,8 @@
 import { useMemo, useState } from 'react'
 import { useNavigate, useSearchParams } from 'react-router-dom'
 
-import { generateScript, getBorrower, getBorrowers, getPrepRecords, postPrepRecord } from '@/api/staff'
-import type { BorrowerDetail, CareAction, FinanceRec, FinanceType, PrepFinance, PrepRecord } from '@/api/types'
+import { generateScript, getAppRequests, getBorrower, getBorrowers, getPrepRecords, postPrepRecord } from '@/api/staff'
+import type { AppRequest, BorrowerDetail, CareAction, FinanceRec, FinanceType, PrepFinance, PrepRecord } from '@/api/types'
 import FormField from '@/components/forms/FormField'
 import Select from '@/components/forms/Select'
 import Textarea from '@/components/forms/Textarea'
@@ -258,7 +258,7 @@ function CareActionRow({ action, on, onToggle }: { action: CareAction; on: boole
  * 차주 한 명의 상담 준비 작업대 — 선택·생성·저장 상태를 소유.
  * key={detail.id}로 마운트되어 고객 전환 시 자동 초기화된다.
  */
-function PrepWorkbench({ detail, dupCount, header }: { detail: BorrowerDetail; dupCount: number; header: React.ReactNode }) {
+function PrepWorkbench({ detail, dupCount, appRequest, header }: { detail: BorrowerDetail; dupCount: number; appRequest: AppRequest | null; header: React.ReactNode }) {
   const navigate = useNavigate()
 
   // 기본값: 금융지원은 lead 항목 선택, 케어 액션은 on 항목 반영.
@@ -356,6 +356,32 @@ function PrepWorkbench({ detail, dupCount, header }: { detail: BorrowerDetail; d
     <section className="flex flex-col gap-[18px]">
       <StepFlow steps={STEPS} current={stepCurrent} style={STEP_BLEED} />
       {header}
+
+      {/* 고객앱 상담 신청 내용 — 무엇을 상담하려는지 + 추가 요청 메모(케어홈 인박스와 동일 정보) */}
+      {appRequest && (
+        <div className={`${CARD} flex flex-col gap-2.5 px-5 py-4`} style={{ borderColor: 'var(--miri-primary)' }} data-tour="prep-appreq">
+          <div className="flex items-center gap-2">
+            <span aria-hidden="true" className="grid size-[24px] flex-none place-items-center text-miri-primary">
+              <svg viewBox="0 0 24 24" width="15" height="15" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round">
+                <rect x="6" y="2.5" width="12" height="19" rx="2.5" />
+                <path d="M11 18.5h2" />
+              </svg>
+            </span>
+            <span className="text-[13px] font-bold text-miri-primary">고객앱에서 들어온 상담 신청</span>
+            <span className="ml-auto text-[11px] text-miri-muted">{appRequest.at}</span>
+          </div>
+          <div className="flex flex-wrap items-baseline gap-x-2.5 gap-y-1">
+            <span className="w-[54px] flex-none text-[11px] text-miri-muted">상담 목적</span>
+            <span className="text-[13.5px] font-bold text-miri-ink">{appRequest.topic}</span>
+          </div>
+          <div className="flex flex-wrap items-baseline gap-x-2.5 gap-y-1">
+            <span className="w-[54px] flex-none text-[11px] text-miri-muted">요청 메모</span>
+            <p className="m-0 min-w-0 flex-1 text-[13px] leading-[19px] text-miri-ink-soft" style={{ wordBreak: 'keep-all' }}>
+              “{appRequest.msg}”
+            </p>
+          </div>
+        </div>
+      )}
 
       {/* 중복 준비 기록 경고 — 점+텍스트 한 줄 */}
       {dupCount > 0 && !saved && (
@@ -609,6 +635,12 @@ export default function Prep() {
   const detail = detailQ.data
   const recordsQ = useAsync(() => getPrepRecords(), [])
   const dupCount = (recordsQ.data?.items ?? []).filter((r) => r.caseId === caseId).length
+  // 고객앱 상담 신청 — caseId(차주)로 매칭(케어홈 인박스와 동일 소스). 없으면 카드 미표시.
+  const reqQ = useAsync(() => getAppRequests(), [])
+  const appRequest = useMemo(
+    () => (reqQ.data?.items ?? []).find((r) => r.borrowerId === caseId) ?? null,
+    [reqQ.data, caseId],
+  )
 
   const header = (
     <PrepHeader
@@ -635,5 +667,5 @@ export default function Prep() {
     )
   }
 
-  return <PrepWorkbench key={detail.id} detail={detail} dupCount={dupCount} header={header} />
+  return <PrepWorkbench key={detail.id} detail={detail} dupCount={dupCount} appRequest={appRequest} header={header} />
 }
