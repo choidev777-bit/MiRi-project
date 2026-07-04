@@ -3,7 +3,8 @@ import { useNavigate } from 'react-router-dom'
 import { useAsync } from '@/hooks/useAsync'
 import { getMe, getConsultHistory, getConsent } from '@/api/customer'
 import PageLoader from '@/components/ui/PageLoader'
-import type { ConnectionState, ConsultStatus } from '@/api/types'
+import { BottomSheet } from '@/components/miri/BottomSheet'
+import type { ConnectionState, ConsultStatus, ConsultHistoryItem } from '@/api/types'
 
 /**
  * A5. 내 정보 — 데모 screenInfo 재현.
@@ -54,6 +55,7 @@ export default function Info() {
   const { data: consults } = useAsync(getConsultHistory, [], CONSULT_POLL_MS)
   const { data: consent } = useAsync(getConsent)
   const [shownConsults, setShownConsults] = useState(3)
+  const [detail, setDetail] = useState<ConsultHistoryItem | null>(null)
 
   if (loading || !me) return <PageLoader />
 
@@ -135,9 +137,12 @@ export default function Info() {
             {consults.history.slice(0, shownConsults).map((h) => {
               const tone = CONSULT_TONE[h.status] ?? CONSULT_TONE.received
               return (
-                <div
+                <button
+                  type="button"
                   key={h.id}
-                  className="flex flex-col gap-2 rounded-xl border border-miri-hairline bg-miri-surface px-4 py-[15px]"
+                  onClick={() => setDetail(h)}
+                  aria-label={`${h.purpose} 상담 상세 보기`}
+                  className="miri-focusable flex flex-col gap-2 rounded-xl border border-miri-hairline bg-miri-surface px-4 py-[15px] text-left transition-colors hover:border-miri-primary"
                 >
                   <div className="flex items-center justify-between gap-2.5">
                     <span className="min-w-0 truncate text-[15px] font-bold text-miri-ink">{h.purpose}</span>
@@ -153,10 +158,15 @@ export default function Info() {
                       {h.statusLabel}
                     </span>
                   </div>
-                  <div className="text-[12.5px] text-miri-muted">
-                    {h.method} · {h.date}
+                  <div className="flex items-center justify-between gap-2 text-[12.5px] text-miri-muted">
+                    <span>
+                      {h.method} · {h.date}
+                    </span>
+                    <span aria-hidden="true" className="flex-none font-semibold text-miri-primary">
+                      자세히 ›
+                    </span>
                   </div>
-                </div>
+                </button>
               )
             })}
             {consults.history.length > shownConsults && (
@@ -244,6 +254,50 @@ export default function Info() {
       <p className="py-0.5 text-center text-[12.5px] text-miri-muted">
         매장 정보 변경·동의 철회는 전북은행 상담으로 도와드려요
       </p>
+
+      {/* 상담 상세 팝업 — 상담 내역 항목 클릭 시 아래에서 올라옴 */}
+      <BottomSheet open={detail !== null} onClose={() => setDetail(null)} title="상담 상세">
+        {detail && (
+          <>
+            <div className="flex items-center justify-between gap-2.5">
+              <span className="min-w-0 text-[17px] font-bold tracking-[-0.01em] text-miri-ink">{detail.purpose}</span>
+              <span
+                className="inline-flex flex-none items-center gap-1.5 text-[12.5px] font-semibold"
+                style={{ color: (CONSULT_TONE[detail.status] ?? CONSULT_TONE.received).text }}
+              >
+                <span
+                  aria-hidden="true"
+                  className="h-1.5 w-1.5 flex-none rounded-full"
+                  style={{ background: (CONSULT_TONE[detail.status] ?? CONSULT_TONE.received).dot }}
+                />
+                {detail.statusLabel}
+              </span>
+            </div>
+            <div className="rounded-xl border border-miri-hairline px-4">
+              {(
+                [
+                  ['접수 번호', detail.id],
+                  ['상담 방식', detail.method],
+                  ['신청일', detail.date],
+                ] as Array<[string, string]>
+              ).map(([k, v], i, a) => (
+                <div
+                  key={k}
+                  className={`flex justify-between gap-3.5 py-[13px] text-sm ${i < a.length - 1 ? 'border-b border-miri-hairline' : ''}`}
+                >
+                  <span className="flex-none text-miri-muted">{k}</span>
+                  <span className="min-w-0 break-all text-right font-semibold text-miri-ink">{v}</span>
+                </div>
+              ))}
+            </div>
+            <p className="text-[12.5px] leading-[18px] text-miri-muted" style={{ wordBreak: 'keep-all' }}>
+              {detail.status === 'done'
+                ? '상담이 완료된 건이에요. 도움이 더 필요하면 언제든 다시 신청해 주세요.'
+                : '전북은행 담당자가 신청 내용을 확인한 뒤 순차적으로 연락드릴 예정이에요.'}
+            </p>
+          </>
+        )}
+      </BottomSheet>
     </div>
   )
 }
