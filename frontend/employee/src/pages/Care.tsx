@@ -181,17 +181,10 @@ export default function Care() {
     return r.sort((a, b) => b.score - a.score)
   }, [items, filter])
 
-  // ── 지역 지도 (전북=실집계 · 광주/전남=데모 고정 카운트) ──
+  // ── 지역 지도 (전 권역 실집계 — 차주 region 기반. 백엔드 연결 시 전남도 파생, 광주는 데이터 없어 0) ──
   const code = REGION_GROUP_ORDER[mapIdx]
   const group = REGION_MAPS[code]
-  const mapCounts = useMemo(() => {
-    if (code === 'JB') return regionCounts
-    const m: Record<string, number> = {}
-    group.regions.forEach((r) => {
-      if (r.n) m[r.name] = r.n
-    })
-    return m
-  }, [code, regionCounts, group])
+  const mapCounts = regionCounts
   const mapActive = group.regions.filter((r) => (mapCounts[r.name] ?? 0) > 0).length
   const mapTotal = group.regions.reduce((s, r) => s + (mapCounts[r.name] ?? 0), 0)
   const goMap = (step: number) => setMapIdx((i) => (i + step + REGION_GROUP_ORDER.length) % REGION_GROUP_ORDER.length)
