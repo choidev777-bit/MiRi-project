@@ -409,7 +409,7 @@ export default function Record() {
   return (
     <section className="flex flex-col gap-5">
       <header data-tour="record-head">
-        <h1 className="miri-h1">상담 기록</h1>
+        <h1 className="miri-h1">상담 진행</h1>
         <p className="miri-body-sm mt-1">
           상담 준비에서 저장한 건이 여기에 쌓입니다. 고객을 선택하면 준비된 금융지원·대본을 보며 상담을 진행하고 메모를
           남기세요.

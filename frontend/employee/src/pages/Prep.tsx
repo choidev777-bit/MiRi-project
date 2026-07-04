@@ -24,7 +24,7 @@ import { useAsync } from '@/hooks/useAsync'
 import { GRADE_META, TYPE_LABEL } from '@/lib/labels'
 import { PRODUCT } from '@/mock/careData'
 
-const STEPS = ['금융·케어 선택', 'AI 대본 생성', '저장 → 상담 대기']
+const STEPS = ['금융·케어 선택', 'AI 대본 생성', '대본 · 문구 저장']
 const CARD = 'rounded-md border border-miri-hairline bg-miri-surface'
 /** AppShell 작업면 패딩(px-6 py-5)을 상쇄해 StepFlow를 전폭 sticky로. */
 const STEP_BLEED = { marginTop: '-20px', marginLeft: '-24px', marginRight: '-24px' } as const
@@ -125,7 +125,7 @@ function PrepHeader({
         <p className="miri-body-sm mt-2 max-w-[640px]">
           AI가 추천한 <b className="font-bold text-miri-ink">맞춤 금융지원·정부지원</b>을 선택하고, 케어 액션을 고른 뒤{' '}
           <b className="font-bold text-miri-ink">AI 상담 대본 생성</b>을 누르면 대본이 만들어집니다. 저장하면 상담
-          기록에 ‘상담 대기’로 들어가요.
+          진행에 ‘상담 대기’로 들어가요.
         </p>
       </div>
       <div className="flex w-[300px] max-w-full flex-none items-center gap-2.5">
@@ -392,7 +392,7 @@ function PrepWorkbench({ detail, dupCount, appRequest, header }: { detail: Borro
             저장하면 기록이 하나 더 추가됩니다.
           </p>
           <Button variant="ghost" size="sm" className="ml-auto" onClick={() => navigate('/record')}>
-            상담 기록 보기 →
+            상담 진행 보기 →
           </Button>
         </div>
       )}
@@ -533,7 +533,7 @@ function PrepWorkbench({ detail, dupCount, appRequest, header }: { detail: Borro
                 <FormField
                   label="고객 안내 문구"
                   hint="수정 가능"
-                  helper="메모는 상담을 진행하며 ‘상담 기록’에서 작성합니다. 자동 발송은 없습니다."
+                  helper="메모는 상담을 진행하며 ‘상담 진행’에서 작성합니다. 자동 발송은 없습니다."
                 >
                   <Textarea rows={4} value={draft} onChange={(e) => setDraft(e.target.value)} style={{ background: 'var(--miri-surface-cool)' }} />
                 </FormField>
@@ -545,7 +545,7 @@ function PrepWorkbench({ detail, dupCount, appRequest, header }: { detail: Borro
         {/* ③ 우측 요약 레일 + 저장 */}
         <aside className="flex flex-col gap-3.5 lg:sticky lg:top-[70px]">
           <div className={`${CARD} p-5`}>
-            <SectionHead step="3" title="저장 → 상담 대기" />
+            <SectionHead step="3" title="대본 · 문구 저장" />
             <div className="flex flex-col">
               <div className="flex items-center justify-between py-[7px] text-[13px] text-miri-ink-soft">
                 <span>금융·정부지원</span>
@@ -582,10 +582,10 @@ function PrepWorkbench({ detail, dupCount, appRequest, header }: { detail: Borro
                 <div className="flex flex-col gap-2.5">
                   <div className="flex items-center gap-2 text-[13px] font-bold text-miri-safe-text">
                     <CheckIcon size={15} />
-                    상담 기록에 저장됨 · 상담 대기
+                    상담 진행에 저장됨 · 상담 대기
                   </div>
                   <Button variant="secondary" size="md" fullWidth onClick={() => navigate('/record')}>
-                    상담 기록에서 보기 →
+                    상담 진행에서 보기 →
                   </Button>
                 </div>
               ) : (
@@ -598,7 +598,7 @@ function PrepWorkbench({ detail, dupCount, appRequest, header }: { detail: Borro
                     disabled={genState !== 'done'}
                     onClick={handleSave}
                   >
-                    상담 기록에 저장 · 상담 대기
+                    상담 준비
                   </Button>
                   {genState !== 'done' && (
                     <p className="miri-caption mt-2">AI 상담 대본을 생성하면 저장할 수 있어요.</p>

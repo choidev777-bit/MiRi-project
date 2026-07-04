@@ -48,7 +48,7 @@ const STEPS: TourStep[] = [
     place: 'right',
     title: '고객 케어 운영 흐름',
     desc:
-      '한 건의 상담은 이 4단계를 따라 흐릅니다 — 고객 케어 홈에서 오늘 볼 고객을 추리고, 상담 준비로 패키지를 만들고, 상담 기록에서 진행하고, 케어 성과로 효과를 확인합니다.',
+      '한 건의 상담은 이 4단계를 따라 흐릅니다 — 고객 케어 홈에서 오늘 볼 고객을 추리고, 상담 준비로 패키지를 만들고, 상담 진행에서 상담하고, 케어 성과로 효과를 확인합니다.',
   },
   {
     route: '/care',
@@ -95,7 +95,7 @@ const STEPS: TourStep[] = [
     route: '/record',
     anchor: 'record-finance',
     place: 'right',
-    title: '상담 기록 · 맞춤 금융지원',
+    title: '상담 진행 · 맞춤 금융지원',
     desc:
       '준비 단계에서 고른 대출·정부지원·만기연장이 그대로 정리돼, 상담에서 바로 안내하고 연결할 수 있어요. 진행하며 메모를 남기고, 끝나면 상담 완료로 종결합니다.',
     maxH: 400,
@@ -119,7 +119,7 @@ const STEPS: TourStep[] = [
 const ROUTE_LABEL: Record<string, string> = {
   '/care': '고객 케어 홈',
   '/prep': '상담 준비',
-  '/record': '상담 기록',
+  '/record': '상담 진행',
   '/verification': '케어 성과',
 }
 
