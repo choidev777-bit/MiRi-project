@@ -12,7 +12,7 @@
  *
  * 데모("MIRI 직원 데모.html")의 tour 엔진(spotlight ring + popup + page-jump 큐)을
  * React/react-router 기준으로 재구성. DS 9스텝을 FE 실제 화면(고객 케어·상담 준비·
- * 상담 기록·케어 성과)에 맞게 적응했다. 나레이션은 "투어 나레이션 스크립트.md"를 활용.
+ * 상담 진행·케어 성과)에 맞게 적응했다. 나레이션은 "투어 나레이션 스크립트.md"를 활용.
  */
 import { useCallback, useEffect, useLayoutEffect, useRef, useState } from 'react'
 import { useLocation, useNavigate } from 'react-router-dom'
@@ -39,7 +39,7 @@ interface TourStep {
 /**
  * DS 24스텝(직원 파트)을 FE 4화면 핵심 흐름으로 압축한 9스텝.
  * 케어홈: 사이드바 플로우 → 상담 신청 인박스 → 케어 현황 타일 → 케어 큐
- * → (쉬어가기) → 상담 준비 → 상담 기록 → 케어 성과 → (마무리).
+ * → (쉬어가기) → 상담 준비 → 상담 진행 → 케어 성과 → (마무리).
  */
 const STEPS: TourStep[] = [
   {
@@ -56,7 +56,7 @@ const STEPS: TourStep[] = [
     place: 'bottom',
     title: '고객앱에서 들어온 상담 신청',
     desc:
-      '앱에서 박진철 사장님(행복분식)이 보낸 상담 신청이 인박스 맨 위에 막 도착했어요. 신청 시각과 문의 내용이 그대로 넘어옵니다.',
+      '앱에서 박진철 사장님(정읍 한식당)이 보낸 상담 신청이 인박스 맨 위에 막 도착했어요. 신청 시각과 문의 내용이 그대로 넘어옵니다.',
     maxH: 320,
   },
   {
@@ -88,7 +88,7 @@ const STEPS: TourStep[] = [
     place: 'right',
     title: '맞춤 금융지원·정부지원 선택',
     desc:
-      '상담 준비의 핵심입니다. 대출·정부지원·만기연장·재기지원을 묶어 제안하면 고객 부담은 낮추고 은행은 거래를 잇습니다. 선택 뒤 AI 상담 대본을 생성하고 저장하면 ‘상담 대기’로 넘어가요.',
+      '상담 준비의 핵심입니다. 대출·정부지원·만기연장·재기지원을 묶어 제안하면 고객 부담은 낮추고 은행은 거래를 잇습니다. 선택 뒤 AI 상담 대본을 생성해 저장하면 ‘상담 진행’ 탭에 ‘상담 대기’로 넘어가요.',
     maxH: 420,
   },
   {
@@ -161,17 +161,21 @@ export default function GuidedTour({ open, onClose }: GuidedTourProps) {
   const cardRef = useRef<HTMLDivElement | null>(null)
   /** 스테일 폴링 루프 차단용 — 단계가 바뀌면 증가 */
   const seqRef = useRef(0)
+  /** positionStep 폴링 재귀가 자기 자신을 안전하게 재호출하도록 최신 참조 보관(TDZ/자기참조 회피) */
+  const positionStepRef = useRef<(s: TourStep, mySeq: number, tries?: number) => void>(() => {})
   const reduce = prefersReducedMotion()
 
   const step = STEPS[stepIdx]
   const total = STEPS.length
   const isLast = stepIdx === total - 1
 
-  // 투어 시작 시 첫 단계로 리셋
+  // 투어 시작 시 첫 단계로 리셋 — open prop과의 동기화(외부 상태 sync, 의도적 effect-setState)
   useEffect(() => {
     if (open) {
+      /* eslint-disable react-hooks/set-state-in-effect -- open 전환 시 내부 단계 상태를 외부 prop에 동기화 */
       setStepIdx(0)
       setHidden(false)
+      /* eslint-enable react-hooks/set-state-in-effect */
     }
   }, [open])
 
@@ -272,10 +276,15 @@ export default function GuidedTour({ open, onClose }: GuidedTourProps) {
         placeInterstitial()
         return
       }
-      window.setTimeout(() => positionStep(s, mySeq, tries + 1), 80)
+      window.setTimeout(() => positionStepRef.current(s, mySeq, tries + 1), 80)
     },
     [open, reduce, placeForElement, placeInterstitial],
   )
+
+  // positionStep 최신 참조를 ref에 보관 — 폴링 재귀(setTimeout)가 자기 자신을 안전하게 재호출
+  useEffect(() => {
+    positionStepRef.current = positionStep
+  }, [positionStep])
 
   // ── 단계 전환: 필요 시 라우트 이동 후 배치 ─────────────────
   useEffect(() => {
@@ -286,6 +295,7 @@ export default function GuidedTour({ open, onClose }: GuidedTourProps) {
 
     const needNav = s.route && location.pathname !== s.route
     if (needNav && s.route) {
+      // eslint-disable-next-line react-hooks/set-state-in-effect -- 라우트 전환 중 스포트라이트를 숨김(navigate side-effect와 결합)
       setHidden(true)
       navigate(s.route)
       // 라우트 변경 → 새 페이지 마운트 후 positionStep이 폴링으로 잡는다.

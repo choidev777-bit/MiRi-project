@@ -598,7 +598,7 @@ function PrepWorkbench({ detail, dupCount, appRequest, header }: { detail: Borro
                     disabled={genState !== 'done'}
                     onClick={handleSave}
                   >
-                    상담 준비
+                    상담 진행
                   </Button>
                   {genState !== 'done' && (
                     <p className="miri-caption mt-2">AI 상담 대본을 생성하면 저장할 수 있어요.</p>
