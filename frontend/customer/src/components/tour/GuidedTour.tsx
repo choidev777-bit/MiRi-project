@@ -84,7 +84,7 @@ export default function GuidedTour() {
   const [rect, setRect] = React.useState<Rect | null>(null)
   const cardRef = React.useRef<HTMLDivElement>(null)
   const [cardH, setCardH] = React.useState(168)
-  const reduce = React.useMemo(prefersReducedMotion, [])
+  const reduce = React.useMemo(() => prefersReducedMotion(), [])
 
   const step = STEPS[i]
   const isLast = i === STEPS.length - 1
