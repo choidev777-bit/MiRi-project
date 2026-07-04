@@ -28,7 +28,7 @@ RECORD_KEYS = {
     "borrower_id", "intended_triage", "realized_triages", "matched_months",
     "latest_month", "latest_triage", "status", "scenario_tag",
 }
-# D 위기 히어로 — 회복으로 최신월은 C지만 위기 피크월엔 모델도 D여야 한다.
+# D 위기 히어로 — 개입·회복 구간 제거(2026-07-04)로 최신월(앵커 2026-06)이 곧 D 피크.
 CRISIS_D_HEROES = {"B-HERO-001", "B-HERO-004"}
 KNOWN_MISMATCH = {}   # 2026-07-02: B-HERO-003(intended B) 불일치는 24개월 확장·밀집도 재학습으로 해소됨(A·B 둘 다 재현)
 
@@ -58,11 +58,11 @@ class ReconcileIntendedTriageTest(unittest.TestCase):
             self.assertIn("D", r["realized_triages"], f"{bid}: 어느 달에도 D 없음")
             self.assertTrue(r["matched_months"], f"{bid}: D 재현 월 비어있음")
 
-    # 3) 회복 시점차이 — 핵심 D 히어로의 '최신월'은 D가 아님(=불일치처럼 보이는 원인)
-    def test_crisis_d_latest_not_d(self):
+    # 3) 위기 진행(개입 전) — 핵심 D 히어로의 '최신월'(앵커)이 곧 D 피크여야 한다.
+    def test_crisis_d_latest_is_d(self):
         for bid in CRISIS_D_HEROES:
-            self.assertNotEqual(self.by_id[bid]["latest_triage"], "D",
-                                f"{bid}: 회복 곡선이면 최신월은 D가 아니어야")
+            self.assertEqual(self.by_id[bid]["latest_triage"], "D",
+                             f"{bid}: 앵커월이 D가 아님 — 위기 진행 곡선 미재현(회복 꼬리 잔존?)")
 
     # 4) known mismatch 고정 — 이성호(003) intended B 미재현. 데이터 수정 시 깨져서 노출.
     def test_known_mismatch(self):

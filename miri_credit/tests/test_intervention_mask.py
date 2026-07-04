@@ -51,8 +51,10 @@ class InterventionMaskTest(unittest.TestCase):
         self.assertEqual(load_intervened_ids(ROOT / "no_such.csv"), set())
 
     def test_load_ids_real_cases_file(self):
-        ids = load_intervened_ids()                                  # 실제 SSOT 파일
-        self.assertIn("B-HERO-001", ids)
+        # 2026-07-04 방침: 사전 개입 기록 없음(개입은 데모 중 상담신청으로만 발생).
+        # 실제 SSOT 파일은 헤더만 → 빈 집합 = 마스크 무동작(전체 데이터로 재학습)이 정상.
+        ids = load_intervened_ids()
+        self.assertEqual(ids, set())
 
 
 if __name__ == "__main__":

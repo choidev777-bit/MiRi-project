@@ -1,6 +1,1 @@
 ﻿crisis_type,product_id,n,avg_delta_12m,outcome_counts,case_ids
-,semas_growth_base_2026,1,-0.0008,growth_candidate:1,INT-005
-부채과다,kamco_new_start_fund_2026,1,-0.2232,monitoring:1,INT-003
-운영불안,jeonbuk_marketing_delivery_support_2026,1,-0.029,stable:1,INT-004
-현금경색,jeonbuk_marketing_delivery_support_2026,1,-0.5208,improving:1,INT-002
-현금경색,loan119_private_business_2026,1,-0.752,partial_recovery:1,INT-001

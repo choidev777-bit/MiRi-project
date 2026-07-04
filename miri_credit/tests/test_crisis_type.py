@@ -201,12 +201,15 @@ class HeroCaseIntegrationTest(unittest.TestCase):
             self.assertTrue(self.PASS_TYPES & set(r["crisis_type"]),
                             f"{r['as_of_month']} 위기유형={r['crisis_type']}")
 
-    def test_crisis_then_recovery_curve(self):
-        """위기→개입→회복: 최신월 점수가 피크월보다 낮아야(E3 곡선·E6 before/after 정합)."""
+    def test_crisis_peak_at_anchor(self):
+        """위기 진행(개입 전): 피크가 최신월(앵커 2026-06)이어야 — 2026-07-04 개입·회복 구간 제거.
+
+        데모 서사 = '지금 막 위기 피크인 차주를 RM이 발견'. 개입·회복은 데모 중
+        상담신청으로만 발생하므로 사전 데이터에 회복 꼬리가 있으면 안 된다."""
         peak = max(self.park, key=lambda r: r["score_12m"])
         latest = self.park[-1]
-        self.assertLess(latest["score_12m"], peak["score_12m"],
-                        "최신월이 피크보다 높음 — 회복 곡선 미재현")
+        self.assertEqual(latest["as_of_month"], peak["as_of_month"],
+                         "피크가 앵커월이 아님 — 회복 꼬리 잔존(위기 진행 곡선 미재현)")
 
 
 if __name__ == "__main__":

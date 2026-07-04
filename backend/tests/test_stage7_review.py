@@ -47,11 +47,11 @@ def test_signal_layer_respects_anchor_month():
 
 
 def test_signal_layer_anchor_override():
-    """anchor_month override로 다른 시점 검수 가능(미래 월 명시 시 그 시점까지 노출)."""
-    full = build_signal_layer(ANCHOR, anchor_month="2026-06")
-    anchored = build_signal_layer(ANCHOR)   # 기본 2025-10
-    assert full.asOfMonth and anchored.asOfMonth
-    assert full.asOfMonth > anchored.asOfMonth
+    """anchor_month override로 다른 시점 검수 가능(과거 월 명시 시 그 시점까지 절단)."""
+    full = build_signal_layer(ANCHOR)                        # 기본 = 앵커 2026-06
+    early = build_signal_layer(ANCHOR, anchor_month="2025-12")
+    assert full.asOfMonth and early.asOfMonth
+    assert early.asOfMonth < full.asOfMonth
 
 
 def test_signal_layer_unknown_borrower():

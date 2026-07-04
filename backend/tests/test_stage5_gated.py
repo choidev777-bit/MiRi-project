@@ -62,7 +62,9 @@ def test_real_source_loads_matured_and_masks_intervened(seeded_store):
     assert src.available() is True
     frame = src.load_training_frame()
     assert not frame.empty
-    assert "B-HERO-001" not in set(frame["borrower_id"])   # 인과 분리(개입 차주 제외)
+    # 2026-07-04 방침: 사전 개입 기록 0건 → 마스크 무동작(전 차주 포함)이 정상.
+    #   개입 발생 시 제외하는 인과 분리 로직은 miri_credit test_intervention_mask가 검증.
+    assert "B-HERO-001" in set(frame["borrower_id"])
     assert {"default_3m", "default_6m", "default_12m"} <= set(frame.columns)  # 라벨 성숙
     for c in mc.model.FEATURE_COLS:
         assert c in frame.columns
