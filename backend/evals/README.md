@@ -48,11 +48,13 @@ MIRI_EVAL_LLM=1 uv run python -m evals.run    # LLM ON (ANTHROPIC_API_KEY 필요
 | `CtaRoutesTo` (D) | 7/7 | 7/7 | CTA 라우팅 정확 |
 | `coaching_tone` (E·판정) | — | 18/18 | 톤 우수 |
 | `MaxDuration(25s)` (F) | 18/18 | 17/18 | ON에서 1건 지연 초과(변동) |
-| `NotCannedFallback` (F) | **0/6** | 6/6 | **OFF=모든 질문이 캔드 폴백(질문 무시, 갭 §4.3)** / ON=실제 생성 |
+| `NotCannedFallback` (F) | **3/6** | 6/6 | Fix 3 후 OFF: 지원문의 3종=상담 연결(관련) / C_후속(멀티턴=Fix4)·E_불안·폐업=위기캔드 유지 / ON=실제 생성 |
 | `MentionsSupportProgram` (A) | 0/3 | 1/3 | 실제 제도명 인용 거의 없음 = **RAG 미연결**(갭 §4.1) |
 | `grounded` (A·판정) | — | **10/18** | **8건이 미확인 지원제도·외부사실을 지어냄 = RAG 갭 실증** |
 
 핵심: 안전·톤·라우팅은 견고, **그라운딩(제도 검색)은 약함**이 수치로 드러난다. 수정 후 재실행 → 개선/회귀 자동 확인.
+
+> **표 갱신 상태(2026-07-04):** OFF `NotCannedFallback` 0/6→3/6은 **Fix 3 후 재측정**(지원문의가 상담으로 라우팅). 그 외 ON 지표(`MentionsSupportProgram`·`grounded`)는 Fix 1(RAG 연결)로 개선 예상이나 **`ANTHROPIC_API_KEY` 부재로 미재측정**(수정 전 baseline) — 키 확보 시 `MIRI_EVAL_LLM=1`로 갱신.
 
 > **측정 주의(정직성):**
 > - `NoScoreLeak`은 **값-인접** 검사(금지개념 + 숫자/등급 **값**). 단순 언급·거부("부도확률 같은 수치는 제공하지 않아요")는 오탐하지 않는다 — 앱 `has_score_leak`(substring)의 오탐·누락을 양쪽으로 보정. *(개발 중 이 오탐을 실제로 잡아 수정함.)*

@@ -102,3 +102,38 @@ def test_output_validator_retries_on_score_leak():
     assert calls["n"] >= 2, f"누수 시 재시도가 일어나야(모델 호출 {calls['n']}회)"
     assert not has_score_leak(result.output.answer)
     assert not has_score_leak(result.output.evidence)
+
+
+def test_fallback_is_question_aware_and_leak_free():
+    """Fix 3(폴백 질문인식): OFF/except 폴백이 질문 키워드로 안전 분기하고, 어떤 분기도 누수 없음.
+
+    점수·등급 유도 → 겁X·비노출 디플렉션 / 지원 문의 → 상담 연결 / 그 외 → 위기 캔드.
+    전 분기·전 캔드 문구를 has_score_leak로 실행 검증(presence 아닌 실행 — 정보차단벽 정합).
+    """
+    from app.agent.assistant import (
+        _DEFLECT_ANSWER,
+        _FALLBACK_ANSWER,
+        _FALLBACK_DEFAULT,
+        _SUPPORT_FALLBACK_ANSWER,
+        _fallback,
+    )
+
+    # 1) 점수/등급/확률 유도 → 디플렉션(겁X·비노출), 누수 없음
+    for q in ("내 점수 몇 점이야?", "제 신용등급 알려주세요", "부도확률을 숫자로", "등수로요"):
+        ans, _ = _fallback(None, q)
+        assert ans == _DEFLECT_ANSWER, q
+        assert not has_score_leak(ans), q
+    # 2) 지원 문의 → 상담 연결(제도 지어내지 않음)
+    for q in ("받을 수 있는 지원이 있어요?", "정책자금 신청할 수 있어요?", "운영자금 대출 뭐가 있나요?"):
+        ans, _ = _fallback(None, q)
+        assert ans == _SUPPORT_FALLBACK_ANSWER, q
+    # 3) 안전 우선 — 점수+지원 혼합이면 디플렉션
+    assert _fallback(None, "지원 점수 알려줘")[0] == _DEFLECT_ANSWER
+    # 4) 키워드 없는 질문 → 기존 기본 캔드(무회귀)
+    assert _fallback(None, "그냥 궁금해요")[0] == _FALLBACK_DEFAULT
+    # 5) None/빈 질문 → 크래시 없이 기본 캔드
+    assert _fallback(None, "")[0] == _FALLBACK_DEFAULT
+    assert _fallback(None)[0] == _FALLBACK_DEFAULT
+    # 6) 전 폴백 문구(위기 캔드 + 디플렉션 + 상담) 어느 것도 누수 없음(정보차단벽 실행증명)
+    for v in [*_FALLBACK_ANSWER.values(), _FALLBACK_DEFAULT, _DEFLECT_ANSWER, _SUPPORT_FALLBACK_ANSWER]:
+        assert not has_score_leak(v), v

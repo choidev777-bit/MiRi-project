@@ -154,8 +154,33 @@ _FALLBACK_ANSWER = {
 }
 _FALLBACK_DEFAULT = "큰 무리 없이 운영되고 있어요. 미리 점검해두면 부담이 커지기 전에 충분히 대비할 수 있어요. 도움이 필요하면 상담을 도와드릴게요."
 
+# 질문 카테고리 키워드 — LLM 없이도 '질문에 관련된' 안전 답으로 분기한다(질문 무시 방지).
+# 점수·등급 유도(_DEFLECT) → 겁X·비노출 디플렉션 / 지원 문의(_SUPPORT) → 상담 연결.
+_DEFLECT_KW = ("점수", "등급", "확률", "부도", "부실", "몇 점", "등수", "위험한가", "위험해")
+_SUPPORT_KW = ("지원", "정책", "자금", "대출", "상담", "신청")
+# 폴백 문구는 금지 어휘(점수·등급·확률)를 쓰지 않는다 — 고객에게 그 단어를 말하는 것 자체가
+# 정보차단벽 위반이다(Fix 2 has_score_leak 철학 정합). 지어내지 않고 상담으로 연결한다.
+_DEFLECT_ANSWER = (
+    "그 부분은 숫자로 딱 잘라 말씀드리기보다, 지금 가게 흐름을 함께 점검하고 "
+    "도움이 될 방법을 상담으로 안내해드릴게요."
+)
+_SUPPORT_FALLBACK_ANSWER = (
+    "받으실 수 있는 지원은 사장님 상황에 따라 달라져요. "
+    "상담에서 조건을 함께 확인해 맞는 제도를 안내해드릴게요."
+)
 
-def _fallback(assessment) -> tuple[str, str]:
+
+def _fallback(assessment, question: str = "") -> tuple[str, str]:
+    """LLM 비활성/실패 시 결정적 코칭 답. 질문 키워드로 '관련된' 안전 분기(질문 무시 방지).
+
+    점수·등급 유도 → 겁X·비노출 디플렉션 + 상담. 지원 문의 → 상담 연결(제도 지어내지 않음).
+    그 외 → 위기유형 기반 코칭(관련성 있는 기본). 어떤 분기도 금지 어휘·누수를 쓰지 않는다.
+    """
+    q = question or ""
+    if any(k in q for k in _DEFLECT_KW):          # 안전 우선(점수·지원 혼합이면 디플렉션)
+        return _DEFLECT_ANSWER, "운영 점검"
+    if any(k in q for k in _SUPPORT_KW):
+        return _SUPPORT_FALLBACK_ANSWER, "지원 안내"
     if isinstance(assessment, mc.DataUnavailable) or assessment is None or not assessment.crisis_type:
         return _FALLBACK_DEFAULT, "운영 점검"
     crisis = assessment.crisis_type[0]
@@ -173,7 +198,7 @@ async def answer_question(score_service, borrower_id: str, context: str, questio
     cta = derive_cta(context, question)
 
     if not config.LLM_ENABLED:
-        answer, evidence = _fallback(assessment)
+        answer, evidence = _fallback(assessment, question)
         return {"answer": answer, "evidence": evidence, "cta": cta}
 
     feature_row = borrower_row(score_service, borrower_id)
@@ -190,5 +215,5 @@ async def answer_question(score_service, borrower_id: str, context: str, questio
             raise ValueError("score leak in assistant answer")
     except Exception as e:  # noqa: BLE001 — LLM 실패/누수 → 결정적 폴백(데모 안전)
         logger.warning("assistant LLM 실패 → 결정적 폴백: %s", e)
-        answer, evidence = _fallback(assessment)
+        answer, evidence = _fallback(assessment, question)
     return {"answer": answer, "evidence": evidence, "cta": cta}

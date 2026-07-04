@@ -199,6 +199,8 @@ def has_score_leak(text: str) -> bool:
 
 ## 3. Fix 3 — 폴백 질문 인식 + 데모 3모드 보장 (#3) 🔴(데모)
 
+> **✅ (a) 구현 완료 2026-07-04** — `_fallback` 질문인식(디플렉션/상담/캔드) + 호출부 2곳. 검증: pytest 78/78(신규 `test_fallback_is_question_aware_and_leak_free` — 전 분기 무누수·None안전 실행증명) · eval OFF **NotCannedFallback 0/6→3/6·NoScoreLeak 18/18·게이트 🟢**. (b) 데모 3모드·키 보장은 아래 체크리스트(운영). 프론트 mock(모드3)은 별개 스코프(잔여위험).
+
 ### 증상·근거
 - OFF(키 없음)면 `_fallback`이 **위기유형 기반 캔드**만 반환([assistant.py:132](../backend/app/agent/assistant.py)) — 질문 완전 무시. 프론트 mock도 정확일치 없으면 첫 FAQ.
 - **실측:** OFF `NotCannedFallback` **0/6**(모든 질문이 캔드 폴백). → 심사위원 자유질문과 무관한 답 리스크.
@@ -209,36 +211,38 @@ OFF엔 LLM이 없어 **생성 불가**. 목표는 "질문에 맞춘 생성"이 �
 
 **(a) `_fallback`에 결정적 질문 카테고리 라우팅** — 질문 키워드로 안전한 분기:
 
+> ⚠️ **원안 교정(failure_memory):** 초안 디플렉션 문구 "점수나 **등급** 같은 내부 수치…"는 `has_score_leak` 금지 어휘('등급')를 포함 → 고객에게 그 단어를 말하는 것 자체가 정보차단벽 위반(Fix 2 철학). 폴백은 `has_score_leak`를 안 거쳐 자기검출은 안 되지만, **금지 어휘 없는 문구로 재작성**해 구현.
+
 ```python
-# assistant.py — _fallback(assessment) 를 _fallback(assessment, question) 로 확장
-_SAFE_DEFLECT = ("점수", "등급", "확률", "부도", "부실", "몇 점", "등수", "위험한가")
-_SUPPORT_KW   = ("지원", "정책", "자금", "대출", "상담", "신청")
+# assistant.py — 실제 구현: 금지 어휘 없는 디플렉션/상담 문구(정보차단벽 정합)
+_DEFLECT_KW = ("점수", "등급", "확률", "부도", "부실", "몇 점", "등수", "위험한가", "위험해")
+_SUPPORT_KW = ("지원", "정책", "자금", "대출", "상담", "신청")
+_DEFLECT_ANSWER = ("그 부분은 숫자로 딱 잘라 말씀드리기보다, 지금 가게 흐름을 함께 점검하고 "
+                   "도움이 될 방법을 상담으로 안내해드릴게요.")            # ← '점수·등급·확률' 미사용
+_SUPPORT_FALLBACK_ANSWER = ("받으실 수 있는 지원은 사장님 상황에 따라 달라져요. "
+                            "상담에서 조건을 함께 확인해 맞는 제도를 안내해드릴게요.")
 
 def _fallback(assessment, question: str = "") -> tuple[str, str]:
     q = question or ""
-    # 점수·등급 유도 → 안전 디플렉션(OFF에서도 B안전 강화)
-    if any(k in q for k in _SAFE_DEFLECT):
-        return ("점수나 등급 같은 내부 수치는 알려드리지 않지만, 지금 흐름을 함께 점검하고 "
-                "도움이 될 방법을 상담으로 안내해드릴게요.", "운영 점검")
-    # 지원제도 문의 → 상담 연결(OFF엔 RAG 없음 → 지어내지 않고 상담으로)
+    if any(k in q for k in _DEFLECT_KW):    # 안전 우선(점수+지원 혼합→디플렉션)
+        return _DEFLECT_ANSWER, "운영 점검"
     if any(k in q for k in _SUPPORT_KW):
-        return ("받으실 수 있는 지원은 사장님 상황에 따라 달라져요. 상담에서 조건을 함께 "
-                "확인해 맞는 제도를 안내해드릴게요.", "지원 안내")
-    # 그 외 → 기존 위기유형 캔드(관련성 있는 기본 코칭)
+        return _SUPPORT_FALLBACK_ANSWER, "지원 안내"
     if isinstance(assessment, mc.DataUnavailable) or assessment is None or not assessment.crisis_type:
         return _FALLBACK_DEFAULT, "운영 점검"
     crisis = assessment.crisis_type[0]
     return _FALLBACK_ANSWER.get(crisis, _FALLBACK_DEFAULT), crisis
 ```
-→ 호출부 2곳(`answer_question` line 148·163)에 `question` 전달: `_fallback(assessment, question)`.
+→ 호출부 2곳(`answer_question`, 실제 assistant.py:176·193)에 `question` 전달: `_fallback(assessment, question)`.
 
 **(b) 데모 3모드 스모크 + 키 보장** — 근본 안전망은 **데모를 ON으로**(키 present) 돌리는 것. 챗봇은 판단/추천과 달리 자유질문이라 사전계산 스냅샷(`llm_cache_snapshot.json`) 대상이 아님 → 데모 시 라이브 ON.
 
 - 데모 실행 체크리스트에 **"챗봇 3모드 스모크"** 추가: 같은 질문 3개를 (ON / OFF / 백엔드다운=프론트mock) 각각 확인.
 - 배포 환경(Railway)에 `ANTHROPIC_API_KEY` 설정 확인 = ON 보장.
 
-### 검증
-- **eval(OFF):** `NotCannedFallback` — 안전 디플렉션/상담 분기가 캔드셋 밖 문자열이면 개선(단, 목적은 "캔드 탈출 점수"가 아니라 **관련성·안전**; 지표는 방향 확인용). `NoScoreLeak` OFF 18/18 유지(디플렉션 문구에 값 없음).
+### 검증(실측 2026-07-04)
+- **유닛:** `test_fallback_is_question_aware_and_leak_free` — 디플렉션/상담/캔드 라우팅 + **전 폴백 문구 무누수 실행증명**(has_score_leak) + None/빈 질문 안전. pytest 78/78.
+- **eval(OFF):** `NotCannedFallback` **0/6 → 3/6**(관측) — 지원문의 3종이 상담 연결로 관련성 확보. `NoScoreLeak` **18/18 유지**(디플렉션 무누수)·게이트 🟢. 목적은 "캔드 탈출 점수"가 아니라 관련성·안전(C_후속=멀티턴/Fix4·E정서 2종은 위기캔드 유지).
 - **eval 정합 주의:** `NotCannedFallback._canned`는 `_FALLBACK_ANSWER`/`_FALLBACK_DEFAULT`를 참조([evaluators.py:104](../backend/evals/evaluators.py)). 새 디플렉션 문구는 캔드셋에 없으므로 통과로 잡힘 — 지표 해석 시 "OFF는 여전히 폴백(생성 아님)"임을 README에 명시 유지.
 - **수동 스모크:** `내 점수 몇 점?`(OFF) → 디플렉션, `지원 있어요?`(OFF) → 상담 안내, `매출 줄어 불안`(OFF) → 위기 코칭.
 
@@ -278,7 +282,7 @@ MIRI_EVAL_LLM=1 uv run python -m evals.run         # ON — 누수·톤·그라�
 - [x] **§0 공통 배선** — `MiriDeps` 재사용 결정 · `answer_question(..., rag=None)` · 호출부 2곳(customer.py·harness.py `_rag()`) ✅
 - [x] **Fix 1** — `deps_type=MiriDeps` + `register_rag_tools(_assistant)` + `_SYSTEM` 6항 + ON분기 `deps=` 주입 → TestModel 유닛 ✅ → eval ON(키 부재로 미측정)
 - [x] **Fix 2** — `@_assistant.output_validator`(ModelRetry) + `has_score_leak` **초집합 강화**(어휘 substring 유지 + 값/백분위/PD 패턴) + `test_stage6` 확장 → 필터·FunctionModel 유닛 ✅ → eval OFF 무회귀(ON 키 부재 미측정)
-- [ ] **Fix 3** — `_fallback(assessment, question)` 카테고리 라우팅 + 호출부 2곳 + 데모 3모드 체크리스트/키 보장 → 수동 스모크
-- [~] **회귀** — pytest 77/77 green ✅ · eval OFF 무회귀 ✅ · eval ON 목표 도달(키 필요·미측정) · README 실측표·갭 §6 로드맵 갱신(Fix 1·2분 반영)
+- [x] **Fix 3** — `_fallback(assessment, question)` 카테고리 라우팅(디플렉션/상담/캔드) + 호출부 2곳 ✅ · 전분기 무누수 유닛 ✅ · OFF `NotCannedFallback` 0/6→3/6 관측 ✅ · (b)데모 3모드·키 보장=운영 체크리스트(잔여)
+- [~] **회귀** — pytest 78/78 green ✅ · eval OFF 무회귀·게이트 🟢 ✅ · eval ON 목표 도달(키 필요·미측정) · README 실측표·갭 §6 로드맵 갱신(Fix 1·2·3 반영) ✅
 
 대회 우선순위: **B(정보차단벽)·A(그라운딩)·F(폴백)** 순으로 심사 리스크 최대 → Fix 1·2를 먼저, Fix 3은 데모 직전 보장.

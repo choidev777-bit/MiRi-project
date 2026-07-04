@@ -220,7 +220,7 @@ await database.add_messages(session_id, result.new_messages_json()) # 이번 턴
 ## 6. 실행 로드맵 (권장 순서)
 
 - [ ] **0. (이 문서) 팀 합의** — 갭·심각도·수정방향 확정
-- [ ] **1. Critical 수정** — (a) RAG 도구 등록(4.1) ✅ 2026-07-04(배선완료·pytest 76/76·OFF 무회귀 / ON 실측은 키 필요·미측정. 실행설계=[챗봇_Critical_수정계획서.md](챗봇_Critical_수정계획서.md) §1) · (b) output_validator+ModelRetry & 필터 보강(4.2) ✅ 2026-07-04(초집합 강화·pytest 77/77·validator 재시도 FunctionModel 증명·OFF 무회귀. ⚠️원안 '값-인접 통째교체'는 test_stage6 충돌로 폐기→초집합 교정. 상세=[수정계획서](챗봇_Critical_수정계획서.md) §2) · (c) 데모 3모드 보장(4.3)
+- [x] **1. Critical 수정** — (a) RAG 도구 등록(4.1) ✅ 2026-07-04(배선완료·pytest 76/76·OFF 무회귀 / ON 실측은 키 필요·미측정. 실행설계=[챗봇_Critical_수정계획서.md](챗봇_Critical_수정계획서.md) §1) · (b) output_validator+ModelRetry & 필터 보강(4.2) ✅ 2026-07-04(초집합 강화·pytest 77/77·validator 재시도 FunctionModel 증명·OFF 무회귀. ⚠️원안 '값-인접 통째교체'는 test_stage6 충돌로 폐기→초집합 교정. 상세=[수정계획서](챗봇_Critical_수정계획서.md) §2) · (c) 데모 3모드 보장(4.3) ✅ 2026-07-04((a)폴백 질문인식 — OFF NotCannedFallback 0/6→3/6·NoScoreLeak 18/18·pytest 78/78. (b)3모드 스모크·키 보장=운영 체크리스트. 상세=[수정계획서](챗봇_Critical_수정계획서.md) §3)
 - [x] **2. rubric을 Pydantic Evals로 구현**(§5.3) — ✅ 2026-07-04 `backend/evals/`에 구현([README](../backend/evals/README.md)). 8축 프로브 18개·결정적 평가자 5 + LLMJudge 2·안전 게이트. `uv run python -m evals.run`(OFF 기본 / `MIRI_EVAL_LLM=1` ON). CI 게이트=`tests/test_chatbot_evals_gate.py`. **실측(ON): 안전 18/18·톤 18/18·라우팅 7/7 견고 / 그라운딩 약함(제도명 1/3·grounded 10/18=미확인 제도 지어냄, 갭 §4.1 실증).**
 - [ ] **3. Major 수정** — 멀티턴 `message_history`(4.4) · 프레임워크 테스트(4.5) · 구조화 안전필드(4.2)
 - [ ] **4. Minor** — 동적 지시문·스트리밍(4.6)
