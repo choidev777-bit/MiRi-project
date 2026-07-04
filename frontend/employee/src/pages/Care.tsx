@@ -20,6 +20,7 @@ import { RegionMap } from '@/components/miri/RegionMap'
 import { DataTable, type DataTableColumn } from '@/components/forms/DataTable'
 import { Button } from '@/components/ui/button'
 import BorrowerDetailModal from '@/components/BorrowerDetailModal'
+import AnalyzingOverlay from '@/components/AnalyzingOverlay'
 
 const GRADE_LIST: Grade[] = ['A', 'B', 'C', 'D']
 
@@ -111,6 +112,11 @@ export default function Care() {
   const [filter, setFilter] = useState<BorrowerFilter>('attn')
   const [mapIdx, setMapIdx] = useState(0)
   const [openId, setOpenId] = useState<string | null>(null)
+  // ── MiRi 분석 연출(시연) ─────────────────────────────────
+  // analyzing: 어떤 분석 오버레이가 떠 있는가 (근거 = 상담신청 카드 / table = 표 일괄공개)
+  const [analyzing, setAnalyzing] = useState<{ kind: 'evidence'; id: string } | { kind: 'table' } | null>(null)
+  const evidenceSeen = useRef<Set<string>>(new Set()) // 차주별 근거 첫 클릭 추적(개별)
+  const [tableAnalyzed, setTableAnalyzed] = useState(false) // MiRi 분석하기 완료(최초 1회)
   const [reload, setReload] = useState(0)
   const [toast, setToast] = useState({ msg: '', on: false })
   const [reqPage, setReqPage] = useState(0)
@@ -241,6 +247,31 @@ export default function Care() {
     navigate(`/prep?case=${id}`)
   }
 
+  // ── 분석 연출 핸들러 ───────────────────────────────────────
+  // 상담 신청 카드 클릭 → 근거 팝업. 차주별 첫 클릭만 2초 오버레이, 이후 즉시.
+  const openEvidence = (id: string) => {
+    if (analyzing) return
+    if (evidenceSeen.current.has(id)) setOpenId(id)
+    else setAnalyzing({ kind: 'evidence', id })
+  }
+  // MiRi 분석하기 버튼 → 표 점수·케어 일괄 공개(최초 1회).
+  const runTableAnalysis = () => {
+    if (analyzing || tableAnalyzed) return
+    setAnalyzing({ kind: 'table' })
+  }
+  // 오버레이 2초 완료 → 결과 공개(팝업 오픈 / 표 공개). 오버레이 내림과 같은 배치.
+  const handleAnalyzeDone = () => {
+    const cur = analyzing
+    if (!cur) return
+    if (cur.kind === 'evidence') {
+      evidenceSeen.current.add(cur.id)
+      setOpenId(cur.id)
+    } else {
+      setTableAnalyzed(true)
+    }
+    setAnalyzing(null)
+  }
+
   const initialLoading = borrowers.loading && !borrowers.data
   const tableState = borrowers.error ? 'error' : initialLoading ? 'loading' : focus.length === 0 ? 'empty' : 'default'
 
@@ -286,24 +317,33 @@ export default function Care() {
         label: '위험점수',
         align: 'center',
         width: 96,
-        render: (b) => (
-          <span style={{ display: 'inline-flex', flexDirection: 'column', alignItems: 'center', gap: '2px' }}>
-            <span style={{ fontFamily: 'var(--font-number)', fontSize: '20px', fontWeight: 700, lineHeight: 1.1, color: 'var(--miri-ink)', fontVariantNumeric: 'tabular-nums' }}>
-              {b.score}
+        // 분석 전엔 '-' 하이픈 — MiRi 분석하기 후 일괄 공개.
+        render: (b) =>
+          tableAnalyzed ? (
+            <span style={{ display: 'inline-flex', flexDirection: 'column', alignItems: 'center', gap: '2px' }}>
+              <span style={{ fontFamily: 'var(--font-number)', fontSize: '20px', fontWeight: 700, lineHeight: 1.1, color: 'var(--miri-ink)', fontVariantNumeric: 'tabular-nums' }}>
+                {b.score}
+              </span>
+              <Delta value={b.delta} size={12} />
             </span>
-            <Delta value={b.delta} size={12} />
-          </span>
-        ),
+          ) : (
+            <span style={{ color: 'var(--miri-muted)' }}>-</span>
+          ),
       },
       {
         key: 'action',
         label: '추천 케어',
         width: 130,
-        render: (b) => <span style={{ fontSize: '12.5px', fontWeight: 600, color: 'var(--miri-primary)' }}>{b.action.label}</span>,
+        render: (b) =>
+          tableAnalyzed ? (
+            <span style={{ fontSize: '12.5px', fontWeight: 600, color: 'var(--miri-primary)' }}>{b.action.label}</span>
+          ) : (
+            <span style={{ color: 'var(--miri-muted)' }}>-</span>
+          ),
       },
       { key: 'status', label: '상태', width: 110, render: (b) => <StatusBadge status={b.status} /> },
     ],
-    [],
+    [tableAnalyzed],
   )
 
   return (
@@ -477,9 +517,21 @@ export default function Care() {
           </div>
           <div className="grid gap-3 lg:grid-cols-3">
             {reqVisible.map(({ q, b }) => (
+              // 카드 자체가 '근거 보기' 트리거 — 클릭 시 차주별 첫 회만 분석 오버레이 → 근거 팝업.
               <article
                 key={b.id}
-                style={{ border: '1px solid var(--miri-hairline)', borderRadius: 'var(--radius-xl)', padding: '13px 15px', background: 'var(--miri-surface-cool)', display: 'flex', flexDirection: 'column', gap: '6px' }}
+                role="button"
+                tabIndex={0}
+                aria-label={`${b.name} 상담 신청 — 근거 보기`}
+                onClick={() => openEvidence(b.id)}
+                onKeyDown={(e) => {
+                  if (e.key === 'Enter' || e.key === ' ') {
+                    e.preventDefault()
+                    openEvidence(b.id)
+                  }
+                }}
+                className="miri-focusable cursor-pointer border border-miri-hairline transition-colors hover:border-miri-primary"
+                style={{ borderRadius: 'var(--radius-xl)', padding: '13px 15px', background: 'var(--miri-surface-cool)', display: 'flex', flexDirection: 'column', gap: '6px' }}
               >
                 <div style={{ display: 'flex', alignItems: 'center', gap: '9px' }}>
                   <GradeTag grade={b.grade} big />
@@ -488,12 +540,17 @@ export default function Care() {
                 <div style={{ fontSize: '15px', fontWeight: 700, color: 'var(--miri-ink)' }}>{b.name}</div>
                 <div style={{ fontSize: '12.5px', fontWeight: 600, color: 'var(--miri-ink-soft)' }}>{q.topic}</div>
                 <div style={{ fontSize: '12.5px', lineHeight: '18px', color: 'var(--miri-muted)', wordBreak: 'keep-all' }}>“{q.msg}”</div>
-                {/* 버튼 행을 카드 바닥에 고정 — 메시지 길이가 달라도 버튼 높이가 행 안에서 정렬된다. */}
+                {/* 근거 보기는 카드 클릭으로 대체 — 버튼 행엔 상담 준비만(전체 폭). 클릭 버블링 차단. */}
                 <div style={{ display: 'flex', gap: '8px', marginTop: 'auto', paddingTop: '5px' }}>
-                  <Button variant="secondary" size="sm" className="flex-1" onClick={() => setOpenId(b.id)}>
-                    근거 보기
-                  </Button>
-                  <Button variant="primary" size="sm" className="flex-1" onClick={() => goPrep(b.id)}>
+                  <Button
+                    variant="primary"
+                    size="sm"
+                    className="flex-1"
+                    onClick={(e) => {
+                      e.stopPropagation()
+                      goPrep(b.id)
+                    }}
+                  >
                     상담 준비 →
                   </Button>
                 </div>
@@ -561,9 +618,15 @@ export default function Care() {
 
       {/* ── ④ 오늘 먼저 볼 고객 ─────────────────────────────── */}
       <section aria-label="오늘 먼저 볼 고객" data-tour="care-queue">
-        <div style={{ display: 'flex', alignItems: 'baseline', gap: '11px', marginBottom: '14px' }}>
-          <h2 style={{ margin: 0, fontSize: '18px', fontWeight: 800, letterSpacing: '-0.01em', color: 'var(--miri-ink)' }}>오늘 먼저 볼 고객</h2>
-          <span style={{ fontSize: '13px', fontWeight: 600, color: 'var(--miri-muted)' }}>{focus.length}곳</span>
+        <div style={{ display: 'flex', alignItems: 'center', justifyContent: 'space-between', gap: '12px', flexWrap: 'wrap', marginBottom: '14px' }}>
+          <div style={{ display: 'flex', alignItems: 'baseline', gap: '11px' }}>
+            <h2 style={{ margin: 0, fontSize: '18px', fontWeight: 800, letterSpacing: '-0.01em', color: 'var(--miri-ink)' }}>오늘 먼저 볼 고객</h2>
+            <span style={{ fontSize: '13px', fontWeight: 600, color: 'var(--miri-muted)' }}>{focus.length}곳</span>
+          </div>
+          {/* MiRi 분석하기 — 최초 1회 클릭 시 2초 오버레이 후 표의 위험점수·추천 케어 일괄 공개. 색은 상담 준비와 동일(primary). */}
+          <Button variant="primary" size="sm" onClick={runTableAnalysis} disabled={tableAnalyzed || analyzing !== null}>
+            {tableAnalyzed ? '분석 완료' : 'MiRi 분석하기'}
+          </Button>
         </div>
 
         <div style={{ display: 'flex', flexWrap: 'wrap', gap: '8px', marginBottom: '13px' }}>
@@ -628,6 +691,9 @@ export default function Care() {
         onClose={() => setOpenId(null)}
         onStatusChanged={handleStatusChanged}
       />
+
+      {/* ── MiRi 분석 중 오버레이(시연) — 근거 팝업/표 공개 직전 2초 연출 ── */}
+      {analyzing !== null && <AnalyzingOverlay onDone={handleAnalyzeDone} />}
 
       {/* 토스트 (확인 완료 피드백) */}
       <div
