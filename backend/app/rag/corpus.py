@@ -46,6 +46,7 @@ def _metadata(p) -> dict[str, Any]:
     걸러낼 수 있게 한다(RAG가 게이트를 우회하지 못하도록).
     """
     tp = p.triage_policy
+    eli = p.eligibility
     return {
         "product_id": p.product_id,
         "name": p.name,
@@ -58,6 +59,19 @@ def _metadata(p) -> dict[str, Any]:
         "blocked_triage": list(tp.blocked_triage),
         "customer_visible_triage": list(tp.customer_visible_triage),
         "is_new_debt": p.debt_category == "new_debt",
+        # 조건 grounding — 챗봇 도구가 값 있는 항목만 골라 구체 안내(미상 None은 그대로 실어 생략).
+        #   triage_policy는 여기 싣지 않는다(등급 어휘 = 고객 금지 — 정보차단벽).
+        "limit_max_10k": p.limit_max_10k,
+        "interest_rate_pct": p.interest_rate_pct or None,
+        "guarantee_ratio": p.guarantee_ratio,
+        "apply_period": p.apply_period,
+        "required_documents": list(p.required_documents),
+        "industry_allow": eli.industry_allow,
+        "region_allow": list(eli.region_allow),
+        "max_annual_sales_10k": eli.max_annual_sales_10k,
+        "min_biz_age_months": eli.min_biz_age_months,
+        "max_biz_age_months": eli.max_biz_age_months,
+        "requires_no_current_overdue": eli.requires_no_current_overdue,
         # 출처 표기(§9) — grounding 시 함께 노출(지어낸 제도 금지)
         "source": p.source,
         "apply_url": p.apply_url,

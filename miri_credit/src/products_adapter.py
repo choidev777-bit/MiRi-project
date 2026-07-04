@@ -97,11 +97,13 @@ def normalize_product_raw(d: dict, report: list | None = None) -> dict:
     if isinstance(out.get("fund_purpose"), list):
         out["fund_purpose"] = normalize_fund_purpose(out["fund_purpose"])
 
-    # 최상위 숫자 TODO / interest None → 키 제거(기본값 적용)
-    for k in ("limit_max_10k", "guarantee_ratio"):
+    # 최상위 숫자 TODO / interest None·TODO → 키 제거(기본값 적용)
+    #   interest_rate_pct·apply_period는 문자열 필드라 'TODO …'가 스키마를 통과한다 — 여기서
+    #   함께 흡수하지 않으면 다운스트림(챗봇 조건 안내)에 'TODO: 확인 필요'가 그대로 노출된다.
+    for k in ("limit_max_10k", "guarantee_ratio", "interest_rate_pct", "apply_period"):
         if _is_todo(out.get(k)):
             out.pop(k, None)
-            _log(f"{k} TODO→미상(None)")
+            _log(f"{k} TODO→미상(기본값)")
     if out.get("interest_rate_pct") is None:
         out.pop("interest_rate_pct", None)
 

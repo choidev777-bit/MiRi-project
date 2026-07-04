@@ -29,6 +29,47 @@ def test_rag_grounding_lookup_by_id(rag):
     assert "no_such_id" not in g, "없는 product_id는 grounding에서 빠져야(지어내기 금지)"
 
 
+def test_rag_metadata_carries_conditions(rag):
+    """챗봇 조건 안내: metadata에 한도·금리·자격 필드가 실리고, 등급(triage) 어휘 키는 없다.
+
+    햇살론119(값 채워진 상품) → 실값 / 개인사업자대출119(TODO→None 흡수) → None 유지(지어내기 금지).
+    """
+    filled = rag.get_document("sunshine119_2026").metadata
+    assert filled["limit_max_10k"] == 2000
+    assert "6~7%" in filled["interest_rate_pct"]
+    assert "triage_policy" not in filled and "recommended_triage" not in filled
+    todo = rag.get_document("loan119_private_business_2026").metadata
+    assert todo["limit_max_10k"] is None, "TODO 미상값은 None 유지(지어내기 금지)"
+
+
+def test_format_conditions_customer_safe(products):
+    """조건 포매터: 값 있으면 구체 라인, 한도·금리 둘 다 미상이면 '공고 확인 필요' 1줄.
+
+    전 상품 코퍼스의 조건 라인을 has_score_leak로 실행 검증(정보차단벽 — 고객 트랙에 그대로 나감).
+    """
+    from app.governance.masking import has_score_leak
+    from app.rag.corpus import build_corpus
+    from app.rag.tools import _UNKNOWN_TERMS_NOTE, format_conditions
+
+    # 값 있는 상품 → 구체 라인
+    filled = format_conditions({"limit_max_10k": 2000, "interest_rate_pct": "연 6~7% 수준",
+                                "region_allow": ["전국"]})
+    assert "한도 최대 2,000만원" in filled
+    assert any("연 6~7%" in ln for ln in filled)
+    assert _UNKNOWN_TERMS_NOTE not in filled
+    # 한도·금리 미상 → 공고 안내로 대체(지어내지 않음)
+    unknown = format_conditions({"limit_max_10k": None, "interest_rate_pct": None,
+                                 "region_allow": ["전북"]})
+    assert _UNKNOWN_TERMS_NOTE in unknown
+    # 실제 21개 상품 전체 — 어떤 조건 라인도 점수·등급·확률 누수가 없어야(정보차단벽)
+    for doc in build_corpus(products):
+        lines = format_conditions(doc.metadata)
+        assert lines, f"{doc.id}: 조건 라인이 비면 안 됨(최소 공고 안내)"
+        blob = " ".join(lines)
+        assert not has_score_leak(blob), f"{doc.id}: 조건 라인 누수 — {blob}"
+        assert "TODO" not in blob, f"{doc.id}: 미상 sentinel이 고객 라인에 노출 — {blob}"
+
+
 # ── 2) fail-closed (안전망) ──────────────────────────────────────────
 def _new_loan_product(blocked_triage):
     """blocked_triage를 인자로 받는 합성 new_debt 상품(자격 무제한)."""
