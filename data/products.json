@@ -17,7 +17,7 @@
       "region_allow": [
         "전국"
       ],
-      "max_annual_sales_10k": "TODO: 확인 필요",
+      "max_annual_sales_10k": 100000,
       "min_biz_age_months": 0,
       "max_biz_age_months": null,
       "requires_no_current_overdue": true,
@@ -42,24 +42,24 @@
       "employee_only_triage": [],
       "d_grade_rule": "D등급은 일반 신규대출성 정책융자 자동권유 금지. 채무조정·재기지원·상담을 우선한다."
     },
-    "limit_max_10k": "TODO: 확인 필요",
-    "interest_rate_pct": "TODO: 확인 필요",
+    "limit_max_10k": 7000,
+    "interest_rate_pct": "정책자금 기준금리 + 0.6%p(변동). 2026년 2분기 직접대출 기준 연 3.44~5.04% 범위",
     "guarantee_ratio": null,
     "keywords": [
       "소상공인",
       "경영안정",
       "운전자금"
     ],
-    "eligibility_text_raw": "소상공인 경영안정 목적의 운전자금 지원. 세부 자격, 한도, 금리, 신청기간은 최신 소진공 공고 확인 필요. 2026년 중기부 소상공인 정책자금은 경영안정·성장지원·취약계층 접근성 강화 목적의 정책자금 체계로 공고됨. 개별 자금의 접수기간·금리·한도는 소상공인정책자금 사이트의 월별/자금별 공고 확인 필요. 2026년 중기부 소상공인 정책자금은 경영안정·성장지원·취약계층 접근성 강화 목적의 정책자금 체계로 공고됨. 개별 자금의 접수기간·금리·한도는 소상공인정책자금 사이트의 월별/자금별 공고 확인 필요.",
+    "eligibility_text_raw": "소상공인 경영안정 목적의 운전자금 지원. 업력 무관. 2026년 소상공인 정책자금 공고(중기부 공고 제2025-656호, 2026-01-05 접수 개시) 기준 한도 연간 7천만원, 금리 정책자금 기준금리+0.6%p(변동), 대출기간 5년 이내(거치 2년 포함). 숙박·음식점업 소기업(연매출 10억원 이하) 등 소상공인 대상. 접수기간·분기 금리는 소상공인정책자금 사이트 월별 공고 확인.",
     "apply_url": "https://ols.semas.or.kr/ols/man/SMAN010M/page.do",
     "apply_period": "월별·자금별 공고에 따름",
     "collected_at": "2026-06-07",
-    "last_verified_at": "2026-06-07",
+    "last_verified_at": "2026-07-05",
     "source_url": "https://ols.semas.or.kr/ols/man/SMAN010M/page.do",
-    "source_checked_at": "2026-06-07",
-    "verification_status": "verified_program_family_needs_product_notice",
+    "source_checked_at": "2026-07-05",
+    "verification_status": "verified_2026_official_notice",
     "quality_flags": [
-      "latest_notice_required_for_limit_rate_period"
+      "rate_varies_quarterly_check_latest_notice"
     ],
     "recommendation_guardrail": "금융성 상품은 최신 공고와 취급기관 심사 기준 확인 전 확정 추천 금지. D등급은 일반 신규대출 자동권유 금지.",
     "support_type_label": "정책자금",
@@ -112,7 +112,7 @@
       "region_allow": [
         "전국"
       ],
-      "max_annual_sales_10k": "TODO: 확인 필요",
+      "max_annual_sales_10k": 100000,
       "min_biz_age_months": 0,
       "max_biz_age_months": null,
       "requires_no_current_overdue": true,
@@ -135,24 +135,25 @@
       "employee_only_triage": [],
       "d_grade_rule": "D등급은 신규 정책융자 자동권유 금지. 상환부담 완화·재기지원 우선."
     },
-    "limit_max_10k": "TODO: 확인 필요",
-    "interest_rate_pct": "TODO: 확인 필요",
+    "limit_max_10k": 7000,
+    "interest_rate_pct": "일시적 경영애로: 정책자금 기준금리(변동) · 재해 피해: 연 2.0% 고정(재해형 한도 1억원)",
     "guarantee_ratio": null,
     "keywords": [
       "특별경영안정",
       "긴급",
       "운전자금"
     ],
-    "eligibility_text_raw": "재해, 경기악화 등 위기 상황의 소상공인 경영안정을 위한 자금. 세부 대상과 조건은 최신 공고 확인 필요. 2026년 중기부 소상공인 정책자금은 경영안정·성장지원·취약계층 접근성 강화 목적의 정책자금 체계로 공고됨. 개별 자금의 접수기간·금리·한도는 소상공인정책자금 사이트의 월별/자금별 공고 확인 필요. 2026년 중기부 소상공인 정책자금은 경영안정·성장지원·취약계층 접근성 강화 목적의 정책자금 체계로 공고됨. 개별 자금의 접수기간·금리·한도는 소상공인정책자금 사이트의 월별/자금별 공고 확인 필요.",
+    "eligibility_text_raw": "경영애로·재해 등 위기 상황 소상공인 대상 긴급 운전자금. 2026년 공고에서는 '긴급경영안정자금' 명칭으로 운영. 일시적 경영애로 유형 한도 7천만원·정책자금 기준금리(변동), 재해 피해 유형 한도 1억원·연 2.0% 고정. 대출기간 5년 이내(거치 2년 포함).",
     "apply_url": "https://ols.semas.or.kr/ols/man/SMAN010M/page.do",
     "apply_period": "월별·자금별 공고에 따름",
     "collected_at": "2026-06-07",
-    "last_verified_at": "2026-06-07",
+    "last_verified_at": "2026-07-05",
     "source_url": "https://ols.semas.or.kr/ols/man/SMAN010M/page.do",
-    "source_checked_at": "2026-06-07",
-    "verification_status": "verified_program_family_needs_product_notice",
+    "source_checked_at": "2026-07-05",
+    "verification_status": "verified_2026_official_notice_renamed_emergency_fund",
     "quality_flags": [
-      "latest_notice_required_for_limit_rate_period"
+      "renamed_in_2026_to_emergency_fund",
+      "rate_varies_quarterly_check_latest_notice"
     ],
     "recommendation_guardrail": "금융성 상품은 최신 공고와 취급기관 심사 기준 확인 전 확정 추천 금지. D등급은 일반 신규대출 자동권유 금지.",
     "support_type_label": "정책자금",
@@ -206,7 +207,7 @@
       "region_allow": [
         "전국"
       ],
-      "max_annual_sales_10k": "TODO: 확인 필요",
+      "max_annual_sales_10k": 100000,
       "min_biz_age_months": "TODO: 확인 필요",
       "max_biz_age_months": null,
       "requires_no_current_overdue": true,
@@ -230,24 +231,25 @@
       "employee_only_triage": [],
       "d_grade_rule": "D등급 일반 신규대출·성장자금 자동권유 금지."
     },
-    "limit_max_10k": "TODO: 확인 필요",
-    "interest_rate_pct": "TODO: 확인 필요",
+    "limit_max_10k": 50000,
+    "interest_rate_pct": "정책자금 기준금리 + 가산(변동). 2026년 2분기 직접대출 기준 연 3.44~5.04% 범위",
     "guarantee_ratio": null,
     "keywords": [
       "성장",
       "시설",
       "투자"
     ],
-    "eligibility_text_raw": "성장 가능성이 있는 소상공인의 시설투자와 성장 기반 마련을 위한 자금. 세부 조건은 최신 공고 확인 필요. 2026년 중기부 소상공인 정책자금은 경영안정·성장지원·취약계층 접근성 강화 목적의 정책자금 체계로 공고됨. 개별 자금의 접수기간·금리·한도는 소상공인정책자금 사이트의 월별/자금별 공고 확인 필요. 2026년 중기부 소상공인 정책자금은 경영안정·성장지원·취약계층 접근성 강화 목적의 정책자금 체계로 공고됨. 개별 자금의 접수기간·금리·한도는 소상공인정책자금 사이트의 월별/자금별 공고 확인 필요.",
+    "eligibility_text_raw": "성장 가능성 높은 소상공인 대상 성장 단계별 자금(소공인특화자금 등 유형별). 2026년 기준 한도 최대 5억원(시설자금 포함, 유형별 상이). 유형별 한도·요건이 다르므로 소상공인정책자금 사이트 자금별 공고 확인.",
     "apply_url": "https://ols.semas.or.kr/ols/man/SMAN010M/page.do",
     "apply_period": "월별·자금별 공고에 따름",
     "collected_at": "2026-06-07",
-    "last_verified_at": "2026-06-07",
+    "last_verified_at": "2026-07-05",
     "source_url": "https://ols.semas.or.kr/ols/man/SMAN010M/page.do",
-    "source_checked_at": "2026-06-07",
-    "verification_status": "verified_program_family_needs_product_notice",
+    "source_checked_at": "2026-07-05",
+    "verification_status": "verified_2026_official_notice",
     "quality_flags": [
-      "latest_notice_required_for_limit_rate_period"
+      "subtype_terms_vary_check_notice",
+      "rate_varies_quarterly_check_latest_notice"
     ],
     "recommendation_guardrail": "금융성 상품은 최신 공고와 취급기관 심사 기준 확인 전 확정 추천 금지. D등급은 일반 신규대출 자동권유 금지.",
     "support_type_label": "정책자금",
@@ -335,16 +337,16 @@
       "초기",
       "시설"
     ],
-    "eligibility_text_raw": "창업 초기 또는 예비창업 소상공인 대상 자금. 업력 요건과 지원 조건은 최신 공고 확인 필요. 2026년 중기부 소상공인 정책자금은 경영안정·성장지원·취약계층 접근성 강화 목적의 정책자금 체계로 공고됨. 개별 자금의 접수기간·금리·한도는 소상공인정책자금 사이트의 월별/자금별 공고 확인 필요. 2026년 중기부 소상공인 정책자금은 경영안정·성장지원·취약계층 접근성 강화 목적의 정책자금 체계로 공고됨. 개별 자금의 접수기간·금리·한도는 소상공인정책자금 사이트의 월별/자금별 공고 확인 필요.",
+    "eligibility_text_raw": "창업 초기 또는 예비창업 소상공인 대상 자금. 업력 요건과 지원 조건은 최신 공고 확인 필요. 2026년 중기부 소상공인 정책자금은 경영안정·성장지원·취약계층 접근성 강화 목적의 정책자금 체계로 공고됨. 개별 자금의 접수기간·금리·한도는 소상공인정책자금 사이트의 월별/자금별 공고 확인 필요. 2026년 중기부 소상공인 정책자금은 경영안정·성장지원·취약계층 접근성 강화 목적의 정책자금 체계로 공고됨. 개별 자금의 접수기간·금리·한도는 소상공인정책자금 사이트의 월별/자금별 공고 확인 필요. ⚠ 2026년 소상공인 정책자금 공고의 자금 목록에 '창업기반자금'은 확인되지 않음(2026-07-05 확인). 업력 짧은 소상공인은 일반경영안정자금(업력 무관) 또는 청년고용연계자금(39세 이하, 한도 7천만원, 기준금리) 등 대체 자금 확인 필요.",
     "apply_url": "https://ols.semas.or.kr/ols/man/SMAN010M/page.do",
     "apply_period": "월별·자금별 공고에 따름",
     "collected_at": "2026-06-07",
-    "last_verified_at": "2026-06-07",
+    "last_verified_at": "2026-07-05",
     "source_url": "https://ols.semas.or.kr/ols/man/SMAN010M/page.do",
-    "source_checked_at": "2026-06-07",
-    "verification_status": "verified_program_family_needs_product_notice",
+    "source_checked_at": "2026-07-05",
+    "verification_status": "not_found_in_2026_program_list",
     "quality_flags": [
-      "latest_notice_required_for_limit_rate_period"
+      "not_in_2026_notice_check_replacement_program"
     ],
     "recommendation_guardrail": "금융성 상품은 최신 공고와 취급기관 심사 기준 확인 전 확정 추천 금지. D등급은 일반 신규대출 자동권유 금지.",
     "support_type_label": "정책자금",
@@ -399,7 +401,7 @@
       "region_allow": [
         "전국"
       ],
-      "max_annual_sales_10k": "TODO: 확인 필요",
+      "max_annual_sales_10k": 100000,
       "min_biz_age_months": 0,
       "max_biz_age_months": null,
       "requires_no_current_overdue": false,
@@ -436,9 +438,9 @@
     "apply_url": "https://ols.semas.or.kr/ols/man/SMAN010M/page.do",
     "apply_period": "월별 직접대출 공고에 따름",
     "collected_at": "2026-06-07",
-    "last_verified_at": "2026-06-07",
+    "last_verified_at": "2026-07-05",
     "source_url": "https://m.jbbank.co.kr/img/etc/down_semas_info.pdf",
-    "source_checked_at": "2026-06-07",
+    "source_checked_at": "2026-07-05",
     "verification_status": "verified_detail_from_policy_guide_pdf",
     "quality_flags": [
       "type_specific_limit_rate"
@@ -497,7 +499,7 @@
       "region_allow": [
         "전국"
       ],
-      "max_annual_sales_10k": "TODO: 확인 필요",
+      "max_annual_sales_10k": 100000,
       "min_biz_age_months": "TODO: 확인 필요",
       "max_biz_age_months": null,
       "requires_no_current_overdue": "TODO: 확인 필요",
@@ -520,25 +522,23 @@
       "employee_only_triage": [],
       "d_grade_rule": "D등급은 대환대출 자동권유 금지. 채무조정 가능성 우선 검토."
     },
-    "limit_max_10k": "TODO: 확인 필요",
-    "interest_rate_pct": "TODO: 확인 필요",
+    "limit_max_10k": 5000,
+    "interest_rate_pct": "연 4.5% 고정, 대출기간 최대 10년",
     "guarantee_ratio": null,
     "keywords": [
       "대환",
       "고금리",
       "저금리"
     ],
-    "eligibility_text_raw": "소상공인정책자금 사이트에서 2026년 소상공인 대환대출 접수중으로 확인. 신청기간은 2026-01-05부터 자금소진시까지로 표시됨. 대상 채무, 신용요건, 세부 한도·금리는 자금별 공고 확인 필요.",
+    "eligibility_text_raw": "고금리 대출을 저금리 정책자금으로 전환하는 소상공인 대환대출. 2026년 기준 중·저신용(NCB 919점 이하) 소상공인 대상, 한도 5천만원, 연 4.5% 고정, 최대 10년 분할상환. 2026년 전환 대상·한도 확대.",
     "apply_url": "https://ols.semas.or.kr/ols/man/SMAN010M/page.do",
     "apply_period": "2026-01-05 ~ 자금소진시까지",
     "collected_at": "2026-06-07",
-    "last_verified_at": "2026-06-07",
+    "last_verified_at": "2026-07-05",
     "source_url": "https://ols.semas.or.kr/ols/man/SMAN010M/page.do",
-    "source_checked_at": "2026-06-07",
-    "verification_status": "verified_application_period_needs_detail_notice",
-    "quality_flags": [
-      "target_debt_and_credit_condition_must_be_checked"
-    ],
+    "source_checked_at": "2026-07-05",
+    "verification_status": "verified_2026_official_notice",
+    "quality_flags": [],
     "recommendation_guardrail": "금융성 상품은 최신 공고와 취급기관 심사 기준 확인 전 확정 추천 금지. D등급은 일반 신규대출 자동권유 금지.",
     "support_type_label": "정책자금",
     "customer_summary": "업종, 지역, 업력을 기준으로 정책자금 상담 가능 여부를 확인해볼 수 있어요.",
@@ -613,23 +613,25 @@
       "employee_only_triage": [],
       "d_grade_rule": "D등급은 일반 보증부 신규대출 자동권유 금지. 햇살론119 등 부담완화형 우선."
     },
-    "limit_max_10k": "TODO: 확인 필요",
-    "interest_rate_pct": "TODO: 확인 필요",
+    "limit_max_10k": 1500,
+    "interest_rate_pct": "연 12.5% 이내(보증료 포함, 사회적 배려 대상자 연 9.9%) — 2026년 개편 햇살론 일반보증 기준",
     "guarantee_ratio": "TODO: 확인 필요",
     "keywords": [
       "햇살론",
       "저신용",
       "보증부"
     ],
-    "eligibility_text_raw": "저신용 또는 금융취약 소상공인 대상 보증부 금융지원. 세부 자격과 금리, 보증조건은 최신 공고 확인 필요.",
+    "eligibility_text_raw": "저신용·저소득 자영업자 포함 서민 대상 보증부 생활·운영자금. 2026년 햇살론 개편으로 근로자햇살론·햇살론뱅크·햇살론15 등이 '햇살론 일반보증/특례보증' 체계로 통합. 일반보증 기준 한도 1,500만원, 금리 연 12.5% 이내(보증료 포함), 대출기간 3·5년 원리금균등분할. 대상: 연소득 3,500만원 이하 또는 4,500만원 이하이면서 신용 하위 20%. 사업운영자금 목적 자영업자는 햇살론119·미소금융 운영자금도 함께 검토.",
     "apply_url": "TODO: 확인 필요",
     "apply_period": "TODO: 확인 필요",
     "collected_at": "2026-06-07",
-    "last_verified_at": "TODO: 확인 필요",
-    "source_url": "TODO: 공식 출처 URL 확인 필요",
-    "source_checked_at": "2026-06-07",
-    "verification_status": "needs_official_detail_check",
-    "quality_flags": [],
+    "last_verified_at": "2026-07-05",
+    "source_url": "https://www.kinfa.or.kr/financialProduct/hessalLoanGeneral.do",
+    "source_checked_at": "2026-07-05",
+    "verification_status": "verified_program_family_secondary_sources",
+    "quality_flags": [
+      "secondary_source_needs_official_confirmation"
+    ],
     "recommendation_guardrail": "금융성 상품은 최신 공고와 취급기관 심사 기준 확인 전 확정 추천 금지. D등급은 일반 신규대출 자동권유 금지.",
     "support_type_label": "보증부 지원",
     "customer_summary": "보증을 통해 운영자금 상담 가능 여부를 확인해볼 수 있어요.",
@@ -713,18 +715,15 @@
       "채무조정",
       "재기"
     ],
-    "eligibility_text_raw": "소상공인·자영업자 새출발기금은 채무조정 프로그램이다. 부실 또는 부실우려 차주의 채무조정 지원내용은 한국자산관리공사/새출발기금 공식 안내에서 최신 대상채무와 감면조건 확인 필요.",
+    "eligibility_text_raw": "2020년 4월~2025년 6월 중 사업을 영위한(휴·폐업 포함) 소상공인·자영업자 중 부실차주(90일 이상 연체) 또는 부실우려차주 대상 채무조정. 부실차주는 보유재산 반영 원금 0~80% 감면(기초수급자 등 취약계층 최대 90%), 부실우려차주는 금리·상환기간 조정. 신청은 2026년 말까지 접수(연장).",
     "apply_url": "https://www.kamco.or.kr/portal/contents.do?mId=0203030000",
-    "apply_period": "공식 홈페이지 최신 접수 안내 확인 필요",
+    "apply_period": "2026년 말까지 신청 접수(연장)",
     "collected_at": "2026-06-07",
-    "last_verified_at": "2026-06-07",
+    "last_verified_at": "2026-07-05",
     "source_url": "https://www.kamco.or.kr/portal/contents.do?mId=0203030000",
-    "source_checked_at": "2026-06-07",
-    "verification_status": "verified_official_program_page_needs_latest_application_terms",
-    "quality_flags": [
-      "debt_adjustment_not_new_loan",
-      "latest_debt_scope_must_be_checked"
-    ],
+    "source_checked_at": "2026-07-05",
+    "verification_status": "verified_official_kamco",
+    "quality_flags": [],
     "recommendation_guardrail": "금융성 상품은 최신 공고와 취급기관 심사 기준 확인 전 확정 추천 금지. D등급은 일반 신규대출 자동권유 금지.",
     "support_type_label": "채무조정",
     "customer_summary": "상환 부담을 혼자 감당하지 않도록 조정 제도를 확인해볼 수 있어요.",
@@ -811,13 +810,13 @@
       "보증",
       "운전자금"
     ],
-    "eligibility_text_raw": "전북 지역 소상공인 대상 신용보증 기반 운전자금 지원. 세부 보증조건, 한도, 금리는 최신 재단 공고 확인 필요.",
+    "eligibility_text_raw": "전북 지역 소상공인 대상 신용보증 기반 운전자금 지원. 세부 보증조건, 한도, 금리는 최신 재단 공고 확인 필요. 2026년 전북신보는 총 1조4,500억원 규모 소상공인 보증 공급. 보증한도·보증료율 등 세부는 홈페이지 미공시로 재단 상담 확인 필요(2026-07-05 확인).",
     "apply_url": "TODO: 확인 필요",
     "apply_period": "TODO: 확인 필요",
     "collected_at": "2026-06-07",
-    "last_verified_at": "TODO: 확인 필요",
-    "source_url": "TODO: 공식 출처 URL 확인 필요",
-    "source_checked_at": "2026-06-07",
+    "last_verified_at": "2026-07-05",
+    "source_url": "https://www.jbcredit.or.kr/",
+    "source_checked_at": "2026-07-05",
     "verification_status": "needs_official_detail_check",
     "quality_flags": [],
     "recommendation_guardrail": "금융성 상품은 최신 공고와 취급기관 심사 기준 확인 전 확정 추천 금지. D등급은 일반 신규대출 자동권유 금지.",
@@ -903,21 +902,21 @@
       "d_grade_rule": "D등급 특례보증 자동권유 금지. 고위험 승인 플로우 또는 채무조정 상담 우선."
     },
     "limit_max_10k": 2000,
-    "interest_rate_pct": "TODO: 확인 필요",
+    "interest_rate_pct": "협약은행 대출금리 적용(보증료율 연 0.9% 고정)",
     "guarantee_ratio": "TODO: 확인 필요",
     "keywords": [
       "전북신보",
       "특례보증",
       "위기대응"
     ],
-    "eligibility_text_raw": "전북신용보증재단 희망채움 특례보증은 소상공인의 자금난 해소를 위해 기존 고금리 카드론·현금서비스 대환 또는 긴급 소액 보증을 지원하는 상품. 지원한도는 최대 2천만원 이내, 대표자 개인신용평점 595점 이상 등으로 안내됨.",
+    "eligibility_text_raw": "전북신보 희망채움 특례보증. 2026년 '희망채움 통장'은 마이너스통장 방식으로 업체당 최대 2,000만원 한도 수시 인출, 1년 만기 일시상환, 보증료율 연 0.9% 고정. 대출금리는 협약은행 심사에 따름.",
     "apply_url": "https://www.jbcredit.or.kr/site/main.do",
     "apply_period": "재단 상담·공고에 따름",
     "collected_at": "2026-06-07",
-    "last_verified_at": "2026-06-07",
+    "last_verified_at": "2026-07-05",
     "source_url": "https://www.jbcredit.or.kr/site/main.do",
-    "source_checked_at": "2026-06-07",
-    "verification_status": "verified_core_terms_from_jbcredit_main",
+    "source_checked_at": "2026-07-05",
+    "verification_status": "verified_press_2026",
     "quality_flags": [],
     "recommendation_guardrail": "금융성 상품은 최신 공고와 취급기관 심사 기준 확인 전 확정 추천 금지. D등급은 일반 신규대출 자동권유 금지.",
     "support_type_label": "보증부 지원",
@@ -950,7 +949,8 @@
       "avoid_confirming_eligibility": true,
       "cta": "자세히 보기",
       "notice": "실제 신청 가능 여부는 세부 조건 확인 또는 상담 후 결정됩니다."
-    }
+    },
+    "secondary_source_url": "https://www.newsis.com/view/NISX20260410_0003586189"
   },
   {
     "product_id": "jeonbuk_smallbiz_interest_support_2026",
@@ -1207,14 +1207,14 @@
       "인건비",
       "비부채"
     ],
-    "eligibility_text_raw": "근로자 수 10명 미만 사업에 고용된 월평균보수 270만원 미만 신규가입 근로자와 그 사업주 대상. 고용보험·국민연금 보험료의 80%를 최대 36개월까지 지원. 재산·종합소득 기준에 따른 제외 대상 있음.",
+    "eligibility_text_raw": "근로자 10인 미만 사업장의 월평균보수 270만원 미만 근로자(신규가입)와 그 사업주가 부담하는 고용보험·국민연금 보험료의 80%를 지원(2026년 기준). 근로자 1인당 사업주 월 최대 약 12만원 절감. 대출이 아닌 비용경감형 지원.",
     "apply_url": "https://insurancesupport.or.kr/durunuri/intro.php",
     "apply_period": "지원신청일이 속한 달부터 해당 보험연도 말까지 지원(요건 충족 시 계속 지원 가능)",
     "collected_at": "2026-06-07",
-    "last_verified_at": "2026-06-07",
+    "last_verified_at": "2026-07-05",
     "source_url": "https://insurancesupport.or.kr/durunuri/intro.php",
-    "source_checked_at": "2026-06-07",
-    "verification_status": "verified_core_terms",
+    "source_checked_at": "2026-07-05",
+    "verification_status": "verified_official_2026",
     "quality_flags": [],
     "recommendation_guardrail": "금융성 상품은 최신 공고와 취급기관 심사 기준 확인 전 확정 추천 금지. D등급은 일반 신규대출 자동권유 금지.",
     "support_type_label": "비부채 지원",
@@ -1297,16 +1297,16 @@
       "인건비",
       "비부채"
     ],
-    "eligibility_text_raw": "일자리안정자금은 현재 2026년 공식 시행 여부를 확인하지 못했으므로 자동 추천 대상에서 제외. 팀 검수 또는 공식 공고 확인 후 유지/삭제 결정 필요.",
+    "eligibility_text_raw": "⚠ 일자리안정자금은 최저임금 인상 대응 한시 제도로 2022년 6월 지원 종료 — 2026년 현재 미시행(2026-07-05 확인). 인건비 부담 완화가 필요하면 고용창출장려금·고용안정장려금(고용노동부) 및 두루누리 사회보험료 지원 등 대체 제도 확인.",
     "apply_url": "TODO: 확인 필요",
-    "apply_period": "TODO: 확인 필요",
+    "apply_period": "지원 종료(2022년 6월)",
     "collected_at": "2026-06-07",
-    "last_verified_at": "TODO: 확인 필요",
+    "last_verified_at": "2026-07-05",
     "source_url": "TODO: 2026년 공식 시행 공고 확인 필요",
-    "source_checked_at": "2026-06-07",
-    "verification_status": "inactive_or_current_operation_unverified",
+    "source_checked_at": "2026-07-05",
+    "verification_status": "program_ended_2022",
     "quality_flags": [
-      "do_not_customer_recommend_until_verified"
+      "program_ended_do_not_recommend"
     ],
     "recommendation_guardrail": "금융성 상품은 최신 공고와 취급기관 심사 기준 확인 전 확정 추천 금지. D등급은 일반 신규대출 자동권유 금지.",
     "support_type_label": "비부채 지원",
@@ -1385,24 +1385,25 @@
       ],
       "d_grade_rule": "D등급 일반 신규대출 자동권유 금지. C등급은 RM 검토 후 조건부."
     },
-    "limit_max_10k": "TODO: 확인 필요",
-    "interest_rate_pct": "TODO: 확인 필요",
+    "limit_max_10k": 7000,
+    "interest_rate_pct": "대리대출(보증서부) 연 2.00~4.04%(2026년 2분기, 자금·보증서별 상이)",
     "guarantee_ratio": null,
     "keywords": [
       "전북은행",
       "정책대리대출",
       "운전자금"
     ],
-    "eligibility_text_raw": "전북은행 취급 여부는 소상공인정책자금/전북은행 채널에서 최신 확인 필요. 정책 대리대출은 금융성 상품이므로 A/B 중심, C는 RM 검토, D는 자동권유 금지.",
+    "eligibility_text_raw": "소진공 정책자금을 전북은행 등 협약은행 창구에서 취급하는 대리대출(보증서부). 지역신보 보증서 기반, 한도 통상 7천만원(자금별 상이), 금리 2026년 2분기 기준 연 2.00~4.04%(일부 고정금리). 취급 자금·시기는 소상공인정책자금 월별 공고와 은행 영업점 확인.",
     "apply_url": "TODO: 확인 필요",
-    "apply_period": "TODO: 확인 필요",
+    "apply_period": "월별·자금별 공고에 따름",
     "collected_at": "2026-06-07",
-    "last_verified_at": "TODO: 확인 필요",
+    "last_verified_at": "2026-07-05",
     "source_url": "https://ols.semas.or.kr/ols/man/SMAN010M/page.do",
-    "source_checked_at": "2026-06-07",
-    "verification_status": "bank_handling_channel_needs_jbbank_product_notice",
+    "source_checked_at": "2026-07-05",
+    "verification_status": "verified_2026_official_rate_band",
     "quality_flags": [
-      "needs_jbbank_current_product_notice"
+      "terms_vary_by_fund_check_notice",
+      "limit_secondary_source"
     ],
     "recommendation_guardrail": "금융성 상품은 최신 공고와 취급기관 심사 기준 확인 전 확정 추천 금지. D등급은 일반 신규대출 자동권유 금지.",
     "support_type_label": "상담",
@@ -1487,13 +1488,13 @@
       "사업자대출",
       "운전자금"
     ],
-    "eligibility_text_raw": "전북은행 사업자 운전자금 대출. 대출성 상품이므로 A/B 중심으로 안내하고 C는 RM 검토, D는 자동권유 금지.",
+    "eligibility_text_raw": "전북은행 사업자 운전자금 대출. 대출성 상품이므로 A/B 중심으로 안내하고 C는 RM 검토, D는 자동권유 금지. 전북은행 자체 여신상품으로 한도·금리는 공개 자료에서 확인 불가(2026-07-05 확인) — 은행 상품공시실 또는 영업점 상담으로 확인 필요.",
     "apply_url": "TODO: 확인 필요",
     "apply_period": "TODO: 확인 필요",
     "collected_at": "2026-06-07",
-    "last_verified_at": "TODO: 확인 필요",
-    "source_url": "TODO: 전북은행 공식 상품 URL 확인 필요",
-    "source_checked_at": "2026-06-07",
+    "last_verified_at": "2026-07-05",
+    "source_url": "https://www.jbbank.co.kr/",
+    "source_checked_at": "2026-07-05",
     "verification_status": "needs_jbbank_current_product_notice",
     "quality_flags": [
       "do_not_use_as_policy_recommendation_until_verified"
@@ -1580,13 +1581,13 @@
       "저신용",
       "보증부"
     ],
-    "eligibility_text_raw": "전북은행이 취급하는 햇살론 계열 보증부 지원. 세부 조건은 최신 취급 기준 확인 필요.",
+    "eligibility_text_raw": "전북은행이 취급하는 햇살론 계열 보증부 지원. 세부 조건은 최신 취급 기준 확인 필요. 2026년 햇살론 개편으로 일반보증/특례보증 체계로 통합 — 사업운영자금 목적 자영업자는 햇살론119(한도 2천만원, 연 6~7% 수준) 등 사업자 상품 우선 확인. 전북은행 취급 여부·조건은 영업점 확인 필요(2026-07-05 기준 공개 확인 불가).",
     "apply_url": "TODO: 확인 필요",
     "apply_period": "TODO: 확인 필요",
     "collected_at": "2026-06-07",
-    "last_verified_at": "TODO: 확인 필요",
-    "source_url": "TODO: 전북은행 햇살론 취급 기준 URL 확인 필요",
-    "source_checked_at": "2026-06-07",
+    "last_verified_at": "2026-07-05",
+    "source_url": "https://www.kinfa.or.kr/financialProduct/loanProductGlance.do",
+    "source_checked_at": "2026-07-05",
     "verification_status": "needs_jbbank_current_product_notice",
     "quality_flags": [
       "needs_bank_handling_criteria"
@@ -1675,13 +1676,13 @@
       "상환부담완화",
       "연체예방"
     ],
-    "eligibility_text_raw": "개인사업자대출119는 은행권이 연체우려 차주 등에 대해 만기연장 등 채무조정을 지원해 온 기존 프로그램. 2025년 은행권 소상공인 금융지원 방안에서 119Plus로 강화되었으므로, 데모에서는 기존 제도 이력/상담 연결 용도로 사용.",
+    "eligibility_text_raw": "개인사업자대출119는 은행권이 연체우려 차주 등에 대해 만기연장 등 채무조정을 지원해 온 기존 프로그램. 2025년 은행권 소상공인 금융지원 방안에서 119Plus로 강화되었으므로, 데모에서는 기존 제도 이력/상담 연결 용도로 사용. 은행권 자율 채무조정 프로그램으로 별도 신규대출 한도·금리 없음 — 기존 대출의 만기연장·상환유예·이자감면 중심(거래은행별 심사, 2026-07-05 확인).",
     "apply_url": "거래은행 영업점 또는 고객센터 상담",
     "apply_period": "기존 프로그램. 현재 적용은 거래은행의 119Plus/개인사업자대출119 운영 기준 확인 필요",
     "collected_at": "2026-06-07",
-    "last_verified_at": "2026-06-07",
+    "last_verified_at": "2026-07-05",
     "source_url": "https://www.fsc.go.kr/no010101/83694?curPage=59&srchBeginDt=&srchCtgry=&srchEndDt=&srchKey=&srchText=",
-    "source_checked_at": "2026-06-07",
+    "source_checked_at": "2026-07-05",
     "verification_status": "legacy_program_reference",
     "quality_flags": [
       "legacy_program_strengthened_into_119plus"
