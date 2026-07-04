@@ -23,6 +23,7 @@ from app.action.products_store import load_products
 from app.credit_service import build_score_service
 from app.db.database import init_db
 from app.governance import GovernanceService
+from app.governance.policy_watch import record_policy_state
 from app.observability import configure_observability
 from app.rag import RagService
 from app.routers import action as action_router
@@ -167,6 +168,8 @@ async def lifespan(app: FastAPI):
     app.state.rag = RagService.build(app.state.products)
     # 5) 거버넌스(STAGE 6) 상주 — 동의·감사·마스킹 단일 관문(상태없음, db 자기연결)
     app.state.governance = GovernanceService()
+    # 5-1) 판단 정책 감사 — 등급 경계·안전검사 임계가 바뀌었으면 감사로그에 남긴다(best-effort)
+    record_policy_state()
     logger.info(
         "기동 완료 — 앵커월=%s · 상품=%d · RAG=%s · 거버넌스 enforce=%s",
         config.ANCHOR_MONTH, len(app.state.products), app.state.rag.backend_name,
