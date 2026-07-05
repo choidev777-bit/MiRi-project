@@ -4,8 +4,8 @@
     {
       "name": "employee",
       "runtimeExecutable": "npm",
-      "runtimeArgs": ["--prefix", "frontend/employee", "run", "dev", "--", "--port", "5180", "--strictPort"],
-      "port": 5180
+      "runtimeArgs": ["--prefix", "frontend/employee", "run", "dev", "--", "--port", "5190", "--strictPort"],
+      "port": 5190
     },
     {
       "name": "customer",

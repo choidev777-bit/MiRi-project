@@ -51,7 +51,7 @@ async def staff_recommendation(borrower_id: str, request: Request, deps=Depends(
 
 class ScriptRequest(BaseModel):
     caseId: str
-    financeKeys: list[str] | None = None   # 선택된 product_id(미지정=추천 전체)
+    financeKeys: list[str] | None = None   # 선택된 카탈로그 key(FinanceRec.key)·product_id 모두 허용(미지정=추천 전체)
     careKeys: list[str] | None = None      # 선택된 care key
 
 

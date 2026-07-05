@@ -72,15 +72,15 @@ DB_PATH = Path(os.getenv("MIRI_DB_PATH", str(BACKEND_DIR / "miri.db")))
 
 # ── CORS (프론트 라이브 연동) ─────────────────────────────────────────
 #   안치수 PWA(고객/직원) dev 서버에서 백엔드 호출 허용. env로 오버라이드(콤마구분).
-#   기본 = Vite dev(5173/5174) + preview(4173) + launch.json 고정 포트(직원 5180/고객 5181).
+#   기본 = Vite dev(5173/5174) + preview(4173) + launch.json 고정 포트(직원 5180/5190·고객 5181).
 CORS_ORIGINS = [
     o.strip()
     for o in os.getenv(
         "MIRI_CORS_ORIGINS",
         "http://localhost:5173,http://localhost:5174,http://localhost:4173,"
         "http://127.0.0.1:5173,http://127.0.0.1:5174,http://127.0.0.1:4173,"
-        "http://localhost:5180,http://localhost:5181,"
-        "http://127.0.0.1:5180,http://127.0.0.1:5181",
+        "http://localhost:5180,http://localhost:5181,http://localhost:5190,"
+        "http://127.0.0.1:5180,http://127.0.0.1:5181,http://127.0.0.1:5190",
     ).split(",")
     if o.strip()
 ]
@@ -100,6 +100,10 @@ LLM_RETRIES = int(os.getenv("MIRI_LLM_RETRIES", "2"))
 #   LLM 응답 예산(초). 판단/추천 LLM이 이 시간을 넘으면 결정적 폴백 서술로 강등(화면 무한대기
 #   방지). 프론트(직원/고객) tryApi의 LLM 타임아웃(25s)보다 작게 두어 폴백 전에 항상 응답.
 LLM_BUDGET_SECONDS = float(os.getenv("MIRI_LLM_BUDGET", "20"))
+#   상담 대본(script:generate) 전용 예산. 대본+draft는 한국어 ~1,000자 구조화 출력이라
+#   실측 20~35s — 공용 20s 예산으로는 항상 타임아웃돼 결정적 골격만 나갔다(선택 상품 미반영
+#   버그와 겹쳐 '대본 품질' 이슈로 관측됨). 프론트 staff.ts SCRIPT_TIMEOUT_MS(60s)보다 작게.
+LLM_SCRIPT_BUDGET_SECONDS = float(os.getenv("MIRI_SCRIPT_BUDGET", "45"))
 #   데모 앵커 차주 — 기동 시 프리웜(판단·추천 캐시 선적재) 대상. 첫 상세/진단을 즉시 응답시킨다.
 ANCHOR_BORROWER = os.getenv("MIRI_ANCHOR_BORROWER", "B-HERO-001")
 #   앵커 프리웜 토글 — 기동 직후 백그라운드로 앵커 LLM을 미리 호출(데모 첫 진입 즉시). dev에서

@@ -120,6 +120,10 @@ export function postAnalyze(): Promise<AnalyzeResponse> {
 }
 
 // ── ⑤ AI 상담 대본 생성 ─────────────────────────────────────
+// 대본+draft는 장문 생성이라 백엔드 전용 예산 45s(MIRI_SCRIPT_BUDGET) — 공용 LLM_TIMEOUT_MS(30s)로
+// 끊으면 백엔드가 답하기 전에 mock으로 폴백된다. analyze(50s)와 같은 전용 타임아웃 패턴.
+const SCRIPT_TIMEOUT_MS = 60000
+
 export function generateScript(req: ScriptRequest): Promise<ScriptResponse> {
   return tryApi(
     '/api/staff/script:generate',
@@ -130,7 +134,7 @@ export function generateScript(req: ScriptRequest): Promise<ScriptResponse> {
       return buildScript(detail, req.financeKeys, req.careKeys)
     },
     { method: 'POST', body: JSON.stringify(req) },
-    LLM_TIMEOUT_MS,
+    SCRIPT_TIMEOUT_MS,
   )
 }
 

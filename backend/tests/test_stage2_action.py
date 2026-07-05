@@ -191,5 +191,95 @@ def test_endpoint_script_generate(client):
     assert r.status_code == 200
     body = r.json()
     assert body["script"].strip()
-    # 결정적 골격 단계 마커
+    # 결정적 골격 단계 마커 (키 미지정=추천 전체 → 금융지원·케어 포함 5섹션)
     assert "①" in body["script"] and "⑤" in body["script"]
+
+
+def test_endpoint_script_reflects_selected_catalog_keys(client):
+    """프론트(Prep.tsx)는 화면 카탈로그 key(FinanceRec.key)를 보낸다 — 선택 상품이 대본에 반드시 등장.
+
+    회귀 방지: 과거 product_id로만 비교해 카탈로그 key가 전부 탈락 → ③ 금융지원 섹션이
+    통째로 사라지고 draft가 폴백('부담완화 상담')으로 밀렸다.
+    """
+    detail = client.get(f"/api/staff/borrowers/{ANCHOR}").json()
+    fins, cares = detail["finance"], detail["careActions"]
+    assert fins and cares, "전제: 앵커 추천이 비면 이 테스트가 성립 안 함"
+
+    sel_fin = fins[:2]
+    r = client.post("/api/staff/script:generate", json={
+        "caseId": ANCHOR,
+        "financeKeys": [f["key"] for f in sel_fin],
+        "careKeys": [cares[0]["key"]],
+    })
+    assert r.status_code == 200
+    body = r.json()
+    for f in sel_fin:
+        assert f["title"] in body["script"], f"선택 상품 미반영: {f['title']}"
+    assert "금융지원 제안" in body["script"]
+    for f in fins[2:]:  # 선택 안 한 상품은 등장하지 않는다
+        assert f["title"] not in body["script"]
+    # draft도 폴백 문구가 아닌 실제 선택 상품명을 쓴다
+    assert any(f["title"] in body["draft"] for f in sel_fin)
+
+
+def test_endpoint_script_empty_finance_keeps_numbering(client):
+    """금융지원 0건 선택([]) — 전체 반영으로 승격되지 않고, 섹션 번호도 건너뛰지 않는다."""
+    detail = client.get(f"/api/staff/borrowers/{ANCHOR}").json()
+    fins, cares = detail["finance"], detail["careActions"]
+    assert fins and cares
+
+    r = client.post("/api/staff/script:generate", json={
+        "caseId": ANCHOR, "financeKeys": [], "careKeys": [cares[0]["key"]],
+    })
+    body = r.json()
+    for f in fins:  # []=전부 해제 — 추천 전체로 되살아나면 안 됨
+        assert f["title"] not in body["script"]
+    # 인사·상황·케어·마무리 = ①②③④, 건너뛴 번호 없음
+    assert "③ 케어" in body["script"] and "④ 마무리" in body["script"]
+    assert "⑤" not in body["script"]
+
+
+def test_script_plain_strips_markdown():
+    """LLM이 마크다운으로 답해도 화면(평문 textarea)에 **·#·---가 노출되지 않는다."""
+    from app.action.script import _plain
+
+    md = ("**[상담 대본]**\n---\n## 1단계 · 인사\n"
+          "\"사장님, 안녕하세요.\"\n---\n① **두루누리 사회보험료 지원** — 보험료 80% 지원")
+    out = _plain(md)
+    assert "**" not in out and "##" not in out
+    assert "---" not in out.splitlines()
+    # 내용은 보존된다
+    assert "두루누리 사회보험료 지원 — 보험료 80% 지원" in out
+    assert "1단계 · 인사" in out
+
+
+def test_endpoint_script_includes_consult_context(client):
+    """고객 상담신청(app_requests)의 목적·메모가 대본 '상황 짚기'와 draft에 반영된다."""
+    from app.db.database import get_connection
+
+    conn = get_connection()
+    try:
+        conn.execute(
+            """INSERT OR REPLACE INTO app_requests
+                 (id, borrower_id, purpose, method, time_pref, topic, msg, status, created_at)
+               VALUES (?,?,?,?,?,?,?, 'received', ?)""",
+            ("REQ-TEST-SCRIPT-001", ANCHOR, "정책자금", "전화", "오전",
+             "정책자금 가능성 문의",
+             "업종·지역 기준으로 신청 가능한 정책자금이 있는지 알고 싶어요.",
+             "9999-01-01T00:00:00+09:00"),   # 최신순 조회에서 항상 이긴다
+        )
+        conn.commit()
+    finally:
+        conn.close()
+    try:
+        body = client.post("/api/staff/script:generate", json={"caseId": ANCHOR}).json()
+        assert "정책자금 가능성 문의" in body["script"], "상담 목적이 '상황 짚기'에 반영돼야"
+        assert "알고 싶어요" in body["script"], "요청 메모가 대본에 반영돼야"
+        assert "정책자금 가능성 문의" in body["draft"], "draft가 문의에 답하는 문장으로 시작해야"
+    finally:  # 세션 공유 시드 DB 오염 방지
+        conn = get_connection()
+        try:
+            conn.execute("DELETE FROM app_requests WHERE id = 'REQ-TEST-SCRIPT-001'")
+            conn.commit()
+        finally:
+            conn.close()
